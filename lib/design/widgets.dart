@@ -216,6 +216,7 @@ class ApField extends StatelessWidget {
     this.error,
     this.onSubmitted,
     this.autofocus = false,
+    this.obscure = false,
   });
   final String label;
   final TextEditingController controller;
@@ -224,6 +225,8 @@ class ApField extends StatelessWidget {
   final String? error;
   final ValueChanged<String>? onSubmitted;
   final bool autofocus;
+  /// Hides what is typed (passwords). Never suggested or remembered by the keyboard.
+  final bool obscure;
   @override
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.start,
@@ -238,6 +241,9 @@ class ApField extends StatelessWidget {
         keyboardType: keyboard,
         autofocus: autofocus,
         onSubmitted: onSubmitted,
+        obscureText: obscure,
+        enableSuggestions: !obscure,
+        autocorrect: !obscure,
         decoration: InputDecoration(hintText: hint, errorText: error),
       ),
     ],

@@ -220,6 +220,10 @@ class _PushGateState extends ConsumerState<PushGate> {
       case 'company':
         ref.read(selectedCompanyIdProvider.notifier).select(target.id);
         router.go('/company');
+      case 'inbox':
+        // Vi's morning email brief: the id is the company.
+        if (target.id.isNotEmpty) ref.read(selectedCompanyIdProvider.notifier).select(target.id);
+        router.go('/home/inbox');
       default:
         router.go('/home/notifications');
     }

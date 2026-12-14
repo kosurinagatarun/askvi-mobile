@@ -60,13 +60,10 @@ void main() {
       }
     }
 
-    await step('s9-grat', '/books/gratuity');
-    await step('s9-setaside', '/books/gratuity', [() => find.text(l.recordSetAside)]);
-    await step('s9-calc', '/books/gratuity', [() => find.text(l.calculateOne), () => find.byType(DropdownButton<int>), () => find.text('Priya Menon').last, () => find.text(l.calculate)]);
-    await step('s9-credit', '/books/invoices/inv-1', [() => find.text(l.creditNote)]);
-    await step('s9-run', '/books/payroll/runs/run-1', [() => find.text('Priya Menon')]);
-    await step('s9-billing', '/more/billing');
-    await step('s9-help', '/more/help');
+    await step('s10-settings', '/books/payroll/settings');
+    await step('s10-role', '/books/payroll/settings', [() => find.text('accounts@alnoor.example')]);
+    await step('s10-payments', '/books/payroll/runs/run-1/payments');
+    await step('s10-record', '/books/payroll/runs/run-1/payments', [() => find.text(l.recordPayment)]);
     File('$dir/log.txt').writeAsStringSync(log.toString());
   }, skip: !on);
 }

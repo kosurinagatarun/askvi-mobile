@@ -54,7 +54,8 @@ void main() {
 
   testWidgets('an empty account says what to do', (t) async {
     await start(t, () async => const []);
-    expect(find.text(l.noCompanyTitle), findsOneWidget);
+    // Nothing added yet: the new-client welcome, as on the website.
+    expect(find.text(l.ncTitle), findsOneWidget);
   });
 
   testWidgets('nothing from one account is shown after signing out', (t) async {

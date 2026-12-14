@@ -9,6 +9,7 @@ final l = lookupAppLocalizations(const Locale('en'));
 Finder field(String label) => find.descendant(of: find.ancestor(of: find.text(label), matching: find.byType(Column)).first, matching: find.byType(TextField)).first;
 
 void main() {
+  batch2();
   testWidgets('a pay figure changed for one month is sent; figures left as the record has them are not', (t) async {
     final fake = await ws.start(t, '/books/payroll/runs/run-1');
     await ws.tap(t, find.text('Priya Menon'));
@@ -64,5 +65,54 @@ void main() {
     expect(find.text(l.paymentMethodTitle), findsOneWidget);
     expect(find.textContaining('4417'), findsOneWidget);
     expect(find.text('AV-2026-0112'), findsOneWidget);
+  });
+}
+
+void batch2() {
+  testWidgets('payroll settings are saved with the employer WPS ID, and a role can be changed', (t) async {
+    final fake = await ws.start(t, '/books/payroll/settings');
+    expect(find.text('accounts@alnoor.example'), findsOneWidget);
+    await t.enterText(field(l.employerWpsId), '9876543210123');
+    await t.drag(find.byType(Scrollable).last, const Offset(0, -1500));
+    await t.pumpAndSettle();
+    await ws.tap(t, find.text(l.save));
+    final saved = fake.posts.single;
+    expect(saved.$1, endsWith('/settings'));
+    expect(saved.$2['employerWpsId'], '9876543210123');
+    expect(saved.$2['divisor'], '30');
+  });
+
+  testWidgets('a payroll team role is changed through the settings route', (t) async {
+    final fake = await ws.start(t, '/books/payroll/settings');
+    await ws.tap(t, find.text('accounts@alnoor.example'));
+    await ws.tap(t, find.widgetWithText(ApButton, l.save).last);
+    expect(fake.posts.single.$2, {'action': 'team', 'userId': 'u2', 'role': 'finance_reviewer'});
+  });
+
+  testWidgets('an approved payroll can be flagged for correction with a reason', (t) async {
+    final fake = await ws.start(t, '/books/payroll/runs/run-1');
+    await t.drag(find.byType(Scrollable).last, const Offset(0, -1500));
+    await t.pumpAndSettle();
+    await ws.tap(t, find.widgetWithText(ApButton, l.markCorrection));
+    await t.enterText(field(l.whatToCorrect), 'Wrong bonus');
+    await ws.tap(t, find.widgetWithText(ApButton, l.markCorrection).last);
+    expect(fake.posts.single.$2, {'action': 'correction', 'reason': 'Wrong bonus'});
+  });
+
+  testWidgets('a controlled revision is asked for first', (t) async {
+    final fake = await ws.start(t, '/books/payroll/runs/run-1');
+    await t.drag(find.byType(Scrollable).last, const Offset(0, -1500));
+    await t.pumpAndSettle();
+    await ws.tap(t, find.widgetWithText(ApButton, l.createRevision));
+    expect(fake.posts, isEmpty);
+    await ws.tap(t, find.widgetWithText(ApButton, l.createRevision).last);
+    expect(fake.posts.single.$2, {'action': 'revise'});
+  });
+
+  testWidgets('a payment shows its proof file', (t) async {
+    await ws.start(t, '/books/payroll/runs/run-1/payments');
+    await t.drag(find.byType(Scrollable).last, const Offset(0, -1500));
+    await t.pumpAndSettle();
+    expect(find.textContaining('transfer-confirmation.pdf'), findsOneWidget);
   });
 }

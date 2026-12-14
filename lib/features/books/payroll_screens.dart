@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'forms.dart' show confirmFirst, SheetForm, PickField, DateField;
+import 'forms.dart' show confirmFirst, SheetForm, PickField, DateField, FormError;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
@@ -109,7 +109,9 @@ class PayrollScreen extends ConsumerWidget {
                 ),
             ]),
           const SizedBox(height: AP.s3),
-          Text(l.payrollSettingsOnWebsite, style: _note),
+          CardList([
+            ApRow(title: l.payrollSettings, subtitle: l.payrollSettingsBody, icon: TI.settings, trailing: const Icon(TI.chevronForward, size: 18, color: AP.t3), onTap: () => context.go('/books/payroll/settings')),
+          ]),
         ];
       },
     );
@@ -147,6 +149,39 @@ class _RunScreenState extends ConsumerState<RunScreen> {
     final l = context.l10n;
     final yes = await confirmFirst(context, title: l.approveTitle(month), body: l.approveBody(money(net)), action: l.approvePayroll, icon: TI.payroll);
     if (yes && mounted) await _send(companyId, {'action': 'approve', 'confirmed': true});
+  }
+
+  /// Flag an approved payroll as needing correction. Nothing changes except the flag and the audit record.
+  Future<void> _flag(String companyId) async {
+    final l = context.l10n;
+    final reason = await showApSheet<String>(context, title: l.markCorrection, builder: (_) => const _CorrectionReason());
+    if (reason == null || !mounted) return;
+    setState(() => _busy = true);
+    await attempt(context, () => ref.read(workspaceProvider).post('/payroll/$companyId/runs/${widget.id}', {'action': 'correction', 'reason': reason}));
+    if (!mounted) return;
+    ref.invalidate(remoteProvider);
+    setState(() => _busy = false);
+    toast(context, l.markedCorrection);
+  }
+
+  /// A controlled revision: the approved version stays as superseded, and a new draft is made from it.
+  Future<void> _revise(String companyId) async {
+    final l = context.l10n;
+    final yes = await confirmFirst(context, title: l.reviseTitle, body: l.reviseBody, action: l.createRevision, icon: TI.payroll);
+    if (!yes || !mounted) return;
+    setState(() => _busy = true);
+    String? id;
+    await attempt(context, () async {
+      final done = await ref.read(workspaceProvider).post('/payroll/$companyId/runs/${widget.id}', {'action': 'revise'});
+      id = done['id'] as String?;
+    });
+    if (!mounted) return;
+    ref.invalidate(remoteProvider);
+    setState(() => _busy = false);
+    if (id != null) {
+      toast(context, l.revisionCreated);
+      context.go('/books/payroll/runs/$id');
+    }
   }
 
   @override
@@ -201,6 +236,18 @@ class _RunScreenState extends ConsumerState<RunScreen> {
           if (data['approved'] == true) ...[
             const SizedBox(height: AP.s4),
             ApButton(l.paymentsTitle, icon: TI.bank, onPressed: () => context.go('/books/payroll/runs/${widget.id}/payments')),
+          ],
+          if (data['correctionNote'] != null) ...[
+            const SizedBox(height: AP.s3),
+            ApCard(child: Text('${l.correctionRequested}: ${data['correctionNote']}', style: const TextStyle(color: AP.t2))),
+          ],
+          if (data['canCorrect'] == true) ...[
+            const SizedBox(height: AP.s4),
+            ApButton(l.markCorrection, icon: TI.pencil, kind: BtnKind.secondary, loading: _busy, onPressed: () => _flag(companyId)),
+            const SizedBox(height: AP.s2),
+            ApButton(l.createRevision, icon: TI.refresh, kind: BtnKind.secondary, loading: _busy, onPressed: () => _revise(companyId)),
+            const SizedBox(height: AP.s2),
+            Text(l.revisionNote, style: _note),
           ],
         ];
       },
@@ -586,6 +633,35 @@ class _SetAsideState extends ConsumerState<_SetAside> {
         Text(l.setAsideNote, style: _note),
         ApField(label: '${l.setAsideLabel} (AED)', controller: _amount, keyboard: const TextInputType.numberWithOptions(decimal: true), error: _error),
         ApButton(l.save, loading: _busy, onPressed: _save),
+      ],
+    );
+  }
+}
+
+class _CorrectionReason extends StatefulWidget {
+  const _CorrectionReason();
+  @override
+  State<_CorrectionReason> createState() => _CorrectionReasonState();
+}
+
+class _CorrectionReasonState extends State<_CorrectionReason> {
+  final _text = TextEditingController();
+  String? _error;
+
+  @override
+  void dispose() {
+    _text.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    return SheetForm(
+      children: [
+        ApTextField(controller: _text, maxLines: 3, maxLength: 500, decoration: InputDecoration(labelText: l.whatToCorrect, counterText: '')),
+        if (_error != null) FormError(_error!),
+        ApButton(l.markCorrection, onPressed: () => _text.text.trim().isEmpty ? setState(() => _error = l.whatToCorrect) : Navigator.pop(context, _text.text.trim())),
       ],
     );
   }

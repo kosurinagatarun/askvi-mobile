@@ -6,6 +6,7 @@ import '../../design/icons.dart';
 import '../../design/tokens.dart';
 import '../../design/widgets.dart';
 import '../../l10n/l10n.dart';
+import '../company/intake.dart';
 import '../workspace/parts.dart';
 import '../workspace/workspace.dart';
 import 'books_screens.dart';
@@ -136,7 +137,17 @@ class PaymentsScreen extends ConsumerWidget {
                       Money(p['amount'], bold: true),
                     ],
                   ),
-                  Text(joined([dayText(context, p['date']), p['method'], p['provider'], p['proof'], p['note']]), style: _note),
+                  Text(joined([dayText(context, p['date']), p['method'], p['provider'], p['note']]), style: _note),
+                  if (p['proof'] != null)
+                    Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: TextButton.icon(
+                        icon: const Icon(TI.documents, size: 16),
+                        label: Text('${l.viewProof} (${p['proof']})', overflow: TextOverflow.ellipsis),
+                        // The link works for two minutes, as on the website.
+                        onPressed: p['proofUrl'] == null ? null : () => ref.read(linkOpenerProvider)(Uri.parse('${p['proofUrl']}')),
+                      ),
+                    ),
                   const SizedBox(height: AP.s2),
                   Align(
                     alignment: AlignmentDirectional.centerStart,
@@ -218,6 +229,7 @@ class _RecordState extends ConsumerState<_Record> {
   DateTime _date = DateTime.now();
   bool _differs = false;
   bool _declared = false;
+  PickedDocument? _proof;
   bool _busy = false;
   String? _error;
 
@@ -239,6 +251,23 @@ class _RecordState extends ConsumerState<_Record> {
   int get _expected => widget.waiting.where((e) => _marks['${e['id']}'] == 'paid').fold(0, (sum, e) => sum + (e['net'] as num).toInt());
 
   void _fill() => _amount.text = '${_expected ~/ 100}.${(_expected % 100).toString().padLeft(2, '0')}';
+
+  static const _proofTypes = {'pdf': 'application/pdf', 'png': 'image/png', 'jpg': 'image/jpeg', 'jpeg': 'image/jpeg'};
+
+  /// A payment confirmation from the bank: PDF, PNG or JPG, up to 5 MB.
+  Future<void> _attach() async {
+    final l = context.l10n;
+    PickedDocument? file;
+    await attempt(context, () async => file = await ref.read(licencePickerProvider).file());
+    if (file == null || !mounted) return;
+    final type = _proofTypes[file!.name.split('.').last.toLowerCase()];
+    if (type == null) return setState(() => _error = l.proofTypes);
+    if (file!.bytes.length > 5 * 1024 * 1024) return setState(() => _error = l.proofTooLarge);
+    setState(() {
+      _proof = file;
+      _error = null;
+    });
+  }
 
   Future<void> _save() async {
     if (_busy) return;
@@ -268,6 +297,8 @@ class _RecordState extends ConsumerState<_Record> {
         },
         'confirmDifference': _differs,
         'declared': _declared,
+        if (_proof != null)
+          'proof': {'name': _proof!.name, 'type': _proofTypes[_proof!.name.split('.').last.toLowerCase()], 'data': base64Encode(_proof!.bytes)},
       }),
     );
     if (!mounted) return;
@@ -314,6 +345,13 @@ class _RecordState extends ConsumerState<_Record> {
           keyboardType: const TextInputType.numberWithOptions(decimal: true),
           decoration: InputDecoration(labelText: '${l.amountPaid} (AED)'),
         ),
+        ApButton(
+          _proof == null ? l.attachProof : _proof!.name,
+          icon: _proof == null ? TI.upload : TI.check,
+          kind: BtnKind.secondary,
+          onPressed: _attach,
+        ),
+        Text(l.proofOptional, style: _note),
         if (amount != null && filsOf(amount) != _expected) _tick(l.amountDiffers(money(_expected)), _differs, (v) => _differs = v),
         _tick(l.paymentDeclaration, _declared, (v) => _declared = v),
         Text(l.noMoneyMoves, style: _note),

@@ -30,6 +30,10 @@ class NotificationsScreen extends ConsumerWidget {
     if (id == null) return;
     if (target['kind'] == 'request') router.go('/company/requests/$id');
     if (target['kind'] == 'ticket') router.go('/more/support/$id');
+    if (target['kind'] == 'inbox') {
+      selected.select(id);
+      router.go('/home/inbox');
+    }
     if (target['kind'] == 'company') {
       selected.select(id);
       router.go('/company');

@@ -1229,5 +1229,210 @@
       }
     }
   },
-  "referAutoLinked": "Your account is linked to the person who shared AskVi with you."
+  "referAutoLinked": "Your account is linked to the person who shared AskVi with you.",
+  "totalInDirham": "Total in AED",
+  "discountLabel": "Discount",
+  "discountPercent": "Percentage",
+  "discountAmount": "Amount",
+  "amountsOnSave": "The amounts in {currency} are worked out when you save, as on the website.",
+  "@amountsOnSave": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "payrollSettings": "Payroll settings",
+  "payrollTeam": "Payroll team",
+  "roleFinance": "Finance reviewer",
+  "roleAdmin": "Payroll admin",
+  "youLabel": "You",
+  "invitedTeammate": "Invited teammate",
+  "notOnTeam": "Not on the payroll team",
+  "teamRules": "Payroll admin prepares runs. Owner approves runs. Payroll admin or owner records payments. Finance reviewer verifies or rejects payments. Nobody can verify a payment they recorded. An invited teammate can be a payroll admin or finance reviewer, not the owner.",
+  "companyPayrollDetails": "Company payroll details",
+  "salaryBank": "Salary bank or WPS agent",
+  "employerWpsId": "Employer WPS ID (13 digits)",
+  "employerRouting": "Employer routing code (9 digits)",
+  "calculationPolicy": "Calculation policy",
+  "policyNote": "These policies need contractual and legal validation before use. Changing them affects payrolls you calculate from now on, never an approved one.",
+  "dayPayDays": "Days used for a day's pay",
+  "dayPayHelp": "Overtime per hour and unpaid leave per day are worked out by dividing by this.",
+  "deductionWarning": "Deduction warning (% of wages)",
+  "deductionWarningHelp": "A warning only; deductions are never blocked.",
+  "dayOtRate": "Daytime overtime rate",
+  "nightOtRate": "Night-time overtime rate",
+  "onlyOwnerAdminSettings": "Only the payroll owner or payroll admin can change settings.",
+  "settingsSaved": "Settings saved.",
+  "teamSaved": "Payroll team updated.",
+  "payrollRole": "Payroll role",
+  "removeFromTeam": "Remove from team",
+  "payrollSettingsBody": "Employer WPS ID, calculation policy and who is on the payroll team",
+  "markCorrection": "Mark correction required",
+  "markedCorrection": "Marked as needing correction.",
+  "whatToCorrect": "What needs to be corrected?",
+  "correctionRequested": "Correction requested",
+  "createRevision": "Create controlled revision",
+  "reviseTitle": "Create a revision?",
+  "reviseBody": "The approved version is kept as superseded and a new draft is made from it. This only works while no payment is recorded against it.",
+  "revisionCreated": "Controlled revision created. The earlier version is kept as superseded.",
+  "revisionNote": "A revision is allowed only when no payment is recorded against this payroll, or every one has been rejected.",
+  "attachProof": "Attach payment confirmation",
+  "proofOptional": "Optional. A PDF, PNG or JPG from your bank, up to 5 MB.",
+  "proofTypes": "Attach a PDF, PNG or JPG as proof.",
+  "proofTooLarge": "The proof file is larger than 5 MB.",
+  "viewProof": "View proof",
+  "planFreeName": "Free",
+  "planStarterName": "Starter",
+  "planBusinessName": "Business",
+  "planPremiumName": "Premium",
+  "freeMonthBadge": "Free month · {days} days left",
+  "@freeMonthBadge": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "freeMonthNote": "AskVi Business is free until {date}, no card needed. After that the company moves to Free unless you choose a plan.",
+  "@freeMonthNote": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "usageThisMonth": "Used this month",
+  "usageInvoices": "Invoices",
+  "usageAiRequests": "AI requests",
+  "usageAiActions": "AI actions",
+  "usageOf": "{used} of {limit}",
+  "@usageOf": {
+    "placeholders": {
+      "used": {
+        "type": "int"
+      },
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "usageUnlimited": "{used} used · unlimited",
+  "@usageUnlimited": {
+    "placeholders": {
+      "used": {
+        "type": "int"
+      }
+    }
+  },
+  "usageNotIncluded": "Not in this plan",
+  "celebrateTitle": "Congratulations! Business is yours, free",
+  "celebrateBody": "{company} has AskVi Business (AED 199 a month) free until {date}. No card needed. Explore everything:",
+  "@celebrateBody": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "celebrateBadge": "Free for 30 days",
+  "celebrateF1": "Unlimited invoices, VAT and reports",
+  "celebrateF2": "Payroll and WPS for 5 employees",
+  "celebrateF3": "Sarah, Akash and Raya: 500 AI requests a month",
+  "celebrateF4": "AI bank reconciliation for 3 accounts",
+  "celebrateF5": "5 users and 10 GB of documents",
+  "startExploring": "Start exploring",
+  "ncEyebrow": "Welcome to AskVi",
+  "ncTitle": "Let’s set up your company",
+  "ncLede": "You have not added a company yet. Add your company details to explore every feature: Books, VAT, payroll and your AI team.",
+  "ncOffer": "AskVi Business free for 30 days (AED 199 a month) starts when you add your company. No card needed.",
+  "ncAddCompany": "Add my company",
+  "ncNewCompany": "Start a new UAE company",
+  "ncNothingYet": "Nothing here yet. Everything fills in once your company is added.",
+  "ncCompanies": "Companies",
+  "ncInvoices": "Invoices",
+  "ncEmployees": "Employees",
+  "ncStep1": "Add your company",
+  "ncStep1Body": "Scan your trade licence and Vi reads the details, or type them in. About five minutes.",
+  "ncStep2": "Explore Books and payroll",
+  "ncStep2Body": "Send invoices, track VAT, run payroll and WPS.",
+  "ncStep3": "Meet your AI team",
+  "ncStep3Body": "Sarah keeps you compliant, Akash does the accounting and Raya runs payroll.",
+  "ncStartNow": "Start now",
+  "ncAskFirst": "Ask Vi a question first",
+  "deleteDraft": "Delete draft",
+  "deleteDraftConfirm": "Delete this draft invoice? It was never issued, so your books do not change. You cannot undo this.",
+  "draftDeleted": "Draft deleted. Your books did not change.",
+  "editDetails": "Edit details",
+  "deleteCompany": "Delete company",
+  "deleteCompanyIntro": "Added this company by mistake? You can delete it while nothing has been added to it yet.",
+  "deleteCompanyBlocked": "This company cannot be deleted here because it has {reasons}. You can still edit its details. Contact AskVi support if it should be removed.",
+  "@deleteCompanyBlocked": {
+    "placeholders": {
+      "reasons": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteCompanyConfirm": "This removes {company} from AskVi. Type the company name to confirm.",
+  "@deleteCompanyConfirm": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "companyDeleted": "Company deleted.",
+  "companySaved": "Saved.",
+  "inboxTitle": "Inbox brief",
+  "inboxHand": "Vi reads your email",
+  "inboxLede": "Every morning at 8:00 Dubai time, Vi reads your new email and tells you what needs you. Read only: Vi never sends, deletes or moves email.",
+  "inboxUpgrade": "Part of AskVi Business and Premium",
+  "inboxConnect": "Connect mailbox",
+  "inboxConnecting": "Checking the mailbox…",
+  "inboxEmail": "Email address",
+  "inboxService": "Email service",
+  "inboxPassword": "Password or app password",
+  "inboxServer": "IMAP server",
+  "inboxPort": "Port",
+  "inboxLogin": "Login name (only if different)",
+  "inboxConsent": "I allow Vi to read new email in this mailbox every morning, read only, to write my brief. Vi never sends, deletes or moves email. Only the brief is kept. I can disconnect at any time.",
+  "inboxConnected": "Mailbox connected. Your first brief comes tomorrow at 8:00, or tap Check now.",
+  "inboxCheckNow": "Check now",
+  "inboxChecking": "Vi is reading your email…",
+  "inboxDisconnect": "Disconnect",
+  "inboxDisconnectConfirm": "Stop Vi reading {email} and delete the saved password?",
+  "@inboxDisconnectConfirm": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "inboxFirstSoon": "Your first brief is on its way. Vi makes it every morning before 8:00.",
+  "inboxNothing": "Nothing that needs you.",
+  "inboxNeedsAttention": "Needs attention",
+  "inboxConnectedBadge": "Connected",
+  "inboxEmailsRead": "{count} new emails read",
+  "@inboxEmailsRead": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "inboxDraftReply": "Draft reply with Vi",
+  "inboxAddBill": "Add bill to Books",
+  "inboxAddDeadline": "Add a deadline",
+  "inboxUrgent": "Urgent",
+  "inboxToday": "Today",
+  "inboxSafety": "Read only. Vi keeps this short brief, not your emails, and nothing is sent or added to Books until you tap a button.",
+  "catCustomer": "Customers",
+  "catMoney": "Bills and payments",
+  "catGovernment": "Government and compliance",
+  "catStaff": "Staff and payroll",
+  "catOther": "Other"
 }

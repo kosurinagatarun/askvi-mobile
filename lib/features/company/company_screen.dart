@@ -106,6 +106,8 @@ class CompanyScreen extends ConsumerWidget {
                     ),
                   ),
               ]),
+              const SizedBox(height: AP.s3),
+              ApButton(l.editDetails, icon: TI.pencil, kind: BtnKind.secondary, onPressed: () => context.go('/company/edit')),
               if (activities.isNotEmpty) ...[
                 ApSectionTitle(l.activities),
                 CardList([for (final a in activities) Padding(padding: const EdgeInsets.all(AP.s4), child: Text('$a'))]),

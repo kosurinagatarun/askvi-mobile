@@ -67,13 +67,34 @@ class DemoWorkspace implements Workspace {
     if (parts.isNotEmpty && parts.first == 'billing') {
       return {
         'companies': [
-          {'id': 'c1', 'name': 'Al Noor Trading LLC', 'plan': {'store': 'card', 'active': true, 'state': 'paid', 'cycle': 'yearly', 'periodEnd': _in(200), 'paymentFailed': false},
+          {'id': 'c1', 'name': 'Al Noor Trading LLC', 'plan': {'tier': 'business', 'store': 'card', 'active': true, 'state': 'paid', 'cycle': 'yearly', 'periodEnd': _in(200), 'paymentFailed': false},
+            'usage': {'plan': 'business', 'meterOn': true, 'invoices': {'used': 18, 'limit': null, 'remaining': null}, 'aiRequests': {'used': 142, 'limit': 500, 'remaining': 358}, 'aiActions': {'used': 61, 'limit': 500, 'remaining': 439}},
             'card': {'brand': 'visa', 'last4': '4417', 'expMonth': 8, 'expYear': 2028},
             'invoices': [{'number': 'AV-2026-0112', 'date': '2026-01-01', 'amountMinor': 418800, 'currency': 'AED', 'status': 'paid'}]},
-          {'id': 'c2', 'name': 'Al Noor Services FZE', 'plan': null},
+          {'id': 'c2', 'name': 'Al Noor Services FZE', 'plan': {'tier': 'business', 'store': 'trial', 'active': true, 'state': 'trial', 'cycle': null, 'periodEnd': _in(23), 'paymentFailed': false}, 'trialEndsAt': _in(23),
+            'usage': {'plan': 'business', 'meterOn': true, 'invoices': {'used': 2, 'limit': null, 'remaining': null}, 'aiRequests': {'used': 9, 'limit': 500, 'remaining': 491}, 'aiActions': {'used': 0, 'limit': 500, 'remaining': 500}}},
         ],
       };
     }
+    if (parts.isNotEmpty && parts.first == 'inbox') {
+      if (uri.queryParameters['email'] != null) return {'preset': {'id': 'titan', 'label': 'Titan', 'host': 'imap.titan.email', 'port': 993, 'help': 'Use your full email address and its usual password.'}};
+      return {
+        'allowed': true,
+        'presets': [
+          {'id': 'titan', 'label': 'Titan', 'host': 'imap.titan.email', 'port': 993, 'help': 'Use your full email address and its usual password.'},
+          {'id': 'gmail', 'label': 'Gmail / Google Workspace', 'host': 'imap.gmail.com', 'port': 993, 'help': 'Use an app password, not your normal password.'},
+        ],
+        'connections': [{'id': 'm1', 'email': 'info@alnoor.example', 'host': 'imap.titan.email', 'status': 'active', 'lastError': null, 'lastCheckedAt': _in(0)}],
+        'briefs': [
+          {'id': 'b1', 'date': _in(0).substring(0, 10), 'mailCount': 12, 'summary': 'Al Noor asks for a quote by Thursday and DEWA sent a bill due 20 Dec.', 'items': [
+            {'category': 'customer', 'from': 'Al Noor Trading', 'subject': 'Quote for 20 units', 'summary': 'Al Noor Trading asks for a quote for 20 units by Thursday.', 'action': 'reply', 'urgent': false},
+            {'category': 'money', 'from': 'DEWA', 'subject': 'November bill', 'summary': 'DEWA electricity bill is due for payment.', 'action': 'add_bill', 'amount': 'AED 1,240.50', 'dueDate': '2026-12-20', 'urgent': false},
+            {'category': 'government', 'from': 'FTA', 'subject': 'VAT return', 'summary': 'VAT return for the period ending 31 Dec must be filed by 28 Jan.', 'action': 'add_deadline', 'dueDate': '2027-01-28', 'urgent': false},
+          ]},
+        ],
+      };
+    }
+    if (parts.length == 3 && parts.first == 'companies' && parts.last == 'delete') return {'canDelete': true, 'isOwner': true, 'blockers': <String>[]};
     if (path.contains('/api/accounting/') || parts.first == 'books') return _books(parts);
     switch (parts.first) {
       case 'chats' when parts.length == 1:
@@ -368,7 +389,7 @@ class DemoWorkspace implements Workspace {
           {'value': 'wps_bank', 'label': 'WPS bank transfer'},
         ],
         'payments': [
-          {'id': 'pay-1', 'date': _in(-2), 'method': 'WPS bank transfer', 'provider': 'Emirates NBD', 'reference': 'SAL-11', 'amount': 1250000, 'status': 'reported', 'mine': false, 'note': '', 'proof': null},
+          {'id': 'pay-1', 'date': _in(-2), 'method': 'WPS bank transfer', 'provider': 'Emirates NBD', 'reference': 'SAL-11', 'amount': 1250000, 'status': 'reported', 'mine': false, 'note': '', 'proof': 'transfer-confirmation.pdf', 'proofUrl': 'https://example.test/proof.pdf'},
         ],
         'issues': [
           {'level': 'warning', 'scope': 'Priya Menon', 'message': 'Paid outside WPS, not included in the file'},
@@ -395,6 +416,16 @@ class DemoWorkspace implements Workspace {
             'id': 'emp-1', 'number': 'AV-0001', 'name': 'Priya Menon', 'jobTitle': 'Accountant', 'status': 'active', 'joined': _in(-900),
             'salary': {'basic': 800000, 'housing': 300000, 'transport': 100000, 'other': 0, 'total': 1200000},
           },
+        ],
+      };
+    }
+    if (parts.last == 'settings') {
+      return {
+        'canEdit': true, 'canManage': true,
+        'settings': {'jurisdiction': 'mainland', 'employerWpsId': '1234567890123', 'employerRoutingCode': '123456789', 'bankName': 'Emirates NBD', 'divisor': '30', 'dayOtRate': '1.25', 'nightOtRate': '1.5', 'deductionCapPct': '50'},
+        'team': [
+          {'userId': 'u1', 'email': 'owner@alnoor.example', 'you': true, 'invited': false, 'role': 'owner', 'assignable': ['payroll_admin', 'finance_reviewer', 'owner']},
+          {'userId': 'u2', 'email': 'accounts@alnoor.example', 'you': false, 'invited': true, 'role': 'finance_reviewer', 'assignable': ['payroll_admin', 'finance_reviewer']},
         ],
       };
     }
@@ -425,7 +456,7 @@ class DemoWorkspace implements Workspace {
     }
     if (parts.contains('runs')) {
       return {
-        'id': 'run-1', 'period': month, 'version': 1, 'status': 'calculated', 'due': _in(20), 'canCalculate': false, 'canApprove': true, 'canEditInputs': true, 'approved': true,
+        'id': 'run-1', 'period': month, 'version': 1, 'status': 'calculated', 'due': _in(20), 'canCalculate': false, 'canApprove': true, 'canEditInputs': true, 'approved': true, 'canCorrect': true, 'correctionNote': null,
         'totals': {'employees': 1, 'grossRegular': 1200000, 'additions': 50000, 'deductions': 0, 'net': 1250000},
         'lines': [
           {'employeeId': 'emp-1', 'name': 'Priya Menon', 'number': 'AV-0001', 'grossRegular': 1200000, 'net': 1250000, 'warnings': []},

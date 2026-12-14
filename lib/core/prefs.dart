@@ -10,7 +10,12 @@ import 'package:path_provider/path_provider.dart';
 /// A new [AppPrefs] has nothing pending, which is what tests and demo runs want;
 /// [load] turns the first-run screens on for a new install.
 class AppPrefs extends ChangeNotifier {
-  AppPrefs({this.intro = false, this.setup = false, this.referrer = false, this.language, File? file}) : _file = file;
+  AppPrefs({this.intro = false, this.setup = false, this.referrer = false, this.language, Set<String>? freeMonthSeen, File? file})
+      : freeMonthSeen = freeMonthSeen ?? <String>{},
+        _file = file;
+
+  /// Companies whose "free month of Business" welcome was already shown on this device.
+  final Set<String> freeMonthSeen;
 
   /// The three intro screens still have to be shown.
   bool intro;
@@ -35,6 +40,7 @@ class AppPrefs extends ChangeNotifier {
         setup: !signedIn && !lines.contains('setup'),
         referrer: !signedIn && !lines.contains('referrer'),
         language: lines.where((l) => l.startsWith('language=')).map((l) => l.substring(9)).firstOrNull,
+        freeMonthSeen: lines.where((l) => l.startsWith('freemonth=')).map((l) => l.substring(10)).toSet(),
         file: file,
       );
       if (signedIn && lines.isEmpty) await prefs._save();
@@ -48,6 +54,7 @@ class AppPrefs extends ChangeNotifier {
   void setupDone() => _change(() => setup = false);
   void referrerDone() => _change(() => referrer = false);
   void useLanguage(String? code) => _change(() => language = code);
+  void freeMonthShown(String companyId) => _change(() => freeMonthSeen.add(companyId));
 
   void _change(VoidCallback change) {
     change();
@@ -57,7 +64,7 @@ class AppPrefs extends ChangeNotifier {
 
   Future<void> _save() async {
     try {
-      await _file?.writeAsString([if (!intro) 'intro', if (!setup) 'setup', if (!referrer) 'referrer', if (language != null) 'language=$language'].join('\n'));
+      await _file?.writeAsString([if (!intro) 'intro', if (!setup) 'setup', if (!referrer) 'referrer', if (language != null) 'language=$language', for (final id in freeMonthSeen) 'freemonth=$id'].join('\n'));
     } catch (_) {} // Asked again next time, nothing worse.
   }
 }

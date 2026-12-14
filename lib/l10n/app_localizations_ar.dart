@@ -2844,4 +2844,432 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get referAutoLinked => 'تم ربط حسابك بالشخص الذي شارك AskVi معك.';
+
+  @override
+  String get totalInDirham => 'الإجمالي بالدرهم';
+
+  @override
+  String get discountLabel => 'الخصم';
+
+  @override
+  String get discountPercent => 'نسبة مئوية';
+
+  @override
+  String get discountAmount => 'مبلغ';
+
+  @override
+  String amountsOnSave(String currency) {
+    return 'تُحسب المبالغ بعملة $currency عند الحفظ، كما في الموقع.';
+  }
+
+  @override
+  String get payrollSettings => 'إعدادات الرواتب';
+
+  @override
+  String get payrollTeam => 'فريق الرواتب';
+
+  @override
+  String get roleFinance => 'مراجع مالي';
+
+  @override
+  String get roleAdmin => 'مسؤول الرواتب';
+
+  @override
+  String get youLabel => 'أنت';
+
+  @override
+  String get invitedTeammate => 'زميل مدعو';
+
+  @override
+  String get notOnTeam => 'ليس في فريق الرواتب';
+
+  @override
+  String get teamRules =>
+      'مسؤول الرواتب يُعدّ المسيّرات، والمالك يعتمدها. مسؤول الرواتب أو المالك يسجّل الدفعات، والمراجع المالي يؤكدها أو يرفضها. لا يمكن لأحد تأكيد دفعة سجّلها بنفسه. يمكن للزميل المدعو أن يكون مسؤول رواتب أو مراجعًا ماليًا، لا مالكًا.';
+
+  @override
+  String get companyPayrollDetails => 'بيانات رواتب الشركة';
+
+  @override
+  String get salaryBank => 'بنك الرواتب أو وكيل نظام حماية الأجور';
+
+  @override
+  String get employerWpsId => 'رقم صاحب العمل في نظام حماية الأجور (13 رقمًا)';
+
+  @override
+  String get employerRouting => 'رمز التوجيه لصاحب العمل (9 أرقام)';
+
+  @override
+  String get calculationPolicy => 'سياسة الحساب';
+
+  @override
+  String get policyNote =>
+      'تحتاج هذه السياسات إلى مراجعة تعاقدية وقانونية قبل استخدامها. تغييرها يؤثر على الرواتب التي تحسبها من الآن، ولا يؤثر أبدًا على مسيّر معتمد.';
+
+  @override
+  String get dayPayDays => 'عدد الأيام لحساب أجر اليوم';
+
+  @override
+  String get dayPayHelp =>
+      'يُحسب العمل الإضافي بالساعة والإجازة بدون أجر باليوم بالقسمة على هذا الرقم.';
+
+  @override
+  String get deductionWarning => 'تنبيه الخصومات (٪ من الأجور)';
+
+  @override
+  String get deductionWarningHelp => 'تنبيه فقط، ولا تُمنع الخصومات أبدًا.';
+
+  @override
+  String get dayOtRate => 'معدل العمل الإضافي النهاري';
+
+  @override
+  String get nightOtRate => 'معدل العمل الإضافي الليلي';
+
+  @override
+  String get onlyOwnerAdminSettings =>
+      'يمكن لمالك الرواتب أو مسؤول الرواتب فقط تغيير الإعدادات.';
+
+  @override
+  String get settingsSaved => 'تم حفظ الإعدادات.';
+
+  @override
+  String get teamSaved => 'تم تحديث فريق الرواتب.';
+
+  @override
+  String get payrollRole => 'دور الرواتب';
+
+  @override
+  String get removeFromTeam => 'إزالة من الفريق';
+
+  @override
+  String get payrollSettingsBody =>
+      'رقم صاحب العمل وسياسة الحساب وفريق الرواتب';
+
+  @override
+  String get markCorrection => 'وضع علامة: مطلوب تصحيح';
+
+  @override
+  String get markedCorrection => 'تم وضع علامة: مطلوب تصحيح.';
+
+  @override
+  String get whatToCorrect => 'ما الذي يجب تصحيحه؟';
+
+  @override
+  String get correctionRequested => 'التصحيح المطلوب';
+
+  @override
+  String get createRevision => 'إنشاء مراجعة مضبوطة';
+
+  @override
+  String get reviseTitle => 'إنشاء مراجعة؟';
+
+  @override
+  String get reviseBody =>
+      'تبقى النسخة المعتمدة كنسخة مستبدلة وتُنشأ مسودة جديدة منها. يعمل هذا فقط ما دامت لا توجد دفعة مسجّلة عليها.';
+
+  @override
+  String get revisionCreated =>
+      'تم إنشاء المراجعة. النسخة السابقة محفوظة كنسخة مستبدلة.';
+
+  @override
+  String get revisionNote =>
+      'المراجعة مسموحة فقط عندما لا توجد دفعة مسجّلة على هذا المسيّر، أو عند رفض جميع الدفعات.';
+
+  @override
+  String get attachProof => 'إرفاق إثبات الدفع';
+
+  @override
+  String get proofOptional =>
+      'اختياري. ملف PDF أو PNG أو JPG من بنكك، حتى 5 ميغابايت.';
+
+  @override
+  String get proofTypes => 'أرفق ملف PDF أو PNG أو JPG كإثبات.';
+
+  @override
+  String get proofTooLarge => 'ملف الإثبات أكبر من 5 ميغابايت.';
+
+  @override
+  String get viewProof => 'عرض الإثبات';
+
+  @override
+  String get planFreeName => 'Free';
+
+  @override
+  String get planStarterName => 'Starter';
+
+  @override
+  String get planBusinessName => 'Business';
+
+  @override
+  String get planPremiumName => 'Premium';
+
+  @override
+  String freeMonthBadge(int days) {
+    return 'الشهر المجاني · متبقٍ $days يوم';
+  }
+
+  @override
+  String freeMonthNote(String date) {
+    return 'باقة AskVi Business مجانية حتى $date دون الحاجة إلى بطاقة. بعد ذلك تنتقل الشركة إلى الباقة المجانية ما لم تختر باقة.';
+  }
+
+  @override
+  String get usageThisMonth => 'الاستخدام هذا الشهر';
+
+  @override
+  String get usageInvoices => 'الفواتير';
+
+  @override
+  String get usageAiRequests => 'طلبات الذكاء الاصطناعي';
+
+  @override
+  String get usageAiActions => 'إجراءات الذكاء الاصطناعي';
+
+  @override
+  String usageOf(int used, int limit) {
+    return '$used من $limit';
+  }
+
+  @override
+  String usageUnlimited(int used) {
+    return '$used مستخدم · غير محدود';
+  }
+
+  @override
+  String get usageNotIncluded => 'غير مشمول في هذه الباقة';
+
+  @override
+  String get celebrateTitle => 'تهانينا! باقة Business لك مجانًا';
+
+  @override
+  String celebrateBody(String company, String date) {
+    return 'لدى $company باقة AskVi Business (199 درهمًا شهريًا) مجانًا حتى $date. لا حاجة إلى بطاقة. استكشف كل شيء:';
+  }
+
+  @override
+  String get celebrateBadge => 'مجانًا لمدة 30 يومًا';
+
+  @override
+  String get celebrateF1 => 'فواتير غير محدودة وضريبة القيمة المضافة والتقارير';
+
+  @override
+  String get celebrateF2 => 'الرواتب ونظام حماية الأجور لـ 5 موظفين';
+
+  @override
+  String get celebrateF3 => 'سارة وأكاش ورايا: 500 طلب ذكاء اصطناعي شهريًا';
+
+  @override
+  String get celebrateF4 => 'مطابقة بنكية بالذكاء الاصطناعي لـ 3 حسابات';
+
+  @override
+  String get celebrateF5 => '5 مستخدمين و10 غيغابايت للمستندات';
+
+  @override
+  String get startExploring => 'ابدأ الاستكشاف';
+
+  @override
+  String get ncEyebrow => 'مرحبًا بك في AskVi';
+
+  @override
+  String get ncTitle => 'لنُعدّ شركتك';
+
+  @override
+  String get ncLede =>
+      'لم تُضِف شركة بعد. أضف بيانات شركتك لاستكشاف كل الميزات: الحسابات وضريبة القيمة المضافة والرواتب وفريق الذكاء الاصطناعي.';
+
+  @override
+  String get ncOffer =>
+      'تبدأ باقة AskVi Business المجانية لمدة 30 يومًا (199 درهمًا شهريًا) عند إضافة شركتك. لا حاجة إلى بطاقة.';
+
+  @override
+  String get ncAddCompany => 'أضف شركتي';
+
+  @override
+  String get ncNewCompany => 'ابدأ شركة جديدة في الإمارات';
+
+  @override
+  String get ncNothingYet => 'لا شيء هنا بعد. سيمتلئ كل شيء بعد إضافة شركتك.';
+
+  @override
+  String get ncCompanies => 'الشركات';
+
+  @override
+  String get ncInvoices => 'الفواتير';
+
+  @override
+  String get ncEmployees => 'الموظفون';
+
+  @override
+  String get ncStep1 => 'أضف شركتك';
+
+  @override
+  String get ncStep1Body =>
+      'امسح رخصتك التجارية ليقرأ Vi البيانات، أو أدخلها بنفسك. نحو خمس دقائق.';
+
+  @override
+  String get ncStep2 => 'استكشف الحسابات والرواتب';
+
+  @override
+  String get ncStep2Body =>
+      'أرسل الفواتير وتابع ضريبة القيمة المضافة وشغّل الرواتب ونظام حماية الأجور.';
+
+  @override
+  String get ncStep3 => 'تعرّف إلى فريق الذكاء الاصطناعي';
+
+  @override
+  String get ncStep3Body =>
+      'سارة تحافظ على امتثالك، وأكاش يتولى المحاسبة، ورايا تدير الرواتب.';
+
+  @override
+  String get ncStartNow => 'ابدأ الآن';
+
+  @override
+  String get ncAskFirst => 'اسأل Vi أولًا';
+
+  @override
+  String get deleteDraft => 'حذف المسودة';
+
+  @override
+  String get deleteDraftConfirm =>
+      'حذف مسودة الفاتورة هذه؟ لم تُصدر أبدًا، لذا لن تتغير حساباتك. لا يمكن التراجع عن ذلك.';
+
+  @override
+  String get draftDeleted => 'حُذفت المسودة. لم تتغير حساباتك.';
+
+  @override
+  String get editDetails => 'تعديل البيانات';
+
+  @override
+  String get deleteCompany => 'حذف الشركة';
+
+  @override
+  String get deleteCompanyIntro =>
+      'أضفت هذه الشركة بالخطأ؟ يمكنك حذفها ما دام لم يُضف إليها شيء بعد.';
+
+  @override
+  String deleteCompanyBlocked(String reasons) {
+    return 'لا يمكن حذف هذه الشركة هنا لأن لديها $reasons. لا يزال بإمكانك تعديل بياناتها. تواصل مع دعم AskVi إذا لزم حذفها.';
+  }
+
+  @override
+  String deleteCompanyConfirm(String company) {
+    return 'سيؤدي هذا إلى إزالة $company من AskVi. اكتب اسم الشركة للتأكيد.';
+  }
+
+  @override
+  String get companyDeleted => 'حُذفت الشركة.';
+
+  @override
+  String get companySaved => 'تم الحفظ.';
+
+  @override
+  String get inboxTitle => 'ملخص البريد';
+
+  @override
+  String get inboxHand => 'Vi يقرأ بريدك';
+
+  @override
+  String get inboxLede =>
+      'كل صباح عند الساعة 8:00 بتوقيت دبي، يقرأ Vi بريدك الجديد ويخبرك بما يحتاج إليك. للقراءة فقط: لا يرسل Vi البريد ولا يحذفه ولا ينقله.';
+
+  @override
+  String get inboxUpgrade => 'جزء من باقتي AskVi Business وPremium';
+
+  @override
+  String get inboxConnect => 'ربط صندوق البريد';
+
+  @override
+  String get inboxConnecting => 'جارٍ فحص صندوق البريد…';
+
+  @override
+  String get inboxEmail => 'البريد الإلكتروني';
+
+  @override
+  String get inboxService => 'خدمة البريد';
+
+  @override
+  String get inboxPassword => 'كلمة المرور أو كلمة مرور التطبيق';
+
+  @override
+  String get inboxServer => 'خادم IMAP';
+
+  @override
+  String get inboxPort => 'المنفذ';
+
+  @override
+  String get inboxLogin => 'اسم الدخول (إن كان مختلفًا)';
+
+  @override
+  String get inboxConsent =>
+      'أسمح لـ Vi بقراءة البريد الجديد في هذا الصندوق كل صباح، للقراءة فقط، لكتابة ملخصي. لا يرسل Vi البريد ولا يحذفه ولا ينقله. يُحفظ الملخص فقط. يمكنني فصل الربط في أي وقت.';
+
+  @override
+  String get inboxConnected =>
+      'تم ربط صندوق البريد. يصلك أول ملخص غدًا عند 8:00، أو اضغط تحقق الآن.';
+
+  @override
+  String get inboxCheckNow => 'تحقق الآن';
+
+  @override
+  String get inboxChecking => 'Vi يقرأ بريدك…';
+
+  @override
+  String get inboxDisconnect => 'فصل';
+
+  @override
+  String inboxDisconnectConfirm(String email) {
+    return 'إيقاف قراءة Vi لـ $email وحذف كلمة المرور المحفوظة؟';
+  }
+
+  @override
+  String get inboxFirstSoon =>
+      'أول ملخص في الطريق. يُعدّه Vi كل صباح قبل الساعة 8:00.';
+
+  @override
+  String get inboxNothing => 'لا شيء يحتاج إليك.';
+
+  @override
+  String get inboxNeedsAttention => 'يحتاج إلى انتباه';
+
+  @override
+  String get inboxConnectedBadge => 'متصل';
+
+  @override
+  String inboxEmailsRead(int count) {
+    return 'تمت قراءة $count رسالة جديدة';
+  }
+
+  @override
+  String get inboxDraftReply => 'صياغة رد مع Vi';
+
+  @override
+  String get inboxAddBill => 'إضافة الفاتورة إلى الحسابات';
+
+  @override
+  String get inboxAddDeadline => 'إضافة موعد نهائي';
+
+  @override
+  String get inboxUrgent => 'عاجل';
+
+  @override
+  String get inboxToday => 'اليوم';
+
+  @override
+  String get inboxSafety =>
+      'للقراءة فقط. يحتفظ Vi بهذا الملخص القصير لا ببريدك، ولا يُرسل شيء أو يُضاف إلى الحسابات حتى تضغط زرًا.';
+
+  @override
+  String get catCustomer => 'العملاء';
+
+  @override
+  String get catMoney => 'الفواتير والمدفوعات';
+
+  @override
+  String get catGovernment => 'الجهات الحكومية والامتثال';
+
+  @override
+  String get catStaff => 'الموظفون والرواتب';
+
+  @override
+  String get catOther => 'أخرى';
 }

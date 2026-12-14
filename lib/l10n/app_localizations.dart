@@ -5449,6 +5449,780 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your account is linked to the person who shared AskVi with you.'**
   String get referAutoLinked;
+
+  /// No description provided for @totalInDirham.
+  ///
+  /// In en, this message translates to:
+  /// **'Total in AED'**
+  String get totalInDirham;
+
+  /// No description provided for @discountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Discount'**
+  String get discountLabel;
+
+  /// No description provided for @discountPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'Percentage'**
+  String get discountPercent;
+
+  /// No description provided for @discountAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get discountAmount;
+
+  /// No description provided for @amountsOnSave.
+  ///
+  /// In en, this message translates to:
+  /// **'The amounts in {currency} are worked out when you save, as on the website.'**
+  String amountsOnSave(String currency);
+
+  /// No description provided for @payrollSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Payroll settings'**
+  String get payrollSettings;
+
+  /// No description provided for @payrollTeam.
+  ///
+  /// In en, this message translates to:
+  /// **'Payroll team'**
+  String get payrollTeam;
+
+  /// No description provided for @roleFinance.
+  ///
+  /// In en, this message translates to:
+  /// **'Finance reviewer'**
+  String get roleFinance;
+
+  /// No description provided for @roleAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'Payroll admin'**
+  String get roleAdmin;
+
+  /// No description provided for @youLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get youLabel;
+
+  /// No description provided for @invitedTeammate.
+  ///
+  /// In en, this message translates to:
+  /// **'Invited teammate'**
+  String get invitedTeammate;
+
+  /// No description provided for @notOnTeam.
+  ///
+  /// In en, this message translates to:
+  /// **'Not on the payroll team'**
+  String get notOnTeam;
+
+  /// No description provided for @teamRules.
+  ///
+  /// In en, this message translates to:
+  /// **'Payroll admin prepares runs. Owner approves runs. Payroll admin or owner records payments. Finance reviewer verifies or rejects payments. Nobody can verify a payment they recorded. An invited teammate can be a payroll admin or finance reviewer, not the owner.'**
+  String get teamRules;
+
+  /// No description provided for @companyPayrollDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Company payroll details'**
+  String get companyPayrollDetails;
+
+  /// No description provided for @salaryBank.
+  ///
+  /// In en, this message translates to:
+  /// **'Salary bank or WPS agent'**
+  String get salaryBank;
+
+  /// No description provided for @employerWpsId.
+  ///
+  /// In en, this message translates to:
+  /// **'Employer WPS ID (13 digits)'**
+  String get employerWpsId;
+
+  /// No description provided for @employerRouting.
+  ///
+  /// In en, this message translates to:
+  /// **'Employer routing code (9 digits)'**
+  String get employerRouting;
+
+  /// No description provided for @calculationPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculation policy'**
+  String get calculationPolicy;
+
+  /// No description provided for @policyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'These policies need contractual and legal validation before use. Changing them affects payrolls you calculate from now on, never an approved one.'**
+  String get policyNote;
+
+  /// No description provided for @dayPayDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Days used for a day\'s pay'**
+  String get dayPayDays;
+
+  /// No description provided for @dayPayHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Overtime per hour and unpaid leave per day are worked out by dividing by this.'**
+  String get dayPayHelp;
+
+  /// No description provided for @deductionWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Deduction warning (% of wages)'**
+  String get deductionWarning;
+
+  /// No description provided for @deductionWarningHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'A warning only; deductions are never blocked.'**
+  String get deductionWarningHelp;
+
+  /// No description provided for @dayOtRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Daytime overtime rate'**
+  String get dayOtRate;
+
+  /// No description provided for @nightOtRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Night-time overtime rate'**
+  String get nightOtRate;
+
+  /// No description provided for @onlyOwnerAdminSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the payroll owner or payroll admin can change settings.'**
+  String get onlyOwnerAdminSettings;
+
+  /// No description provided for @settingsSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings saved.'**
+  String get settingsSaved;
+
+  /// No description provided for @teamSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Payroll team updated.'**
+  String get teamSaved;
+
+  /// No description provided for @payrollRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Payroll role'**
+  String get payrollRole;
+
+  /// No description provided for @removeFromTeam.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from team'**
+  String get removeFromTeam;
+
+  /// No description provided for @payrollSettingsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Employer WPS ID, calculation policy and who is on the payroll team'**
+  String get payrollSettingsBody;
+
+  /// No description provided for @markCorrection.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark correction required'**
+  String get markCorrection;
+
+  /// No description provided for @markedCorrection.
+  ///
+  /// In en, this message translates to:
+  /// **'Marked as needing correction.'**
+  String get markedCorrection;
+
+  /// No description provided for @whatToCorrect.
+  ///
+  /// In en, this message translates to:
+  /// **'What needs to be corrected?'**
+  String get whatToCorrect;
+
+  /// No description provided for @correctionRequested.
+  ///
+  /// In en, this message translates to:
+  /// **'Correction requested'**
+  String get correctionRequested;
+
+  /// No description provided for @createRevision.
+  ///
+  /// In en, this message translates to:
+  /// **'Create controlled revision'**
+  String get createRevision;
+
+  /// No description provided for @reviseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a revision?'**
+  String get reviseTitle;
+
+  /// No description provided for @reviseBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The approved version is kept as superseded and a new draft is made from it. This only works while no payment is recorded against it.'**
+  String get reviseBody;
+
+  /// No description provided for @revisionCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Controlled revision created. The earlier version is kept as superseded.'**
+  String get revisionCreated;
+
+  /// No description provided for @revisionNote.
+  ///
+  /// In en, this message translates to:
+  /// **'A revision is allowed only when no payment is recorded against this payroll, or every one has been rejected.'**
+  String get revisionNote;
+
+  /// No description provided for @attachProof.
+  ///
+  /// In en, this message translates to:
+  /// **'Attach payment confirmation'**
+  String get attachProof;
+
+  /// No description provided for @proofOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional. A PDF, PNG or JPG from your bank, up to 5 MB.'**
+  String get proofOptional;
+
+  /// No description provided for @proofTypes.
+  ///
+  /// In en, this message translates to:
+  /// **'Attach a PDF, PNG or JPG as proof.'**
+  String get proofTypes;
+
+  /// No description provided for @proofTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'The proof file is larger than 5 MB.'**
+  String get proofTooLarge;
+
+  /// No description provided for @viewProof.
+  ///
+  /// In en, this message translates to:
+  /// **'View proof'**
+  String get viewProof;
+
+  /// No description provided for @planFreeName.
+  ///
+  /// In en, this message translates to:
+  /// **'Free'**
+  String get planFreeName;
+
+  /// No description provided for @planStarterName.
+  ///
+  /// In en, this message translates to:
+  /// **'Starter'**
+  String get planStarterName;
+
+  /// No description provided for @planBusinessName.
+  ///
+  /// In en, this message translates to:
+  /// **'Business'**
+  String get planBusinessName;
+
+  /// No description provided for @planPremiumName.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium'**
+  String get planPremiumName;
+
+  /// No description provided for @freeMonthBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Free month · {days} days left'**
+  String freeMonthBadge(int days);
+
+  /// No description provided for @freeMonthNote.
+  ///
+  /// In en, this message translates to:
+  /// **'AskVi Business is free until {date}, no card needed. After that the company moves to Free unless you choose a plan.'**
+  String freeMonthNote(String date);
+
+  /// No description provided for @usageThisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Used this month'**
+  String get usageThisMonth;
+
+  /// No description provided for @usageInvoices.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoices'**
+  String get usageInvoices;
+
+  /// No description provided for @usageAiRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'AI requests'**
+  String get usageAiRequests;
+
+  /// No description provided for @usageAiActions.
+  ///
+  /// In en, this message translates to:
+  /// **'AI actions'**
+  String get usageAiActions;
+
+  /// No description provided for @usageOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{used} of {limit}'**
+  String usageOf(int used, int limit);
+
+  /// No description provided for @usageUnlimited.
+  ///
+  /// In en, this message translates to:
+  /// **'{used} used · unlimited'**
+  String usageUnlimited(int used);
+
+  /// No description provided for @usageNotIncluded.
+  ///
+  /// In en, this message translates to:
+  /// **'Not in this plan'**
+  String get usageNotIncluded;
+
+  /// No description provided for @celebrateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Congratulations! Business is yours, free'**
+  String get celebrateTitle;
+
+  /// No description provided for @celebrateBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{company} has AskVi Business (AED 199 a month) free until {date}. No card needed. Explore everything:'**
+  String celebrateBody(String company, String date);
+
+  /// No description provided for @celebrateBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Free for 30 days'**
+  String get celebrateBadge;
+
+  /// No description provided for @celebrateF1.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlimited invoices, VAT and reports'**
+  String get celebrateF1;
+
+  /// No description provided for @celebrateF2.
+  ///
+  /// In en, this message translates to:
+  /// **'Payroll and WPS for 5 employees'**
+  String get celebrateF2;
+
+  /// No description provided for @celebrateF3.
+  ///
+  /// In en, this message translates to:
+  /// **'Sarah, Akash and Raya: 500 AI requests a month'**
+  String get celebrateF3;
+
+  /// No description provided for @celebrateF4.
+  ///
+  /// In en, this message translates to:
+  /// **'AI bank reconciliation for 3 accounts'**
+  String get celebrateF4;
+
+  /// No description provided for @celebrateF5.
+  ///
+  /// In en, this message translates to:
+  /// **'5 users and 10 GB of documents'**
+  String get celebrateF5;
+
+  /// No description provided for @startExploring.
+  ///
+  /// In en, this message translates to:
+  /// **'Start exploring'**
+  String get startExploring;
+
+  /// No description provided for @ncEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to AskVi'**
+  String get ncEyebrow;
+
+  /// No description provided for @ncTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Let’s set up your company'**
+  String get ncTitle;
+
+  /// No description provided for @ncLede.
+  ///
+  /// In en, this message translates to:
+  /// **'You have not added a company yet. Add your company details to explore every feature: Books, VAT, payroll and your AI team.'**
+  String get ncLede;
+
+  /// No description provided for @ncOffer.
+  ///
+  /// In en, this message translates to:
+  /// **'AskVi Business free for 30 days (AED 199 a month) starts when you add your company. No card needed.'**
+  String get ncOffer;
+
+  /// No description provided for @ncAddCompany.
+  ///
+  /// In en, this message translates to:
+  /// **'Add my company'**
+  String get ncAddCompany;
+
+  /// No description provided for @ncNewCompany.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a new UAE company'**
+  String get ncNewCompany;
+
+  /// No description provided for @ncNothingYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here yet. Everything fills in once your company is added.'**
+  String get ncNothingYet;
+
+  /// No description provided for @ncCompanies.
+  ///
+  /// In en, this message translates to:
+  /// **'Companies'**
+  String get ncCompanies;
+
+  /// No description provided for @ncInvoices.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoices'**
+  String get ncInvoices;
+
+  /// No description provided for @ncEmployees.
+  ///
+  /// In en, this message translates to:
+  /// **'Employees'**
+  String get ncEmployees;
+
+  /// No description provided for @ncStep1.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your company'**
+  String get ncStep1;
+
+  /// No description provided for @ncStep1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan your trade licence and Vi reads the details, or type them in. About five minutes.'**
+  String get ncStep1Body;
+
+  /// No description provided for @ncStep2.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore Books and payroll'**
+  String get ncStep2;
+
+  /// No description provided for @ncStep2Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Send invoices, track VAT, run payroll and WPS.'**
+  String get ncStep2Body;
+
+  /// No description provided for @ncStep3.
+  ///
+  /// In en, this message translates to:
+  /// **'Meet your AI team'**
+  String get ncStep3;
+
+  /// No description provided for @ncStep3Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Sarah keeps you compliant, Akash does the accounting and Raya runs payroll.'**
+  String get ncStep3Body;
+
+  /// No description provided for @ncStartNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Start now'**
+  String get ncStartNow;
+
+  /// No description provided for @ncAskFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask Vi a question first'**
+  String get ncAskFirst;
+
+  /// No description provided for @deleteDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete draft'**
+  String get deleteDraft;
+
+  /// No description provided for @deleteDraftConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this draft invoice? It was never issued, so your books do not change. You cannot undo this.'**
+  String get deleteDraftConfirm;
+
+  /// No description provided for @draftDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft deleted. Your books did not change.'**
+  String get draftDeleted;
+
+  /// No description provided for @editDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit details'**
+  String get editDetails;
+
+  /// No description provided for @deleteCompany.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete company'**
+  String get deleteCompany;
+
+  /// No description provided for @deleteCompanyIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Added this company by mistake? You can delete it while nothing has been added to it yet.'**
+  String get deleteCompanyIntro;
+
+  /// No description provided for @deleteCompanyBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'This company cannot be deleted here because it has {reasons}. You can still edit its details. Contact AskVi support if it should be removed.'**
+  String deleteCompanyBlocked(String reasons);
+
+  /// No description provided for @deleteCompanyConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'This removes {company} from AskVi. Type the company name to confirm.'**
+  String deleteCompanyConfirm(String company);
+
+  /// No description provided for @companyDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Company deleted.'**
+  String get companyDeleted;
+
+  /// No description provided for @companySaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved.'**
+  String get companySaved;
+
+  /// No description provided for @inboxTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Inbox brief'**
+  String get inboxTitle;
+
+  /// No description provided for @inboxHand.
+  ///
+  /// In en, this message translates to:
+  /// **'Vi reads your email'**
+  String get inboxHand;
+
+  /// No description provided for @inboxLede.
+  ///
+  /// In en, this message translates to:
+  /// **'Every morning at 8:00 Dubai time, Vi reads your new email and tells you what needs you. Read only: Vi never sends, deletes or moves email.'**
+  String get inboxLede;
+
+  /// No description provided for @inboxUpgrade.
+  ///
+  /// In en, this message translates to:
+  /// **'Part of AskVi Business and Premium'**
+  String get inboxUpgrade;
+
+  /// No description provided for @inboxConnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect mailbox'**
+  String get inboxConnect;
+
+  /// No description provided for @inboxConnecting.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking the mailbox…'**
+  String get inboxConnecting;
+
+  /// No description provided for @inboxEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email address'**
+  String get inboxEmail;
+
+  /// No description provided for @inboxService.
+  ///
+  /// In en, this message translates to:
+  /// **'Email service'**
+  String get inboxService;
+
+  /// No description provided for @inboxPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Password or app password'**
+  String get inboxPassword;
+
+  /// No description provided for @inboxServer.
+  ///
+  /// In en, this message translates to:
+  /// **'IMAP server'**
+  String get inboxServer;
+
+  /// No description provided for @inboxPort.
+  ///
+  /// In en, this message translates to:
+  /// **'Port'**
+  String get inboxPort;
+
+  /// No description provided for @inboxLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'Login name (only if different)'**
+  String get inboxLogin;
+
+  /// No description provided for @inboxConsent.
+  ///
+  /// In en, this message translates to:
+  /// **'I allow Vi to read new email in this mailbox every morning, read only, to write my brief. Vi never sends, deletes or moves email. Only the brief is kept. I can disconnect at any time.'**
+  String get inboxConsent;
+
+  /// No description provided for @inboxConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Mailbox connected. Your first brief comes tomorrow at 8:00, or tap Check now.'**
+  String get inboxConnected;
+
+  /// No description provided for @inboxCheckNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Check now'**
+  String get inboxCheckNow;
+
+  /// No description provided for @inboxChecking.
+  ///
+  /// In en, this message translates to:
+  /// **'Vi is reading your email…'**
+  String get inboxChecking;
+
+  /// No description provided for @inboxDisconnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Disconnect'**
+  String get inboxDisconnect;
+
+  /// No description provided for @inboxDisconnectConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop Vi reading {email} and delete the saved password?'**
+  String inboxDisconnectConfirm(String email);
+
+  /// No description provided for @inboxFirstSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Your first brief is on its way. Vi makes it every morning before 8:00.'**
+  String get inboxFirstSoon;
+
+  /// No description provided for @inboxNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing that needs you.'**
+  String get inboxNothing;
+
+  /// No description provided for @inboxNeedsAttention.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs attention'**
+  String get inboxNeedsAttention;
+
+  /// No description provided for @inboxConnectedBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected'**
+  String get inboxConnectedBadge;
+
+  /// No description provided for @inboxEmailsRead.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} new emails read'**
+  String inboxEmailsRead(int count);
+
+  /// No description provided for @inboxDraftReply.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft reply with Vi'**
+  String get inboxDraftReply;
+
+  /// No description provided for @inboxAddBill.
+  ///
+  /// In en, this message translates to:
+  /// **'Add bill to Books'**
+  String get inboxAddBill;
+
+  /// No description provided for @inboxAddDeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a deadline'**
+  String get inboxAddDeadline;
+
+  /// No description provided for @inboxUrgent.
+  ///
+  /// In en, this message translates to:
+  /// **'Urgent'**
+  String get inboxUrgent;
+
+  /// No description provided for @inboxToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get inboxToday;
+
+  /// No description provided for @inboxSafety.
+  ///
+  /// In en, this message translates to:
+  /// **'Read only. Vi keeps this short brief, not your emails, and nothing is sent or added to Books until you tap a button.'**
+  String get inboxSafety;
+
+  /// No description provided for @catCustomer.
+  ///
+  /// In en, this message translates to:
+  /// **'Customers'**
+  String get catCustomer;
+
+  /// No description provided for @catMoney.
+  ///
+  /// In en, this message translates to:
+  /// **'Bills and payments'**
+  String get catMoney;
+
+  /// No description provided for @catGovernment.
+  ///
+  /// In en, this message translates to:
+  /// **'Government and compliance'**
+  String get catGovernment;
+
+  /// No description provided for @catStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff and payroll'**
+  String get catStaff;
+
+  /// No description provided for @catOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get catOther;
 }
 
 class _AppLocalizationsDelegate

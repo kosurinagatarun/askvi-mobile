@@ -15,7 +15,7 @@ import '../company/companies.dart';
 import '../vi/vi_chat.dart' show newViId;
 import '../workspace/parts.dart';
 import '../workspace/workspace.dart';
-import 'forms.dart' show confirmFirst, plainAmount;
+import 'forms.dart' show PickField, confirmFirst, plainAmount;
 import 'money.dart';
 import 'sales_actions.dart';
 
@@ -94,6 +94,21 @@ class _InvoiceScreenState extends ConsumerState<InvoiceScreen> {
     setState(() => _busy = false);
   }
 
+  /// A saved invoice that was never issued can be deleted (kept archived on the server, books unchanged).
+  Future<void> _deleteDraft(String companyId) async {
+    final l = context.l10n;
+    final yes = await confirmFirst(context, title: l.deleteDraft, body: l.deleteDraftConfirm, action: l.deleteDraft, danger: true, icon: TI.trash);
+    if (!yes || !mounted) return;
+    setState(() => _busy = true);
+    final done = await attempt(context, () => ref.read(workspaceProvider).delete('/books/$companyId/invoices/${widget.id}'));
+    if (!mounted) return;
+    setState(() => _busy = false);
+    if (!done) return;
+    ref.invalidate(remoteProvider);
+    toast(context, l.draftDeleted);
+    context.go('/books/invoices');
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
@@ -124,16 +139,25 @@ class _InvoiceScreenState extends ConsumerState<InvoiceScreen> {
               ],
               rows: [
                 for (final line in rowsOf(i['lines']))
-                  [Text('${line['description']}'), Text('${line['quantity']}'), Money(line['unit']), Money(line['tax'])],
+                  [Text('${line['description']}'), Text('${line['quantity']}'), _amountIn(line['unit'], i['currency']), _amountIn(line['tax'], i['currency'])],
               ],
             ),
             const SizedBox(height: AP.s3),
-            TotalsCard([
-              (l.netAmount, i['net']),
-              (l.vatLabel, i['tax']),
-              (l.totalAmount, i['total']),
-              if (i['status'] != 'saved') (l.stillOwed, i['remaining']),
-            ]),
+            // A foreign-currency invoice is shown in its own currency first, with the dirham total the books hold.
+            TotalsCard(i['foreign'] is Map
+                ? [
+                    (l.netAmount, _amountIn((i['foreign'] as Map)['net'], i['currency'], bold: true)),
+                    (l.vatLabel, _amountIn((i['foreign'] as Map)['tax'], i['currency'], bold: true)),
+                    (l.totalAmount, _amountIn((i['foreign'] as Map)['total'], i['currency'], bold: true)),
+                    (l.totalInDirham, i['total']),
+                    if (i['status'] != 'saved') (l.stillOwed, i['remaining']),
+                  ]
+                : [
+                    (l.netAmount, i['net']),
+                    (l.vatLabel, i['tax']),
+                    (l.totalAmount, i['total']),
+                    if (i['status'] != 'saved') (l.stillOwed, i['remaining']),
+                  ]),
             if (i['notes'] != null) ...[const SizedBox(height: AP.s3), Text('${i['notes']}', style: const TextStyle(color: AP.t2))],
             if (rowsOf(i['credits']).isNotEmpty) ...[
               ApSectionTitle(l.creditNote),
@@ -204,12 +228,21 @@ class _InvoiceScreenState extends ConsumerState<InvoiceScreen> {
               const SizedBox(height: AP.s2),
               Text(l.savedNotIssued, style: const TextStyle(color: AP.t2, fontSize: 13)),
             ],
+            if (i['status'] == 'saved' && i['canDraft'] != false) ...[
+              const SizedBox(height: AP.s3),
+              ApButton(l.deleteDraft, icon: TI.trash, kind: BtnKind.danger, loading: _busy, onPressed: () => _deleteDraft(company.id)),
+            ],
           ],
         ),
       ),
     );
   }
 }
+
+/// An amount in the invoice's own currency (dirham when it has none).
+Widget _amountIn(Object? fils, Object? currency, {bool bold = false}) => currency == null
+    ? Money(fils, bold: bold)
+    : Text(money(fils, '$currency'), textDirection: TextDirection.ltr, style: TextStyle(fontWeight: bold ? FontWeight.w700 : FontWeight.w500));
 
 class TotalsCard extends StatelessWidget {
   const TotalsCard(this.rows, {super.key});
@@ -273,6 +306,12 @@ class _NewInvoiceScreenState extends ConsumerState<NewInvoiceScreen> {
   final _lines = [_Line()];
   DateTime _date = DateTime.now();
   int _terms = 30;
+
+  /// Set when the saved invoice is in another currency or has a discount: the server works out the amounts.
+  bool _adjusted = false;
+  String? _currency;
+  String? _discountType;
+  final _discountValue = TextEditingController();
   bool _busy = false;
   String? _error;
 
@@ -289,7 +328,15 @@ class _NewInvoiceScreenState extends ConsumerState<NewInvoiceScreen> {
     _notes.text = '${saved['notes'] ?? ''}';
     _date = DateTime.tryParse('${saved['issueDate']}') ?? _date;
     _terms = (saved['termsDays'] as num?)?.toInt() ?? _terms;
-    final lines = rowsOf(saved['lines']);
+    final form = saved['form'] as Map?;
+    _adjusted = form != null;
+    _currency = saved['currency'] as String?;
+    final discount = form?['discount'] as Map?;
+    if (discount != null) {
+      _discountType = '${discount['type']}';
+      _discountValue.text = '${discount['value']}';
+    }
+    final lines = rowsOf(form?['lines'] ?? saved['lines']);
     if (lines.isEmpty) return;
     for (final line in _lines) {
       line.dispose();
@@ -301,7 +348,8 @@ class _NewInvoiceScreenState extends ConsumerState<NewInvoiceScreen> {
           _Line()
             ..description.text = '${saved['description']}'
             ..quantity.text = '${saved['quantity']}'
-            ..price.text = plainAmount(saved['unit'] as num)
+            // The price as it was typed: before any discount, in the invoice's own currency.
+            ..price.text = saved['price'] is String ? '${saved['price']}' : plainAmount(saved['unit'] as num)
             ..vat = '${saved['vat'] ?? 'standard'}',
       ]);
   }
@@ -310,6 +358,7 @@ class _NewInvoiceScreenState extends ConsumerState<NewInvoiceScreen> {
   void dispose() {
     _customer.dispose();
     _notes.dispose();
+    _discountValue.dispose();
     for (final line in _lines) {
       line.dispose();
     }
@@ -332,6 +381,12 @@ class _NewInvoiceScreenState extends ConsumerState<NewInvoiceScreen> {
           {'description': line.description.text.trim(), 'quantity': line.count, 'price': line.amount, 'vat': line.vat},
       ],
     };
+    if (_discountType != null) {
+      final typed = _discountValue.text.trim().isEmpty ? '0' : cleanPrice(_discountValue.text);
+      if (typed == null) return setState(() => _error = l.numbersOnly);
+      // A discount of nothing removes it.
+      body['discount'] = num.parse(typed) == 0 ? null : {'type': _discountType, 'value': typed};
+    }
     final text = jsonEncode(body);
     if (_sent?.$1 != text) _sent = (text, 'app-${newViId()}');
     setState(() {
@@ -433,7 +488,21 @@ class _NewInvoiceScreenState extends ConsumerState<NewInvoiceScreen> {
           ApButton(l.addLine, icon: TI.plus, kind: BtnKind.ghost, onPressed: () => setState(() => _lines.add(_Line()))),
           const SizedBox(height: AP.s2),
           ApTextField(controller: _notes, minLines: 2, maxLines: 4, maxLength: 1000, decoration: InputDecoration(labelText: l.invoiceNotes, counterText: '')),
-          TotalsCard([(l.netAmount, net), (l.vatLabel, vat), (l.totalAmount, net + vat)]),
+          if (_discountType != null) ...[
+            const SizedBox(height: AP.s2),
+            PickField<String>(label: l.discountLabel, value: _discountType, options: {'percent': l.discountPercent, 'amount': l.discountAmount}, onChanged: (v) => setState(() => _discountType = v)),
+            ApTextField(
+              controller: _discountValue,
+              onChanged: changed,
+              keyboardType: const TextInputType.numberWithOptions(decimal: true),
+              decoration: InputDecoration(labelText: _discountType == 'percent' ? '${l.discountLabel} (%)' : '${l.discountLabel} (${_currency ?? 'AED'})'),
+            ),
+          ],
+          // With a discount or another currency, the amounts are worked out when it is saved, as on the website.
+          if (_adjusted)
+            Padding(padding: const EdgeInsets.only(top: AP.s2), child: Text(l.amountsOnSave(_currency ?? 'AED'), style: const TextStyle(color: AP.t2, fontSize: 13)))
+          else
+            TotalsCard([(l.netAmount, net), (l.vatLabel, vat), (l.totalAmount, net + vat)]),
           if (_error != null) ...[const SizedBox(height: AP.s3), Text(_error!, style: const TextStyle(color: AP.neg))],
           const SizedBox(height: AP.s4),
           ApButton(widget.editId == null ? l.saveInvoice : l.saveChanges, icon: TI.check, loading: _busy, onPressed: () => _save(company)),
@@ -486,7 +555,7 @@ class _NewInvoiceScreenState extends ConsumerState<NewInvoiceScreen> {
                 controller: line.price,
                 onChanged: changed,
                 keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                decoration: InputDecoration(labelText: '${l.linePrice} (AED)'),
+                decoration: InputDecoration(labelText: '${l.linePrice} (${_currency ?? 'AED'})'),
               ),
             ),
           ],

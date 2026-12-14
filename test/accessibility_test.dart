@@ -11,7 +11,7 @@ import 'app_helpers.dart';
 /// readable against its background, and nothing breaking with large text.
 final paths = [
   for (final area in navAreas) ...[area.path, ...area.pages.map((p) => p.path)],
-  '/company/add', '/company/requests/req-1', '/books/invoices/new', '/books/invoices/inv-1', '/books/invoices/inv-1/edit', '/books/bills/b-2', '/books/payroll/runs/run-1/payslips', '/books/bank/1000',
+  '/company/add', '/company/requests/req-1', '/books/invoices/new', '/books/invoices/inv-1', '/books/invoices/inv-1/edit', '/books/bills/b-2', '/books/payroll/runs/run-1/payslips', '/books/payroll/settings', '/books/bank/1000',
   '/books/payroll/employees', '/books/bills/new', '/books/expenses/new', '/books/payroll/runs/run-1', '/books/payroll/runs/run-1/payments', '/books/payroll/employees/new', '/books/payroll/employees/emp-1', '/more/support/new', '/more/support/tkt-1',
 ];
 

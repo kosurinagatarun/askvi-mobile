@@ -28,6 +28,7 @@ final navAreas = <NavArea>[
   NavArea('/home', (l) => l.navHome, TI.home, TI.homeFilled, [
     NavPage('/home/search', (l) => l.navSearch, TI.search),
     NavPage('/home/notifications', (l) => l.navNotifications, TI.bell),
+    NavPage('/home/inbox', (l) => l.inboxTitle, TI.mail),
   ]),
   NavArea('/company', (l) => l.navCompany, TI.company, TI.company, [
     NavPage('/company/compliance', (l) => l.navCompliance, TI.compliance),

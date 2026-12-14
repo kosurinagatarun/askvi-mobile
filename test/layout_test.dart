@@ -45,7 +45,7 @@ void main() {
         expect(find.text(l.homeTitle), findsOneWidget);
 
         for (final area in navAreas) {
-          for (final path in [area.path, ...area.pages.map((p) => p.path), if (area.path == '/company') ...['/company/add', '/company/requests/req-1'], if (area.path == '/books') ...['/books/invoices/new', '/books/invoices/inv-1', '/books/invoices/inv-1/edit', '/books/bills/b-2', '/books/payroll/runs/run-1/payslips', '/books/bank/1000', '/books/payroll/employees', '/books/payroll/runs/run-1', '/books/payroll/runs/run-1/payments', '/books/payroll/employees/new', '/books/payroll/employees/emp-1'], if (area.path == '/more') ...['/more/support/new', '/more/support/tkt-1']]) {
+          for (final path in [area.path, ...area.pages.map((p) => p.path), if (area.path == '/company') ...['/company/add', '/company/requests/req-1'], if (area.path == '/books') ...['/books/invoices/new', '/books/invoices/inv-1', '/books/invoices/inv-1/edit', '/books/bills/b-2', '/books/payroll/runs/run-1/payslips', '/books/bank/1000', '/books/payroll/employees', '/books/payroll/runs/run-1', '/books/payroll/runs/run-1/payments', '/books/payroll/employees/new', '/books/payroll/employees/emp-1', '/books/payroll/settings'], if (area.path == '/more') ...['/more/support/new', '/more/support/tkt-1']]) {
             GoRouter.of(t.element(find.byType(Scaffold).first)).go(path);
             await t.pumpAndSettle();
             expect(t.takeException(), isNull, reason: path);

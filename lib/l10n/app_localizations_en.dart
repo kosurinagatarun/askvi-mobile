@@ -2892,4 +2892,433 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get referAutoLinked =>
       'Your account is linked to the person who shared AskVi with you.';
+
+  @override
+  String get totalInDirham => 'Total in AED';
+
+  @override
+  String get discountLabel => 'Discount';
+
+  @override
+  String get discountPercent => 'Percentage';
+
+  @override
+  String get discountAmount => 'Amount';
+
+  @override
+  String amountsOnSave(String currency) {
+    return 'The amounts in $currency are worked out when you save, as on the website.';
+  }
+
+  @override
+  String get payrollSettings => 'Payroll settings';
+
+  @override
+  String get payrollTeam => 'Payroll team';
+
+  @override
+  String get roleFinance => 'Finance reviewer';
+
+  @override
+  String get roleAdmin => 'Payroll admin';
+
+  @override
+  String get youLabel => 'You';
+
+  @override
+  String get invitedTeammate => 'Invited teammate';
+
+  @override
+  String get notOnTeam => 'Not on the payroll team';
+
+  @override
+  String get teamRules =>
+      'Payroll admin prepares runs. Owner approves runs. Payroll admin or owner records payments. Finance reviewer verifies or rejects payments. Nobody can verify a payment they recorded. An invited teammate can be a payroll admin or finance reviewer, not the owner.';
+
+  @override
+  String get companyPayrollDetails => 'Company payroll details';
+
+  @override
+  String get salaryBank => 'Salary bank or WPS agent';
+
+  @override
+  String get employerWpsId => 'Employer WPS ID (13 digits)';
+
+  @override
+  String get employerRouting => 'Employer routing code (9 digits)';
+
+  @override
+  String get calculationPolicy => 'Calculation policy';
+
+  @override
+  String get policyNote =>
+      'These policies need contractual and legal validation before use. Changing them affects payrolls you calculate from now on, never an approved one.';
+
+  @override
+  String get dayPayDays => 'Days used for a day\'s pay';
+
+  @override
+  String get dayPayHelp =>
+      'Overtime per hour and unpaid leave per day are worked out by dividing by this.';
+
+  @override
+  String get deductionWarning => 'Deduction warning (% of wages)';
+
+  @override
+  String get deductionWarningHelp =>
+      'A warning only; deductions are never blocked.';
+
+  @override
+  String get dayOtRate => 'Daytime overtime rate';
+
+  @override
+  String get nightOtRate => 'Night-time overtime rate';
+
+  @override
+  String get onlyOwnerAdminSettings =>
+      'Only the payroll owner or payroll admin can change settings.';
+
+  @override
+  String get settingsSaved => 'Settings saved.';
+
+  @override
+  String get teamSaved => 'Payroll team updated.';
+
+  @override
+  String get payrollRole => 'Payroll role';
+
+  @override
+  String get removeFromTeam => 'Remove from team';
+
+  @override
+  String get payrollSettingsBody =>
+      'Employer WPS ID, calculation policy and who is on the payroll team';
+
+  @override
+  String get markCorrection => 'Mark correction required';
+
+  @override
+  String get markedCorrection => 'Marked as needing correction.';
+
+  @override
+  String get whatToCorrect => 'What needs to be corrected?';
+
+  @override
+  String get correctionRequested => 'Correction requested';
+
+  @override
+  String get createRevision => 'Create controlled revision';
+
+  @override
+  String get reviseTitle => 'Create a revision?';
+
+  @override
+  String get reviseBody =>
+      'The approved version is kept as superseded and a new draft is made from it. This only works while no payment is recorded against it.';
+
+  @override
+  String get revisionCreated =>
+      'Controlled revision created. The earlier version is kept as superseded.';
+
+  @override
+  String get revisionNote =>
+      'A revision is allowed only when no payment is recorded against this payroll, or every one has been rejected.';
+
+  @override
+  String get attachProof => 'Attach payment confirmation';
+
+  @override
+  String get proofOptional =>
+      'Optional. A PDF, PNG or JPG from your bank, up to 5 MB.';
+
+  @override
+  String get proofTypes => 'Attach a PDF, PNG or JPG as proof.';
+
+  @override
+  String get proofTooLarge => 'The proof file is larger than 5 MB.';
+
+  @override
+  String get viewProof => 'View proof';
+
+  @override
+  String get planFreeName => 'Free';
+
+  @override
+  String get planStarterName => 'Starter';
+
+  @override
+  String get planBusinessName => 'Business';
+
+  @override
+  String get planPremiumName => 'Premium';
+
+  @override
+  String freeMonthBadge(int days) {
+    return 'Free month · $days days left';
+  }
+
+  @override
+  String freeMonthNote(String date) {
+    return 'AskVi Business is free until $date, no card needed. After that the company moves to Free unless you choose a plan.';
+  }
+
+  @override
+  String get usageThisMonth => 'Used this month';
+
+  @override
+  String get usageInvoices => 'Invoices';
+
+  @override
+  String get usageAiRequests => 'AI requests';
+
+  @override
+  String get usageAiActions => 'AI actions';
+
+  @override
+  String usageOf(int used, int limit) {
+    return '$used of $limit';
+  }
+
+  @override
+  String usageUnlimited(int used) {
+    return '$used used · unlimited';
+  }
+
+  @override
+  String get usageNotIncluded => 'Not in this plan';
+
+  @override
+  String get celebrateTitle => 'Congratulations! Business is yours, free';
+
+  @override
+  String celebrateBody(String company, String date) {
+    return '$company has AskVi Business (AED 199 a month) free until $date. No card needed. Explore everything:';
+  }
+
+  @override
+  String get celebrateBadge => 'Free for 30 days';
+
+  @override
+  String get celebrateF1 => 'Unlimited invoices, VAT and reports';
+
+  @override
+  String get celebrateF2 => 'Payroll and WPS for 5 employees';
+
+  @override
+  String get celebrateF3 => 'Sarah, Akash and Raya: 500 AI requests a month';
+
+  @override
+  String get celebrateF4 => 'AI bank reconciliation for 3 accounts';
+
+  @override
+  String get celebrateF5 => '5 users and 10 GB of documents';
+
+  @override
+  String get startExploring => 'Start exploring';
+
+  @override
+  String get ncEyebrow => 'Welcome to AskVi';
+
+  @override
+  String get ncTitle => 'Let’s set up your company';
+
+  @override
+  String get ncLede =>
+      'You have not added a company yet. Add your company details to explore every feature: Books, VAT, payroll and your AI team.';
+
+  @override
+  String get ncOffer =>
+      'AskVi Business free for 30 days (AED 199 a month) starts when you add your company. No card needed.';
+
+  @override
+  String get ncAddCompany => 'Add my company';
+
+  @override
+  String get ncNewCompany => 'Start a new UAE company';
+
+  @override
+  String get ncNothingYet =>
+      'Nothing here yet. Everything fills in once your company is added.';
+
+  @override
+  String get ncCompanies => 'Companies';
+
+  @override
+  String get ncInvoices => 'Invoices';
+
+  @override
+  String get ncEmployees => 'Employees';
+
+  @override
+  String get ncStep1 => 'Add your company';
+
+  @override
+  String get ncStep1Body =>
+      'Scan your trade licence and Vi reads the details, or type them in. About five minutes.';
+
+  @override
+  String get ncStep2 => 'Explore Books and payroll';
+
+  @override
+  String get ncStep2Body => 'Send invoices, track VAT, run payroll and WPS.';
+
+  @override
+  String get ncStep3 => 'Meet your AI team';
+
+  @override
+  String get ncStep3Body =>
+      'Sarah keeps you compliant, Akash does the accounting and Raya runs payroll.';
+
+  @override
+  String get ncStartNow => 'Start now';
+
+  @override
+  String get ncAskFirst => 'Ask Vi a question first';
+
+  @override
+  String get deleteDraft => 'Delete draft';
+
+  @override
+  String get deleteDraftConfirm =>
+      'Delete this draft invoice? It was never issued, so your books do not change. You cannot undo this.';
+
+  @override
+  String get draftDeleted => 'Draft deleted. Your books did not change.';
+
+  @override
+  String get editDetails => 'Edit details';
+
+  @override
+  String get deleteCompany => 'Delete company';
+
+  @override
+  String get deleteCompanyIntro =>
+      'Added this company by mistake? You can delete it while nothing has been added to it yet.';
+
+  @override
+  String deleteCompanyBlocked(String reasons) {
+    return 'This company cannot be deleted here because it has $reasons. You can still edit its details. Contact AskVi support if it should be removed.';
+  }
+
+  @override
+  String deleteCompanyConfirm(String company) {
+    return 'This removes $company from AskVi. Type the company name to confirm.';
+  }
+
+  @override
+  String get companyDeleted => 'Company deleted.';
+
+  @override
+  String get companySaved => 'Saved.';
+
+  @override
+  String get inboxTitle => 'Inbox brief';
+
+  @override
+  String get inboxHand => 'Vi reads your email';
+
+  @override
+  String get inboxLede =>
+      'Every morning at 8:00 Dubai time, Vi reads your new email and tells you what needs you. Read only: Vi never sends, deletes or moves email.';
+
+  @override
+  String get inboxUpgrade => 'Part of AskVi Business and Premium';
+
+  @override
+  String get inboxConnect => 'Connect mailbox';
+
+  @override
+  String get inboxConnecting => 'Checking the mailbox…';
+
+  @override
+  String get inboxEmail => 'Email address';
+
+  @override
+  String get inboxService => 'Email service';
+
+  @override
+  String get inboxPassword => 'Password or app password';
+
+  @override
+  String get inboxServer => 'IMAP server';
+
+  @override
+  String get inboxPort => 'Port';
+
+  @override
+  String get inboxLogin => 'Login name (only if different)';
+
+  @override
+  String get inboxConsent =>
+      'I allow Vi to read new email in this mailbox every morning, read only, to write my brief. Vi never sends, deletes or moves email. Only the brief is kept. I can disconnect at any time.';
+
+  @override
+  String get inboxConnected =>
+      'Mailbox connected. Your first brief comes tomorrow at 8:00, or tap Check now.';
+
+  @override
+  String get inboxCheckNow => 'Check now';
+
+  @override
+  String get inboxChecking => 'Vi is reading your email…';
+
+  @override
+  String get inboxDisconnect => 'Disconnect';
+
+  @override
+  String inboxDisconnectConfirm(String email) {
+    return 'Stop Vi reading $email and delete the saved password?';
+  }
+
+  @override
+  String get inboxFirstSoon =>
+      'Your first brief is on its way. Vi makes it every morning before 8:00.';
+
+  @override
+  String get inboxNothing => 'Nothing that needs you.';
+
+  @override
+  String get inboxNeedsAttention => 'Needs attention';
+
+  @override
+  String get inboxConnectedBadge => 'Connected';
+
+  @override
+  String inboxEmailsRead(int count) {
+    return '$count new emails read';
+  }
+
+  @override
+  String get inboxDraftReply => 'Draft reply with Vi';
+
+  @override
+  String get inboxAddBill => 'Add bill to Books';
+
+  @override
+  String get inboxAddDeadline => 'Add a deadline';
+
+  @override
+  String get inboxUrgent => 'Urgent';
+
+  @override
+  String get inboxToday => 'Today';
+
+  @override
+  String get inboxSafety =>
+      'Read only. Vi keeps this short brief, not your emails, and nothing is sent or added to Books until you tap a button.';
+
+  @override
+  String get catCustomer => 'Customers';
+
+  @override
+  String get catMoney => 'Bills and payments';
+
+  @override
+  String get catGovernment => 'Government and compliance';
+
+  @override
+  String get catStaff => 'Staff and payroll';
+
+  @override
+  String get catOther => 'Other';
 }

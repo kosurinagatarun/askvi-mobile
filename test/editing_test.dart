@@ -12,6 +12,8 @@ Finder field(String label) => find.descendant(of: find.ancestor(of: find.text(la
 
 /// Records changes as well as posts, and offers a saved invoice to change.
 class Editing extends ws.Fake {
+  Editing({this.adjusted = false});
+  final bool adjusted;
   final patches = <(String, Json)>[];
   final puts = <(String, Json)>[];
 
@@ -19,6 +21,14 @@ class Editing extends ws.Fake {
   Future<Json> get(String path) async {
     final answer = await super.get(path);
     if (!path.startsWith('/books/') || !path.endsWith('/invoices/inv-1')) return answer;
+    if (adjusted) {
+      return {
+        ...answer, 'status': 'saved', 'editable': true, 'termsDays': 14, 'revision': 3, 'currency': 'USD', 'discounted': true,
+        'foreign': {'net': 180000, 'tax': 9000, 'total': 189000, 'asOf': '2026-12-01', 'rate': 3.6725},
+        'lines': [{'description': 'Consulting', 'quantity': 2, 'unit': 90000, 'tax': 9000, 'vat': 'standard'}],
+        'form': {'discount': {'type': 'percent', 'value': '10'}, 'lines': [{'description': 'Consulting', 'quantity': 2, 'price': '1000.00', 'vat': 'standard'}]},
+      };
+    }
     return {...answer, 'status': 'saved', 'editable': true, 'termsDays': 14, 'revision': 3};
   }
 
@@ -36,6 +46,23 @@ class Editing extends ws.Fake {
 }
 
 void main() {
+  testWidgets('a saved invoice with a discount and a foreign currency is changed, sending prices as typed and the discount', (t) async {
+    final fake = await ws.start(t, '/books/invoices/inv-1', fake: Editing(adjusted: true)) as Editing;
+    // The detail shows the invoice's own currency.
+    expect(find.textContaining('USD 1,800.00'), findsWidgets);
+    await ws.tap(t, find.text(l.editInvoice));
+    expect(find.text('${l.linePrice} (USD)'), findsOneWidget);
+    await t.enterText(field('${l.discountLabel} (%)'), '15');
+    await t.drag(find.byType(Scrollable).last, const Offset(0, -1500));
+    await t.pumpAndSettle();
+    await ws.tap(t, find.text(l.saveChanges));
+    final (_, body) = fake.puts.single;
+    expect(body['discount'], {'type': 'percent', 'value': '15'});
+    expect(body['lines'], [
+      {'description': 'Consulting', 'quantity': 2, 'price': '1000.00', 'vat': 'standard'},
+    ]);
+  });
+
   testWidgets('a saved invoice is changed at the revision it was read', (t) async {
     final fake = await ws.start(t, '/books/invoices/inv-1', fake: Editing()) as Editing;
     await ws.tap(t, find.text(l.editInvoice));

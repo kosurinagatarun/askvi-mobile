@@ -12,6 +12,7 @@ import '../company/companies.dart';
 import '../workspace/labels.dart';
 import '../workspace/parts.dart';
 import '../workspace/workspace.dart';
+import 'new_client.dart';
 import '../../design/icons.dart';
 
 /// Home: a greeting with the ask box, dates that need attention, your companies.
@@ -33,7 +34,7 @@ class HomeScreen extends ConsumerWidget {
           Center(
             child: SizedBox(
               width: 1320,
-              child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [_Hero(), _Body()]),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [_Hero(), _Body(), FreeMonthCelebration()]),
             ),
           ),
         ],
@@ -241,7 +242,8 @@ class _Body extends ConsumerWidget {
       }
       return const ApLoading();
     }
-    if (all.isEmpty) return ApMessage(title: l.noCompanyTitle, body: l.noCompanyBody, icon: TI.company, action: l.addCompany, onAction: () => context.go('/company/add'));
+    // Nothing added yet: the new-client welcome, as on the website.
+    if (all.isEmpty) return const NewClientWelcome();
 
     Widget card(List<Widget> rows) => CardList(rows);
     const attention = _Attention();

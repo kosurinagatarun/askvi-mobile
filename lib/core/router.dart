@@ -18,6 +18,7 @@ import '../features/books/ledger_screens.dart';
 import '../features/books/spend_screens.dart';
 import '../features/books/invoice_screens.dart';
 import '../features/books/payroll_edit.dart';
+import '../features/books/payroll_settings.dart';
 import '../features/books/payroll_payments.dart';
 import '../features/books/payslips.dart';
 import '../features/books/payroll_screens.dart';
@@ -26,6 +27,8 @@ import '../features/support/ticket_screens.dart';
 import '../features/referrals/referrals.dart';
 import '../features/company/add_company_screen.dart';
 import '../features/company/company_screen.dart';
+import '../features/company/edit_company_screen.dart';
+import '../features/inbox/inbox_screen.dart';
 import '../features/home/home_screen.dart';
 import '../features/settings/settings_screen.dart';
 import '../features/shell/app_shell.dart';
@@ -52,6 +55,7 @@ Widget _areaRoot(NavArea area) => switch (area.path) {
 Widget _page(NavPage page) => switch (page.path) {
   '/home/search' => const SearchScreen(),
   '/home/notifications' => const NotificationsScreen(),
+  '/home/inbox' => const InboxScreen(),
   '/company/compliance' => const ComplianceScreen(),
   '/company/documents' => const DocumentsScreen(),
   '/company/people' => const PeopleScreen(),
@@ -147,6 +151,7 @@ final routerProvider = Provider<GoRouter>((ref) {
                                 GoRoute(path: ':id', builder: (_, state) => EmployeeFormScreen(id: state.pathParameters['id']!)),
                               ],
                             ),
+                            GoRoute(path: 'settings', builder: (_, _) => const PayrollSettingsScreen()),
                             GoRoute(path: 'payslips', builder: (_, _) => const RunsIndexScreen(payments: false)),
                             GoRoute(path: 'payments', builder: (_, _) => const RunsIndexScreen(payments: true)),
                             GoRoute(
@@ -167,6 +172,7 @@ final routerProvider = Provider<GoRouter>((ref) {
                         ],
                       ),
                     if (area.path == '/company') GoRoute(path: 'add', builder: (_, _) => const AddCompanyScreen()),
+                    if (area.path == '/company') GoRoute(path: 'edit', builder: (_, _) => const EditCompanyScreen()),
                   ],
                 ),
               ],

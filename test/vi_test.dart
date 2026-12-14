@@ -39,8 +39,10 @@ void main() {
     expect((parseViLink('askvi-document://company/$id/document/$id') as ViDocumentLink).path, '/companies/$id/documents/$id');
     expect((parseViLink('/app/requests/$id') as ViRequestLink).id, id);
     expect((parseViLink('/app/vi-confirm?t=abc.def') as ViConfirmLink).token, 'abc.def');
-    final report = parseViLink('/app/accounting/reports?companyId=$id') as ViWebLink;
-    expect((report.uri.host, report.ask), ('console.askvi.ae', false));
+    // Website pages open on the app's own screen (1.0.4), not the browser.
+    expect((parseViLink('/app/accounting/reports?companyId=$id') as ViAppLink).route, '/books/reports');
+    final pricing = parseViLink('https://askvi.ae/pricing') as ViWebLink;
+    expect((pricing.uri.host, pricing.ask), ('askvi.ae', false));
     expect((parseViLink('https://example.com/a') as ViWebLink).ask, isTrue);
     // Look-alikes are not ours.
     expect((parseViLink('https://askvi.ae.example.com/app/vi-confirm?t=a') as ViWebLink).ask, isTrue);

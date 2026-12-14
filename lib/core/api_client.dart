@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../features/auth/auth_repository.dart';
 import 'env.dart';
@@ -17,6 +18,12 @@ class ApiException implements Exception {
   @override
   String toString() => 'ApiException(${error.name})';
 }
+
+/// This app's version, e.g. 1.0.4+5 (read once).
+Future<String> appVersion() => _appVersion ??= PackageInfo.fromPlatform()
+    .then((info) => '${info.version}+${info.buildNumber}')
+    .catchError((Object _) => '1.0.4');
+Future<String>? _appVersion;
 
 /// Every signed-in call goes through here: adds the token, renews it once if the
 /// server refuses it, and turns failures into the few cases screens can explain.
@@ -45,7 +52,8 @@ class ApiClient {
           // A file upload can only be sent once, so each try gets its own copy.
           data: data is FormData ? data.clone() : data,
           queryParameters: query,
-          options: Options(method: method, receiveTimeout: receiveTimeout, headers: {'Authorization': 'Bearer $token'}),
+          // The version tells the server this app opens Vi's links on its own screens (1.0.4+).
+          options: Options(method: method, receiveTimeout: receiveTimeout, headers: {'Authorization': 'Bearer $token', 'X-AskVi-App': await appVersion()}),
         );
         final body = r.data;
         if (body is Map<String, dynamic>) return body;

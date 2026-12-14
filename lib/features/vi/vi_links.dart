@@ -32,6 +32,66 @@ class ViConfirmLink extends ViLink {
   final String token;
 }
 
+/// A website page that has its own screen in the app (Customers, an invoice, Payroll...).
+class ViAppLink extends ViLink {
+  const ViAppLink(this.route);
+  final String route;
+}
+
+/// The app screen for a website path, or null when the app has none.
+String? appRouteFor(Uri uri) {
+  final p = uri.path.replaceAll(RegExp(r'/+$'), '');
+  final invoice = uri.queryParameters['invoice'];
+  if (p == '/app/accounting/sales/invoices' && invoice != null && RegExp('^$_id\$').hasMatch(invoice)) return '/books/invoices/$invoice';
+  const exact = <String, String>{
+    '/app': '/home',
+    '/app/inbox': '/home/inbox',
+    '/app/notifications': '/home/notifications',
+    '/app/accounting/invoices/new': '/books/invoices/new',
+    '/app/accounting/invoices/native': '/books/invoices',
+    '/app/accounting/invoices': '/books/invoices',
+    '/app/accounting/sales/invoices': '/books/invoices',
+    '/app/accounting/sales/credit-notes': '/books/invoices',
+    '/app/accounting/sales/customers': '/books/customers',
+    '/app/accounting/contacts': '/books/customers',
+    '/app/accounting/purchases/vendors': '/books/customers',
+    '/app/accounting/sales/estimates': '/books/estimates',
+    '/app/accounting/expenses': '/books/expenses',
+    '/app/accounting/purchases/bills': '/books/bills',
+    '/app/accounting/bills': '/books/bills',
+    '/app/accounting/products/native': '/books/products',
+    '/app/accounting/products': '/books/products',
+    '/app/accounting/vat': '/books/vat',
+    '/app/accounting/journals': '/books/journals',
+    '/app/accounting/banking': '/books/bank',
+    '/app/payroll/employees': '/books/payroll/employees',
+    '/app/payroll/payslips': '/books/payroll/payslips',
+    '/app/payroll/gratuity': '/books/gratuity',
+    '/app/requests': '/company/requests',
+    '/app/reminders': '/company/compliance',
+    '/app/documents': '/company/documents',
+    '/app/tickets': '/more/support',
+    '/app/billing': '/more/billing',
+    '/app/team': '/more/team',
+    '/app/settings': '/more/settings',
+    '/app/referrals': '/more/refer',
+  };
+  final hit = exact[p];
+  if (hit != null) return hit;
+  if (p.startsWith('/app/accounting/reports')) return '/books/reports';
+  if (p.startsWith('/app/accounting/settings')) return '/more/settings';
+  if (p.startsWith('/app/accounting')) return '/books';
+  if (p.startsWith('/app/payroll/run') || p.startsWith('/app/payroll/wps') || p.startsWith('/app/payroll/payments')) return '/books/payroll/payments';
+  if (p.startsWith('/app/payroll')) return '/books/payroll';
+  if (RegExp('^/app/companies/$_id/documents').hasMatch(p)) return '/company/documents';
+  if (RegExp('^/app/companies/$_id/people').hasMatch(p)) return '/company/people';
+  if (p.startsWith('/app/companies')) return '/company';
+  if (p.startsWith('/app/tickets')) return '/more/support';
+  if (p.startsWith('/app/settings')) return '/more/settings';
+  if (p.startsWith('/app/')) return '/home';
+  return null;
+}
+
 class ViWebLink extends ViLink {
   const ViWebLink(this.uri, {required this.ask});
   final Uri uri;
@@ -63,6 +123,9 @@ ViLink? parseViLink(String? href) {
     if (request != null) return ViRequestLink(request[1]!);
     final token = uri.path == '/app/vi-confirm' ? uri.queryParameters['t'] : null;
     if (token != null && token.isNotEmpty) return ViConfirmLink(token);
+    // Any other page of ours opens on the app's own screen, never the website in the browser.
+    final route = appRouteFor(uri);
+    if (route != null) return ViAppLink(route);
   }
   return ViWebLink(uri, ask: !ours);
 }
@@ -76,6 +139,8 @@ Future<void> openViLink(BuildContext context, WidgetRef ref, String? href) async
       await openFile(context, ref, path);
     case ViRequestLink(:final id):
       context.go('/company/requests/$id');
+    case ViAppLink(:final route):
+      context.go(route);
     case ViConfirmLink(:final token):
       await showApSheet<void>(context, title: l.viConfirmTitle, builder: (_) => ConfirmChange(token));
     case ViWebLink(:final uri, :final ask):

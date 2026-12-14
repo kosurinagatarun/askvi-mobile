@@ -7,7 +7,7 @@ import '../../design/tokens.dart';
 import '../../design/widgets.dart';
 import '../../l10n/l10n.dart';
 import '../workspace/workspace.dart';
-import 'vi_links.dart' show openViLink;
+import 'vi_links.dart' show ViAppLink, openViLink, parseViLink;
 
 /// One figure from a "Label: AED 1.00 · Label: AED 2.00" line.
 typedef ViFigure = ({String label, String value});
@@ -97,6 +97,11 @@ class _ViApproveCardState extends ConsumerState<ViApproveCard> {
         _done = '${out['message'] ?? ''}';
         _link = out['link'] as String?;
       });
+      // A new or posted invoice opens straight away, as the person expects after Approve.
+      final opened = parseViLink(_link);
+      if (opened is ViAppLink && opened.route.startsWith('/books/invoices/') && opened.route != '/books/invoices/new') {
+        await openViLink(context, ref, _link);
+      }
     } catch (e) {
       if (!mounted) return;
       final text = e is ApiException && e.code != null && e.code!.contains(' ') ? e.code! : describeError(context.l10n, e).$1;

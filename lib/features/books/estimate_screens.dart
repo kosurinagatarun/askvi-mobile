@@ -13,6 +13,7 @@ import '../workspace/workspace.dart';
 import 'books_screens.dart';
 import 'forms.dart';
 import 'money.dart';
+import 'sales_actions.dart' show saveQuotePdf;
 
 int _count(Object? quantity) => int.tryParse('$quantity') ?? 0;
 
@@ -276,6 +277,7 @@ class _EstimateState extends ConsumerState<_Estimate> {
         for (final line in rowsOf(widget.estimate['lines'])) Text('${line['quantity']} × ${line['description']}'),
         if (_busy) const LinearProgressIndicator(minHeight: 2),
         SheetMenu([
+          ApRow(title: l.savePdfLabel, icon: TI.documents, onTap: _busy ? null : () => saveQuotePdf(context, ref, widget.companyId, '${widget.estimate['id']}')),
           if (status == 'draft') ApRow(title: l.markSent, icon: TI.send, onTap: _busy ? null : () => _status('issued')),
           if (convertible) ApRow(title: l.makeInvoice, icon: TI.invoices, onTap: _busy ? null : _convert),
           if (status == 'issued') ApRow(title: l.markAccepted, icon: TI.check, onTap: _busy ? null : () => _status('accepted')),

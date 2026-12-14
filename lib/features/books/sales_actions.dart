@@ -144,6 +144,17 @@ Future<void> savePdf(BuildContext context, WidgetRef ref, String companyId, Stri
   if (ok && saved && context.mounted) toast(context, l.pdfSaved);
 }
 
+/// Saves a quote as the company's designed PDF (the same as the website's Download PDF).
+Future<void> saveQuotePdf(BuildContext context, WidgetRef ref, String companyId, String quoteId) async {
+  final l = context.l10n;
+  var saved = false;
+  final ok = await attempt(context, () async {
+    final file = await ref.read(workspaceProvider).get(sharedBooks(companyId, 'estimates/$quoteId/pdf'));
+    saved = await ref.read(fileSaverProvider)('${file['fileName']}', base64Decode('${file['data']}'));
+  });
+  if (ok && saved && context.mounted) toast(context, l.pdfSaved);
+}
+
 Future<void> showEmailSheet(BuildContext context, {required String companyId, required String documentId, String? to, String? number, String? company}) async {
   final sent = await showApSheet<String>(
     context,

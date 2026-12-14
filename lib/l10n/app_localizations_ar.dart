@@ -2172,6 +2172,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get setupLockTitle => 'تشغيل قفل التطبيق';
 
   @override
+  String get setupBackTitle => 'مرحبًا بعودتك';
+
+  @override
+  String get setupBackBody =>
+      'شركاتك هنا. انتقل إلى الرئيسية لمتابعة ما بدأته.';
+
+  @override
   String get setupDoneTitle => 'أنت جاهز للبدء';
 
   @override

@@ -904,6 +904,8 @@
   "signOutAsk": "Sign out?",
   "signOutBody": "You will need a new code from your email to come back.",
   "setupLockTitle": "Turn on app lock",
+  "setupBackTitle": "Welcome back",
+  "setupBackBody": "Your companies are here. Go home to pick up where you left off.",
   "setupDoneTitle": "You are ready to go",
   "setupDoneBody": "Add your first company from your trade licence. It takes about two minutes.",
   "navLanguage": "Language",

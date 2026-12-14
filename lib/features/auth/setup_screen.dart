@@ -15,6 +15,7 @@ import '../../l10n/l10n.dart';
 import '../lock/device_lock.dart';
 import '../workspace/parts.dart';
 import '../referrals/referrals.dart' show showReferralCodeSheet;
+import '../company/companies.dart' show companiesProvider;
 
 enum _Step { notify, camera, lock, done }
 
@@ -87,6 +88,7 @@ class _SetupState extends ConsumerState<SetupScreen> {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
+    final hasCompanies = (ref.watch(companiesProvider).value ?? const []).isNotEmpty;
     final (icon, amber, title, body, buttons) = switch (_step) {
       _Step.notify => (
         TI.bell,
@@ -116,6 +118,16 @@ class _SetupState extends ConsumerState<SetupScreen> {
         [
           ApButton(l.turnOn, onPressed: _turnOnLock),
           ApButton(l.notNow, kind: BtnKind.ghost, onPressed: () => setState(() => _step = _Step.done)),
+        ],
+      ),
+      // A returning client (new phone or reinstall) already has companies: send them home, not to Add company.
+      _Step.done when hasCompanies => (
+        TI.check,
+        true,
+        l.setupBackTitle,
+        l.setupBackBody,
+        [
+          ApButton(l.goHome, kind: BtnKind.amber, onPressed: () => _finish('/home')),
         ],
       ),
       _Step.done => (

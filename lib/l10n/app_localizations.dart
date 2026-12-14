@@ -4208,6 +4208,18 @@ abstract class AppLocalizations {
   /// **'Turn on app lock'**
   String get setupLockTitle;
 
+  /// No description provided for @setupBackTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome back'**
+  String get setupBackTitle;
+
+  /// No description provided for @setupBackBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your companies are here. Go home to pick up where you left off.'**
+  String get setupBackBody;
+
   /// No description provided for @setupDoneTitle.
   ///
   /// In en, this message translates to:

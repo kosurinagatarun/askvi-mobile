@@ -2206,6 +2206,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get setupLockTitle => 'Turn on app lock';
 
   @override
+  String get setupBackTitle => 'Welcome back';
+
+  @override
+  String get setupBackBody =>
+      'Your companies are here. Go home to pick up where you left off.';
+
+  @override
   String get setupDoneTitle => 'You are ready to go';
 
   @override

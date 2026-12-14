@@ -545,6 +545,24 @@ class DemoWorkspace implements Workspace {
     if (path.startsWith('/books/') && path.endsWith('/invoices')) return {'id': 'inv-1'};
     if (path.endsWith('/documents/drafts') || path.endsWith('/spend/drafts')) return {'documentId': 'doc-new'};
     if (path.contains('/api/accounting/') && path.endsWith('/contacts')) return {'contact': {'id': 'sup-new'}};
+    // Demo answers that show what the real Vi agent returns: figure tiles and an Approve card.
+    final asked = '${body['message'] ?? ''}'.toLowerCase();
+    if (path == '/conversations/turn' && asked.contains('profit')) {
+      return {
+        'conversationId': 'demo-chat',
+        'answer': 'Your business made a **profit of AED 196,119.87** so far this year.\nIncome: AED 1,912,891.02 · Expenses: AED 1,716,771.15 · Net profit: AED 196,119.87\nPeriod: 1 Jan – 14 Dec 2026\n\n| Top income | Amount AED |\n|---|---:|\n| Services | 1,896,427.41 |\n| Sales - retail | 16,463.61 |\n\n[Open Profit and Loss](/app/accounting/reports/profit-and-loss)',
+      };
+    }
+    if (path == '/conversations/turn' && asked.contains('customer')) {
+      return {
+        'conversationId': 'demo-chat',
+        'answer': 'Here it is. Check the card and press **Approve** to add **Gulf Star Trading LLC**. Payment terms are Net 30 days by default.',
+        'cards': [
+          {'id': 'card-1', 'title': 'Add customer Gulf Star Trading LLC', 'token': 'demo', 'rows': [['Name', 'Gulf Star Trading LLC'], ['Email', 'accounts@gulfstar.example'], ['Payment terms', 'Net 30 days'], ['Address', 'United Arab Emirates']], 'note': 'Nothing is saved until you press Approve.'},
+        ],
+      };
+    }
+    if (path == '/chats/approve') return {'ok': true, 'message': 'Customer Gulf Star Trading LLC added.', 'link': '/app/accounting/sales/customers'};
     if (path == '/conversations/turn' || path == '/chats/all' || path == '/chats/general') {
       return {'answer': 'This is a **demo answer**. Sign in to a real account to ask Vi about your records.', 'conversationId': 'demo-chat'};
     }

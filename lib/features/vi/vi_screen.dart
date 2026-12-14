@@ -18,6 +18,7 @@ import '../company/intake.dart';
 import '../workspace/parts.dart' show CardList;
 import '../workspace/workspace.dart';
 import 'vi_chat.dart';
+import 'vi_cards.dart';
 import 'vi_links.dart';
 import 'voice.dart';
 
@@ -377,7 +378,7 @@ class _ViScreenState extends ConsumerState<ViScreen> {
       );
     }
     final items = <Widget>[
-      for (final m in _chat.messages) _Bubble(m),
+      for (final m in _chat.messages) _Bubble(m, companyId: _chat.companyId, conversationId: _chat.conversationId),
       if (_chat.choices.isNotEmpty)
         Wrap(
           spacing: AP.s2,
@@ -555,8 +556,10 @@ class _ViScreenState extends ConsumerState<ViScreen> {
 }
 
 class _Bubble extends ConsumerWidget {
-  const _Bubble(this.message);
+  const _Bubble(this.message, {this.companyId, this.conversationId});
   final ViMessage message;
+  final String? companyId;
+  final String? conversationId;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -573,15 +576,19 @@ class _Bubble extends ConsumerWidget {
     }
     const body = TextStyle(color: AP.t1, fontSize: 15, height: 1.45);
     final head = body.copyWith(fontSize: 15, fontWeight: FontWeight.w700);
-    return Container(
+    // Same as the website: "Label: AED 1.00 · Label: AED 2.00" lines become figure tiles.
+    final split = splitFigures(message.text);
+    final bubble = Container(
       padding: const EdgeInsets.symmetric(horizontal: AP.s4, vertical: AP.s3),
       decoration: const BoxDecoration(color: AP.surf, borderRadius: BorderRadiusDirectional.only(topStart: Radius.circular(6), topEnd: Radius.circular(22), bottomStart: Radius.circular(22), bottomEnd: Radius.circular(22))),
       child: Directionality(
         textDirection: viDirection(message.text),
         child: _Labelled(
           label: message.team ? context.l10n.viTeam : null,
-          child: MarkdownBody(
-          data: message.text,
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          if (split.figures.isNotEmpty) ...[ViFigures(split.figures), const SizedBox(height: AP.s3)],
+          MarkdownBody(
+          data: split.rest,
           onTapLink: (_, href, _) => openViLink(context, ref, href),
           // Pictures in an answer are never fetched.
           imageBuilder: (_, _, alt) => Text(alt ?? '', style: body),
@@ -612,9 +619,15 @@ class _Bubble extends ConsumerWidget {
             ),
           ),
         ),
+          ]),
         ),
       ),
     );
+    if (message.cards.isEmpty || companyId == null) return bubble;
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      bubble,
+      for (final card in message.cards) ViApproveCard(card: card, companyId: companyId!, conversationId: conversationId),
+    ]);
   }
 }
 

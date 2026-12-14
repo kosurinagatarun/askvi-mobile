@@ -9,9 +9,12 @@ import '../workspace/workspace.dart';
 enum ViScope { company, all, general }
 
 class ViMessage {
-  const ViMessage(this.text, {required this.mine, this.team = false});
+  const ViMessage(this.text, {required this.mine, this.team = false, this.cards = const []});
   final String text;
   final bool mine;
+
+  /// Changes Vi prepared, each waiting for Approve (same cards as the website).
+  final List<Map<String, dynamic>> cards;
 
   /// Written by a person at AskVi, not by Vi.
   final bool team;
@@ -180,7 +183,7 @@ class ViChat extends ChangeNotifier {
     try {
       final reply = await _ask(job);
       if (chat != _chat) return;
-      messages.add(ViMessage(reply['answer'] as String? ?? '', mine: false));
+      messages.add(ViMessage(reply['answer'] as String? ?? '', mine: false, cards: rowsOf(reply['cards'])));
       conversationId = reply['conversationId'] as String? ?? conversationId;
       choices = rowsOf(reply['choices']);
       _routing = reply['routingContextToken'] as String?;

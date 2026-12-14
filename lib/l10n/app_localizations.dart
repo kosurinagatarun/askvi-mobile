@@ -6223,6 +6223,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Other'**
   String get catOther;
+
+  /// No description provided for @viApprove.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve'**
+  String get viApprove;
 }
 
 class _AppLocalizationsDelegate

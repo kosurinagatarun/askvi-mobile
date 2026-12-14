@@ -1434,5 +1434,6 @@
   "catMoney": "Bills and payments",
   "catGovernment": "Government and compliance",
   "catStaff": "Staff and payroll",
-  "catOther": "Other"
+  "catOther": "Other",
+  "viApprove": "Approve"
 }

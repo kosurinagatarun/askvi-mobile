@@ -3272,4 +3272,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get catOther => 'أخرى';
+
+  @override
+  String get viApprove => 'موافقة';
 }

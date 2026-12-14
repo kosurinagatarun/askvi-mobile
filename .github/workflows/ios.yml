@@ -1,0 +1,80 @@
+# iPhone app. A push checks that it builds; "Run workflow" with upload ticked
+# signs it and sends it to TestFlight. Apple keys are read only in that job.
+name: ios
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      upload:
+        description: Sign and send to TestFlight
+        type: boolean
+        default: false
+permissions:
+  contents: read
+env:
+  API_BASE: https://api.askvi.ae
+jobs:
+  check:
+    if: github.event_name == 'push' || !inputs.upload
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2
+        with: {flutter-version: 3.38.3, cache: true}
+      - run: flutter pub get
+      - run: flutter analyze --no-fatal-infos --no-fatal-warnings
+      - run: flutter test
+      - run: flutter build ios --release --no-codesign --dart-define=API_BASE="$API_BASE"
+
+  testflight:
+    if: github.event_name == 'workflow_dispatch' && inputs.upload && github.ref == 'refs/heads/main'
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2
+        with: {flutter-version: 3.38.3, cache: true}
+      - name: Check the secrets are there
+        env:
+          A: ${{ secrets.ASC_KEY_ID }}
+          B: ${{ secrets.ASC_ISSUER_ID }}
+          C: ${{ secrets.ASC_PRIVATE_KEY }}
+          D: ${{ secrets.APPLE_TEAM_ID }}
+          E: ${{ secrets.GOOGLE_SERVICE_INFO_PLIST }}
+        run: |
+          [ -n "$A" ] && [ -n "$B" ] && [ -n "$C" ] && [ -n "$D" ] && [ -n "$E" ] || { echo "A secret is missing"; exit 1; }
+      - name: Add the Firebase file
+        env:
+          PLIST: ${{ secrets.GOOGLE_SERVICE_INFO_PLIST }}
+        run: |
+          printf '%s\n' "$PLIST" > ios/Runner/GoogleService-Info.plist
+          plutil -lint ios/Runner/GoogleService-Info.plist
+          ruby -e 'require "xcodeproj"
+            p = Xcodeproj::Project.open("ios/Runner.xcodeproj")
+            t = p.targets.find { |x| x.name == "Runner" }
+            t.resources_build_phase.add_file_reference(p.main_group["Runner"].new_reference("GoogleService-Info.plist"))
+            p.save'
+      - run: flutter pub get
+      - run: flutter build ios --release --config-only --build-number=${{ github.run_number }} --dart-define=API_BASE="$API_BASE"
+      - name: Sign and upload
+        env:
+          KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+          TEAM: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          KEY_FILE="$RUNNER_TEMP/AuthKey.p8"
+          trap 'rm -f "$KEY_FILE"' EXIT
+          (umask 077; printf '%s\n' "$KEY" > "$KEY_FILE")
+          AUTH=(-allowProvisioningUpdates -authenticationKeyPath "$KEY_FILE" -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER_ID")
+          xcodebuild -workspace ios/Runner.xcworkspace -scheme Runner -configuration Release \
+            -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/Runner.xcarchive" \
+            DEVELOPMENT_TEAM="$TEAM" "${AUTH[@]}" archive
+          OPTIONS="$RUNNER_TEMP/export.plist"
+          plutil -create xml1 "$OPTIONS"
+          plutil -insert method -string app-store-connect "$OPTIONS"
+          plutil -insert destination -string upload "$OPTIONS"
+          plutil -insert teamID -string "$TEAM" "$OPTIONS"
+          plutil -insert signingStyle -string automatic "$OPTIONS"
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/Runner.xcarchive" \
+            -exportOptionsPlist "$OPTIONS" -exportPath "$RUNNER_TEMP/export" "${AUTH[@]}"

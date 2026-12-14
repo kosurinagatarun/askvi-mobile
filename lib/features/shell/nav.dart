@@ -1,0 +1,161 @@
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import '../../design/tokens.dart';
+import '../../design/widgets.dart';
+import '../../l10n/l10n.dart';
+import '../../design/icons.dart';
+
+typedef Label = String Function(AppLocalizations);
+
+class NavPage {
+  const NavPage(this.path, this.label, this.icon);
+  final String path;
+  final Label label;
+  final IconData icon;
+}
+
+class NavArea {
+  const NavArea(this.path, this.label, this.icon, this.selectedIcon, [this.pages = const []]);
+  final String path;
+  final Label label;
+  final IconData icon;
+  final IconData selectedIcon;
+  final List<NavPage> pages;
+}
+
+/// The whole menu, once. Tabs, rail, side panel and routes are all built from it.
+final navAreas = <NavArea>[
+  NavArea('/home', (l) => l.navHome, TI.home, TI.homeFilled, [
+    NavPage('/home/search', (l) => l.navSearch, TI.search),
+    NavPage('/home/notifications', (l) => l.navNotifications, TI.bell),
+  ]),
+  NavArea('/company', (l) => l.navCompany, TI.company, TI.company, [
+    NavPage('/company/compliance', (l) => l.navCompliance, TI.compliance),
+    NavPage('/company/documents', (l) => l.navDocuments, TI.documents),
+    NavPage('/company/people', (l) => l.navPeople, TI.people),
+    NavPage('/company/requests', (l) => l.navRequests, TI.requests),
+  ]),
+  NavArea('/vi', (l) => l.navVi, TI.star, TI.starFilled),
+  NavArea('/books', (l) => l.navBooks, TI.books, TI.booksFilled, [
+    NavPage('/books/invoices', (l) => l.navInvoices, TI.invoices),
+    NavPage('/books/estimates', (l) => l.navEstimates, TI.documents),
+    NavPage('/books/bills', (l) => l.navBills, TI.bills),
+    NavPage('/books/expenses', (l) => l.navExpenses, TI.expenses),
+    NavPage('/books/bank', (l) => l.navBank, TI.bank),
+    NavPage('/books/reports', (l) => l.navReports, TI.reports),
+    NavPage('/books/vat', (l) => l.navVat, TI.vat),
+    NavPage('/books/customers', (l) => l.navCustomers, TI.customers),
+    NavPage('/books/products', (l) => l.navProducts, TI.overview),
+    NavPage('/books/journals', (l) => l.navJournals, TI.history),
+    NavPage('/books/payroll', (l) => l.navPayroll, TI.payroll),
+    NavPage('/books/gratuity', (l) => l.navGratuity, TI.gratuity),
+  ]),
+  NavArea('/more', (l) => l.navMore, TI.more, TI.more, [
+    NavPage('/more/support', (l) => l.navSupport, TI.tickets),
+    NavPage('/more/help', (l) => l.navHelp, TI.help),
+    NavPage('/more/team', (l) => l.navTeam, TI.team),
+    NavPage('/more/profile', (l) => l.navProfile, TI.people),
+    NavPage('/more/alerts', (l) => l.navNotifications, TI.bell),
+    NavPage('/more/settings', (l) => l.navSettings, TI.settings),
+    NavPage('/more/billing', (l) => l.navBilling, TI.billing),
+    NavPage('/more/refer', (l) => l.navRefer, TI.gift),
+    NavPage('/more/language', (l) => l.navLanguage, TI.language),
+    NavPage('/more/about', (l) => l.navAbout, TI.about),
+  ]),
+];
+
+/// A bottom tab. Home also covers the company pages, and Payroll the payroll pages
+/// that live under Books in the address.
+class AppTab {
+  const AppTab(this.path, this.label, this.icon, this.selectedIcon, this.owns);
+  final String path;
+  final Label label;
+  final IconData icon;
+  final IconData selectedIcon;
+  final bool Function(String location) owns;
+}
+
+bool _payrollPath(String p) => p.startsWith('/books/payroll') || p.startsWith('/books/gratuity');
+
+final appTabs = <AppTab>[
+  AppTab('/home', (l) => l.navHome, TI.home, TI.homeFilled, (p) => p.startsWith('/home') || p.startsWith('/company')),
+  AppTab('/books', (l) => l.navBooks, TI.books, TI.booksFilled, (p) => p.startsWith('/books') && !_payrollPath(p)),
+  AppTab('/vi', (l) => l.navVi, TI.star, TI.starFilled, (p) => p.startsWith('/vi')),
+  AppTab('/books/payroll', (l) => l.navPayroll, TI.payroll, TI.payroll, _payrollPath),
+  AppTab('/more', (l) => l.navMore, TI.more, TI.more, (p) => p.startsWith('/more')),
+];
+
+int tabOf(String location) {
+  final i = appTabs.indexWhere((t) => t.owns(location));
+  return i < 0 ? 0 : i;
+}
+
+class SubTab {
+  const SubTab(this.path, this.label);
+  final String path;
+  final Label label;
+}
+
+final _companyTabs = <SubTab>[
+  SubTab('/company', (l) => l.navOverview),
+  SubTab('/company/compliance', (l) => l.navCompliance),
+  SubTab('/company/documents', (l) => l.navDocuments),
+  SubTab('/company/people', (l) => l.navPeople),
+  SubTab('/company/requests', (l) => l.navRequests),
+];
+final _booksTabs = <SubTab>[
+  SubTab('/books', (l) => l.navOverview),
+  SubTab('/books/invoices', (l) => l.navInvoices),
+  SubTab('/books/estimates', (l) => l.navEstimates),
+  SubTab('/books/bills', (l) => l.navBills),
+  SubTab('/books/expenses', (l) => l.navExpenses),
+  SubTab('/books/bank', (l) => l.navBank),
+  SubTab('/books/reports', (l) => l.navReports),
+  SubTab('/books/vat', (l) => l.navVat),
+  SubTab('/books/customers', (l) => l.navCustomers),
+  SubTab('/books/products', (l) => l.navProducts),
+  SubTab('/books/journals', (l) => l.navJournals),
+];
+final _payrollTabs = <SubTab>[
+  SubTab('/books/payroll', (l) => l.navOverview),
+  SubTab('/books/payroll/payslips', (l) => l.payslipsTitle),
+  SubTab('/books/payroll/payments', (l) => l.paymentsShort),
+  SubTab('/books/payroll/employees', (l) => l.employeesTitle),
+  SubTab('/books/gratuity', (l) => l.navGratuity),
+];
+
+/// The chip row of a page that is one of a group (company, books, payroll), or null.
+List<SubTab>? subTabsFor(String location) {
+  for (final group in [_companyTabs, _booksTabs, _payrollTabs]) {
+    if (group.any((s) => s.path == location)) return group;
+  }
+  return null;
+}
+
+/// An area's pages as rows, for screens without the side panel.
+class AreaMenu extends StatelessWidget {
+  const AreaMenu(this.areaPath, {super.key});
+  final String areaPath;
+  @override
+  Widget build(BuildContext context) {
+    final pages = navAreas.firstWhere((a) => a.path == areaPath).pages;
+    return Padding(
+      padding: const EdgeInsets.only(top: AP.s4),
+      child: ApCard(
+        child: Column(
+          children: [
+            for (var i = 0; i < pages.length; i++) ...[
+              if (i > 0) const Divider(height: 1, color: AP.line2),
+              ApRow(
+                title: pages[i].label(context.l10n),
+                icon: pages[i].icon,
+                trailing: const Icon(TI.chevronForward, color: AP.t3),
+                onTap: () => context.go(pages[i].path),
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}

@@ -1,0 +1,110 @@
+name: askvi_app
+description: "AskVi for iPhone, iPad, Android, Windows and macOS."
+publish_to: 'none'
+version: 1.0.1+2
+
+environment:
+  sdk: ^3.10.1
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  flutter_riverpod: ^3.3.2
+  go_router: ^17.5.0
+  dio: ^5.11.1
+  flutter_secure_storage: ^11.2.0
+  intl: any
+  local_auth: ^3.0.2
+  flutter_web_auth_2: ^5.1.0
+  crypto: ^3.0.8
+  file_picker: ^13.5.0
+  image_picker: ^1.2.3
+  url_launcher: ^6.3.2
+  flutter_markdown_plus: ^1.0.12
+  record: ^6.2.1
+  path_provider: ^2.1.6
+  package_info_plus: ^10.2.2
+  firebase_core: ^5.1.0
+  firebase_messaging: ^17.0.1
+  sign_in_with_apple: ^7.0.1
+  lottie: ^3.3.3
+  share_plus: ^13.3.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.4
+
+flutter:
+  uses-material-design: true
+  generate: true
+  assets:
+    - assets/fonts/OFL-DMSans.txt
+    - assets/fonts/OFL-Caveat.txt
+    - assets/fonts/OFL-IBMPlexSansArabic.txt
+    - assets/fonts/MIT-TablerIcons.txt
+    - assets/brand/logo-white.png
+    - assets/brand/ribbon-right.png
+    - assets/brand/ribbon-left.png
+    - assets/brand/logo-blue.png
+    - assets/brand/bg-b.jpg
+    - assets/brand/bg-c.jpg
+    - assets/lottie/
+    - assets/photos/dates.jpg
+    - assets/photos/books.jpg
+    - assets/photos/vi.jpg
+    - assets/photos/welcome.jpg
+  fonts:
+    - family: TablerIcons
+      fonts:
+        - asset: assets/fonts/TablerIcons.ttf
+    - family: TablerIconsFilled
+      fonts:
+        - asset: assets/fonts/TablerIcons-Filled.ttf
+    - family: Urbanist
+      fonts:
+        - asset: assets/fonts/Urbanist-Light.ttf
+          weight: 300
+        - asset: assets/fonts/Urbanist-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Urbanist-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Urbanist-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Urbanist-Bold.ttf
+          weight: 700
+    - family: Caveat
+      fonts:
+        - asset: assets/fonts/Caveat-600.ttf
+          weight: 600
+    - family: IBMPlexSansArabic
+      fonts:
+        - asset: assets/fonts/IBMPlexSansArabic-400.ttf
+          weight: 400
+        - asset: assets/fonts/IBMPlexSansArabic-500.ttf
+          weight: 500
+        - asset: assets/fonts/IBMPlexSansArabic-600.ttf
+          weight: 600
+        - asset: assets/fonts/IBMPlexSansArabic-700.ttf
+          weight: 700
+
+# Regenerate with: dart run flutter_launcher_icons
+flutter_launcher_icons:
+  image_path: assets/brand/icon.png
+  android: true
+  adaptive_icon_background: assets/brand/icon-background.png
+  adaptive_icon_foreground: assets/brand/icon-foreground.png
+  adaptive_icon_foreground_inset: 0
+  ios: true
+  remove_alpha_ios: true
+  macos:
+    generate: true
+    image_path: assets/brand/icon-desktop.png
+  windows:
+    generate: true
+    image_path: assets/brand/icon-desktop.png
+    icon_size: 256

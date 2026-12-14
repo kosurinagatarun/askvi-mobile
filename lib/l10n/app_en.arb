@@ -1,0 +1,1233 @@
+{
+  "@@locale": "en",
+  "navHome": "Home",
+  "navCompany": "Company",
+  "navVi": "Ask Vi",
+  "navBooks": "Books",
+  "navMore": "More",
+  "comingSoon": "{title} is next on the build list",
+  "@comingSoon": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomeTitle": "Your company, handled.",
+  "welcomeBody": "Licences, VAT, payroll and books for your UAE business, with Vi to answer anything.",
+  "getStarted": "Get started",
+  "haveAccount": "I already have an account",
+  "back": "Back",
+  "signIn": "Sign in",
+  "checkEmail": "Check your email",
+  "codeSentTo": "We sent a 6-digit code to {email}.",
+  "@codeSentTo": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "emailYouCode": "We will email you a code. No password needed.",
+  "workEmail": "Work email",
+  "sixDigitCode": "6-digit code",
+  "verify": "Verify",
+  "sendCode": "Send code",
+  "errEmail": "Enter your work email",
+  "errCodeFormat": "Enter the 6-digit code.",
+  "errTooMany": "Too many tries. Wait a minute and ask for a new code.",
+  "errSend": "We could not send the code. Check your connection and try again.",
+  "errWrongCode": "That code is not right or has expired. Ask for a new one.",
+  "errVerify": "We could not verify the code. Try again.",
+  "errGeneric": "That did not work. Check and try again.",
+  "homeTitle": "What do you need today?",
+  "askViHint": "Ask Vi about your company",
+  "needsAttention": "Needs your attention",
+  "loading": "Loading",
+  "retry": "Try again",
+  "refresh": "Refresh",
+  "signOut": "Sign out",
+  "talkToAdvisor": "Talk to an advisor",
+  "searchOrAsk": "Search or ask Vi",
+  "chooseCompany": "Choose a company",
+  "yourCompanies": "Your companies",
+  "licenceExpires": "Trade licence expiry",
+  "nothingDue": "Nothing due soon",
+  "nothingDueBody": "No licence expires in the next 90 days.",
+  "noCompanyTitle": "No company yet",
+  "noCompanyBody": "Add your company to see its licence and dates.",
+  "offlineTitle": "You are offline",
+  "offlineBody": "Check your connection and try again.",
+  "serverTitle": "AskVi is not answering",
+  "serverBody": "Try again in a minute. Your data is safe.",
+  "busyTitle": "Please wait a moment",
+  "forbiddenTitle": "This could not be opened",
+  "forbiddenBody": "Your account cannot open this.",
+  "signedOutTitle": "Sign in again",
+  "signedOutBody": "Your session has ended.",
+  "fieldName": "Company",
+  "fieldPlace": "Jurisdiction",
+  "fieldExpiry": "Licence expiry",
+  "fieldStatus": "Time left",
+  "notRecorded": "Not recorded",
+  "expired": "Expired",
+  "navOverview": "Overview",
+  "navSearch": "Search",
+  "navNotifications": "Notifications",
+  "navCompliance": "Compliance",
+  "navDocuments": "Documents",
+  "navPeople": "People",
+  "navRequests": "Requests",
+  "navInvoices": "Invoices",
+  "navBills": "Bills",
+  "navExpenses": "Expenses",
+  "navBank": "Bank",
+  "navReports": "Reports",
+  "navVat": "VAT",
+  "navCustomers": "Customers",
+  "navPayroll": "Payroll",
+  "navGratuity": "Gratuity",
+  "navSupport": "Support",
+  "navHelp": "Help and advisor",
+  "navTeam": "Team",
+  "navSettings": "Settings",
+  "navBilling": "Plan and billing",
+  "daysLeft": "{count} days left",
+  "@daysLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "continueWithGoogle": "Continue with Google",
+  "continueWithApple": "Continue with Apple",
+  "twoStepTitle": "Two-step code",
+  "twoStepBody": "Open your authenticator app and enter the 6-digit code for AskVi.",
+  "errTwoStep": "That code is not right. Check your authenticator and try the newest one.",
+  "errGoogle": "Google sign-in did not finish. Try again, or use your email.",
+  "errApple": "Apple sign-in did not finish. Try again, or use your email.",
+  "lockedTitle": "AskVi is locked",
+  "unlock": "Unlock",
+  "unlockReason": "Unlock AskVi",
+  "appLock": "App lock",
+  "appLockBody": "Ask for your fingerprint, face or passcode when you open AskVi.",
+  "appLockUnavailable": "Set a screen lock on this device to use this.",
+  "addCompany": "Add a company",
+  "addCompanyBody": "Start from your trade licence, or type the details yourself. Nothing is added until you confirm.",
+  "scanCamera": "Take a photo of the licence",
+  "scanCameraBody": "Flat, well lit, whole page",
+  "scanFile": "Choose a file",
+  "scanFileBody": "PDF or picture, up to 9 MB",
+  "typeItIn": "Type it in",
+  "typeItInBody": "Enter the details yourself.",
+  "scanPrivacy": "To read a licence, the file is sent to our AI provider. The file is kept with your company documents.",
+  "scanReading": "Reading your licence. This can take up to a minute.",
+  "scanUnreadable": "We could not read this file clearly. Try a sharper photo or the PDF, or type it in.",
+  "scanNotLicence": "This does not look like a UAE trade licence. Choose another file, or type it in.",
+  "scanUnsupported": "Choose a PDF or a picture (JPEG, PNG, WebP, HEIC).",
+  "scanTooLarge": "This file is larger than 9 MB. Choose a smaller one.",
+  "scanUnavailable": "Reading documents is not available right now. You can type the details in.",
+  "scanNotStored": "The file itself could not be saved. Upload it later on askvi.ae.",
+  "checkDetails": "Check what was read and correct anything wrong.",
+  "fieldLegalName": "Legal name",
+  "fieldLegalForm": "Legal form",
+  "fieldLicenceNumber": "Licence number",
+  "fieldRegistrationNumber": "Registration number",
+  "fieldIssueDate": "Issue date",
+  "activities": "Activities",
+  "confirmAdd": "Confirm and add company",
+  "startAgain": "Start again",
+  "errCompanyName": "Enter the company's legal name",
+  "clear": "Clear",
+  "cannotOpen": "This file could not be opened on this device.",
+  "needsAction": "Needs action",
+  "upcoming": "Upcoming",
+  "seeAll": "See all",
+  "allClear": "Nothing needs your attention",
+  "allClearBody": "Recorded dates will appear here before they are due.",
+  "partialData": "Some companies could not be checked. This list may be incomplete.",
+  "details": "Details",
+  "deadlines": "Deadlines",
+  "fieldEstablishmentNumber": "Establishment card number",
+  "fieldEstablishmentExpiry": "Establishment card expiry",
+  "upload": "Upload",
+  "uploadDocument": "Upload a document",
+  "documentType": "Kind of document",
+  "noDocuments": "No documents yet",
+  "noDocumentsBody": "Upload your licence and other company papers to keep them here.",
+  "open": "Open",
+  "delete": "Delete",
+  "cancel": "Cancel",
+  "deleteTitle": "Delete this document?",
+  "deleteBody": "{name} will be removed for everyone with access to this company.",
+  "@deleteBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "uploaded": "Document uploaded",
+  "moreOnWeb": "Only the newest 50 are shown. See the rest on askvi.ae.",
+  "noPeople": "No people recorded",
+  "noPeopleBody": "Owners, managers and employees appear here. Add them on askvi.ae.",
+  "newRequest": "New request",
+  "noRequests": "No requests yet",
+  "noRequestsBody": "Start a request and an advisor will pick it up.",
+  "requestKind": "What do you need help with?",
+  "describeNeed": "Describe what you need",
+  "sendRequest": "Send request",
+  "youAsked": "You asked",
+  "neededFromYou": "Needed from you",
+  "updates": "Updates",
+  "files": "Files",
+  "yourAnswer": "Your answer",
+  "sendAnswer": "Send answer",
+  "chooseDocument": "Choose one of your documents",
+  "answered": "Answer sent",
+  "noNotifications": "No notifications",
+  "noNotificationsBody": "Updates about your requests and dates appear here.",
+  "markAllRead": "Mark all read",
+  "unread": "New",
+  "companyDetails": "Company contact details",
+  "mobileNumber": "Mobile number",
+  "address": "Address",
+  "save": "Save",
+  "saved": "Saved",
+  "teamContacts": "Team contacts",
+  "whoHasAccess": "Who has access",
+  "manageOnWeb": "Changing someone’s role and staff access are on askvi.ae.",
+  "ownerOnly": "Only the company owner can see this.",
+  "kindLicence": "Trade licence expiry",
+  "kindEstablishment": "Establishment card expiry",
+  "kindPassport": "Passport expiry",
+  "kindVisa": "Residence visa expiry",
+  "kindEid": "Emirates ID expiry",
+  "kindCt": "Corporate tax filing",
+  "kindVat": "VAT return",
+  "kindOther": "Recorded date",
+  "docTradeLicence": "Trade licence",
+  "docIncorporation": "Certificate of incorporation",
+  "docMoa": "Memorandum and articles",
+  "docResolution": "Board resolution",
+  "docPoa": "Power of attorney",
+  "docShareCert": "Share certificate",
+  "docEstablishment": "Establishment card",
+  "docVat": "VAT certificate",
+  "docCt": "Corporate tax certificate",
+  "docLease": "Lease or Ejari",
+  "docPassport": "Passport",
+  "docEid": "Emirates ID",
+  "docVisa": "Residence visa",
+  "docOther": "Other document",
+  "reqAmendment": "Licence amendment",
+  "reqRenewal": "Licence renewal",
+  "reqShareholder": "Shareholder change",
+  "reqManager": "Manager or director change",
+  "reqActivity": "Activity addition",
+  "reqLiquidation": "Liquidation",
+  "reqTax": "Tax and compliance support",
+  "reqDocument": "Document support",
+  "reqOther": "Other professional service",
+  "statusDraft": "Draft",
+  "statusSubmitted": "Submitted",
+  "statusAssigned": "Assigned",
+  "statusWaiting": "Waiting for you",
+  "statusProgress": "In progress",
+  "statusReview": "Ready for review",
+  "statusCompleted": "Completed",
+  "statusCancelled": "Cancelled",
+  "roleShareholder": "Shareholder",
+  "roleManager": "Manager",
+  "roleDirector": "Director",
+  "roleEmployee": "Employee",
+  "roleOwner": "Owner",
+  "roleUbo": "Beneficial owner",
+  "viNewChat": "New chat",
+  "viHistory": "Past chats",
+  "viNoChats": "No past chats yet.",
+  "viScopeTitle": "Ask about",
+  "viAllCompanies": "All companies",
+  "viGeneral": "General question",
+  "viCompanyNote": "Vi reads this company's records.",
+  "viAllNote": "Dates and records across your companies.",
+  "viGeneralNote": "No company records are used.",
+  "viGreeting": "What can I help with?",
+  "viThinking": "Vi is thinking",
+  "viNotSent": "Vi did not answer.",
+  "viAttachFile": "Attach a file",
+  "viAttachPhoto": "Take a photo",
+  "viRemoveFile": "Remove file",
+  "viSend": "Send",
+  "viSuggestDue": "What is due next?",
+  "viSuggestExpiry": "When does the licence expire?",
+  "viSuggestDocs": "Which documents do we have?",
+  "viSuggestVisa": "Which visa expires next?",
+  "viSuggestMonth": "What is due this month?",
+  "viSuggestRenew": "How do I renew a trade licence?",
+  "viSuggestVat": "When must a company register for VAT?",
+  "viOpenLinkTitle": "Open this link?",
+  "viOpenLink": "Open link",
+  "viConfirmTitle": "Confirm a change",
+  "viConfirmLead": "Vi prepared this change for {company}. Nothing has been saved yet.",
+  "viConfirmPayroll": "Create a draft payroll run for {month}",
+  "viConfirmNote": "This only starts a draft. Calculating, approving and paying stay in Payroll, with their own checks.",
+  "viConfirmButton": "Create the draft",
+  "viConfirmDone": "Done.",
+  "@viConfirmLead": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "@viConfirmPayroll": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "statusPaid": "Paid",
+  "statusOverdue": "Overdue",
+  "statusPartPaid": "Part paid",
+  "statusUnpaid": "Unpaid",
+  "statusSaved": "Saved",
+  "newInvoice": "New invoice",
+  "noInvoices": "No invoices yet",
+  "noInvoicesBody": "Invoices you create here or on the website appear in this list.",
+  "invoiceTitle": "Invoice",
+  "notIssued": "Not issued",
+  "dueOn": "Due",
+  "lineDescription": "Description",
+  "lineQuantity": "Qty",
+  "linePrice": "Price",
+  "vatLabel": "VAT",
+  "netAmount": "Before VAT",
+  "totalAmount": "Total",
+  "stillOwed": "Still owed",
+  "issueInvoice": "Issue invoice",
+  "issueConfirmTitle": "Issue this invoice?",
+  "issueConfirmBody": "It gets its number and goes into your books. After that it cannot be edited; corrections are made on the website.",
+  "savedNotIssued": "Saved only. It is not in your books yet.",
+  "invoiceIncomplete": "Enter the customer, and a description, quantity and price on every line.",
+  "customerName": "Customer name",
+  "paymentDue": "Payment due",
+  "dueOnReceipt": "On receipt",
+  "addLine": "Add a line",
+  "removeLine": "Remove line",
+  "invoiceNotes": "Notes on the invoice (optional)",
+  "saveInvoice": "Save invoice",
+  "vatStandard": "5% VAT",
+  "vatZero": "Zero rated",
+  "vatExempt": "Exempt",
+  "cashAndBank": "Cash and bank",
+  "owedToYou": "Owed to you",
+  "youOwe": "You owe",
+  "profitThisYear": "Profit this year",
+  "noBills": "No bills yet",
+  "noExpenses": "No expenses yet",
+  "noAccounts": "No bank or cash account yet",
+  "statementTitle": "Account",
+  "balanceLabel": "Balance",
+  "noEntries": "Nothing recorded yet",
+  "notYetDue": "Not yet due",
+  "late30": "1 to 30 days late",
+  "late60": "31 to 60 days late",
+  "late90": "61 to 90 days late",
+  "lateOlder": "Over 90 days late",
+  "profitAndLoss": "Profit and loss",
+  "nothingPosted": "Nothing is in the books for this period yet.",
+  "incomeLabel": "Income",
+  "expensesLabel": "Expenses",
+  "profitLabel": "Profit",
+  "marginLabel": "Margin",
+  "balanceSheet": "Balance sheet",
+  "assetsLabel": "Assets",
+  "liabilitiesLabel": "Liabilities",
+  "equityLabel": "Equity",
+  "sheetNotBalanced": "The balance sheet does not balance. Check it on the website.",
+  "vatOnSales": "VAT on sales",
+  "vatToRecover": "VAT to recover",
+  "vatPayable": "VAT to pay",
+  "vatSupplies": "Amounts before VAT",
+  "totalSupplies": "Sales",
+  "totalPurchases": "Purchases",
+  "vatFileOnWebsite": "This is a summary. Check the full return on the website before filing with the tax authority.",
+  "addCustomer": "Add customer",
+  "noCustomers": "No customers yet",
+  "emailOptional": "Email (optional)",
+  "phoneOptional": "Phone (optional)",
+  "trnOptional": "Tax number, TRN (optional)",
+  "dueInDays": "In {days} days",
+  "@dueInDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "addressLabel": "Address",
+  "nameAndAddress": "Enter the customer's name and address.",
+  "runDraft": "Draft",
+  "runCalculated": "To approve",
+  "runApproved": "Approved",
+  "runCorrection": "Needs correction",
+  "chooseMonth": "Choose the month",
+  "employeesTitle": "Employees",
+  "activeCount": "{count} active",
+  "employeeCount": "{count, plural, =1{1 employee} other{{count} employees}}",
+  "startPayroll": "Start payroll",
+  "noRuns": "No payroll yet",
+  "wagesDueOn": "Wages due",
+  "regularPay": "Salary and allowances",
+  "additions": "Overtime, bonus and extras",
+  "deductionsLabel": "Deductions",
+  "netPay": "Net pay",
+  "notIncluded": "Not included",
+  "calculatePayroll": "Calculate",
+  "beforeCalculate": "Enter overtime, bonuses and deductions first. Calculating fixes the figures.",
+  "approvePayroll": "Approve payroll",
+  "approveTitle": "Approve {month}?",
+  "approveBody": "Net pay {amount}. The payroll is locked and recorded in your books. No money is paid by this.",
+  "notInBooks": "Approved, but not yet in Books.",
+  "noEmployees": "No employees yet",
+  "inactive": "Inactive",
+  "joinedOn": "Joined",
+  "basicPay": "Basic salary",
+  "housingPay": "Housing",
+  "transportPay": "Transport",
+  "otherPay": "Other",
+  "gratuityToday": "Owed if all left today",
+  "calculateOne": "Calculate for one person",
+  "notCalculated": "Not calculated",
+  "gratuityRules": "General UAE federal private-sector rules. They are not yet confirmed by a UAE labour-law adviser.",
+  "lastDay": "Last working day",
+  "unpaidDays": "Unpaid leave days",
+  "calculate": "Calculate",
+  "gratuityDue": "Gratuity",
+  "gratuityCapped": "The limit of two years of basic salary applied.",
+  "gratuityIncomplete": "Enter the joining date, a later last day, the basic salary and the unpaid days.",
+  "@activeCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@employeeCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@approveTitle": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "@approveBody": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "newTicket": "New ticket",
+  "noTickets": "No tickets yet",
+  "noTicketsBody": "Ask the AskVi team for help and follow the replies here.",
+  "ticketTitle": "Ticket",
+  "ticketSubject": "Subject",
+  "ticketTopic": "Topic",
+  "ticketPriority": "Priority",
+  "noParticularCompany": "Not about one company",
+  "ticketBody": "What do you need help with?",
+  "sendTicket": "Send ticket",
+  "ticketIncomplete": "Write a subject and describe what you need.",
+  "attachFile": "Attach a file",
+  "fileNotAttached": "Your message was sent, but the file was not attached.",
+  "yourReply": "Your reply",
+  "sendReply": "Send reply",
+  "closeTicket": "Close ticket",
+  "reopenTicket": "Reopen ticket",
+  "rateTitle": "How did we do?",
+  "rateScale": "1 is poor, 5 is very good.",
+  "sendRating": "Send rating",
+  "you": "You",
+  "askviTeam": "AskVi team",
+  "yourTeam": "Your team",
+  "ticketMerged": "This ticket was joined with {number}.",
+  "topicBilling": "Billing and plans",
+  "topicBooks": "Books and invoices",
+  "topicCompany": "Company and licence",
+  "topicTechnical": "Something is not working",
+  "topicOther": "Something else",
+  "priorityLow": "Low",
+  "priorityNormal": "Normal",
+  "priorityHigh": "High",
+  "priorityUrgent": "Urgent",
+  "ticketOpen": "Open",
+  "ticketInProgress": "In progress",
+  "ticketWaiting": "Waiting for you",
+  "ticketResolved": "Resolved",
+  "ticketClosed": "Closed",
+  "helpAskVi": "Ask Vi",
+  "helpAskViBody": "Quick answers about your company",
+  "helpAdvisorBody": "Ask for a person to do the work",
+  "helpTicketBody": "Report a problem to the AskVi team",
+  "contactUs": "Contact us",
+  "privacyPolicy": "Privacy policy",
+  "termsOfUse": "Terms of use",
+  "noPaidPlan": "No paid plan",
+  "planActive": "Active",
+  "planTrial": "Trial",
+  "planEnding": "Ends this period",
+  "planPaymentFailed": "Payment failed",
+  "planEnded": "Ended",
+  "planNotPaid": "Payment not completed",
+  "billedYearly": "Yearly",
+  "billedMonthly": "Monthly",
+  "paidUntil": "Paid until",
+  "updateCard": "Your last payment failed. Update your card to keep the plan.",
+  "billingOnWebsite": "Open billing on the website",
+  "@ticketMerged": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "addPerson": "Add person",
+  "editPerson": "Edit person",
+  "personName": "Full name",
+  "kindPerson": "Person",
+  "kindCompanyOwner": "Company",
+  "rolesLabel": "Roles",
+  "ownershipLabel": "Ownership % (optional)",
+  "jobTitleLabel": "Job title (optional)",
+  "nameAndRole": "Enter the name and choose at least one role.",
+  "ownershipRange": "Enter ownership from 0 to 100, or leave it blank.",
+  "rolePartner": "Partner",
+  "roleInvestor": "Investor",
+  "roleSignatory": "Signatory",
+  "roleAccountant": "Accountant",
+  "roleCompliance": "Compliance manager",
+  "invitePerson": "Invite someone",
+  "emailLabel": "Email",
+  "accessLabel": "Access",
+  "notePartner": "Company records, documents, people, tax and requests, and can invite others. No accounting.",
+  "noteManager": "Sees the company, people and licences, and handles requests.",
+  "noteAccountant": "Accounting only: view, create and edit.",
+  "noteCompliance": "Licences, documents, reminders, tax, people and requests.",
+  "sendInvite": "Send invitation",
+  "enterEmail": "Enter a valid email address.",
+  "inviteSent": "Invitation sent.",
+  "inviteEmailFailed": "Invitation saved, but the email could not be sent.",
+  "cancelInvite": "Cancel invitation",
+  "cancelInviteTitle": "Cancel this invitation?",
+  "cancelInviteBody": "The link sent to {who} will stop working.",
+  "@cancelInviteBody": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "removeAccess": "Remove access",
+  "removeAccessTitle": "Remove access?",
+  "removeAccessBody": "{who} will no longer be able to open {company}.",
+  "@removeAccessBody": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      },
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "keepIt": "Keep",
+  "viTeam": "AskVi team",
+  "searchHint": "Search pages and companies, or ask Vi",
+  "searchAsk": "Ask Vi: {text}",
+  "@searchAsk": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "searchCompanies": "Companies",
+  "searchPages": "Pages",
+  "viSpeak": "Speak your question",
+  "viStopSpeaking": "Stop recording",
+  "viListening": "Listening… tap stop when you are done.",
+  "viHearing": "Writing down what you said…",
+  "viNoMicrophone": "Allow the microphone in your device settings to speak to Vi.",
+  "viNotHeard": "I could not hear that. Please try again.",
+  "deleteAccount": "Delete account",
+  "deleteCompanies": "Erased for good, with their documents, books, payroll and requests: {names}",
+  "@deleteCompanies": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteOnlyMe": "Your account and chats are erased. You own no company on your own.",
+  "deleteLeaving": "You lose access, but these stay: {names}",
+  "@deleteLeaving": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteWarning": "This cannot be undone. UAE businesses usually have to keep accounting records for several years, so download what you need first.",
+  "emailMeCode": "Email me a code",
+  "emailCodeLabel": "Code from your email",
+  "enterEmailCode": "Enter the 6-digit code from the email.",
+  "deleteForGood": "Delete everything",
+  "keepAccount": "Keep my account",
+  "accountDeleted": "Your account has been deleted.",
+  "deleteStaff": "A staff account is removed by another administrator.",
+  "deleteUnavailable": "Account deletion is not available just now.",
+  "subscribeMonthly": "Subscribe monthly, {price}",
+  "@subscribeMonthly": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "subscribeYearly": "Subscribe yearly, {price}",
+  "@subscribeYearly": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "restorePurchases": "Restore purchases",
+  "manageSubscription": "Manage subscription",
+  "autoRenewNote": "AskVi Books AI renews each month or year until you cancel. Payment is taken by Apple. Cancel at least a day before renewal in your Apple account's Subscriptions.",
+  "appleKeepsCharging": "Your plan is billed by Apple and goes on charging until you cancel it: Settings, your name, Subscriptions.",
+  "cancelPlanFirst": "First cancel your paid plan on the website, under Billing. Deleting the account would not stop the card payments.",
+  "recordPayment": "Record payment",
+  "chooseAccount": "Choose the bank or cash account.",
+  "amountLabel": "Amount",
+  "dateLabel": "Date",
+  "paidInto": "Paid into",
+  "paidFrom": "Paid from",
+  "paymentOnlyRecords": "This records the payment in your books. No money is moved.",
+  "noOpenPeriod": "No accounting period is open. Open Books on the website.",
+  "savePdfLabel": "Save PDF",
+  "pdfSaved": "PDF saved.",
+  "emailDocument": "Email",
+  "messageOptional": "Message (optional)",
+  "sendEmail": "Send email",
+  "creditNote": "Credit note",
+  "issueCreditNote": "Issue credit note",
+  "nothingToCredit": "Choose at least one item to credit.",
+  "creditConfirmTitle": "Issue this credit note?",
+  "addBill": "Add bill",
+  "addExpense": "Add expense",
+  "recordInBooks": "Record in books",
+  "recordInBooksTitle": "Record in the books?",
+  "spendIncomplete": "Enter the supplier, a description and an amount.",
+  "referenceRule": "Their invoice or receipt number: 2 to 30 letters, numbers or hyphens.",
+  "receiptNotKept": "Saved, but the file could not be kept with it.",
+  "savedRecordNext": "Saved. Tap it to record it in the books.",
+  "photographReceipt": "Take a photo",
+  "chooseReceipt": "Choose a file",
+  "readingReceipt": "Reading it…",
+  "supplierName": "Supplier",
+  "supplierReference": "Their invoice or receipt number",
+  "categoryLabel": "Category",
+  "vatOutOfScope": "Out of scope",
+  "amountIncludesVat": "Amount includes VAT",
+  "navEstimates": "Estimates",
+  "newEstimate": "New estimate",
+  "noEstimates": "No estimates yet",
+  "estimateSent": "Sent",
+  "estimateAccepted": "Accepted",
+  "estimateDeclined": "Declined",
+  "estimateExpired": "Expired",
+  "estimateInvoiced": "Invoiced",
+  "addCustomerFirst": "Add a customer first, under Customers.",
+  "markSent": "Mark as sent",
+  "markAccepted": "Mark as accepted",
+  "markDeclined": "Mark as declined",
+  "makeInvoice": "Make an invoice",
+  "openEstimateOnWebsite": "This one has a discount. Open it on the website.",
+  "navProducts": "Products",
+  "addProduct": "Add product or service",
+  "noProducts": "No products or services yet",
+  "productName": "Name",
+  "productCode": "Code (SKU)",
+  "productType": "Type",
+  "productService": "Service",
+  "productGoods": "Product",
+  "productIncomplete": "Enter a name, a code, a description and a price.",
+  "navJournals": "Journals",
+  "newJournal": "New journal",
+  "paymentLabel": "Payment",
+  "reversalLabel": "Reversal",
+  "journalMemo": "What is it for?",
+  "accountLabel": "Account",
+  "sideLabel": "Side",
+  "debitLabel": "Debit",
+  "creditLabel": "Credit",
+  "journalIncomplete": "Say what it is for, and give each line an account and an amount.",
+  "journalUnbalanced": "Debits and credits must be equal.",
+  "postJournal": "Post journal",
+  "postJournalTitle": "Post this journal?",
+  "paymentTooMuch": "Enter an amount up to {amount}.",
+  "@paymentTooMuch": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "emailSentTo": "Sent to {email}.",
+  "@emailSentTo": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "creditConfirmBody": "{amount} is taken off this invoice. A posted credit note cannot be edited.",
+  "@creditConfirmBody": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "recordInBooksBody": "{supplier}, {amount}. Once recorded it cannot be edited.",
+  "@recordInBooksBody": {
+    "placeholders": {
+      "supplier": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "checkWhatWasRead": "Check what was read from {name} before saving.",
+  "@checkWhatWasRead": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "postJournalBody": "{amount} on each side. A posted journal cannot be edited.",
+  "@postJournalBody": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "inDays": "In {days} days",
+  "@inDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "addEmployee": "Add employee",
+  "editEmployee": "Edit employee",
+  "employeeSaved": "Employee saved.",
+  "enterJoiningDate": "Choose the joining date",
+  "fullName": "Full name",
+  "employeeNumber": "Employee number",
+  "jobTitle": "Job title",
+  "department": "Department",
+  "nationality": "Nationality",
+  "statusLabel": "Status",
+  "activeLabel": "Active",
+  "onNotice": "On notice",
+  "jurisdictionLabel": "Jurisdiction",
+  "mainland": "Mainland (MOHRE)",
+  "freeZoneFederal": "Free zone (federal labour law)",
+  "difcNo": "DIFC: not supported",
+  "adgmNo": "ADGM: not supported",
+  "contractType": "Contract type",
+  "fullTime": "Full-time",
+  "partTimeNo": "Part-time: not supported",
+  "temporaryNo": "Temporary: not supported",
+  "hoursPerDay": "Working hours per day",
+  "leaveBalance": "Leave balance (days)",
+  "overtimeEligible": "Eligible for overtime",
+  "gratuityEligible": "Eligible for gratuity",
+  "pensionApplies": "Pension (GPSSA) applies",
+  "altScheme": "Alternative end-of-service scheme",
+  "monthlySalary": "Monthly salary",
+  "salaryStarts": "This salary starts on",
+  "salaryDateHint": "Change the date to add a new salary. Keep it to correct the current one.",
+  "howPaid": "How this employee is paid",
+  "payMethod": "Payment method",
+  "payWpsBank": "WPS: bank account",
+  "payWpsExchange": "WPS: exchange house",
+  "paySalaryCard": "WPS: salary card",
+  "payOutside": "Outside WPS (cheque or cash)",
+  "wpsPersonId": "WPS person ID (14 digits)",
+  "storedReplace": "Stored. Enter a new one only to replace it.",
+  "cardNumber": "Salary card number (16 digits)",
+  "ibanLabel": "IBAN",
+  "routingCode": "Agent routing code (9 digits)",
+  "cannotBeIncluded": "This person cannot be included in this month.",
+  "includeInRun": "Include in this payroll",
+  "dayOvertime": "Day overtime (hours)",
+  "nightOvertime": "Night overtime (hours)",
+  "bonusLabel": "Bonus",
+  "extraPayments": "Other payments",
+  "addExtra": "Add a payment",
+  "addDeduction": "Add a deduction",
+  "deductAdvance": "Salary advance recovery",
+  "deductLoan": "Loan recovery",
+  "deductCourt": "Court-ordered",
+  "deductOther": "Other, with written consent",
+  "authorisationRef": "Authorisation reference",
+  "authorisationOnFile": "Written authorisation is on file",
+  "numbersOnly": "Enter hours, days and amounts as numbers.",
+  "tapToEnter": "Tap a person to enter overtime, bonus, unpaid leave or deductions.",
+  "paymentsTitle": "Payments and bank file",
+  "noMoneyMoves": "AskVi does not pay salaries or connect to banks. This only records what you paid.",
+  "recordedPaid": "Recorded as paid",
+  "checkedPaid": "Checked",
+  "stillToPay": "Still to pay",
+  "wpsFile": "WPS bank file",
+  "wpsTestOnly": "This file is a sample layout, not for submission. Ask your bank or exchange house for its exact format.",
+  "downloadWps": "Save the sample file",
+  "fileSaved": "File saved.",
+  "paymentRecords": "Payment records",
+  "waitingCheck": "Waiting to be checked",
+  "rejectedLabel": "Rejected",
+  "verifyLabel": "Mark as checked",
+  "rejectLabel": "Reject",
+  "rejectReason": "Reason for rejecting",
+  "verifyTitle": "Check this payment?",
+  "verifyBody": "You confirm you have seen evidence for {reference}, {amount}. It is then posted to Books.",
+  "@verifyBody": {
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "someoneElseChecks": "You recorded this one, so someone else must check it.",
+  "leaveOut": "Leave out",
+  "bankOrExchange": "Bank or exchange house",
+  "paymentReference": "Payment reference",
+  "amountPaid": "Amount paid",
+  "amountDiffers": "The amount differs from {expected}. I confirm it is right.",
+  "@amountDiffers": {
+    "placeholders": {
+      "expected": {
+        "type": "String"
+      }
+    }
+  },
+  "paymentDeclaration": "I declare that these salaries were paid as entered",
+  "paymentIncomplete": "Choose who was paid, and enter the bank, reference and amount.",
+  "declareFirst": "Tick the declaration first.",
+  "confirmDifferenceFirst": "Confirm the different amount first.",
+  "payrollSettingsOnWebsite": "Payroll settings, payroll team and corrections are on the website.",
+  "paymentFailed": "Not paid: failed",
+  "editLabel": "Edit",
+  "removeLabel": "Remove",
+  "saveChanges": "Save changes",
+  "editInvoice": "Edit invoice",
+  "editBill": "Edit bill",
+  "editExpense": "Edit expense",
+  "editCustomer": "Edit customer",
+  "editProduct": "Edit product",
+  "removeNamedTitle": "Remove {name}?",
+  "@removeNamedTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "removeRecordBody": "{name} is removed from your lists. What is already in the books stays as it is.",
+  "@removeRecordBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "editOnWebsite": "This one has details the app cannot change. Edit it on the website.",
+  "payslipsTitle": "Payslips",
+  "payslipDraft": "Draft: this payroll is not approved and may change.",
+  "earningsLabel": "Earnings",
+  "totalEarnings": "Total earnings",
+  "totalDeductions": "Total deductions",
+  "handHome": "good to see you",
+  "handVi": "ask anything",
+  "handWelcome": "welcome to AskVi",
+  "introDatesHand": "never miss a date",
+  "introDatesTitle": "See what is due before it is",
+  "introDatesBody": "Licences, visas, VAT and corporate tax dates for your UAE company, soonest first.",
+  "introBooksHand": "numbers that add up",
+  "introBooksTitle": "Books and payroll in your pocket",
+  "introBooksBody": "Raise invoices, record bills, check VAT and prepare payroll. AskVi does not move your money.",
+  "introViHand": "just ask",
+  "introViTitle": "Vi answers from your records",
+  "introViBody": "Ask about a date, a document or an amount, and ask for a person when you need one.",
+  "nextLabel": "Next",
+  "skipLabel": "Skip",
+  "continueLabel": "Continue",
+  "turnOn": "Turn on",
+  "notNow": "Not now",
+  "goHome": "Go to Home",
+  "setupNotifyTitle": "Allow notifications",
+  "setupNotifyBody": "We remind you before a licence, visa or VAT date, and when your advisor replies.",
+  "setupCameraTitle": "Camera and microphone",
+  "setupCameraBody": "Photograph a licence or a receipt, and speak to Vi instead of typing.",
+  "allowLabel": "Allow",
+  "signOutAsk": "Sign out?",
+  "signOutBody": "You will need a new code from your email to come back.",
+  "setupLockTitle": "Turn on app lock",
+  "setupDoneTitle": "You are ready to go",
+  "setupDoneBody": "Add your first company from your trade licence. It takes about two minutes.",
+  "navLanguage": "Language",
+  "navAbout": "About",
+  "sameAsDevice": "Same as this device",
+  "versionLabel": "Version {number}",
+  "@versionLabel": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "soonestFirst": "Soonest first",
+  "daysUntil": "days until",
+  "today": "Today",
+  "recNumber": "Number",
+  "recDate": "Date",
+  "recTotal": "Total",
+  "recCategory": "Category",
+  "recDue": "Due",
+  "handBooks": "your numbers",
+  "handPayroll": "pay day",
+  "handGratuity": "end of service",
+  "monthlyPay": "Monthly pay",
+  "grossPay": "Gross pay",
+  "latestRun": "Latest payroll",
+  "handCompany": "your company",
+  "handCompliance": "stay ahead",
+  "recRoles": "Roles",
+  "recOwnership": "Ownership",
+  "compSub": "Recorded dates, soonest first",
+  "groupHelp": "Help",
+  "groupCompany": "Your company",
+  "groupYou": "You",
+  "newCount": "{count} new",
+  "@newCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "handPlan": "your plan",
+  "handHelp": "we are here",
+  "supportSub": "We usually answer within a working day.",
+  "teamSub": "People who can sign in to this company.",
+  "viComposerHint": "Ask about your company",
+  "groupSecurity": "Security",
+  "groupAccount": "Account",
+  "handWelcomeBack": "welcome back",
+  "handNearlyThere": "nearly there",
+  "paymentsShort": "Payments",
+  "groupApp": "App",
+  "handSetupNotify": "never miss a date",
+  "handSetupCamera": "point and send",
+  "handSetupLock": "keep it private",
+  "handSetupDone": "all set",
+  "handTwoMinutes": "two minutes",
+  "navProfile": "Profile",
+  "moreProfile": "Your name and mobile",
+  "profileSaved": "Profile saved",
+  "noticeSettingsSub": "Choose what rings your phone. Everything still shows in the app.",
+  "noticeDates": "Dates coming up",
+  "noticeDatesNote": "Licences, visas, VAT and corporate tax",
+  "noticeRequests": "Requests",
+  "noticeRequestsNote": "When your advisor needs something or finishes",
+  "noticeTickets": "Support tickets",
+  "noticeTicketsNote": "Replies and status changes",
+  "updateNeededTitle": "Update needed",
+  "updateNeededBody": "This version of AskVi is too old. Install the newest one to carry on.",
+  "maintenanceTitle": "Under maintenance",
+  "maintenanceBody": "AskVi is being worked on. Please try again shortly.",
+  "openAReport": "Open a report",
+  "profitAndLossNote": "Income and costs this year",
+  "balanceSheetNote": "What you own and owe",
+  "receivablesNote": "Who owes you, by age",
+  "payablesNote": "What you owe, by age",
+  "owesLabel": "Owes",
+  "moreSupport": "Tickets with the AskVi team",
+  "moreHelp": "Ask Vi or a person",
+  "moreTeam": "Who can sign in",
+  "moreBilling": "Your plan and invoices",
+  "moreSettings": "App lock and your account",
+  "moreLanguage": "English or Arabic",
+  "moreAbout": "Version, terms and privacy",
+  "tapToAnswer": "Tap to answer",
+  "waitingLabel": "Waiting",
+  "todayLabel": "Today",
+  "yesterdayLabel": "Yesterday",
+  "earlierLabel": "Earlier",
+  "ticketsOpen": "Open",
+  "ticketsClosed": "Closed",
+  "openSourceLicences": "Open source licences",
+  "sendNewCode": "Send a new code",
+  "newCodeSent": "A new code is on its way.",
+  "codeTenMinutes": "It works for 10 minutes.",
+  "setupLockBody": "Ask for your face, fingerprint or screen lock each time AskVi opens, so your books stay yours.",
+  "cameraRowLabel": "Camera",
+  "cameraRowSub": "Licences and receipts",
+  "micRowLabel": "Microphone",
+  "micRowSub": "Talk to Vi",
+  "allowNotificationsLabel": "Allow notifications",
+  "createAccount": "Create account",
+  "createYourAccount": "Create your account",
+  "createAccountLede": "Use your work email. We will send a code to check it.",
+  "alreadyHaveSignIn": "Already have an account? Sign in instead.",
+  "errName": "Enter your full name",
+  "errMobile": "Enter a mobile number with the country code",
+  "recType": "Type",
+  "recPrice": "Price",
+  "recPhone": "Phone",
+  "recTrn": "TRN",
+  "recSource": "Source",
+  "handReports": "how you are doing",
+  "handVat": "tax, made simple",
+  "handBank": "where your money is",
+  "recBalance": "Balance",
+  "recAccount": "Account",
+  "subjectLabel": "Subject",
+  "emailSubject": "Invoice {number} from {company}",
+  "@emailSubject": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "attachedLabel": "Attached",
+  "pdfFile": "PDF",
+  "viewLabel": "View",
+  "downloadLabel": "Download",
+  "shareLabel": "Share",
+  "renameLabel": "Rename",
+  "renameTitle": "Rename file",
+  "fileName": "File name",
+  "personLabel": "Person",
+  "serviceLabel": "Service",
+  "serviceLength": "{years, plural, =1{1 year} other{{years} years}} {months, plural, =1{1 month} other{{months} months}}",
+  "@serviceLength": {
+    "placeholders": {
+      "years": {
+        "type": "int"
+      },
+      "months": {
+        "type": "int"
+      }
+    }
+  },
+  "done": "Done",
+  "notStarted": "Not started",
+  "fileSize": "{mb} MB",
+  "@fileSize": {
+    "placeholders": {
+      "mb": {
+        "type": "double"
+      }
+    }
+  },
+  "thisWeek": "This week",
+  "earlier": "Earlier",
+  "yourAdvisor": "Your advisor",
+  "callUs": "Call us",
+  "askViTitle": "Ask Vi",
+  "aboutAskVi": "About AskVi",
+  "trnLabel": "TRN",
+  "nextReturn": "Next return",
+  "pastReturns": "Past returns",
+  "filedOn": "Filed",
+  "filedLabel": "Filed",
+  "periodRange": "{from} to {to}",
+  "@periodRange": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "creditReason": "Reason (optional)",
+  "payslipCount": "{count, plural, =1{1 payslip} other{{count} payslips}}",
+  "@payslipCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "totalOf": "Total {amount}",
+  "@totalOf": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "netOf": "Net {amount}",
+  "@netOf": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "setAsideLabel": "Set aside",
+  "notSetYet": "Not set",
+  "recordSetAside": "Record what you set aside",
+  "setAsideNote": "The amount you have put aside for gratuity. You type it in; AskVi does not move money.",
+  "reasonLabel": "Reason",
+  "reasonResigned": "Resigned",
+  "reasonContractEnded": "Contract ended",
+  "reasonCompanyEnded": "Ended by the company",
+  "reasonSameAmount": "The amount is worked out the same way for each reason. If someone is dismissed for serious misconduct it can change: ask your advisor.",
+  "amountBeforeVat": "Amount before VAT",
+  "creditTotal": "Credit total",
+  "creditTooMuch": "The amount is more than the invoice.",
+  "expiryOptional": "Expiry date (optional)",
+  "expiresOn": "expires",
+  "messageOnWhatsApp": "Message on WhatsApp",
+  "paymentMethodTitle": "Payment method",
+  "cardEnding": "{brand} ending {last4}",
+  "@cardEnding": {
+    "placeholders": {
+      "brand": {
+        "type": "String"
+      },
+      "last4": {
+        "type": "String"
+      }
+    }
+  },
+  "cardExpires": "Expires {month}/{year}",
+  "@cardExpires": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "invoicesFromAskVi": "Invoices from AskVi",
+  "payThisMonthOnly": "Changes here apply to this month only. The employee record stays as it is.",
+  "navRefer": "Refer and earn",
+  "moreRefer": "Earn when people you refer pay for AskVi",
+  "handRefer": "share AskVi",
+  "referJoinSub": "Share AskVi with other business owners. It is free to join.",
+  "referPhoneOptional": "Mobile number (optional)",
+  "referAgree": "I agree to the referral programme terms",
+  "referReadTerms": "Read the terms",
+  "referJoin": "Join and get my link",
+  "referMustAgree": "Tick the box to agree to the terms.",
+  "referJoined": "You have joined. Share your link to start earning.",
+  "referYourLink": "Your link",
+  "referYourCode": "Your code",
+  "copyLabel": "Copy",
+  "copiedLabel": "Copied",
+  "referVisits": "Link visits",
+  "referSignedUp": "Signed up",
+  "referPaying": "Paying",
+  "referRewards": "Your rewards",
+  "referRewardsLine": "Pending {pending} · Approved {approved} · Paid {paid}",
+  "@referRewardsLine": {
+    "placeholders": {
+      "pending": {
+        "type": "String"
+      },
+      "approved": {
+        "type": "String"
+      },
+      "paid": {
+        "type": "String"
+      }
+    }
+  },
+  "referPeople": "People you referred",
+  "referNoPeople": "No one yet. Share your link to get started.",
+  "referStatusSignedUp": "Signed up",
+  "referStatusPaid": "Paying customer",
+  "referStatusRejected": "Not eligible",
+  "referHow": "How",
+  "referSignedUpOn": "Signed up on",
+  "referFirstPaid": "First payment",
+  "referTheyPaid": "They paid",
+  "referYourReward": "Your reward",
+  "referViaLink": "Link",
+  "referViaCode": "Code",
+  "referViaInvite": "Email invite",
+  "referViaManual": "Added by AskVi",
+  "referOnWeb": "Web",
+  "referOnAndroid": "Android app",
+  "referOnIos": "iPhone app",
+  "rewardPending": "Pending",
+  "rewardApproved": "Approved",
+  "rewardPaid": "Paid",
+  "rewardMixed": "Part paid",
+  "referRule": "How you earn",
+  "referPaused": "Your link is paused, so new sign-ups are not counted. Contact AskVi if you need help.",
+  "referInvites": "{count, plural, =1{1 email invite sent} other{{count} email invites sent}}",
+  "@referInvites": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "haveCodeTitle": "Have a referral code?",
+  "haveCodeBody": "If someone told you about AskVi, enter their code. Codes can be added in the first 30 days after signing up.",
+  "referCodeLabel": "Referral code",
+  "applyCode": "Apply",
+  "referCodeEmpty": "Enter the code you were given.",
+  "referredBy": "You were referred by {name}.",
+  "@referredBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "referAutoLinked": "Your account is linked to the person who shared AskVi with you."
+}

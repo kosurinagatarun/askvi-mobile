@@ -1,0 +1,87 @@
+import 'package:dio/dio.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../features/auth/auth_repository.dart';
+import 'env.dart';
+
+enum ApiError { offline, signedOut, forbidden, notFound, tooMany, rejected, unavailable }
+
+class ApiException implements Exception {
+  const ApiException(this.error, {this.code, this.fields = const {}});
+  final ApiError error;
+
+  /// The server's `error` text, for calls that answer with a short reason.
+  final String? code;
+
+  /// Field name to message, when a form was not accepted.
+  final Map<String, String> fields;
+  @override
+  String toString() => 'ApiException(${error.name})';
+}
+
+/// Every signed-in call goes through here: adds the token, renews it once if the
+/// server refuses it, and turns failures into the few cases screens can explain.
+class ApiClient {
+  ApiClient(this._auth, {Dio? dio})
+    : _dio =
+          dio ??
+          Dio(
+            BaseOptions(
+              baseUrl: '${Env.apiBase}/api/mobile/v1',
+              connectTimeout: const Duration(seconds: 15),
+              receiveTimeout: const Duration(seconds: 30),
+            ),
+          );
+  final AuthRepository _auth;
+  final Dio _dio;
+
+  Future<Map<String, dynamic>> send(String path,
+      {String method = 'GET', Object? data, Map<String, dynamic>? query, Duration? receiveTimeout}) async {
+    var token = await _auth.accessToken();
+    if (token == null) throw const ApiException(ApiError.signedOut);
+    for (var renewed = false; ; renewed = true) {
+      try {
+        final r = await _dio.request<Object?>(
+          path,
+          // A file upload can only be sent once, so each try gets its own copy.
+          data: data is FormData ? data.clone() : data,
+          queryParameters: query,
+          options: Options(method: method, receiveTimeout: receiveTimeout, headers: {'Authorization': 'Bearer $token'}),
+        );
+        final body = r.data;
+        if (body is Map<String, dynamic>) return body;
+        if (r.statusCode == 204) return const {};
+        throw const ApiException(ApiError.unavailable);
+      } on DioException catch (e) {
+        final status = e.response?.statusCode;
+        if (status == 401 && !renewed) {
+          final next = await _auth.renew(token!);
+          if (next != null) {
+            token = next;
+            continue;
+          }
+          // Still signed in means renewal could not be done right now.
+          throw ApiException(_auth.signedIn ? ApiError.unavailable : ApiError.signedOut);
+        }
+        final body = e.response?.data;
+        final reason = body is Map && body['message'] is String
+            ? body['message'] as String
+            : (body is Map && body['error'] is String ? body['error'] as String : null);
+        final fields = body is Map && body['fields'] is Map ? body['fields'] as Map : const {};
+        throw ApiException(
+          switch (status) {
+            null => ApiError.offline,
+            400 || 409 || 413 || 415 || 422 => ApiError.rejected,
+            403 => ApiError.forbidden,
+            404 => ApiError.notFound,
+            429 => ApiError.tooMany,
+            _ => ApiError.unavailable,
+          },
+          code: reason,
+          fields: {for (final f in fields.entries) '${f.key}': '${f.value}'},
+        );
+      }
+    }
+  }
+}
+
+final apiClientProvider = Provider<ApiClient>((ref) => ApiClient(ref.watch(authRepositoryProvider)));

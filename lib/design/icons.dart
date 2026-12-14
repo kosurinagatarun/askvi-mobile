@@ -1,0 +1,83 @@
+import 'package:flutter/widgets.dart';
+
+/// Every icon in the app, from Tabler Icons (MIT, assets/fonts/MIT-TablerIcons.txt).
+/// Add one by taking its code from the `tabler-icons.css` of @tabler/icons-webfont 3.56.0.
+abstract final class TI {
+  static const _line = 'TablerIcons';
+  static const _filled = 'TablerIconsFilled';
+
+  static const home = IconData(0xeac1, fontFamily: _line); // home
+  static const language = IconData(0xebbe, fontFamily: _line); // language
+  static const about = IconData(0xeac5, fontFamily: _line); // info-circle
+  static const homeFilled = IconData(0x102b3, fontFamily: _filled); // home
+  static const company = IconData(0xebf6, fontFamily: _line); // building-community
+  static const star = IconData(0x10259, fontFamily: _line); // sparkle
+  static const starFilled = IconData(0x1045e, fontFamily: _filled); // sparkle
+  static const books = IconData(0xefc5, fontFamily: _line); // book-2
+  static const booksFilled = IconData(0x10544, fontFamily: _filled); // book-2
+  static const more = IconData(0xea95, fontFamily: _line); // dots
+  static const overview = IconData(0xedba, fontFamily: _line); // layout-grid
+  static const search = IconData(0xeb1c, fontFamily: _line); // search
+  static const bell = IconData(0xea35, fontFamily: _line); // bell
+  static const compliance = IconData(0xeb22, fontFamily: _line); // shield-check
+  static const documents = IconData(0xeaa2, fontFamily: _line); // file-text
+  static const people = IconData(0xebf2, fontFamily: _line); // users
+  static const requests = IconData(0xea6d, fontFamily: _line); // clipboard-list
+  static const invoices = IconData(0xeb67, fontFamily: _line); // file-invoice
+  static const bills = IconData(0xedfa, fontFamily: _line); // receipt-2
+  static const expenses = IconData(0xedfd, fontFamily: _line); // receipt
+  static const bank = IconData(0xebe2, fontFamily: _line); // building-bank
+  static const reports = IconData(0xeecb, fontFamily: _line); // report-analytics
+  static const vat = IconData(0xecf4, fontFamily: _line); // percentage
+  static const customers = IconData(0xf021, fontFamily: _line); // address-book
+  static const payroll = IconData(0xf076, fontFamily: _line); // id-badge-2
+  static const gratuity = IconData(0xf38c, fontFamily: _line); // pig-money
+  static const tickets = IconData(0xeb3d, fontFamily: _line); // ticket
+  static const help = IconData(0xf91d, fontFamily: _line); // help-circle
+  static const team = IconData(0xfa21, fontFamily: _line); // users-group
+  static const settings = IconData(0xeb20, fontFamily: _line); // settings
+  static const billing = IconData(0xea84, fontFamily: _line); // credit-card
+  static const advisor = IconData(0xeb90, fontFamily: _line); // headset
+  static const signOut = IconData(0xeba8, fontFamily: _line, matchTextDirection: true); // logout
+  static const plus = IconData(0xeb0b, fontFamily: _line); // plus
+  static const refresh = IconData(0xeb13, fontFamily: _line); // refresh
+  static const camera = IconData(0xea54, fontFamily: _line); // camera
+  static const upload = IconData(0xec91, fontFamily: _line); // file-upload
+  static const pencil = IconData(0xeb04, fontFamily: _line); // pencil
+  static const calendar = IconData(0xea53, fontFamily: _line); // calendar
+  static const calendarEvent = IconData(0xea52, fontFamily: _line); // calendar-event
+  static const close = IconData(0xeb55, fontFamily: _line); // x
+  static const check = IconData(0xea5e, fontFamily: _line); // check
+  static const checkCircle = IconData(0xea67, fontFamily: _line); // circle-check
+  static const lock = IconData(0xeae2, fontFamily: _line); // lock
+  static const lockOpen = IconData(0xebd1, fontFamily: _line); // fingerprint
+  static const selector = IconData(0xeb1d, fontFamily: _line); // selector
+  static const pick = IconData(0xef4f, fontFamily: _line); // hand-click
+  static const offline = IconData(0xed3e, fontFamily: _line); // cloud-off
+  static const hourglass = IconData(0xef93, fontFamily: _line); // hourglass
+  static const error = IconData(0xea05, fontFamily: _line); // alert-circle
+  static const tools = IconData(0xebca, fontFamily: _line); // tools
+  static const google = IconData(0xec1f, fontFamily: _line); // brand-google
+  static const mail = IconData(0xeae5, fontFamily: _line); // mail
+  static const chevronBack = IconData(0xea60, fontFamily: _line, matchTextDirection: true); // chevron-left
+  static const chevronForward = IconData(0xea61, fontFamily: _line, matchTextDirection: true); // chevron-right
+  static const arrowLeft = IconData(0xea19, fontFamily: _line, matchTextDirection: true); // arrow-left
+  static const chevronDown = IconData(0xea5f, fontFamily: _line); // chevron-down
+  static const arrowForward = IconData(0xea1f, fontFamily: _line, matchTextDirection: true); // arrow-right
+  static const trash = IconData(0xeb41, fontFamily: _line); // trash
+  static const send = IconData(0xeb1e, fontFamily: _line, matchTextDirection: true); // send
+  static const attach = IconData(0xeb02, fontFamily: _line); // paperclip
+  static const eye = IconData(0xea9a, fontFamily: _line); // eye
+  static const download = IconData(0xea96, fontFamily: _line); // download
+  static const externalLink = IconData(0xea99, fontFamily: _line, matchTextDirection: true); // external-link
+  static const history = IconData(0xebea, fontFamily: _line); // history
+  static const newChat = IconData(0xec9a, fontFamily: _line); // message-plus
+  static const chat = IconData(0xeaef, fontFamily: _line); // message
+  static const microphone = IconData(0xeaf0, fontFamily: _line); // microphone
+  static const phone = IconData(0xeb09, fontFamily: _line); // phone
+  static const stop = IconData(0xed4a, fontFamily: _line); // player-stop
+  static const copy = IconData(0xea7a, fontFamily: _line); // copy
+  static const share = IconData(0xeb21, fontFamily: _line); // share
+  static const gift = IconData(0xeb68, fontFamily: _line); // gift
+  static const link = IconData(0xeade, fontFamily: _line); // link
+}

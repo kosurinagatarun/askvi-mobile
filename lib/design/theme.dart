@@ -1,0 +1,69 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'icons.dart';
+import 'tokens.dart';
+
+ThemeData buildTheme() {
+  final base = ThemeData(
+    useMaterial3: true,
+    // Both bundled with the app; Urbanist has no Arabic letters, so Arabic falls back to Plex.
+    fontFamily: 'Urbanist',
+    fontFamilyFallback: const ['IBMPlexSansArabic'],
+    colorScheme: ColorScheme.fromSeed(seedColor: AP.mid).copyWith(
+      primary: AP.mid,
+      onPrimary: AP.onBlue,
+      secondary: AP.amber,
+      onSecondary: AP.onAmber,
+      surface: AP.surf,
+      onSurface: AP.t1,
+      error: AP.neg,
+      outline: AP.line,
+    ),
+    scaffoldBackgroundColor: AP.canvasApp,
+    splashColor: const Color(0x142B5BE0),
+    highlightColor: const Color(0x0F2B5BE0),
+    dividerColor: AP.line,
+    splashFactory: InkRipple.splashFactory,
+  );
+  final text = base.textTheme.apply(
+    bodyColor: AP.t1,
+    displayColor: AP.t1,
+  );
+  return base.copyWith(
+    textTheme: text,
+    // The back and close buttons Flutter adds by itself.
+    actionIconTheme: ActionIconThemeData(
+      backButtonIconBuilder: (_) => const Icon(TI.chevronBack),
+      closeButtonIconBuilder: (_) => const Icon(TI.close),
+    ),
+    appBarTheme: const AppBarTheme(
+      backgroundColor: Colors.transparent,
+      foregroundColor: AP.t1,
+      elevation: 0,
+      scrolledUnderElevation: 0,
+      systemOverlayStyle: SystemUiOverlayStyle.dark,
+    ),
+    bottomSheetTheme: const BottomSheetThemeData(dragHandleColor: Color(0xFFCFCFCB), dragHandleSize: Size(40, 5)),
+    dialogTheme: DialogThemeData(
+      backgroundColor: AP.surf2,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AP.rMomentXl)),
+    ),
+    inputDecorationTheme: InputDecorationTheme(
+      filled: true,
+      fillColor: AP.surf2,
+      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 15),
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(AP.rLg),
+        borderSide: const BorderSide(color: AP.line3),
+      ),
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(AP.rLg),
+        borderSide: const BorderSide(color: AP.line3),
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(AP.rLg),
+        borderSide: const BorderSide(color: AP.mid, width: 1.5),
+      ),
+    ),
+  );
+}

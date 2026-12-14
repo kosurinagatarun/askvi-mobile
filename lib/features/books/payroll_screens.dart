@@ -1,0 +1,592 @@
+import 'package:flutter/material.dart';
+import 'forms.dart' show confirmFirst, SheetForm, PickField, DateField;
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
+import '../../design/adaptive/sheet.dart';
+import '../../design/adaptive/states.dart';
+import '../../design/adaptive/breakpoints.dart';
+import '../../design/chrome.dart';
+import '../company/companies.dart';
+import '../../design/icons.dart';
+import '../../design/tokens.dart';
+import '../../design/widgets.dart';
+import '../../l10n/l10n.dart';
+import '../workspace/parts.dart';
+import '../workspace/workspace.dart';
+import 'books_screens.dart';
+import 'invoice_screens.dart' show TotalsCard;
+import 'money.dart';
+import 'payroll_edit.dart';
+
+String monthText(BuildContext context, Object? period) {
+  final month = DateTime.tryParse('$period-01');
+  return month == null
+      ? '$period'
+      : (DateFormat('MMMM y', Localizations.localeOf(context).languageCode)..useNativeDigits = false).format(month);
+}
+
+ApBadge runBadge(AppLocalizations l, Object? status) => switch (status) {
+  'calculated' => ApBadge(l.runCalculated, kind: BadgeKind.info),
+  'approved' || 'exported' => ApBadge(l.runApproved, kind: BadgeKind.pos),
+  'correction_required' => ApBadge(l.runCorrection, kind: BadgeKind.warn),
+  _ => ApBadge(l.runDraft),
+};
+
+const _note = TextStyle(color: AP.t2, fontSize: 13);
+
+class PayrollScreen extends ConsumerWidget {
+  const PayrollScreen({super.key});
+
+  Future<void> _start(BuildContext context, WidgetRef ref, String companyId, List<String> periods) async {
+    final l = context.l10n;
+    final period = await showApSheet<String>(
+      context,
+      title: l.chooseMonth,
+      builder: (c) => CardList([
+        for (final p in periods) ApRow(title: monthText(c, p), subtitle: l.notStarted, onTap: () => Navigator.pop(c, p)),
+      ]),
+    );
+    if (period == null || !context.mounted) return;
+    String? id;
+    await attempt(context, () async {
+      id = (await ref.read(workspaceProvider).post('/payroll/$companyId/runs', {'period': period}))['id'] as String?;
+    });
+    if (id == null || !context.mounted) return;
+    ref.invalidate(remoteProvider);
+    context.go('/books/payroll/runs/$id');
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
+    return BooksPage(
+      title: l.navPayroll,
+      path: (id) => '/payroll/$id',
+      build_: (context, data, companyId) {
+        final runs = rowsOf(data['runs']);
+        final periods = [for (final p in data['periods'] as List? ?? const []) '$p'];
+        final phone = ScreenSize.of(context) == ScreenSize.phone;
+        return [
+          if (phone)
+            Consumer(builder: (context, ref, _) => ApHero(script: l.handPayroll, title: l.navPayroll, sub: joined([ref.watch(currentCompanyProvider)?.name, l.activeCount(data['activeEmployees'] as int? ?? 0)]))),
+          if (phone && runs.isNotEmpty)
+            ApStats([
+              (l.latestRun, Money(runs.first['net'], size: 24, weight: FontWeight.w300)),
+              (l.employeesTitle, Text('${data['activeEmployees'] ?? 0}')),
+            ]),
+          if (phone) const SizedBox(height: AP.s4),
+          if (!phone) ...[
+            CardList([
+              ApRow(
+                title: l.employeesTitle,
+                subtitle: l.activeCount(data['activeEmployees'] as int? ?? 0),
+                icon: TI.customers,
+                trailing: const Icon(TI.chevronForward, size: 18, color: AP.t3),
+                onTap: () => context.go('/books/payroll/employees'),
+              ),
+            ]),
+            const SizedBox(height: AP.s4),
+          ],
+          if (data['canPrepare'] == true && periods.isNotEmpty) ...[
+            ApButton(l.startPayroll, icon: TI.plus, onPressed: () => _start(context, ref, companyId, periods)),
+            const SizedBox(height: AP.s4),
+          ],
+          if (runs.isEmpty)
+            ApMessage(title: l.noRuns, icon: TI.payroll)
+          else
+            CardList([
+              for (final r in runs)
+                ApRow(
+                  title: monthText(context, r['period']),
+                  subtitle: l.employeeCount(r['employees'] as int? ?? 0),
+                  trailing: Column(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [Money(r['net'], bold: true), const SizedBox(height: 2), runBadge(l, r['status'])],
+                  ),
+                  onTap: () => context.go('/books/payroll/runs/${r['id']}'),
+                ),
+            ]),
+          const SizedBox(height: AP.s3),
+          Text(l.payrollSettingsOnWebsite, style: _note),
+        ];
+      },
+    );
+  }
+}
+
+class RunScreen extends ConsumerStatefulWidget {
+  const RunScreen(this.id, {super.key});
+  final String id;
+  @override
+  ConsumerState<RunScreen> createState() => _RunScreenState();
+}
+
+class _RunScreenState extends ConsumerState<RunScreen> {
+  bool _busy = false;
+
+  Future<void> _send(String companyId, Json body) async {
+    setState(() => _busy = true);
+    final l = context.l10n;
+    await attempt(context, () async {
+      final done = await ref.read(workspaceProvider).post('/payroll/$companyId/runs/${widget.id}', body);
+      // Approved, but the entry did not reach Books: say so.
+      final problem = done['booksProblem'];
+      if (problem is String && mounted) toast(context, '${l.notInBooks} $problem');
+    });
+    if (!mounted) return;
+    ref.invalidate(remoteProvider);
+    setState(() => _busy = false);
+  }
+
+  Future<void> _enter(String companyId, Json person, String month) =>
+      showRunInputSheet(context, ref, companyId: companyId, runId: widget.id, employeeId: '${person['employeeId']}', month: month, net: person['net']);
+
+  Future<void> _approve(String companyId, String month, Object? net) async {
+    final l = context.l10n;
+    final yes = await confirmFirst(context, title: l.approveTitle(month), body: l.approveBody(money(net)), action: l.approvePayroll, icon: TI.payroll);
+    if (yes && mounted) await _send(companyId, {'action': 'approve', 'confirmed': true});
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    return BooksPage(
+      title: l.navPayroll,
+      path: (id) => '/payroll/$id/runs/${widget.id}',
+      build_: (context, data, companyId) {
+        final totals = (data['totals'] as Map?) ?? const {};
+        final month = monthText(context, data['period']);
+        return [
+          ApHero(title: month, badge: runBadge(l, data['status']), sub: '${l.wagesDueOn} ${dayText(context, data['due'])}'),
+          const SizedBox(height: AP.s3),
+          ApStats([
+            (l.grossPay, Money(((totals['grossRegular'] as num?) ?? 0) + ((totals['additions'] as num?) ?? 0), size: 24, weight: FontWeight.w300)),
+            (l.deductionsLabel, Money(totals['deductions'], size: 24, weight: FontWeight.w300)),
+          ]),
+          const SizedBox(height: AP.s3),
+          for (final line in rowsOf(data['lines']))
+            ApRecord(
+              title: '${line['name']}',
+              fields: [
+                if (joined([line['number'], ...(line['warnings'] as List? ?? const [])]).isNotEmpty) (l.recNumber, Text(joined([line['number'], ...(line['warnings'] as List? ?? const [])]))),
+                for (final part in rowsOf(line['earnings'])) ('${part['label']}', Money(part['amount'])),
+                (l.netPay, Money(line['net'], size: 20, weight: FontWeight.w300)),
+              ],
+              onTap: data['canEditInputs'] == true ? () => _enter(companyId, line, month) : null,
+            ),
+          for (final x in rowsOf(data['excluded']))
+            ApRecord(
+              title: '${x['name']}',
+              badge: ApBadge(l.notIncluded, kind: BadgeKind.warn),
+              fields: [(l.statusLabel, Text(joined(x['reasons'] as List? ?? const [])))],
+              onTap: data['canEditInputs'] == true ? () => _enter(companyId, x, month) : null,
+            ),
+          if (data['canEditInputs'] == true) ...[const SizedBox(height: AP.s2), Text(l.tapToEnter, style: _note)],
+          if (data['canCalculate'] == true) ...[
+            const SizedBox(height: AP.s4),
+            ApButton(l.calculatePayroll, icon: TI.check, loading: _busy, onPressed: () => _send(companyId, {'action': 'calculate'})),
+            const SizedBox(height: AP.s2),
+            Text(l.beforeCalculate, style: _note),
+          ],
+          if (data['canApprove'] == true) ...[
+            const SizedBox(height: AP.s4),
+            ApButton(l.approvePayroll, icon: TI.check, loading: _busy, onPressed: () => _approve(companyId, month, totals['net'])),
+          ],
+          if (rowsOf(data['lines']).isNotEmpty) ...[
+            const SizedBox(height: AP.s4),
+            ApButton(l.payslipsTitle, icon: TI.documents, kind: BtnKind.secondary, onPressed: () => context.go('/books/payroll/runs/${widget.id}/payslips')),
+          ],
+          if (data['approved'] == true) ...[
+            const SizedBox(height: AP.s4),
+            ApButton(l.paymentsTitle, icon: TI.bank, onPressed: () => context.go('/books/payroll/runs/${widget.id}/payments')),
+          ],
+        ];
+      },
+    );
+  }
+}
+
+class EmployeesScreen extends StatelessWidget {
+  const EmployeesScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    return BooksPage(
+      title: l.employeesTitle,
+      path: (id) => '/payroll/$id/employees',
+      build_: (context, data, companyId) {
+        final rows = rowsOf(data['employees']);
+        final edit = data['canEdit'] == true;
+        return [
+          if (edit) ...[
+            ApButton(l.addEmployee, icon: TI.plus, onPressed: () => context.go('/books/payroll/employees/new')),
+            const SizedBox(height: AP.s4),
+          ],
+          if (rows.isEmpty) ApMessage(title: l.noEmployees, icon: TI.customers) else Column(children: [
+            for (final e in rows)
+              ApRecord(
+                title: '${e['name']}',
+                fields: [
+                  (l.jobTitle, Text(joined([e['jobTitle'], if (e['status'] == 'inactive') l.inactive]))),
+                  (l.joinedOn, Text(dayText(context, e['joined']))),
+                  (l.monthlyPay, Money((e['salary'] as Map?)?['total'] ?? 0, bold: true)),
+                ],
+                onTap: () => showApSheet<void>(
+                  context,
+                  title: '${e['name']}',
+                  builder: (c) {
+                    final salary = (e['salary'] as Map?) ?? const {};
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Text(joined([e['number'], e['jobTitle'], '${l.joinedOn} ${dayText(c, e['joined'])}']), style: _note),
+                        const SizedBox(height: AP.s3),
+                        Consumer(builder: (_, ref, _) {
+                          final owed = ref.watch(remoteProvider('/payroll/$companyId/gratuity')).maybeWhen(
+                            data: (d) => rowsOf(d['rows']).where((r) => r['name'] == e['name']).map((r) => r['amount']).firstOrNull,
+                            orElse: () => null,
+                          );
+                          return Padding(
+                            padding: const EdgeInsets.only(bottom: AP.s3),
+                            child: ApStats([
+                              (l.monthlyPay, Money(salary['total'] ?? 0, size: 22, weight: FontWeight.w300)),
+                              (l.gratuityToday, owed == null ? const Text('—', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w300)) : Money(owed, size: 22, weight: FontWeight.w300)),
+                            ]),
+                          );
+                        }),
+                        TotalsCard([
+                          (l.basicPay, salary['basic'] ?? 0),
+                          (l.housingPay, salary['housing'] ?? 0),
+                          (l.transportPay, salary['transport'] ?? 0),
+                          (l.otherPay, salary['other'] ?? 0),
+                          (l.totalAmount, salary['total'] ?? 0),
+                        ]),
+                        const SizedBox(height: AP.s3),
+                        Row(children: [
+                          if (edit) ...[
+                            Expanded(
+                              child: ApButton(
+                                l.editEmployee,
+                                kind: BtnKind.secondary,
+                                onPressed: () {
+                                  Navigator.pop(c);
+                                  context.go('/books/payroll/employees/${e['id']}');
+                                },
+                              ),
+                            ),
+                            const SizedBox(width: AP.s2),
+                          ],
+                          Expanded(
+                            child: ApButton(
+                              l.payslipsTitle,
+                              onPressed: () {
+                                Navigator.pop(c);
+                                context.go('/books/payroll/payslips');
+                              },
+                            ),
+                          ),
+                        ]),
+                      ],
+                    );
+                  },
+                ),
+              ),
+          ]),
+        ];
+      },
+    );
+  }
+}
+
+class GratuityScreen extends StatelessWidget {
+  const GratuityScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    return BooksPage(
+      title: l.navGratuity,
+      path: (id) => '/payroll/$id/gratuity',
+      build_: (context, data, companyId) {
+        final rows = rowsOf(data['rows']);
+        return [
+          if (ScreenSize.of(context) == ScreenSize.phone) ...[
+            ApHero(script: l.handGratuity, title: l.navGratuity, sub: l.gratuityRules),
+            const SizedBox(height: AP.s3),
+            ApStats([
+              (l.gratuityToday, Money(data['total'], size: 24, weight: FontWeight.w300)),
+              (l.setAsideLabel, data['setAside'] == null ? Text(l.notSetYet, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w300, color: AP.t3)) : Money(data['setAside'], size: 24, weight: FontWeight.w300)),
+            ]),
+          ] else
+            TotalsCard([(l.gratuityToday, data['total'])]),
+          const SizedBox(height: AP.s3),
+          if (data['canSetAside'] == true) ...[
+            ApButton(
+              l.recordSetAside,
+              kind: BtnKind.secondary,
+              onPressed: () => showApSheet<void>(context, title: l.setAsideLabel, builder: (_) => _SetAside(companyId, data['setAside'])),
+            ),
+            const SizedBox(height: AP.s2),
+          ],
+          ApButton(
+            l.calculateOne,
+            kind: BtnKind.secondary,
+            onPressed: () => showApSheet<void>(context, title: l.calculateOne, builder: (_) => _Calculator(companyId, rows)),
+          ),
+          const SizedBox(height: AP.s4),
+          if (rows.isNotEmpty)
+            Column(children: [
+              for (final r in rows)
+                ApRecord(
+                  title: '${r['name']}',
+                  fields: [
+                    (l.joinedOn, Text(dayText(context, r['joined']))),
+                    (l.navGratuity, r['amount'] == null ? ApBadge(l.notCalculated) : Money(r['amount'], bold: true)),
+                  ],
+                ),
+            ]),
+          if (ScreenSize.of(context) != ScreenSize.phone) ...[const SizedBox(height: AP.s3), Text(l.gratuityRules, style: _note)],
+        ];
+      },
+    );
+  }
+}
+
+class _Calculator extends ConsumerStatefulWidget {
+  const _Calculator(this.companyId, this.people);
+  final String companyId;
+  final List<Json> people;
+  @override
+  ConsumerState<_Calculator> createState() => _CalculatorState();
+}
+
+/// Pick a person from the company's own list: their start day and basic pay are already known.
+class _CalculatorState extends ConsumerState<_Calculator> {
+  int? _who;
+  String _reason = 'resigned';
+  DateTime _end = DateTime.now();
+  Json? _result;
+  bool _busy = false;
+
+  Json? get _person => _who == null ? null : widget.people[_who!];
+
+  Future<void> _calculate() async {
+    final person = _person;
+    final join = DateTime.tryParse('${person?['joined']}');
+    if (person == null || join == null) return;
+    setState(() {
+      _busy = true;
+      _result = null;
+    });
+    String day(DateTime d) => d.toIso8601String().substring(0, 10);
+    final basic = '${((person['basic'] as num?) ?? 0) / 100}';
+    Json? result;
+    await attempt(context, () async {
+      result = await ref
+          .read(workspaceProvider)
+          .get('/payroll/${widget.companyId}/gratuity?join=${day(join)}&end=${day(_end)}&basic=$basic&unpaid=0');
+    });
+    if (mounted) {
+      setState(() {
+        _busy = false;
+        _result = result;
+      });
+    }
+  }
+
+  String _service(BuildContext context, Object? years) {
+    final l = context.l10n;
+    final total = ((num.tryParse('$years') ?? 0) * 12).round();
+    return l.serviceLength(total ~/ 12, total % 12);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final person = _person;
+    final result = _result;
+    return SheetForm(
+      children: [
+        PickField<int>(
+          label: l.personLabel,
+          value: _who,
+          options: {for (final (i, p) in widget.people.indexed) i: '${p['name']}'},
+          onChanged: (v) => setState(() {
+            _who = v;
+            _result = null;
+          }),
+        ),
+        DateField(
+          label: l.lastDay,
+          value: _end,
+          onChanged: (d) => setState(() {
+            _end = d;
+            _result = null;
+          }),
+        ),
+        PickField<String>(
+          label: l.reasonLabel,
+          value: _reason,
+          options: {'resigned': l.reasonResigned, 'contract_ended': l.reasonContractEnded, 'company_ended': l.reasonCompanyEnded},
+          onChanged: (v) => setState(() => _reason = v),
+        ),
+        if (result != null && person != null)
+          TotalsCard([
+            (l.serviceLabel, Text(_service(context, result['years']), style: const TextStyle(fontWeight: FontWeight.w600))),
+            (l.basicPay, person['basic']),
+            if (result['amount'] != null) (l.gratuityDue, result['amount']),
+          ]),
+        if (result?['message'] != null) Text('${result!['message']}', style: _note),
+        if (result?['capped'] == true) Text(l.gratuityCapped, style: _note),
+        if (result != null) Text(l.reasonSameAmount, style: _note),
+        ApButton(result == null ? l.calculate : l.done, loading: _busy, onPressed: _person == null ? null : (result == null ? _calculate : () => Navigator.of(context).pop())),
+        Text(l.gratuityRules, style: _note),
+      ],
+    );
+  }
+}
+
+/// Every payroll run, to open its payslips or its bank file.
+class RunsIndexScreen extends StatelessWidget {
+  const RunsIndexScreen({super.key, required this.payments});
+  final bool payments;
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    return BooksPage(
+      title: payments ? l.paymentsTitle : l.payslipsTitle,
+      path: (id) => '/payroll/$id',
+      build_: (context, data, companyId) {
+        final runs = rowsOf(data['runs']).where((r) => !payments || r['status'] == 'approved' || r['status'] == 'exported').toList();
+        return [
+          ApHero(title: payments ? l.paymentsTitle : l.payslipsTitle, size: 32),
+          const SizedBox(height: AP.s3),
+          if (runs.isEmpty)
+            ApMessage(title: l.noRuns, icon: TI.payroll)
+          else ...[
+            // The newest month lists its people; older months are one row each, as on the board.
+            ApSectionTitle(monthText(context, runs.first['period'])),
+            _People(companyId: companyId, run: runs.first, payments: payments),
+            for (final r in runs.skip(1)) ...[
+              ApSectionTitle(monthText(context, r['period'])),
+              CardList([
+                ApRow(
+                  title: payments ? l.paymentsTitle : l.payslipCount(r['employees'] as int? ?? 0),
+                  subtitle: l.totalOf(money(r['net'])),
+                  icon: payments ? TI.bank : TI.documents,
+                  onTap: () => context.go('/books/payroll/runs/${r['id']}/${payments ? 'payments' : 'payslips'}'),
+                ),
+              ]),
+            ],
+          ],
+        ];
+      },
+    );
+  }
+}
+
+/// One month's people: who was paid what, with the payslip or the payment status.
+class _People extends ConsumerWidget {
+  const _People({required this.companyId, required this.run, required this.payments});
+  final String companyId;
+  final Json run;
+  final bool payments;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
+    final id = run['id'];
+    final open = '/books/payroll/runs/$id/${payments ? 'payments' : 'payslips'}';
+    final data = ref.watch(remoteProvider('/payroll/$companyId/runs/$id/${payments ? 'payments' : 'payslips'}')).value;
+    final rows = rowsOf(data?[payments ? 'employees' : 'payslips']);
+    // Not loaded yet, or nothing to list: one row that opens the month.
+    if (rows.isEmpty) {
+      return CardList([
+        ApRow(
+          title: payments ? l.paymentsTitle : l.payslipCount(run['employees'] as int? ?? 0),
+          subtitle: l.totalOf(money(run['net'])),
+          icon: payments ? TI.bank : TI.documents,
+          onTap: () => context.go(open),
+        ),
+      ]);
+    }
+    return CardList([
+      for (final r in rows)
+        ApRow(
+          title: '${r['name']}',
+          subtitle: payments ? null : l.netOf(money(r['net'])),
+          icon: payments ? TI.customers : TI.documents,
+          trailing: payments
+              ? Column(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Money(r['net'], bold: true),
+                    const SizedBox(height: 2),
+                    switch (r['status']) {
+                      'verified' => ApBadge(l.checkedPaid, kind: BadgeKind.pos),
+                      'reported' => ApBadge(l.recordedPaid, kind: BadgeKind.info),
+                      'failed' => ApBadge(l.paymentFailed, kind: BadgeKind.neg),
+                      _ => ApBadge(l.statusUnpaid, kind: BadgeKind.warn),
+                    },
+                  ],
+                )
+              : const Icon(TI.download, size: 19, color: AP.t3),
+          onTap: () => context.go(open),
+        ),
+    ]);
+  }
+}
+
+/// The owner types in how much they have put aside for gratuity; the app only keeps the figure.
+class _SetAside extends ConsumerStatefulWidget {
+  const _SetAside(this.companyId, this.current);
+  final String companyId;
+  final Object? current;
+  @override
+  ConsumerState<_SetAside> createState() => _SetAsideState();
+}
+
+class _SetAsideState extends ConsumerState<_SetAside> {
+  late final _amount = TextEditingController(text: widget.current is num ? ((widget.current! as num) / 100).toStringAsFixed(2) : '');
+  String? _error;
+  bool _busy = false;
+
+  @override
+  void dispose() {
+    _amount.dispose();
+    super.dispose();
+  }
+
+  Future<void> _save() async {
+    final l = context.l10n;
+    final typed = cleanPrice(_amount.text);
+    if (typed == null) return setState(() => _error = l.numbersOnly);
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
+    final done = await attempt(context, () => ref.read(workspaceProvider).post('/payroll/${widget.companyId}/gratuity', {'amount': typed}));
+    if (!mounted) return;
+    if (done) {
+      ref.invalidate(remoteProvider);
+      return Navigator.of(context).pop();
+    }
+    setState(() => _busy = false);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    return SheetForm(
+      children: [
+        Text(l.setAsideNote, style: _note),
+        ApField(label: '${l.setAsideLabel} (AED)', controller: _amount, keyboard: const TextInputType.numberWithOptions(decimal: true), error: _error),
+        ApButton(l.save, loading: _busy, onPressed: _save),
+      ],
+    );
+  }
+}

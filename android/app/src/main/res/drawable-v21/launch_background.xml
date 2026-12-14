@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The opening screen while the app starts: white, the two ribbons and the blue logo. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape><solid android:color="#FFFFFF" /></shape>
+    </item>
+    <item>
+        <bitmap android:gravity="top|right" android:src="@drawable/launch_ribbon_right" />
+    </item>
+    <item>
+        <bitmap android:gravity="bottom|left" android:src="@drawable/launch_ribbon_left" />
+    </item>
+    <item>
+        <bitmap android:gravity="center" android:src="@drawable/launch_logo" />
+    </item>
+</layer-list>

@@ -3339,4 +3339,25 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get viAttachMenu => 'إضافة ملفات أو صور';
+
+  @override
+  String get viReport => 'الإبلاغ عن هذه الإجابة';
+
+  @override
+  String get viReportWrong => 'خاطئة أو مضللة';
+
+  @override
+  String get viReportOffensive => 'مسيئة أو ضارة';
+
+  @override
+  String get viReportOther => 'سبب آخر';
+
+  @override
+  String get viReportNote => 'ما المشكلة؟ (اختياري)';
+
+  @override
+  String get viReportSend => 'إرسال البلاغ';
+
+  @override
+  String get viReportThanks => 'شكرًا، سيراجع فريق AskVi هذه الإجابة.';
 }

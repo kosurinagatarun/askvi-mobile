@@ -945,11 +945,25 @@ class _Bubble extends ConsumerWidget {
         ),
       ),
     );
-    if (message.cards.isEmpty || companyId == null) return bubble;
+    // Google Play's rule for AI apps: every Vi answer can be reported from the app (a support ticket).
+    final report = message.team
+        ? null
+        : Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: TextButton(
+              style: TextButton.styleFrom(minimumSize: const Size(48, 48), foregroundColor: AP.t3, padding: const EdgeInsets.symmetric(horizontal: AP.s2), textStyle: Theme.of(context).textTheme.bodySmall?.copyWith(fontSize: 12.5, decoration: TextDecoration.underline)),
+              onPressed: () => showViReport(context, ref, answer: message.text, companyId: companyId),
+              child: Text(context.l10n.viReport),
+            ),
+          );
+    if (message.cards.isEmpty || companyId == null) {
+      return report == null ? bubble : Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [bubble, report]);
+    }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         bubble,
+        ?report,
         for (final card in message.cards)
           ViApproveCard(
             card: card,
@@ -1074,4 +1088,52 @@ class _History extends ConsumerWidget {
           },
         );
   }
+}
+
+/// "Report this answer": a reason and an optional note, sent to the AskVi team as a support ticket.
+Future<void> showViReport(BuildContext context, WidgetRef ref, {required String answer, String? companyId}) async {
+  final l = context.l10n;
+  var reason = 'wrong';
+  final note = TextEditingController();
+  var busy = false;
+  final sent = await showApSheet<bool>(
+    context,
+    title: l.viReport,
+    builder: (sheet) => StatefulBuilder(
+      builder: (sheet, update) => Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          RadioGroup<String>(
+            groupValue: reason,
+            onChanged: (v) => update(() => reason = v ?? reason),
+            child: Column(children: [
+              for (final (key, label) in [('wrong', l.viReportWrong), ('offensive', l.viReportOffensive), ('other', l.viReportOther)])
+                RadioListTile<String>(value: key, title: Text(label), contentPadding: EdgeInsets.zero),
+            ]),
+          ),
+          TextField(controller: note, maxLines: 3, maxLength: 1000, decoration: InputDecoration(hintText: l.viReportNote, counterText: '')),
+          const SizedBox(height: AP.s3),
+          ApButton(
+            l.viReportSend,
+            loading: busy,
+            onPressed: () async {
+              update(() => busy = true);
+              final ok = await attempt(sheet, () => ref.read(workspaceProvider).post('/chats/report', {
+                'companyId': ?companyId,
+                'reason': reason,
+                'note': note.text,
+                'answer': answer,
+              }));
+              if (!sheet.mounted) return;
+              update(() => busy = false);
+              if (ok) Navigator.of(sheet).pop(true);
+            },
+          ),
+        ],
+      ),
+    ),
+  );
+  note.dispose();
+  if (sent == true && context.mounted) toast(context, l.viReportThanks);
 }

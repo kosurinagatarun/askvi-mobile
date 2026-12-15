@@ -1049,5 +1049,12 @@
   "viDocsNone": "لا توجد مستندات مطابقة.",
   "viDocsAttach": "{count, plural, =0{إرفاق} =1{إرفاق مستند واحد} other{إرفاق {count} مستندات}}",
   "viDocsAttaching": "جارٍ الإرفاق…",
-  "viAttachMenu": "إضافة ملفات أو صور"
+  "viAttachMenu": "إضافة ملفات أو صور",
+  "viReport": "الإبلاغ عن هذه الإجابة",
+  "viReportWrong": "خاطئة أو مضللة",
+  "viReportOffensive": "مسيئة أو ضارة",
+  "viReportOther": "سبب آخر",
+  "viReportNote": "ما المشكلة؟ (اختياري)",
+  "viReportSend": "إرسال البلاغ",
+  "viReportThanks": "شكرًا، سيراجع فريق AskVi هذه الإجابة."
 }

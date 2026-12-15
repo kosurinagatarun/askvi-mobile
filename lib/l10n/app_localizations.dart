@@ -6337,6 +6337,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add files or photos'**
   String get viAttachMenu;
+
+  /// No description provided for @viReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Report this answer'**
+  String get viReport;
+
+  /// No description provided for @viReportWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong or misleading'**
+  String get viReportWrong;
+
+  /// No description provided for @viReportOffensive.
+  ///
+  /// In en, this message translates to:
+  /// **'Offensive or harmful'**
+  String get viReportOffensive;
+
+  /// No description provided for @viReportOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Something else'**
+  String get viReportOther;
+
+  /// No description provided for @viReportNote.
+  ///
+  /// In en, this message translates to:
+  /// **'What was wrong? (optional)'**
+  String get viReportNote;
+
+  /// No description provided for @viReportSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send report'**
+  String get viReportSend;
+
+  /// No description provided for @viReportThanks.
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks, the AskVi team will look at this answer.'**
+  String get viReportThanks;
 }
 
 class _AppLocalizationsDelegate

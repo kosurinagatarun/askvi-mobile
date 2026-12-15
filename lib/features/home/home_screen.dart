@@ -75,12 +75,18 @@ class _Hero extends StatelessWidget {
             child: Container(
               height: 60,
               padding: const EdgeInsetsDirectional.fromSTEB(20, 0, 6, 0),
-              decoration: BoxDecoration(color: AP.ink, borderRadius: BorderRadius.circular(30)),
+              // Light, like the Vi chat box (owner, 2026-12-15).
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(30),
+                border: Border.all(color: AP.tint2),
+                boxShadow: const [BoxShadow(color: Color(0x140F172A), blurRadius: 18, offset: Offset(0, 6))],
+              ),
               child: Row(
                 children: [
-                  const Icon(TI.starFilled, size: 18, color: Color(0xFF8C8C88)),
+                  const Icon(TI.starFilled, size: 18, color: AP.amber),
                   const SizedBox(width: AP.s3),
-                  Expanded(child: Text(l.askViHint, style: const TextStyle(color: AP.onInk2, fontSize: 15))),
+                  Expanded(child: Text(l.askViHint, style: const TextStyle(color: AP.t2, fontSize: 15))),
                   const CircleAvatar(radius: 24, backgroundColor: AP.amber, child: Icon(TI.arrowForward, color: AP.ink, size: 20)),
                 ],
               ),

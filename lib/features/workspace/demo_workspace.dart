@@ -566,6 +566,7 @@ class DemoWorkspace implements Workspace {
       final d = _documents.where((x) => x['id'] == body['documentId']).firstOrNull;
       return {'id': 'att-${body['documentId']}', 'name': d?['filename'] ?? 'Document.pdf'};
     }
+    if (path == '/chats/report') return {'ok': true};
     if (path == '/chats/approve') return {'ok': true, 'message': 'Customer Gulf Star Trading LLC added.', 'link': '/app/accounting/sales/customers'};
     if (path == '/conversations/turn' || path == '/chats/all' || path == '/chats/general') {
       return {'answer': 'This is a **demo answer**. Sign in to a real account to ask Vi about your records.', 'conversationId': 'demo-chat'};

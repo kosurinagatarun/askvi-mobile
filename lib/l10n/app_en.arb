@@ -1454,5 +1454,12 @@
   "viDocsAttach": "{count, plural, =0{Attach} =1{Attach 1 document} other{Attach {count} documents}}",
   "@viDocsAttach": {"placeholders": {"count": {"type": "int"}}},
   "viDocsAttaching": "Attaching…",
-  "viAttachMenu": "Add files or photos"
+  "viAttachMenu": "Add files or photos",
+  "viReport": "Report this answer",
+  "viReportWrong": "Wrong or misleading",
+  "viReportOffensive": "Offensive or harmful",
+  "viReportOther": "Something else",
+  "viReportNote": "What was wrong? (optional)",
+  "viReportSend": "Send report",
+  "viReportThanks": "Thanks, the AskVi team will look at this answer."
 }

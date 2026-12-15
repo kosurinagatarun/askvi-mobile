@@ -21,19 +21,41 @@ import 'vi_chat.dart';
 import 'vi_cards.dart';
 import 'vi_links.dart';
 import 'voice.dart';
+import 'vi_documents_picker.dart';
+import 'package:image_picker/image_picker.dart';
 
 /// The kinds of file a chat message accepts.
 final viFilePickerProvider = Provider<Future<PickedDocument?> Function()>(
   (ref) => () async {
-    final f = await FilePicker.pickFile(type: FileType.custom, allowedExtensions: ['pdf', 'docx', 'jpg', 'jpeg', 'png']);
+    final f = await FilePicker.pickFile(
+      type: FileType.custom,
+      allowedExtensions: ['pdf', 'docx', 'jpg', 'jpeg', 'png'],
+    );
     return f == null ? null : PickedDocument(f.name, await f.readAsBytes());
+  },
+);
+
+/// A photo from the phone's gallery for a chat message (resized, like camera photos).
+final viPhotoPickerProvider = Provider<Future<PickedDocument?> Function()>(
+  (ref) => () async {
+    final x = await ImagePicker().pickImage(
+      source: ImageSource.gallery,
+      maxWidth: 2500,
+      maxHeight: 2500,
+      imageQuality: 85,
+    );
+    return x == null ? null : PickedDocument(x.name, await x.readAsBytes());
   },
 );
 
 /// A message reads in its own language's direction, whatever the app is set to.
 TextDirection viDirection(String text) {
-  final first = RegExp(r'[A-Za-z\u0590-\u08FF\uFB1D-\uFEFC]').firstMatch(text)?.group(0);
-  return first != null && first.codeUnitAt(0) >= 0x590 ? TextDirection.rtl : TextDirection.ltr;
+  final first = RegExp(
+    r'[A-Za-z\u0590-\u08FF\uFB1D-\uFEFC]',
+  ).firstMatch(text)?.group(0);
+  return first != null && first.codeUnitAt(0) >= 0x590
+      ? TextDirection.rtl
+      : TextDirection.ltr;
 }
 
 /// A question typed somewhere else, such as search, to be asked in a new chat.
@@ -87,7 +109,8 @@ class _ViScreenState extends ConsumerState<ViScreen> {
     super.initState();
     _team = Timer.periodic(viTeamCheck, (_) {
       final away = WidgetsBinding.instance.lifecycleState;
-      if (_showing && (away == null || away == AppLifecycleState.resumed)) _chat.checkTeam();
+      if (_showing && (away == null || away == AppLifecycleState.resumed))
+        _chat.checkTeam();
     });
   }
 
@@ -128,13 +151,18 @@ class _ViScreenState extends ConsumerState<ViScreen> {
     setState(() => _voice = _Voice.hearing);
     await attempt(context, () async {
       final audio = await recorder.stop();
-      final heard = audio == null ? '' : await ref.read(workspaceProvider).hear(audio, _voiceSession);
+      final heard = audio == null
+          ? ''
+          : await ref.read(workspaceProvider).hear(audio, _voiceSession);
       if (!mounted) return;
       if (heard.isEmpty) return toast(context, l.viNotHeard);
       final typed = _words.text.trim();
       var text = typed.isEmpty ? heard : '$typed $heard';
       if (text.length > viMaxLetters) text = text.substring(0, viMaxLetters);
-      _words.value = TextEditingValue(text: text, selection: TextSelection.collapsed(offset: text.length));
+      _words.value = TextEditingValue(
+        text: text,
+        selection: TextSelection.collapsed(offset: text.length),
+      );
     });
     if (mounted) setState(() => _voice = _Voice.idle);
   }
@@ -147,30 +175,28 @@ class _ViScreenState extends ConsumerState<ViScreen> {
     await _chat.send(text);
   }
 
-  Future<void> _attach() async {
+  /// One attach option from the menu above the paperclip.
+  Future<void> _attachFrom(Future<PickedDocument?> Function() pick) async {
     final l = context.l10n;
-    final camera = ref.read(licencePickerProvider);
-    var pick = ref.read(viFilePickerProvider);
-    if (camera.hasCamera) {
-      final chosen = await showApSheet<Future<PickedDocument?> Function()>(
-      window: true,
-        context,
-        title: l.viAttachFile,
-        builder: (c) => SheetMenu(
-          [
-            ApRow(title: l.viAttachPhoto, icon: TI.camera, onTap: () => Navigator.pop(c, camera.camera)),
-            ApRow(title: l.viAttachFile, icon: TI.upload, onTap: () => Navigator.pop(c, pick)),
-          ],
-        ),
-      );
-      if (chosen == null) return;
-      pick = chosen;
-    }
     final document = await pick();
     if (document == null || !mounted) return;
-    if (document.bytes.length > scanMaxBytes) return toast(context, l.scanTooLarge);
+    if (document.bytes.length > scanMaxBytes)
+      return toast(context, l.scanTooLarge);
     _chosen = true;
     await attempt(context, () => _chat.attach(document));
+  }
+
+  /// "From your AskVi documents": pick saved company documents and attach them.
+  Future<void> _attachSaved() async {
+    final company = _chat.companyId;
+    if (company == null) return;
+    final picked = await showViDocumentPicker(context, company);
+    if (picked == null || !mounted) return;
+    _chosen = true;
+    for (final d in picked) {
+      if (!mounted) return;
+      await attempt(context, () => _chat.attachSaved(d.id, d.name));
+    }
   }
 
   Future<void> _openPast(Json row) {
@@ -191,15 +217,28 @@ class _ViScreenState extends ConsumerState<ViScreen> {
           _start(scope, id);
         }
 
-        return SheetMenu(
-          [
-            for (final company in companies)
-              ApRow(title: company.name, subtitle: l.viCompanyNote, icon: TI.company, onTap: () => pick(ViScope.company, company.id)),
-            if (companies.length > 1)
-              ApRow(title: l.viAllCompanies, subtitle: l.viAllNote, icon: TI.overview, onTap: () => pick(ViScope.all)),
-            ApRow(title: l.viGeneral, subtitle: l.viGeneralNote, icon: TI.star, onTap: () => pick(ViScope.general)),
-          ],
-        );
+        return SheetMenu([
+          for (final company in companies)
+            ApRow(
+              title: company.name,
+              subtitle: l.viCompanyNote,
+              icon: TI.company,
+              onTap: () => pick(ViScope.company, company.id),
+            ),
+          if (companies.length > 1)
+            ApRow(
+              title: l.viAllCompanies,
+              subtitle: l.viAllNote,
+              icon: TI.overview,
+              onTap: () => pick(ViScope.all),
+            ),
+          ApRow(
+            title: l.viGeneral,
+            subtitle: l.viGeneralNote,
+            icon: TI.star,
+            onTap: () => pick(ViScope.general),
+          ),
+        ]);
       },
     );
   }
@@ -218,7 +257,10 @@ class _ViScreenState extends ConsumerState<ViScreen> {
         if (text == null) return;
         ref.read(viAskProvider.notifier).taken();
         final company = ref.read(currentCompanyProvider);
-        _start(company == null ? ViScope.general : ViScope.company, company?.id);
+        _start(
+          company == null ? ViScope.general : ViScope.company,
+          company?.id,
+        );
         _send(text);
       });
     }
@@ -230,11 +272,14 @@ class _ViScreenState extends ConsumerState<ViScreen> {
           _chat.companyId = current?.id;
         }
         final scopeName = switch (_chat.scope) {
-          ViScope.company => companies.where((c) => c.id == _chat.companyId).firstOrNull?.name ?? '',
+          ViScope.company =>
+            companies.where((c) => c.id == _chat.companyId).firstOrNull?.name ??
+                '',
           ViScope.all => l.viAllCompanies,
           ViScope.general => l.viGeneral,
         };
-        final empty = _chat.messages.isEmpty && _chat.failure == null && !_chat.busy;
+        final empty =
+            _chat.messages.isEmpty && _chat.failure == null && !_chat.busy;
         final conversation = Column(
           children: [
             Expanded(child: _messages(context)),
@@ -269,7 +314,11 @@ class _ViScreenState extends ConsumerState<ViScreen> {
                   backgroundColor: AP.tint,
                   side: BorderSide.none,
                   shape: const StadiumBorder(),
-                  labelStyle: const TextStyle(color: AP.mid, fontWeight: FontWeight.w500, fontSize: 13.5),
+                  labelStyle: const TextStyle(
+                    color: AP.mid,
+                    fontWeight: FontWeight.w500,
+                    fontSize: 13.5,
+                  ),
                   onPressed: () => _chooseScope(companies),
                 ),
               ),
@@ -281,7 +330,11 @@ class _ViScreenState extends ConsumerState<ViScreen> {
           title: l.navVi,
           showSearch: false,
           actions: [
-            IconButton(tooltip: l.viNewChat, icon: const Icon(TI.newChat), onPressed: () => _start(_chat.scope, _chat.companyId)),
+            IconButton(
+              tooltip: l.viNewChat,
+              icon: const Icon(TI.newChat),
+              onPressed: () => _start(_chat.scope, _chat.companyId),
+            ),
             if (!wide)
               IconButton(
                 tooltip: l.viHistory,
@@ -306,7 +359,9 @@ class _ViScreenState extends ConsumerState<ViScreen> {
                     Container(
                       width: 272,
                       decoration: const BoxDecoration(
-                        border: BorderDirectional(end: BorderSide(color: AP.line)),
+                        border: BorderDirectional(
+                          end: BorderSide(color: AP.line),
+                        ),
                       ),
                       child: SingleChildScrollView(
                         padding: const EdgeInsets.all(AP.s3),
@@ -314,7 +369,11 @@ class _ViScreenState extends ConsumerState<ViScreen> {
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
                             ApSectionTitle(l.viHistory),
-                            _History(companies: companies, onOpen: _openPast, selected: _chat.conversationId),
+                            _History(
+                              companies: companies,
+                              onOpen: _openPast,
+                              selected: _chat.conversationId,
+                            ),
                           ],
                         ),
                       ),
@@ -355,7 +414,13 @@ class _ViScreenState extends ConsumerState<ViScreen> {
                 decoration: BoxDecoration(
                   color: AP.amber,
                   borderRadius: BorderRadius.circular(20),
-                  boxShadow: const [BoxShadow(color: Color(0x59F5A30F), blurRadius: 24, offset: Offset(0, 10))],
+                  boxShadow: const [
+                    BoxShadow(
+                      color: Color(0x59F5A30F),
+                      blurRadius: 24,
+                      offset: Offset(0, 10),
+                    ),
+                  ],
                 ),
                 child: const Icon(TI.starFilled, color: AP.onAmber, size: 28),
               ),
@@ -364,7 +429,12 @@ class _ViScreenState extends ConsumerState<ViScreen> {
               Text(
                 l.viGreeting,
                 textAlign: TextAlign.center,
-                style: const TextStyle(fontSize: 32, fontWeight: FontWeight.w300, letterSpacing: -.8, height: 1.1),
+                style: const TextStyle(
+                  fontSize: 32,
+                  fontWeight: FontWeight.w300,
+                  letterSpacing: -.8,
+                  height: 1.1,
+                ),
               ),
               const SizedBox(height: AP.s1),
               Text(
@@ -378,7 +448,12 @@ class _ViScreenState extends ConsumerState<ViScreen> {
       );
     }
     final items = <Widget>[
-      for (final m in _chat.messages) _Bubble(m, companyId: _chat.companyId, conversationId: _chat.conversationId),
+      for (final m in _chat.messages)
+        _Bubble(
+          m,
+          companyId: _chat.companyId,
+          conversationId: _chat.conversationId,
+        ),
       if (_chat.choices.isNotEmpty)
         Wrap(
           spacing: AP.s2,
@@ -401,13 +476,20 @@ class _ViScreenState extends ConsumerState<ViScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(l.viThinking, style: const TextStyle(color: AP.t2, fontSize: 13)),
+              Text(
+                l.viThinking,
+                style: const TextStyle(color: AP.t2, fontSize: 13),
+              ),
               if (!MediaQuery.disableAnimationsOf(context))
                 const Padding(
                   padding: EdgeInsets.only(top: AP.s1),
                   child: SizedBox(
                     width: 120,
-                    child: LinearProgressIndicator(minHeight: 2, color: AP.mid, backgroundColor: AP.tint),
+                    child: LinearProgressIndicator(
+                      minHeight: 2,
+                      color: AP.mid,
+                      backgroundColor: AP.tint,
+                    ),
                   ),
                 ),
             ],
@@ -416,13 +498,20 @@ class _ViScreenState extends ConsumerState<ViScreen> {
       if (failure != null)
         Container(
           padding: const EdgeInsets.all(AP.s3),
-          decoration: BoxDecoration(color: AP.warnBg, borderRadius: BorderRadius.circular(AP.r)),
+          decoration: BoxDecoration(
+            color: AP.warnBg,
+            borderRadius: BorderRadius.circular(AP.r),
+          ),
           child: Row(
             children: [
               Expanded(
-                child: Text('${l.viNotSent} ${_reason(l, failure)}', style: const TextStyle(color: AP.warn, fontSize: 13)),
+                child: Text(
+                  '${l.viNotSent} ${_reason(l, failure)}',
+                  style: const TextStyle(color: AP.warn, fontSize: 13),
+                ),
               ),
-              if (_chat.canRetry) TextButton(onPressed: _chat.retry, child: Text(l.retry)),
+              if (_chat.canRetry)
+                TextButton(onPressed: _chat.retry, child: Text(l.retry)),
             ],
           ),
         ),
@@ -452,104 +541,297 @@ class _ViScreenState extends ConsumerState<ViScreen> {
   /// The server's own sentence when it gave one.
   String _reason(AppLocalizations l, Object error) {
     final said = error is ApiException ? error.code : null;
-    return said != null && said.contains(' ') ? said : describeError(l, error).$1;
+    return said != null && said.contains(' ')
+        ? said
+        : describeError(l, error).$1;
   }
 
   Widget _composer(BuildContext context, {required bool ready}) {
     final l = context.l10n;
     // Offered only when voice is switched on for this person.
     final voice = ref.watch(remoteProvider('/voice')).value;
-    final recorder = voice?['show'] == true ? ref.watch(recorderProvider) : null;
+    final recorder = voice?['show'] == true
+        ? ref.watch(recorderProvider)
+        : null;
     final canSend = ready && !_chat.busy && !_chat.attaching;
+    final camera = ref.read(licencePickerProvider);
+    final canAttach = ready && _chat.canAttach && _chat.scope != ViScope.all;
+    // One look for the whole box: a roomy text area on top, the buttons in a row underneath (owner, 2026-12-15).
+    // Light box (owner, 2026-12-15): white with a fine edge and soft shadow.
+    const icon = AP.t2;
+    // On a short screen (a phone held sideways) everything stays on one line.
+    final screen = MediaQuery.sizeOf(context);
+    final bigText = MediaQuery.textScalerOf(context).scale(10) > 15;
+    final short = screen.height < 480 || (bigText && screen.height < 720);
+    final Widget field = CallbackShortcuts(
+      // Enter sends from a keyboard; Shift+Enter starts a new line.
+      bindings: {const SingleActivator(LogicalKeyboardKey.enter): _send},
+      child: TextField(
+        controller: _words,
+        minLines: 1,
+        maxLines: 8,
+        maxLength: viMaxLetters,
+        textInputAction: TextInputAction.newline,
+        style: const TextStyle(color: AP.t1, fontSize: 16, height: 1.4),
+        cursorColor: AP.amber,
+        decoration: InputDecoration(
+          hintText: l.viComposerHint,
+          hintMaxLines: 1,
+          counterText: '',
+          filled: false,
+          isDense: true,
+          contentPadding: const EdgeInsets.symmetric(
+            horizontal: AP.s1,
+            vertical: 14,
+          ),
+          border: InputBorder.none,
+          enabledBorder: InputBorder.none,
+          focusedBorder: InputBorder.none,
+          hintStyle: const TextStyle(color: AP.t3, fontSize: 16),
+        ),
+      ),
+    );
+    final tools = <Widget>[
+      if (_chat.scope != ViScope.all)
+        // A small menu right above the paperclip, never a panel at the bottom of the screen.
+        MenuAnchor(
+          alignmentOffset: const Offset(0, 6),
+          style: MenuStyle(
+            backgroundColor: const WidgetStatePropertyAll(Colors.white),
+            shape: WidgetStatePropertyAll(
+              RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(16),
+                side: const BorderSide(color: AP.tint2),
+              ),
+            ),
+            elevation: const WidgetStatePropertyAll(3),
+            shadowColor: const WidgetStatePropertyAll(Color(0x22000000)),
+            surfaceTintColor: const WidgetStatePropertyAll(Colors.transparent),
+            padding: const WidgetStatePropertyAll(
+              EdgeInsets.symmetric(vertical: AP.s2),
+            ),
+          ),
+          menuChildren: [
+            _menuItem(
+              TI.upload,
+              l.viAttachUploadFile,
+              () => _attachFrom(ref.read(viFilePickerProvider)),
+            ),
+            if (camera.hasCamera)
+              _menuItem(
+                TI.camera,
+                l.viAttachTakePhoto,
+                () => _attachFrom(camera.camera),
+              ),
+            _menuItem(
+              TI.image,
+              l.viAttachUploadPhoto,
+              () => _attachFrom(ref.read(viPhotoPickerProvider)),
+            ),
+            if (_chat.companyId != null)
+              _menuItem(TI.documents, l.viAttachFromDocs, _attachSaved),
+          ],
+          builder: (context, menu, _) => IconButton(
+            tooltip: l.viAttachMenu,
+            color: icon,
+            icon: const Icon(TI.attach),
+            onPressed: canAttach
+                ? () => menu.isOpen ? menu.close() : menu.open()
+                : null,
+          ),
+        ),
+      if (recorder != null)
+        IconButton(
+          tooltip: _voice == _Voice.recording ? l.viStopSpeaking : l.viSpeak,
+          icon: Icon(_voice == _Voice.recording ? TI.stop : TI.microphone),
+          color: _voice == _Voice.recording ? AP.amber : icon,
+          onPressed: ready && _voice != _Voice.hearing
+              ? () => _speak(recorder, voice?['problem'])
+              : null,
+        ),
+      const Spacer(),
+      IconButton.filled(
+        tooltip: l.viSend,
+        style: IconButton.styleFrom(
+          backgroundColor: AP.amber,
+          foregroundColor: AP.ink,
+          disabledBackgroundColor: const Color(0xFFF6E7C8),
+          disabledForegroundColor: const Color(0xFFB8A27A),
+          fixedSize: const Size(44, 44),
+        ),
+        icon: const Icon(TI.send),
+        onPressed: canSend ? _send : null,
+      ),
+    ];
     return SafeArea(
       top: false,
       child: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 792),
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(AP.s4, AP.s1, AP.s4, AP.s3),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                if (_chat.attaching) Text(l.loading, style: const TextStyle(color: AP.t2, fontSize: 12)),
-                if (_voice != _Voice.idle)
-                  Semantics(
-                    liveRegion: true,
-                    child: Text(_voice == _Voice.recording ? l.viListening : l.viHearing, style: const TextStyle(color: AP.t2, fontSize: 12)),
+            padding: const EdgeInsets.fromLTRB(AP.s3, AP.s1, AP.s3, AP.s2),
+            child: Container(
+              padding: const EdgeInsetsDirectional.fromSTEB(
+                AP.s3,
+                AP.s2,
+                AP.s2,
+                AP.s2,
+              ),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(26),
+                border: Border.all(color: AP.tint2),
+                boxShadow: const [
+                  BoxShadow(
+                    color: Color(0x1A0F172A),
+                    blurRadius: 24,
+                    offset: Offset(0, 8),
                   ),
-                if (_chat.files.isNotEmpty)
-                  Wrap(
-                    spacing: AP.s2,
-                    children: [
-                      for (final f in _chat.files)
-                        InputChip(
-                          label: Text(f.name, overflow: TextOverflow.ellipsis),
-                          deleteIcon: const Icon(TI.close, size: 16),
-                          deleteButtonTooltipMessage: l.viRemoveFile,
-                          onDeleted: () => _chat.remove(f.id),
-                        ),
-                    ],
-                  ),
-                Container(
-                  padding: const EdgeInsetsDirectional.fromSTEB(8, 6, 6, 6),
-                  decoration: BoxDecoration(color: AP.ink, borderRadius: BorderRadius.circular(30)),
-                  child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    if (_chat.scope != ViScope.all)
-                      IconButton(
-                        tooltip: l.viAttachFile,
-                        color: const Color(0xFF8C8C88),
-                        icon: const Icon(TI.attach),
-                        onPressed: ready && _chat.canAttach ? _attach : null,
+                ],
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  // Attached files sit inside the box as small cards.
+                  if (_chat.files.isNotEmpty || _chat.attaching)
+                    Padding(
+                      padding: const EdgeInsets.only(top: AP.s1, bottom: AP.s1),
+                      child: Wrap(
+                        spacing: AP.s2,
+                        runSpacing: AP.s2,
+                        children: [
+                          for (final f in _chat.files)
+                            _FileCard(
+                              name: f.name,
+                              onRemove: () => _chat.remove(f.id),
+                              removeLabel: l.viRemoveFile,
+                            ),
+                          if (_chat.attaching) const _FileCard(name: null),
+                        ],
                       ),
-                    Expanded(
-                      child: CallbackShortcuts(
-                        // Enter sends from a keyboard; Shift+Enter starts a new line.
-                        bindings: {const SingleActivator(LogicalKeyboardKey.enter): _send},
-                        child: TextField(
-                          controller: _words,
-                          minLines: 1,
-                          maxLines: 4,
-                          maxLength: viMaxLetters,
-                          textInputAction: TextInputAction.newline,
-                          style: const TextStyle(color: Color(0xFFF7F7F5), fontSize: 15),
-                          cursorColor: AP.amber,
-                          decoration: InputDecoration(
-                            hintText: l.viComposerHint,
-                            hintMaxLines: 1,
-                            counterText: '',
-                            filled: false,
-                            border: InputBorder.none,
-                            enabledBorder: InputBorder.none,
-                            focusedBorder: InputBorder.none,
-                            hintStyle: const TextStyle(color: AP.onInk2, fontSize: 15),
+                    ),
+                  if (_voice != _Voice.idle)
+                    Semantics(
+                      liveRegion: true,
+                      child: Padding(
+                        padding: const EdgeInsets.only(top: AP.s1),
+                        child: Text(
+                          _voice == _Voice.recording
+                              ? l.viListening
+                              : l.viHearing,
+                          style: const TextStyle(
+                            color: AP.amber,
+                            fontSize: 12.5,
                           ),
                         ),
                       ),
                     ),
-                    if (recorder != null)
-                      IconButton(
-                        tooltip: _voice == _Voice.recording ? l.viStopSpeaking : l.viSpeak,
-                        icon: Icon(_voice == _Voice.recording ? TI.stop : TI.microphone),
-                        color: _voice == _Voice.recording ? AP.amber : const Color(0xFF8C8C88),
-                        onPressed: ready && _voice != _Voice.hearing ? () => _speak(recorder, voice?['problem']) : null,
-                      ),
-                    const SizedBox(width: AP.s2),
-                    IconButton.filled(
-                      tooltip: l.viSend,
-                      style: IconButton.styleFrom(backgroundColor: AP.amber, foregroundColor: AP.ink, disabledBackgroundColor: const Color(0xFF4A3A1A), fixedSize: const Size(46, 46)),
-                      icon: const Icon(TI.send),
-                      onPressed: canSend ? _send : null,
-                    ),
+                  if (short)
+                    Row(
+                      children: [
+                        ...tools.take(tools.length - 2),
+                        Expanded(child: field),
+                        ...tools
+                            .skip(tools.length - 2)
+                            .where((w) => w is! Spacer),
+                      ],
+                    )
+                  else ...[
+                    field,
+                    Row(children: tools),
                   ],
-                ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),
+      ),
+    );
+  }
+
+  Widget _menuItem(IconData glyph, String label, VoidCallback onTap) =>
+      MenuItemButton(
+        leadingIcon: Icon(glyph, size: 20, color: AP.t1),
+        onPressed: onTap,
+        style: const ButtonStyle(
+          minimumSize: WidgetStatePropertyAll(Size(240, 48)),
+          padding: WidgetStatePropertyAll(
+            EdgeInsets.symmetric(horizontal: AP.s4),
+          ),
+        ),
+        child: Text(label, style: const TextStyle(fontSize: 15, color: AP.t1)),
+      );
+}
+
+/// A file in the chat box: icon, name and a remove button; without a name it is the one still uploading.
+class _FileCard extends StatelessWidget {
+  const _FileCard({required this.name, this.onRemove, this.removeLabel});
+  final String? name;
+  final VoidCallback? onRemove;
+  final String? removeLabel;
+
+  @override
+  Widget build(BuildContext context) {
+    final image =
+        name != null &&
+        RegExp(
+          r'\.(jpe?g|png|webp|heic|heif)$',
+          caseSensitive: false,
+        ).hasMatch(name!);
+    return Container(
+      constraints: const BoxConstraints(maxWidth: 240),
+      padding: const EdgeInsetsDirectional.fromSTEB(AP.s2, AP.s2, AP.s1, AP.s2),
+      decoration: BoxDecoration(
+        color: AP.surf2,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: AP.line),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            width: 32,
+            height: 32,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: AP.tint,
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: name == null
+                ? const SizedBox(
+                    width: 16,
+                    height: 16,
+                    child: CircularProgressIndicator(
+                      strokeWidth: 2,
+                      color: AP.mid,
+                    ),
+                  )
+                : Icon(
+                    image ? TI.image : TI.documents,
+                    size: 18,
+                    color: AP.mid,
+                  ),
+          ),
+          const SizedBox(width: AP.s2),
+          Flexible(
+            child: Text(
+              name ?? '…',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(color: AP.t1, fontSize: 13),
+            ),
+          ),
+          if (onRemove != null)
+            IconButton(
+              tooltip: removeLabel,
+              visualDensity: VisualDensity.compact,
+              iconSize: 16,
+              color: AP.t2,
+              icon: const Icon(TI.close),
+              onPressed: onRemove,
+            ),
+        ],
       ),
     );
   }
@@ -568,9 +850,28 @@ class _Bubble extends ConsumerWidget {
         alignment: AlignmentDirectional.centerEnd,
         child: Container(
           margin: const EdgeInsetsDirectional.only(start: AP.s8),
-          padding: const EdgeInsets.symmetric(horizontal: AP.s4, vertical: AP.s3),
-          decoration: const BoxDecoration(color: AP.ink, borderRadius: BorderRadiusDirectional.only(topStart: Radius.circular(22), topEnd: Radius.circular(22), bottomStart: Radius.circular(22), bottomEnd: Radius.circular(6))),
-          child: Text(message.text, textDirection: viDirection(message.text), style: const TextStyle(height: 1.4, fontSize: 15, color: Color(0xFFF7F7F5))),
+          padding: const EdgeInsets.symmetric(
+            horizontal: AP.s4,
+            vertical: AP.s3,
+          ),
+          decoration: const BoxDecoration(
+            color: AP.ink,
+            borderRadius: BorderRadiusDirectional.only(
+              topStart: Radius.circular(22),
+              topEnd: Radius.circular(22),
+              bottomStart: Radius.circular(22),
+              bottomEnd: Radius.circular(6),
+            ),
+          ),
+          child: Text(
+            message.text,
+            textDirection: viDirection(message.text),
+            style: const TextStyle(
+              height: 1.4,
+              fontSize: 15,
+              color: Color(0xFFF7F7F5),
+            ),
+          ),
         ),
       );
     }
@@ -580,54 +881,83 @@ class _Bubble extends ConsumerWidget {
     final split = splitFigures(message.text);
     final bubble = Container(
       padding: const EdgeInsets.symmetric(horizontal: AP.s4, vertical: AP.s3),
-      decoration: const BoxDecoration(color: AP.surf, borderRadius: BorderRadiusDirectional.only(topStart: Radius.circular(6), topEnd: Radius.circular(22), bottomStart: Radius.circular(22), bottomEnd: Radius.circular(22))),
+      decoration: const BoxDecoration(
+        color: AP.surf,
+        borderRadius: BorderRadiusDirectional.only(
+          topStart: Radius.circular(6),
+          topEnd: Radius.circular(22),
+          bottomStart: Radius.circular(22),
+          bottomEnd: Radius.circular(22),
+        ),
+      ),
       child: Directionality(
         textDirection: viDirection(message.text),
         child: _Labelled(
           label: message.team ? context.l10n.viTeam : null,
-          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          if (split.figures.isNotEmpty) ...[ViFigures(split.figures), const SizedBox(height: AP.s3)],
-          MarkdownBody(
-          data: split.rest,
-          onTapLink: (_, href, _) => openViLink(context, ref, href),
-          // Pictures in an answer are never fetched.
-          imageBuilder: (_, _, alt) => Text(alt ?? '', style: body),
-          styleSheet: MarkdownStyleSheet.fromTheme(Theme.of(context)).copyWith(
-            p: body,
-            h1: head,
-            h2: head,
-            h3: head,
-            h4: head,
-            strong: const TextStyle(fontWeight: FontWeight.w700),
-            a: const TextStyle(
-              color: AP.mid,
-              decoration: TextDecoration.underline,
-              decorationColor: AP.mid,
-              fontWeight: FontWeight.w600,
-            ),
-            listBullet: body,
-            tableHead: body.copyWith(fontWeight: FontWeight.w700),
-            tableBody: body,
-            tableBorder: TableBorder.all(color: AP.midSoft),
-            tableColumnWidth: const IntrinsicColumnWidth(),
-            blockquote: body,
-            blockquoteDecoration: BoxDecoration(color: AP.mid3, borderRadius: BorderRadius.circular(AP.rSm)),
-            code: body.copyWith(backgroundColor: AP.mid3),
-            codeblockDecoration: BoxDecoration(color: AP.mid3, borderRadius: BorderRadius.circular(AP.rSm)),
-            horizontalRuleDecoration: const BoxDecoration(
-              border: Border(top: BorderSide(color: AP.midSoft)),
-            ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (split.figures.isNotEmpty) ...[
+                ViFigures(split.figures),
+                const SizedBox(height: AP.s3),
+              ],
+              MarkdownBody(
+                data: split.rest,
+                onTapLink: (_, href, _) => openViLink(context, ref, href),
+                // Pictures in an answer are never fetched.
+                imageBuilder: (_, _, alt) => Text(alt ?? '', style: body),
+                styleSheet: MarkdownStyleSheet.fromTheme(Theme.of(context))
+                    .copyWith(
+                      p: body,
+                      h1: head,
+                      h2: head,
+                      h3: head,
+                      h4: head,
+                      strong: const TextStyle(fontWeight: FontWeight.w700),
+                      a: const TextStyle(
+                        color: AP.mid,
+                        decoration: TextDecoration.underline,
+                        decorationColor: AP.mid,
+                        fontWeight: FontWeight.w600,
+                      ),
+                      listBullet: body,
+                      tableHead: body.copyWith(fontWeight: FontWeight.w700),
+                      tableBody: body,
+                      tableBorder: TableBorder.all(color: AP.midSoft),
+                      tableColumnWidth: const IntrinsicColumnWidth(),
+                      blockquote: body,
+                      blockquoteDecoration: BoxDecoration(
+                        color: AP.mid3,
+                        borderRadius: BorderRadius.circular(AP.rSm),
+                      ),
+                      code: body.copyWith(backgroundColor: AP.mid3),
+                      codeblockDecoration: BoxDecoration(
+                        color: AP.mid3,
+                        borderRadius: BorderRadius.circular(AP.rSm),
+                      ),
+                      horizontalRuleDecoration: const BoxDecoration(
+                        border: Border(top: BorderSide(color: AP.midSoft)),
+                      ),
+                    ),
+              ),
+            ],
           ),
-        ),
-          ]),
         ),
       ),
     );
     if (message.cards.isEmpty || companyId == null) return bubble;
-    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      bubble,
-      for (final card in message.cards) ViApproveCard(card: card, companyId: companyId!, conversationId: conversationId),
-    ]);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        bubble,
+        for (final card in message.cards)
+          ViApproveCard(
+            card: card,
+            companyId: companyId!,
+            conversationId: conversationId,
+          ),
+      ],
+    );
   }
 }
 
@@ -645,7 +975,11 @@ class _Labelled extends StatelessWidget {
           children: [
             Text(
               label!,
-              style: const TextStyle(color: AP.t3, fontSize: 12, fontWeight: FontWeight.w700),
+              style: const TextStyle(
+                color: AP.t3,
+                fontSize: 12,
+                fontWeight: FontWeight.w700,
+              ),
             ),
             const SizedBox(height: AP.s1),
             child,
@@ -655,7 +989,11 @@ class _Labelled extends StatelessWidget {
 
 /// Past chats from this account, on the app and the website.
 class _History extends ConsumerWidget {
-  const _History({required this.companies, required this.onOpen, this.selected});
+  const _History({
+    required this.companies,
+    required this.onOpen,
+    this.selected,
+  });
   final List<Company> companies;
   final ValueChanged<Json> onOpen;
   final String? selected;
@@ -673,7 +1011,10 @@ class _History extends ConsumerWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(describeError(l, e).$1, style: quiet),
-              TextButton(onPressed: () => ref.invalidate(remoteProvider('/chats')), child: Text(l.retry)),
+              TextButton(
+                onPressed: () => ref.invalidate(remoteProvider('/chats')),
+                child: Text(l.retry),
+              ),
             ],
           ),
           data: (data) {
@@ -681,18 +1022,31 @@ class _History extends ConsumerWidget {
             if (rows.isEmpty) return Text(l.viNoChats, style: quiet);
             // Chats from the last week first, then the rest, each in a card as on the board.
             final cutoff = DateTime.now().subtract(const Duration(days: 7));
-            bool recent(Json r) => (DateTime.tryParse('${r['updatedAt']}') ?? DateTime(2000)).isAfter(cutoff);
+            bool recent(Json r) =>
+                (DateTime.tryParse('${r['updatedAt']}') ?? DateTime(2000))
+                    .isAfter(cutoff);
             Widget tile(Json row) => ListTile(
               dense: true,
               contentPadding: const EdgeInsets.symmetric(horizontal: AP.s2),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AP.rSm)),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(AP.rSm),
+              ),
               selected: row['id'] == selected,
               selectedTileColor: AP.tint,
               leading: const Icon(TI.chat, size: 19, color: AP.mid),
-              title: Text(row['title'] as String? ?? '', maxLines: 1, overflow: TextOverflow.ellipsis),
+              title: Text(
+                row['title'] as String? ?? '',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
               subtitle: Text(
                 switch (row['kind']) {
-                  'company' => companies.where((c) => c.id == row['companyId']).firstOrNull?.name ?? '',
+                  'company' =>
+                    companies
+                            .where((c) => c.id == row['companyId'])
+                            .firstOrNull
+                            ?.name ??
+                        '',
                   'all' => l.viAllCompanies,
                   _ => l.viGeneral,
                 },
@@ -703,13 +1057,19 @@ class _History extends ConsumerWidget {
             );
             Widget group(String title, List<Json> part) => part.isEmpty
                 ? const SizedBox.shrink()
-                : Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                    ApSectionTitle(title),
-                    CardList([for (final row in part) tile(row)]),
-                  ]);
+                : Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      ApSectionTitle(title),
+                      CardList([for (final row in part) tile(row)]),
+                    ],
+                  );
             return Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [group(l.thisWeek, rows.where(recent).toList()), group(l.earlier, rows.where((r) => !recent(r)).toList())],
+              children: [
+                group(l.thisWeek, rows.where(recent).toList()),
+                group(l.earlier, rows.where((r) => !recent(r)).toList()),
+              ],
             );
           },
         );

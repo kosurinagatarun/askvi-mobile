@@ -3331,4 +3331,61 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get viApprove => 'Approve';
+
+  @override
+  String get viAttachUploadFile => 'Upload file';
+
+  @override
+  String get viAttachTakePhoto => 'Take photo';
+
+  @override
+  String get viAttachUploadPhoto => 'Upload photo';
+
+  @override
+  String get viAttachFromDocs => 'From your AskVi documents';
+
+  @override
+  String get viDocsTitle => 'Your AskVi documents';
+
+  @override
+  String get viDocsSearch => 'Search documents';
+
+  @override
+  String get viDocsAll => 'All';
+
+  @override
+  String get viDocsLicence => 'Licence';
+
+  @override
+  String get viDocsIds => 'Passports & IDs';
+
+  @override
+  String get viDocsContracts => 'Contracts';
+
+  @override
+  String get viDocsTax => 'Tax';
+
+  @override
+  String get viDocsOther => 'Other';
+
+  @override
+  String get viDocsNone => 'No documents match.';
+
+  @override
+  String viDocsAttach(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Attach $count documents',
+      one: 'Attach 1 document',
+      zero: 'Attach',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get viDocsAttaching => 'Attaching…';
+
+  @override
+  String get viAttachMenu => 'Add files or photos';
 }

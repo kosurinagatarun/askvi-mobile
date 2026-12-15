@@ -3282,4 +3282,61 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get viApprove => 'موافقة';
+
+  @override
+  String get viAttachUploadFile => 'رفع ملف';
+
+  @override
+  String get viAttachTakePhoto => 'التقاط صورة';
+
+  @override
+  String get viAttachUploadPhoto => 'رفع صورة';
+
+  @override
+  String get viAttachFromDocs => 'من مستندات AskVi';
+
+  @override
+  String get viDocsTitle => 'مستندات AskVi';
+
+  @override
+  String get viDocsSearch => 'ابحث في المستندات';
+
+  @override
+  String get viDocsAll => 'الكل';
+
+  @override
+  String get viDocsLicence => 'الرخصة';
+
+  @override
+  String get viDocsIds => 'جوازات وهويات';
+
+  @override
+  String get viDocsContracts => 'عقود';
+
+  @override
+  String get viDocsTax => 'الضرائب';
+
+  @override
+  String get viDocsOther => 'أخرى';
+
+  @override
+  String get viDocsNone => 'لا توجد مستندات مطابقة.';
+
+  @override
+  String viDocsAttach(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'إرفاق $count مستندات',
+      one: 'إرفاق مستند واحد',
+      zero: 'إرفاق',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get viDocsAttaching => 'جارٍ الإرفاق…';
+
+  @override
+  String get viAttachMenu => 'إضافة ملفات أو صور';
 }

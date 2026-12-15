@@ -249,6 +249,27 @@ class ViChat extends ChangeNotifier {
     }
   }
 
+  /// Attaches a document already saved in the company's AskVi documents.
+  Future<void> attachSaved(String documentId, String name) async {
+    if (!canAttach || companyId == null) return;
+    final chat = _chat;
+    attaching = true;
+    _changed();
+    try {
+      final saved = await _workspace.post('/chats/attachments/document', {'companyId': companyId, 'documentId': documentId});
+      if (chat != _chat) {
+        _drop(saved['id'] as String);
+        return;
+      }
+      files.add((id: saved['id'] as String, name: saved['name'] as String? ?? name));
+    } finally {
+      if (chat == _chat) {
+        attaching = false;
+        _changed();
+      }
+    }
+  }
+
   void remove(String id) {
     files.removeWhere((f) => f.id == id);
     _drop(id);

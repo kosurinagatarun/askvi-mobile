@@ -1437,5 +1437,22 @@
   "catGovernment": "Government and compliance",
   "catStaff": "Staff and payroll",
   "catOther": "Other",
-  "viApprove": "Approve"
+  "viApprove": "Approve",
+  "viAttachUploadFile": "Upload file",
+  "viAttachTakePhoto": "Take photo",
+  "viAttachUploadPhoto": "Upload photo",
+  "viAttachFromDocs": "From your AskVi documents",
+  "viDocsTitle": "Your AskVi documents",
+  "viDocsSearch": "Search documents",
+  "viDocsAll": "All",
+  "viDocsLicence": "Licence",
+  "viDocsIds": "Passports & IDs",
+  "viDocsContracts": "Contracts",
+  "viDocsTax": "Tax",
+  "viDocsOther": "Other",
+  "viDocsNone": "No documents match.",
+  "viDocsAttach": "{count, plural, =0{Attach} =1{Attach 1 document} other{Attach {count} documents}}",
+  "@viDocsAttach": {"placeholders": {"count": {"type": "int"}}},
+  "viDocsAttaching": "Attaching…",
+  "viAttachMenu": "Add files or photos"
 }

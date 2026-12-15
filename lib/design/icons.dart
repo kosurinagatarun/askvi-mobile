@@ -43,6 +43,7 @@ abstract final class TI {
   static const refresh = IconData(0xeb13, fontFamily: _line); // refresh
   static const camera = IconData(0xea54, fontFamily: _line); // camera
   static const upload = IconData(0xec91, fontFamily: _line); // file-upload
+  static const image = IconData(0xeb0a, fontFamily: _line); // photo
   static const pencil = IconData(0xeb04, fontFamily: _line); // pencil
   static const calendar = IconData(0xea53, fontFamily: _line); // calendar
   static const calendarEvent = IconData(0xea52, fontFamily: _line); // calendar-event

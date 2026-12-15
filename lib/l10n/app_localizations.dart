@@ -6241,6 +6241,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Approve'**
   String get viApprove;
+
+  /// No description provided for @viAttachUploadFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload file'**
+  String get viAttachUploadFile;
+
+  /// No description provided for @viAttachTakePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Take photo'**
+  String get viAttachTakePhoto;
+
+  /// No description provided for @viAttachUploadPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload photo'**
+  String get viAttachUploadPhoto;
+
+  /// No description provided for @viAttachFromDocs.
+  ///
+  /// In en, this message translates to:
+  /// **'From your AskVi documents'**
+  String get viAttachFromDocs;
+
+  /// No description provided for @viDocsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your AskVi documents'**
+  String get viDocsTitle;
+
+  /// No description provided for @viDocsSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search documents'**
+  String get viDocsSearch;
+
+  /// No description provided for @viDocsAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get viDocsAll;
+
+  /// No description provided for @viDocsLicence.
+  ///
+  /// In en, this message translates to:
+  /// **'Licence'**
+  String get viDocsLicence;
+
+  /// No description provided for @viDocsIds.
+  ///
+  /// In en, this message translates to:
+  /// **'Passports & IDs'**
+  String get viDocsIds;
+
+  /// No description provided for @viDocsContracts.
+  ///
+  /// In en, this message translates to:
+  /// **'Contracts'**
+  String get viDocsContracts;
+
+  /// No description provided for @viDocsTax.
+  ///
+  /// In en, this message translates to:
+  /// **'Tax'**
+  String get viDocsTax;
+
+  /// No description provided for @viDocsOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get viDocsOther;
+
+  /// No description provided for @viDocsNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No documents match.'**
+  String get viDocsNone;
+
+  /// No description provided for @viDocsAttach.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Attach} =1{Attach 1 document} other{Attach {count} documents}}'**
+  String viDocsAttach(int count);
+
+  /// No description provided for @viDocsAttaching.
+  ///
+  /// In en, this message translates to:
+  /// **'Attaching…'**
+  String get viDocsAttaching;
+
+  /// No description provided for @viAttachMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Add files or photos'**
+  String get viAttachMenu;
 }
 
 class _AppLocalizationsDelegate

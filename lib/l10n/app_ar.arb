@@ -1033,5 +1033,21 @@
   "catGovernment": "الجهات الحكومية والامتثال",
   "catStaff": "الموظفون والرواتب",
   "catOther": "أخرى",
-  "viApprove": "موافقة"
+  "viApprove": "موافقة",
+  "viAttachUploadFile": "رفع ملف",
+  "viAttachTakePhoto": "التقاط صورة",
+  "viAttachUploadPhoto": "رفع صورة",
+  "viAttachFromDocs": "من مستندات AskVi",
+  "viDocsTitle": "مستندات AskVi",
+  "viDocsSearch": "ابحث في المستندات",
+  "viDocsAll": "الكل",
+  "viDocsLicence": "الرخصة",
+  "viDocsIds": "جوازات وهويات",
+  "viDocsContracts": "عقود",
+  "viDocsTax": "الضرائب",
+  "viDocsOther": "أخرى",
+  "viDocsNone": "لا توجد مستندات مطابقة.",
+  "viDocsAttach": "{count, plural, =0{إرفاق} =1{إرفاق مستند واحد} other{إرفاق {count} مستندات}}",
+  "viDocsAttaching": "جارٍ الإرفاق…",
+  "viAttachMenu": "إضافة ملفات أو صور"
 }

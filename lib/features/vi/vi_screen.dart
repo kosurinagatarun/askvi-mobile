@@ -301,54 +301,60 @@ class _ViScreenState extends ConsumerState<ViScreen> {
         };
         final empty =
             _chat.messages.isEmpty && _chat.failure == null && !_chat.busy;
+        // Tap anywhere that is not the box, or pull down, to put the keyboard away; an empty box then folds to its thin line.
+        Widget away(Widget child) => GestureDetector(
+          behavior: HitTestBehavior.translucent,
+          excludeFromSemantics: true,
+          onTap: _focus.unfocus,
+          onVerticalDragUpdate: (d) {
+            if (d.delta.dy > 4) _focus.unfocus();
+          },
+          child: child,
+        );
         final conversation = Column(
           children: [
-            // Tap the chat or drag it down to put the keyboard away; an empty box then folds to its thin line.
-            Expanded(
-              child: GestureDetector(
-                behavior: HitTestBehavior.translucent,
-                excludeFromSemantics: true,
-                onTap: _focus.unfocus,
-                child: _messages(context),
-              ),
-            ),
+            Expanded(child: away(_messages(context))),
             if (empty)
+              away(
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(AP.s4, 0, AP.s4, AP.s2),
+                  child: Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: Wrap(
+                      spacing: AP.s2,
+                      runSpacing: AP.s2,
+                      children: [
+                        for (final s in _suggestions(l))
+                          ActionChip(
+                            label: Text(s),
+                            backgroundColor: AP.surf,
+                            side: BorderSide.none,
+                            shape: const StadiumBorder(),
+                            labelStyle: const TextStyle(fontSize: 13.5),
+                            onPressed: () => _send(s),
+                          ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            away(
               Padding(
                 padding: const EdgeInsets.fromLTRB(AP.s4, 0, AP.s4, AP.s2),
                 child: Align(
                   alignment: AlignmentDirectional.centerStart,
-                  child: Wrap(
-                    spacing: AP.s2,
-                    runSpacing: AP.s2,
-                    children: [
-                      for (final s in _suggestions(l))
-                        ActionChip(
-                          label: Text(s),
-                          backgroundColor: AP.surf,
-                          side: BorderSide.none,
-                          shape: const StadiumBorder(),
-                          labelStyle: const TextStyle(fontSize: 13.5),
-                          onPressed: () => _send(s),
-                        ),
-                    ],
+                  child: ActionChip(
+                    label: Text(scopeName, overflow: TextOverflow.ellipsis),
+                    backgroundColor: AP.tint,
+                    side: BorderSide.none,
+                    shape: const StadiumBorder(),
+                    labelStyle: const TextStyle(
+                      color: AP.mid,
+                      fontWeight: FontWeight.w500,
+                      fontSize: 13.5,
+                    ),
+                    onPressed: () => _chooseScope(companies),
                   ),
-                ),
-              ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(AP.s4, 0, AP.s4, AP.s2),
-              child: Align(
-                alignment: AlignmentDirectional.centerStart,
-                child: ActionChip(
-                  label: Text(scopeName, overflow: TextOverflow.ellipsis),
-                  backgroundColor: AP.tint,
-                  side: BorderSide.none,
-                  shape: const StadiumBorder(),
-                  labelStyle: const TextStyle(
-                    color: AP.mid,
-                    fontWeight: FontWeight.w500,
-                    fontSize: 13.5,
-                  ),
-                  onPressed: () => _chooseScope(companies),
                 ),
               ),
             ),

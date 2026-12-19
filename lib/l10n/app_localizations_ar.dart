@@ -6528,4 +6528,126 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get aiSharing => 'مشاركة البيانات مع الذكاء الاصطناعي';
+
+  @override
+  String get dictTitle => 'إملاء صوتي';
+
+  @override
+  String get dictListening => 'ابدأ بالكلام. تظهر كلماتك هنا أثناء حديثك.';
+
+  @override
+  String get dictLiveOff =>
+      'الكلمات المباشرة غير متاحة الآن. تابع الكلام — ستظهر كلماتك عند الضغط على تم.';
+
+  @override
+  String get dictAllow => 'اسمح باستخدام الميكروفون للبدء…';
+
+  @override
+  String get dictHint =>
+      'لا بأس بالتوقف. عند الضغط على تم نضيف علامات الترقيم والأرقام لتراجعها.';
+
+  @override
+  String dictSecondsLeft(int seconds) {
+    return 'باقي $seconds ثانية — يتوقف الإملاء عند 5:00';
+  }
+
+  @override
+  String get dictDone => 'تم';
+
+  @override
+  String get dictCancel => 'إلغاء';
+
+  @override
+  String get dictPolishing => 'نضيف الترقيم والأرقام والإملاء';
+
+  @override
+  String get dictFinishing => 'ننهي كلماتك…';
+
+  @override
+  String dictWaiting(int count) {
+    return 'بانتظار مكان شاغر — أمامك $count';
+  }
+
+  @override
+  String get dictServerNote =>
+      'تتم المعالجة على خوادم AskVi نفسها. يُحذف التسجيل فور تحويله إلى نص.';
+
+  @override
+  String get dictUseWords => 'استخدم الكلمات الحالية';
+
+  @override
+  String get dictCheckEdit => 'راجع كلماتك وعدّلها';
+
+  @override
+  String get dictDoubleCheck => 'تأكد من هذه القيم قبل الإرسال';
+
+  @override
+  String get dictNothingSent => 'لا يُرسل شيء إلى Vi حتى تضغط إرسال.';
+
+  @override
+  String get dictDiscard => 'تجاهل';
+
+  @override
+  String get dictRecordMore => 'سجّل المزيد';
+
+  @override
+  String get dictAdd => 'أضف إلى الرسالة';
+
+  @override
+  String get dictTryAgain => 'حاول مرة أخرى';
+
+  @override
+  String get dictClose => 'إغلاق';
+
+  @override
+  String get dictTooShort => 'كان ذلك قصيرًا جدًا. استمر قليلًا وتحدّث.';
+
+  @override
+  String get dictNoMic =>
+      'الوصول إلى الميكروفون متوقف. اسمح به من إعدادات جهازك أو اكتب.';
+
+  @override
+  String get dictUnavailable => 'الإملاء غير متاح الآن. يمكنك الكتابة.';
+
+  @override
+  String get dictNoSpeech =>
+      'لم أسمع كلامًا. تحقق من الميكروفون وحاول مرة أخرى.';
+
+  @override
+  String get dictFailed => 'لم أستطع فهم التسجيل. حاول مرة أخرى أو اكتب.';
+
+  @override
+  String get dictLangAuto => 'تلقائي';
+
+  @override
+  String get dictLangEn => 'English';
+
+  @override
+  String get dictLangAr => 'العربية';
+
+  @override
+  String get dictOpen => 'إملاء صوتي';
+
+  @override
+  String dictRecordingNoLive(String language) {
+    return 'جارٍ التسجيل. الكلمات المباشرة غير متاحة لـ $language؛ سيظهر نصك عند الضغط على إيقاف.';
+  }
+
+  @override
+  String get dictKeepTalking => 'واصل الحديث. التوقف القصير لا بأس به.';
+
+  @override
+  String get dictStop => 'إيقاف';
+
+  @override
+  String get dictAdded => 'أُضيف بالصوت. يمكنك تعديله قبل الإرسال.';
+
+  @override
+  String get dictUsedLive =>
+      'استخدمنا كلماتك المباشرة حتى لا يضيع شيء. يرجى مراجعة الصياغة.';
+
+  @override
+  String dictCheckBeforeSend(String items) {
+    return 'راجع قبل الإرسال: $items';
+  }
 }

@@ -1,3 +1,4 @@
+import 'dart:typed_data';
 import 'package:dio/dio.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -51,10 +52,15 @@ class ApiClient {
         final r = await _dio.request<Object?>(
           path,
           // A file upload can only be sent once, so each try gets its own copy.
-          data: data is FormData ? data.clone() : data,
+          data: data is FormData ? data.clone() : (data is Uint8List ? Stream<List<int>>.value(data) : data),
           queryParameters: query,
           // The version tells the server this app opens Vi's links on its own screens (1.0.4+).
-          options: Options(method: method, receiveTimeout: receiveTimeout, headers: {'Authorization': 'Bearer $token', 'X-AskVi-App': await appVersion()}),
+          options: Options(
+            method: method,
+            receiveTimeout: receiveTimeout,
+            contentType: data is Uint8List ? 'application/octet-stream' : null,
+            headers: {'Authorization': 'Bearer $token', 'X-AskVi-App': await appVersion(), if (data is Uint8List) 'Content-Length': data.length},
+          ),
         );
         final body = r.data;
         if (body is Map<String, dynamic>) return body;

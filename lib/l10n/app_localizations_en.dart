@@ -6597,4 +6597,130 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aiSharing => 'AI data sharing';
+
+  @override
+  String get dictTitle => 'Dictate';
+
+  @override
+  String get dictListening =>
+      'Start speaking. Your words appear here as you talk.';
+
+  @override
+  String get dictLiveOff =>
+      'Live words aren’t available right now. Keep talking — your words appear when you tap Done.';
+
+  @override
+  String get dictAllow => 'Allow the microphone to begin…';
+
+  @override
+  String get dictHint =>
+      'Pauses are fine. When you tap Done, punctuation and numbers are tidied up for you to check.';
+
+  @override
+  String dictSecondsLeft(int seconds) {
+    return '$seconds seconds left — dictation stops at 5:00';
+  }
+
+  @override
+  String get dictDone => 'Done';
+
+  @override
+  String get dictCancel => 'Cancel';
+
+  @override
+  String get dictPolishing => 'Adding punctuation, numbers and spelling';
+
+  @override
+  String get dictFinishing => 'Finishing your words…';
+
+  @override
+  String dictWaiting(int count) {
+    return 'Waiting for a free slot — $count ahead of you';
+  }
+
+  @override
+  String get dictServerNote =>
+      'Processed on AskVi’s own servers. The recording is deleted as soon as it is transcribed.';
+
+  @override
+  String get dictUseWords => 'Use words so far';
+
+  @override
+  String get dictCheckEdit => 'Check and edit your words';
+
+  @override
+  String get dictDoubleCheck => 'Double-check these before you send';
+
+  @override
+  String get dictNothingSent => 'Nothing goes to Vi until you tap Send.';
+
+  @override
+  String get dictDiscard => 'Discard';
+
+  @override
+  String get dictRecordMore => 'Record more';
+
+  @override
+  String get dictAdd => 'Add to message';
+
+  @override
+  String get dictTryAgain => 'Try again';
+
+  @override
+  String get dictClose => 'Close';
+
+  @override
+  String get dictTooShort =>
+      'That was too short. Hold on a little longer and speak.';
+
+  @override
+  String get dictNoMic =>
+      'Microphone access is off. Allow it in your device settings, or type instead.';
+
+  @override
+  String get dictUnavailable =>
+      'Dictation isn’t available right now. You can type instead.';
+
+  @override
+  String get dictNoSpeech =>
+      'I didn’t hear any speech. Check your microphone and try again.';
+
+  @override
+  String get dictFailed =>
+      'I couldn’t make out that recording. Try again, or type it.';
+
+  @override
+  String get dictLangAuto => 'Auto';
+
+  @override
+  String get dictLangEn => 'English';
+
+  @override
+  String get dictLangAr => 'العربية';
+
+  @override
+  String get dictOpen => 'Dictate';
+
+  @override
+  String dictRecordingNoLive(String language) {
+    return 'Recording. Live words aren’t available for $language; your text appears when you tap Stop.';
+  }
+
+  @override
+  String get dictKeepTalking => 'Keep talking. Pauses are fine.';
+
+  @override
+  String get dictStop => 'Stop';
+
+  @override
+  String get dictAdded => 'Added by voice. You can edit it before you send.';
+
+  @override
+  String get dictUsedLive =>
+      'Used your live words so none are lost. Please check the wording.';
+
+  @override
+  String dictCheckBeforeSend(String items) {
+    return 'Check before you send: $items';
+  }
 }

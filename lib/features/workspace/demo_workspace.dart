@@ -1,3 +1,4 @@
+import 'dart:typed_data';
 import '../company/companies.dart';
 import '../company/intake.dart';
 import '../../core/api_client.dart';
@@ -478,6 +479,8 @@ class DemoWorkspace implements Workspace {
           'leaving': <String>[],
           'staff': false,
         };
+      case 'dictate':
+        return {'show': true};
       case 'voice':
         return {'show': true, 'problem': null};
       case 'team':
@@ -2246,7 +2249,13 @@ class DemoWorkspace implements Workspace {
   Future<String> hear(PickedDocument audio, String sessionId) async => 'When does my trade licence expire?';
 
   @override
-  Future<void> delete(String path) async {
+  Future<Json> sendBytes(String path, Uint8List bytes) async => {'lines': <String>[], 'partial': 'when does my trade licence expire'};
+
+  @override
+  Future<Json> dictateWhole(PickedDocument audio, String language) async => {'id': 'demo-dictation'};
+
+  @override
+Future<void> delete(String path) async {
     final uri = Uri.parse(path);
     if (uri.path == '/chats') {
       _deletedChats.add('${uri.queryParameters['id']}');

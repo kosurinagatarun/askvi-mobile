@@ -31,6 +31,12 @@ abstract class Workspace {
 
   /// A spoken question as text.
   Future<String> hear(PickedDocument audio, String sessionId);
+
+  /// Raw audio (16 kHz mono 16-bit) for live dictation. Answers with the words so far.
+  Future<Json> sendBytes(String path, Uint8List bytes);
+
+  /// A whole recording, used when live words are not available.
+  Future<Json> dictateWhole(PickedDocument audio, String language);
   Future<void> delete(String path);
   Future<void> ticketFile(String ticketId, PickedDocument document, {String? messageId});
 }
@@ -98,6 +104,18 @@ class ApiWorkspace implements Workspace {
     );
     return answer['text'] as String? ?? '';
   }
+
+  @override
+  Future<Json> sendBytes(String path, Uint8List bytes) =>
+      _api.send(path, method: 'POST', data: bytes, receiveTimeout: const Duration(seconds: 15));
+
+  @override
+  Future<Json> dictateWhole(PickedDocument audio, String language) => _api.send(
+    '/dictate',
+    method: 'POST',
+    data: FormData.fromMap({'language': language, 'audio': MultipartFile.fromBytes(audio.bytes, filename: audio.name)}),
+    receiveTimeout: const Duration(seconds: 90),
+  );
 
   @override
   Future<void> delete(String path) async {

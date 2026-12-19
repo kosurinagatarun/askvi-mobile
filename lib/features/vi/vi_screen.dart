@@ -21,7 +21,7 @@ import '../legal/ai_consent.dart';
 import 'vi_chat.dart';
 import 'vi_cards.dart';
 import 'vi_links.dart';
-import 'voice.dart';
+import 'dictation.dart';
 import 'vi_documents_picker.dart';
 import '../books/forms.dart' show confirmFirst;
 import '../help/help_data.dart' show viPrefillProvider;
@@ -75,9 +75,6 @@ final viAskProvider = NotifierProvider<ViAsk, String?>(ViAsk.new);
 const viTeamCheck = Duration(seconds: 10);
 
 /// The longest recording the server accepts comfortably.
-const _longestRecording = Duration(seconds: 60);
-
-enum _Voice { idle, recording, hearing }
 
 /// Wider windows keep past chats beside the conversation.
 const _historyBeside = 1280.0;
@@ -106,7 +103,7 @@ class _ViScreenState extends ConsumerState<ViScreen> {
       _words.text.isNotEmpty ||
       _chat.files.isNotEmpty ||
       _chat.attaching ||
-      _voice != _Voice.idle;
+      _dict.phase != DictationPhase.idle;
   void _foldCheck() {
     if (mounted && _open != _wasOpen) setState(() {});
   }
@@ -117,9 +114,16 @@ class _ViScreenState extends ConsumerState<ViScreen> {
   /// False while another tab is on screen.
   bool _showing = true;
   Timer? _team;
-  _Voice _voice = _Voice.idle;
-  Timer? _limit;
-  String _voiceSession = newViId();
+  // Voice typing: live words while you speak, tidied text when you stop (our own speech service).
+  late final DictationController _dict =
+      DictationController(
+        workspace: ref.read(workspaceProvider),
+        words: _words,
+        maxLetters: viMaxLetters,
+        strings: () => context.l10n,
+      )..addListener(() {
+        if (mounted) setState(() {});
+      });
 
   @override
   void initState() {
@@ -152,8 +156,8 @@ class _ViScreenState extends ConsumerState<ViScreen> {
   @override
   void dispose() {
     _team?.cancel();
-    _limit?.cancel();
     _chat.dispose();
+    _dict.dispose();
     _words.dispose();
     _focus.dispose();
     super.dispose();
@@ -168,46 +172,7 @@ class _ViScreenState extends ConsumerState<ViScreen> {
   void _start(ViScope scope, [String? company]) {
     _chosen = true;
     _words.clear();
-    _voiceSession = newViId();
     _chat.start(scope, company: company);
-  }
-
-  /// First tap records, second tap turns it into text to check before sending.
-  Future<void> _speak(Recorder recorder, Object? problem) async {
-    final l = context.l10n;
-    if (_voice == _Voice.hearing) return;
-    if (_voice == _Voice.idle) {
-      if (problem is String) return toast(context, problem);
-      if (!await aiAllowed(context, ref) || !mounted) return;
-      var started = false;
-      try {
-        started = await recorder.start();
-      } catch (_) {
-        started = false;
-      }
-      if (!mounted) return;
-      if (!started) return toast(context, l.viNoMicrophone);
-      _limit = Timer(_longestRecording, () => _speak(recorder, null));
-      return setState(() => _voice = _Voice.recording);
-    }
-    _limit?.cancel();
-    setState(() => _voice = _Voice.hearing);
-    await attempt(context, () async {
-      final audio = await recorder.stop();
-      final heard = audio == null
-          ? ''
-          : await ref.read(workspaceProvider).hear(audio, _voiceSession);
-      if (!mounted) return;
-      if (heard.isEmpty) return toast(context, l.viNotHeard);
-      final typed = _words.text.trim();
-      var text = typed.isEmpty ? heard : '$typed $heard';
-      if (text.length > viMaxLetters) text = text.substring(0, viMaxLetters);
-      _words.value = TextEditingValue(
-        text: text,
-        selection: TextSelection.collapsed(offset: text.length),
-      );
-    });
-    if (mounted) setState(() => _voice = _Voice.idle);
   }
 
   Future<void> _send([String? suggestion]) async {
@@ -621,11 +586,9 @@ class _ViScreenState extends ConsumerState<ViScreen> {
   Widget _composer(BuildContext context, {required bool ready}) {
     final l = context.l10n;
     // Offered only when voice is switched on for this person.
-    final voice = ref.watch(remoteProvider('/voice')).value;
-    final recorder = voice?['show'] == true
-        ? ref.watch(recorderProvider)
-        : null;
-    final canSend = ready && !_chat.busy && !_chat.attaching;
+    final canDictate =
+        ref.watch(remoteProvider('/dictate')).value?['show'] == true;
+    final canSend = ready && !_chat.busy && !_chat.attaching && !_dict.busy;
     final camera = ref.read(licencePickerProvider);
     final canAttach = ready && _chat.canAttach && _chat.scope != ViScope.all;
     // One look for the whole box: a roomy text area on top, the buttons in a row underneath (owner, 2026-12-15).
@@ -641,6 +604,7 @@ class _ViScreenState extends ConsumerState<ViScreen> {
       child: TextField(
         key: _fieldKey,
         controller: _words,
+        readOnly: _dict.busy,
         focusNode: _focus,
         minLines: 1,
         maxLines: 8,
@@ -718,13 +682,20 @@ class _ViScreenState extends ConsumerState<ViScreen> {
         ),
     ];
     final micTools = <Widget>[
-      if (recorder != null)
+      if (canDictate)
         IconButton(
-          tooltip: _voice == _Voice.recording ? l.viStopSpeaking : l.viSpeak,
-          icon: Icon(_voice == _Voice.recording ? TI.stop : TI.microphone),
-          color: _voice == _Voice.recording ? AP.amber : icon,
-          onPressed: ready && _voice != _Voice.hearing
-              ? () => _speak(recorder, voice?['problem'])
+          tooltip: _dict.phase == DictationPhase.recording
+              ? l.dictStop
+              : l.dictOpen,
+          icon: Icon(
+            _dict.phase == DictationPhase.recording ? TI.close : TI.microphone,
+          ),
+          color: _dict.phase == DictationPhase.recording ? AP.amber : icon,
+          onPressed:
+              ready &&
+                  _dict.phase != DictationPhase.requesting &&
+                  _dict.phase != DictationPhase.transcribing
+              ? _dict.toggle
               : null,
         ),
     ];
@@ -798,20 +769,21 @@ class _ViScreenState extends ConsumerState<ViScreen> {
                           ],
                         ),
                       ),
-                    if (_voice != _Voice.idle)
-                      Semantics(
-                        liveRegion: true,
-                        child: Padding(
-                          padding: const EdgeInsets.only(top: AP.s1),
-                          child: Text(
-                            _voice == _Voice.recording
-                                ? l.viListening
-                                : l.viHearing,
-                            style: const TextStyle(
-                              color: AP.amber,
-                              fontSize: 12.5,
-                            ),
-                          ),
+                    DictationStrip(_dict),
+                    if (_dict.error != null)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 4),
+                        child: Text(
+                          _dict.error!,
+                          style: const TextStyle(fontSize: 12, color: AP.warn),
+                        ),
+                      ),
+                    if (_dict.status != null && !_dict.busy)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 4),
+                        child: Text(
+                          _dict.status!,
+                          style: const TextStyle(fontSize: 12, color: AP.t3),
                         ),
                       ),
                     if (short)

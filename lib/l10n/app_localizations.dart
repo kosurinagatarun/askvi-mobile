@@ -11814,6 +11814,222 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'AI data sharing'**
   String get aiSharing;
+
+  /// No description provided for @dictTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Dictate'**
+  String get dictTitle;
+
+  /// No description provided for @dictListening.
+  ///
+  /// In en, this message translates to:
+  /// **'Start speaking. Your words appear here as you talk.'**
+  String get dictListening;
+
+  /// No description provided for @dictLiveOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Live words aren’t available right now. Keep talking — your words appear when you tap Done.'**
+  String get dictLiveOff;
+
+  /// No description provided for @dictAllow.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow the microphone to begin…'**
+  String get dictAllow;
+
+  /// No description provided for @dictHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pauses are fine. When you tap Done, punctuation and numbers are tidied up for you to check.'**
+  String get dictHint;
+
+  /// No description provided for @dictSecondsLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{seconds} seconds left — dictation stops at 5:00'**
+  String dictSecondsLeft(int seconds);
+
+  /// No description provided for @dictDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get dictDone;
+
+  /// No description provided for @dictCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get dictCancel;
+
+  /// No description provided for @dictPolishing.
+  ///
+  /// In en, this message translates to:
+  /// **'Adding punctuation, numbers and spelling'**
+  String get dictPolishing;
+
+  /// No description provided for @dictFinishing.
+  ///
+  /// In en, this message translates to:
+  /// **'Finishing your words…'**
+  String get dictFinishing;
+
+  /// No description provided for @dictWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for a free slot — {count} ahead of you'**
+  String dictWaiting(int count);
+
+  /// No description provided for @dictServerNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Processed on AskVi’s own servers. The recording is deleted as soon as it is transcribed.'**
+  String get dictServerNote;
+
+  /// No description provided for @dictUseWords.
+  ///
+  /// In en, this message translates to:
+  /// **'Use words so far'**
+  String get dictUseWords;
+
+  /// No description provided for @dictCheckEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Check and edit your words'**
+  String get dictCheckEdit;
+
+  /// No description provided for @dictDoubleCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Double-check these before you send'**
+  String get dictDoubleCheck;
+
+  /// No description provided for @dictNothingSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing goes to Vi until you tap Send.'**
+  String get dictNothingSent;
+
+  /// No description provided for @dictDiscard.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get dictDiscard;
+
+  /// No description provided for @dictRecordMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Record more'**
+  String get dictRecordMore;
+
+  /// No description provided for @dictAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to message'**
+  String get dictAdd;
+
+  /// No description provided for @dictTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get dictTryAgain;
+
+  /// No description provided for @dictClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get dictClose;
+
+  /// No description provided for @dictTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'That was too short. Hold on a little longer and speak.'**
+  String get dictTooShort;
+
+  /// No description provided for @dictNoMic.
+  ///
+  /// In en, this message translates to:
+  /// **'Microphone access is off. Allow it in your device settings, or type instead.'**
+  String get dictNoMic;
+
+  /// No description provided for @dictUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Dictation isn’t available right now. You can type instead.'**
+  String get dictUnavailable;
+
+  /// No description provided for @dictNoSpeech.
+  ///
+  /// In en, this message translates to:
+  /// **'I didn’t hear any speech. Check your microphone and try again.'**
+  String get dictNoSpeech;
+
+  /// No description provided for @dictFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'I couldn’t make out that recording. Try again, or type it.'**
+  String get dictFailed;
+
+  /// No description provided for @dictLangAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto'**
+  String get dictLangAuto;
+
+  /// No description provided for @dictLangEn.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get dictLangEn;
+
+  /// No description provided for @dictLangAr.
+  ///
+  /// In en, this message translates to:
+  /// **'العربية'**
+  String get dictLangAr;
+
+  /// No description provided for @dictOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Dictate'**
+  String get dictOpen;
+
+  /// No description provided for @dictRecordingNoLive.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording. Live words aren’t available for {language}; your text appears when you tap Stop.'**
+  String dictRecordingNoLive(String language);
+
+  /// No description provided for @dictKeepTalking.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep talking. Pauses are fine.'**
+  String get dictKeepTalking;
+
+  /// No description provided for @dictStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get dictStop;
+
+  /// No description provided for @dictAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Added by voice. You can edit it before you send.'**
+  String get dictAdded;
+
+  /// No description provided for @dictUsedLive.
+  ///
+  /// In en, this message translates to:
+  /// **'Used your live words so none are lost. Please check the wording.'**
+  String get dictUsedLive;
+
+  /// No description provided for @dictCheckBeforeSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Check before you send: {items}'**
+  String dictCheckBeforeSend(String items);
 }
 
 class _AppLocalizationsDelegate

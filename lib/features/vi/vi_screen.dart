@@ -338,7 +338,14 @@ class _ViScreenState extends ConsumerState<ViScreen> {
             _chat.messages.isEmpty && _chat.failure == null && !_chat.busy;
         final conversation = Column(
           children: [
-            Expanded(child: _messages(context)),
+            // Tap the chat or drag it down to put the keyboard away; an empty box then folds to its thin line.
+            Expanded(
+              child: GestureDetector(
+                behavior: HitTestBehavior.translucent,
+                onTap: _focus.unfocus,
+                child: _messages(context),
+              ),
+            ),
             if (empty)
               Padding(
                 padding: const EdgeInsets.fromLTRB(AP.s4, 0, AP.s4, AP.s2),
@@ -462,6 +469,7 @@ class _ViScreenState extends ConsumerState<ViScreen> {
       };
       return Center(
         child: SingleChildScrollView(
+          keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
           padding: const EdgeInsets.all(AP.s4),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -583,6 +591,7 @@ class _ViScreenState extends ConsumerState<ViScreen> {
     return SelectionArea(
       child: ListView.builder(
         reverse: true,
+        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
         padding: const EdgeInsets.all(AP.s4),
         itemCount: items.length,
         itemBuilder: (_, i) => Center(

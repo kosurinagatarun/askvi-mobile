@@ -56,6 +56,19 @@ jobs:
             p.save'
       - run: flutter pub get
       - run: flutter build ios --release --config-only --no-codesign --build-number=${{ github.run_number }} --dart-define=API_BASE="$API_BASE"
+      - name: Make signing certificate and profile
+        env:
+          KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+          TEAM: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          export KEY_FILE="$RUNNER_TEMP/AuthKey.p8"
+          trap 'rm -f "$KEY_FILE"' EXIT
+          (umask 077; printf '%s\n' "$KEY" > "$KEY_FILE")
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install -q pyjwt cryptography
+          "$RUNNER_TEMP/venv/bin/python" .github/scripts/ios_sign.py setup
       - name: Sign and upload
         env:
           KEY_ID: ${{ secrets.ASC_KEY_ID }}
@@ -66,15 +79,43 @@ jobs:
           KEY_FILE="$RUNNER_TEMP/AuthKey.p8"
           trap 'rm -f "$KEY_FILE"' EXIT
           (umask 077; printf '%s\n' "$KEY" > "$KEY_FILE")
-          AUTH=(-allowProvisioningUpdates -authenticationKeyPath "$KEY_FILE" -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER_ID")
+          plutil -replace aps-environment -string production ios/Runner/Runner.entitlements
+          ruby -e 'require "xcodeproj"
+            p = Xcodeproj::Project.open("ios/Runner.xcodeproj")
+            t = p.targets.find { |x| x.name == "Runner" }
+            t.build_configurations.each do |c|
+              c.build_settings["CODE_SIGN_STYLE"] = "Manual"
+              c.build_settings["CODE_SIGN_IDENTITY"] = "Apple Distribution"
+              c.build_settings["DEVELOPMENT_TEAM"] = ENV["TEAM"]
+              c.build_settings["PROVISIONING_PROFILE_SPECIFIER"] = ENV["PROFILE_NAME"]
+            end
+            p.save'
           xcodebuild -workspace ios/Runner.xcworkspace -scheme Runner -configuration Release \
-            -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/Runner.xcarchive" \
-            DEVELOPMENT_TEAM="$TEAM" "${AUTH[@]}" archive
+            -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/Runner.xcarchive" archive
           OPTIONS="$RUNNER_TEMP/export.plist"
-          plutil -create xml1 "$OPTIONS"
-          plutil -insert method -string app-store-connect "$OPTIONS"
-          plutil -insert destination -string upload "$OPTIONS"
-          plutil -insert teamID -string "$TEAM" "$OPTIONS"
-          plutil -insert signingStyle -string automatic "$OPTIONS"
+          cat > "$OPTIONS" <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <plist version="1.0"><dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>upload</string>
+            <key>teamID</key><string>$TEAM</string>
+            <key>signingStyle</key><string>manual</string>
+            <key>signingCertificate</key><string>Apple Distribution</string>
+            <key>provisioningProfiles</key><dict><key>ae.askvi.app</key><string>$PROFILE_NAME</string></dict>
+          </dict></plist>
+          PLIST
           xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/Runner.xcarchive" \
-            -exportOptionsPlist "$OPTIONS" -exportPath "$RUNNER_TEMP/export" "${AUTH[@]}"
+            -exportOptionsPlist "$OPTIONS" -exportPath "$RUNNER_TEMP/export" \
+            -authenticationKeyPath "$KEY_FILE" -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER_ID"
+      - name: Delete the one-off certificate
+        if: always()
+        env:
+          KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+          TEAM: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          export KEY_FILE="$RUNNER_TEMP/AuthKey.p8"
+          trap 'rm -f "$KEY_FILE"' EXIT
+          (umask 077; printf '%s\n' "$KEY" > "$KEY_FILE")
+          [ -d "$RUNNER_TEMP/venv" ] && "$RUNNER_TEMP/venv/bin/python" .github/scripts/ios_sign.py cleanup || true

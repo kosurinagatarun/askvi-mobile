@@ -103,14 +103,36 @@ class _PayslipState extends ConsumerState<_Payslip> {
         ApSectionTitle(l.deductionsLabel),
         TotalsCard([...rows('deductions'), (l.totalDeductions, slip['totalDeductions'])]),
         TotalsCard([(l.netPay, slip['net'])]),
+        // Icon over label, like invoices, so the words are never cut to "Pre…" on a narrow phone.
         Row(children: [
-          Expanded(child: ApButton(l.lightPreview, kind: BtnKind.secondary, icon: TI.eye, onPressed: _busy ? null : () => _save(preview: true))),
+          _slipAction(l.lightPreview, TI.eye, _busy ? null : () => _save(preview: true)),
           const SizedBox(width: AP.s2),
-          Expanded(child: ApButton(l.lightDownload, kind: BtnKind.secondary, icon: TI.download, loading: _busy, onPressed: _save)),
+          _slipAction(l.lightDownload, TI.download, _busy ? null : _save, loading: _busy),
           const SizedBox(width: AP.s2),
-          Expanded(child: ApButton(l.lightShare, kind: BtnKind.secondary, icon: TI.share, onPressed: _busy ? null : () => _save(share: true))),
+          _slipAction(l.lightShare, TI.share, _busy ? null : () => _save(share: true)),
         ]),
       ],
     );
   }
 }
+
+Widget _slipAction(String label, IconData icon, VoidCallback? onTap, {bool loading = false}) => Expanded(
+  child: Material(
+    color: Colors.white.withValues(alpha: 0.78),
+    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18), side: const BorderSide(color: AP.line2)),
+    child: InkWell(
+      borderRadius: BorderRadius.circular(18),
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 4),
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          loading
+              ? const SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2))
+              : Icon(icon, size: 22, color: onTap == null ? AP.t3 : AP.t1),
+          const SizedBox(height: 4),
+          Text(label, maxLines: 1, overflow: TextOverflow.visible, textAlign: TextAlign.center, style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w500, color: AP.t1)),
+        ]),
+      ),
+    ),
+  ),
+);

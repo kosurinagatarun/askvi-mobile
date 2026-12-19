@@ -2,6 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'icons.dart';
 import 'tokens.dart';
+import 'chrome.dart' show AppBackdrop;
+
+/// iPhone slide with swipe-back, but the new screen carries its own ground. Screens are transparent over
+/// the shared backdrop, so without this the old screen shows through the slide (screens overlapping).
+class _OpaqueCupertino extends PageTransitionsBuilder {
+  const _OpaqueCupertino();
+  @override
+  Widget buildTransitions<T>(PageRoute<T> route, BuildContext context, Animation<double> animation, Animation<double> secondary, Widget child) =>
+      const CupertinoPageTransitionsBuilder().buildTransitions<T>(route, context, animation, secondary, AppBackdrop(child: child));
+}
 
 ThemeData buildTheme() {
   final base = ThemeData(
@@ -20,6 +30,7 @@ ThemeData buildTheme() {
       outline: AP.line,
     ),
     scaffoldBackgroundColor: AP.canvasApp,
+    pageTransitionsTheme: const PageTransitionsTheme(builders: {TargetPlatform.iOS: _OpaqueCupertino(), TargetPlatform.macOS: _OpaqueCupertino()}),
     splashColor: const Color(0x142B5BE0),
     highlightColor: const Color(0x0F2B5BE0),
     dividerColor: AP.line,

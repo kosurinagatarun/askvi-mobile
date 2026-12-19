@@ -745,80 +745,89 @@ class _ViScreenState extends ConsumerState<ViScreen> {
                     ),
                   ],
                 ),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    // Attached files sit inside the box as small cards.
-                    if (_chat.files.isNotEmpty || _chat.attaching)
-                      Padding(
-                        padding: const EdgeInsets.only(
-                          top: AP.s1,
-                          bottom: AP.s1,
+                // The whole white card is one writing area: a tap anywhere on it (not on a button) starts typing.
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  excludeFromSemantics: true,
+                  onTap: _focus.requestFocus,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      // Attached files sit inside the box as small cards.
+                      if (_chat.files.isNotEmpty || _chat.attaching)
+                        Padding(
+                          padding: const EdgeInsets.only(
+                            top: AP.s1,
+                            bottom: AP.s1,
+                          ),
+                          child: Wrap(
+                            spacing: AP.s2,
+                            runSpacing: AP.s2,
+                            children: [
+                              for (final f in _chat.files)
+                                _FileCard(
+                                  name: f.name,
+                                  onRemove: () => _chat.remove(f.id),
+                                  removeLabel: l.viRemoveFile,
+                                ),
+                              if (_chat.attaching) const _FileCard(name: null),
+                            ],
+                          ),
                         ),
-                        child: Wrap(
-                          spacing: AP.s2,
-                          runSpacing: AP.s2,
+                      DictationStrip(_dict),
+                      if (_dict.error != null)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 4),
+                          child: Text(
+                            _dict.error!,
+                            style: const TextStyle(
+                              fontSize: 12,
+                              color: AP.warn,
+                            ),
+                          ),
+                        ),
+                      if (_dict.status != null && !_dict.busy)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 4),
+                          child: Text(
+                            _dict.status!,
+                            style: const TextStyle(fontSize: 12, color: AP.t3),
+                          ),
+                        ),
+                      if (short)
+                        Row(
                           children: [
-                            for (final f in _chat.files)
-                              _FileCard(
-                                name: f.name,
-                                onRemove: () => _chat.remove(f.id),
-                                removeLabel: l.viRemoveFile,
-                              ),
-                            if (_chat.attaching) const _FileCard(name: null),
+                            ...tools.take(tools.length - 2),
+                            Expanded(child: field),
+                            ...tools
+                                .skip(tools.length - 2)
+                                .where((w) => w is! Spacer),
+                          ],
+                        )
+                      else if (!open)
+                        // Thin: plus, the words, mic.
+                        Row(
+                          children: [
+                            ...attachTools,
+                            Expanded(child: field),
+                            ...micTools,
+                          ],
+                        )
+                      else ...[
+                        // Open: the words on top; plus on the left, mic and send on the right.
+                        field,
+                        Row(
+                          children: [
+                            ...attachTools,
+                            const Spacer(),
+                            ...micTools,
+                            ...sendTools,
                           ],
                         ),
-                      ),
-                    DictationStrip(_dict),
-                    if (_dict.error != null)
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: 4),
-                        child: Text(
-                          _dict.error!,
-                          style: const TextStyle(fontSize: 12, color: AP.warn),
-                        ),
-                      ),
-                    if (_dict.status != null && !_dict.busy)
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: 4),
-                        child: Text(
-                          _dict.status!,
-                          style: const TextStyle(fontSize: 12, color: AP.t3),
-                        ),
-                      ),
-                    if (short)
-                      Row(
-                        children: [
-                          ...tools.take(tools.length - 2),
-                          Expanded(child: field),
-                          ...tools
-                              .skip(tools.length - 2)
-                              .where((w) => w is! Spacer),
-                        ],
-                      )
-                    else if (!open)
-                      // Thin: plus, the words, mic.
-                      Row(
-                        children: [
-                          ...attachTools,
-                          Expanded(child: field),
-                          ...micTools,
-                        ],
-                      )
-                    else ...[
-                      // Open: the words on top; plus on the left, mic and send on the right.
-                      field,
-                      Row(
-                        children: [
-                          ...attachTools,
-                          const Spacer(),
-                          ...micTools,
-                          ...sendTools,
-                        ],
-                      ),
+                      ],
                     ],
-                  ],
+                  ),
                 ),
               ),
             ),

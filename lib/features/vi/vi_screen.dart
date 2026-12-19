@@ -96,6 +96,20 @@ class _ViScreenState extends ConsumerState<ViScreen> {
     },
   );
   final _words = TextEditingController();
+  // The box is one thin line (plus, the words, mic) until the person taps it; then it opens to the words on top
+  // and plus / mic / send underneath, and it folds back after Send (owner, 2026-12-19).
+  final _focus = FocusNode();
+  final _fieldKey = GlobalKey();
+  bool _wasOpen = false;
+  bool get _open =>
+      _focus.hasFocus ||
+      _words.text.isNotEmpty ||
+      _chat.files.isNotEmpty ||
+      _chat.attaching ||
+      _voice != _Voice.idle;
+  void _foldCheck() {
+    if (mounted && _open != _wasOpen) setState(() {});
+  }
 
   /// Until the person asks or chooses something, the chat follows the company on screen.
   bool _chosen = false;
@@ -110,6 +124,8 @@ class _ViScreenState extends ConsumerState<ViScreen> {
   @override
   void initState() {
     super.initState();
+    _focus.addListener(_foldCheck);
+    _words.addListener(_foldCheck);
     _team = Timer.periodic(viTeamCheck, (_) {
       final away = WidgetsBinding.instance.lifecycleState;
       if (_showing && (away == null || away == AppLifecycleState.resumed))
@@ -126,7 +142,10 @@ class _ViScreenState extends ConsumerState<ViScreen> {
     ref.read(viPrefillProvider.notifier).set(null);
     setState(() {
       _chosen = true;
-      _words.value = TextEditingValue(text: text, selection: TextSelection.collapsed(offset: text.length));
+      _words.value = TextEditingValue(
+        text: text,
+        selection: TextSelection.collapsed(offset: text.length),
+      );
     });
   }
 
@@ -136,12 +155,14 @@ class _ViScreenState extends ConsumerState<ViScreen> {
     _limit?.cancel();
     _chat.dispose();
     _words.dispose();
+    _focus.dispose();
     super.dispose();
   }
 
   /// The chat on screen was deleted from the history: a fresh one takes its place.
   void _closeDeleted(String id) {
-    if (mounted && _chat.conversationId == id) _start(_chat.scope, _chat.companyId);
+    if (mounted && _chat.conversationId == id)
+      _start(_chat.scope, _chat.companyId);
   }
 
   void _start(ViScope scope, [String? company]) {
@@ -200,6 +221,8 @@ class _ViScreenState extends ConsumerState<ViScreen> {
     if (!mounted || _chat.busy) return;
     _chosen = true;
     if (suggestion == null) _words.clear();
+    // Fold the box back to its thin line.
+    _focus.unfocus();
     await _chat.send(text);
   }
 
@@ -607,7 +630,9 @@ class _ViScreenState extends ConsumerState<ViScreen> {
       // Enter sends from a keyboard; Shift+Enter starts a new line.
       bindings: {const SingleActivator(LogicalKeyboardKey.enter): _send},
       child: TextField(
+        key: _fieldKey,
         controller: _words,
+        focusNode: _focus,
         minLines: 1,
         maxLines: 8,
         maxLength: viMaxLetters,
@@ -631,7 +656,9 @@ class _ViScreenState extends ConsumerState<ViScreen> {
         ),
       ),
     );
-    final tools = <Widget>[
+    final open = _open;
+    _wasOpen = open;
+    final attachTools = <Widget>[
       if (_chat.scope != ViScope.all)
         // A small menu right above the paperclip, never a panel at the bottom of the screen.
         MenuAnchor(
@@ -680,6 +707,8 @@ class _ViScreenState extends ConsumerState<ViScreen> {
                 : null,
           ),
         ),
+    ];
+    final micTools = <Widget>[
       if (recorder != null)
         IconButton(
           tooltip: _voice == _Voice.recording ? l.viStopSpeaking : l.viSpeak,
@@ -689,7 +718,8 @@ class _ViScreenState extends ConsumerState<ViScreen> {
               ? () => _speak(recorder, voice?['problem'])
               : null,
         ),
-      const Spacer(),
+    ];
+    final sendTools = <Widget>[
       IconButton.filled(
         tooltip: l.viSend,
         style: IconButton.styleFrom(
@@ -703,6 +733,7 @@ class _ViScreenState extends ConsumerState<ViScreen> {
         onPressed: canSend ? _send : null,
       ),
     ];
+    final tools = [...attachTools, ...micTools, const Spacer(), ...sendTools];
     return SafeArea(
       top: false,
       child: Center(
@@ -710,78 +741,103 @@ class _ViScreenState extends ConsumerState<ViScreen> {
           constraints: const BoxConstraints(maxWidth: 792),
           child: Padding(
             padding: const EdgeInsets.fromLTRB(AP.s3, AP.s1, AP.s3, AP.s2),
-            child: Container(
-              padding: const EdgeInsetsDirectional.fromSTEB(
-                AP.s3,
-                AP.s2,
-                AP.s2,
-                AP.s2,
-              ),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(26),
-                border: Border.all(color: AP.tint2),
-                boxShadow: const [
-                  BoxShadow(
-                    color: Color(0x1A0F172A),
-                    blurRadius: 24,
-                    offset: Offset(0, 8),
-                  ),
-                ],
-              ),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  // Attached files sit inside the box as small cards.
-                  if (_chat.files.isNotEmpty || _chat.attaching)
-                    Padding(
-                      padding: const EdgeInsets.only(top: AP.s1, bottom: AP.s1),
-                      child: Wrap(
-                        spacing: AP.s2,
-                        runSpacing: AP.s2,
-                        children: [
-                          for (final f in _chat.files)
-                            _FileCard(
-                              name: f.name,
-                              onRemove: () => _chat.remove(f.id),
-                              removeLabel: l.viRemoveFile,
-                            ),
-                          if (_chat.attaching) const _FileCard(name: null),
-                        ],
-                      ),
+            child: AnimatedSize(
+              duration: const Duration(milliseconds: 160),
+              curve: Curves.easeOut,
+              alignment: Alignment.bottomCenter,
+              child: Container(
+                padding: EdgeInsetsDirectional.fromSTEB(
+                  open ? AP.s3 : AP.s1,
+                  open ? AP.s2 : 2,
+                  open ? AP.s2 : AP.s1,
+                  open ? AP.s2 : 2,
+                ),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(26),
+                  border: Border.all(color: AP.tint2),
+                  boxShadow: const [
+                    BoxShadow(
+                      color: Color(0x1A0F172A),
+                      blurRadius: 24,
+                      offset: Offset(0, 8),
                     ),
-                  if (_voice != _Voice.idle)
-                    Semantics(
-                      liveRegion: true,
-                      child: Padding(
-                        padding: const EdgeInsets.only(top: AP.s1),
-                        child: Text(
-                          _voice == _Voice.recording
-                              ? l.viListening
-                              : l.viHearing,
-                          style: const TextStyle(
-                            color: AP.amber,
-                            fontSize: 12.5,
+                  ],
+                ),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    // Attached files sit inside the box as small cards.
+                    if (_chat.files.isNotEmpty || _chat.attaching)
+                      Padding(
+                        padding: const EdgeInsets.only(
+                          top: AP.s1,
+                          bottom: AP.s1,
+                        ),
+                        child: Wrap(
+                          spacing: AP.s2,
+                          runSpacing: AP.s2,
+                          children: [
+                            for (final f in _chat.files)
+                              _FileCard(
+                                name: f.name,
+                                onRemove: () => _chat.remove(f.id),
+                                removeLabel: l.viRemoveFile,
+                              ),
+                            if (_chat.attaching) const _FileCard(name: null),
+                          ],
+                        ),
+                      ),
+                    if (_voice != _Voice.idle)
+                      Semantics(
+                        liveRegion: true,
+                        child: Padding(
+                          padding: const EdgeInsets.only(top: AP.s1),
+                          child: Text(
+                            _voice == _Voice.recording
+                                ? l.viListening
+                                : l.viHearing,
+                            style: const TextStyle(
+                              color: AP.amber,
+                              fontSize: 12.5,
+                            ),
                           ),
                         ),
                       ),
-                    ),
-                  if (short)
-                    Row(
-                      children: [
-                        ...tools.take(tools.length - 2),
-                        Expanded(child: field),
-                        ...tools
-                            .skip(tools.length - 2)
-                            .where((w) => w is! Spacer),
-                      ],
-                    )
-                  else ...[
-                    field,
-                    Row(children: tools),
+                    if (short)
+                      Row(
+                        children: [
+                          ...tools.take(tools.length - 2),
+                          Expanded(child: field),
+                          ...tools
+                              .skip(tools.length - 2)
+                              .where((w) => w is! Spacer),
+                        ],
+                      )
+                    else if (!open)
+                      // Thin: plus, the words, mic.
+                      Row(
+                        children: [
+                          ...attachTools,
+                          Expanded(child: field),
+                          ...micTools,
+                        ],
+                      )
+                    else ...[
+                      // Open: the words on top; plus on the left, mic and send on the right.
+                      field,
+                      Row(
+                        children: [
+                          ...attachTools,
+                          const Spacer(),
+                          ...micTools,
+                          ...sendTools,
+                        ],
+                      ),
+                    ],
                   ],
-                ],
+                ),
               ),
             ),
           ),
@@ -939,11 +995,18 @@ class _Bubble extends ConsumerWidget {
             children: [
               // How many steps Vi ran for this answer, as the website shows above it.
               if (message.steps > 0) ...[
-                Row(children: [
-                  const Icon(TI.checkCircle, size: 15, color: AP.t3),
-                  const SizedBox(width: AP.s2),
-                  Flexible(child: Text(context.l10n.viWorkedSteps(message.steps), style: const TextStyle(color: AP.t3, fontSize: 12.5))),
-                ]),
+                Row(
+                  children: [
+                    const Icon(TI.checkCircle, size: 15, color: AP.t3),
+                    const SizedBox(width: AP.s2),
+                    Flexible(
+                      child: Text(
+                        context.l10n.viWorkedSteps(message.steps),
+                        style: const TextStyle(color: AP.t3, fontSize: 12.5),
+                      ),
+                    ),
+                  ],
+                ),
                 const SizedBox(height: AP.s2),
               ],
               if (split.figures.isNotEmpty) ...[
@@ -1000,13 +1063,31 @@ class _Bubble extends ConsumerWidget {
         : Align(
             alignment: AlignmentDirectional.centerStart,
             child: TextButton(
-              style: TextButton.styleFrom(minimumSize: const Size(48, 48), foregroundColor: AP.t3, padding: const EdgeInsets.symmetric(horizontal: AP.s2), textStyle: Theme.of(context).textTheme.bodySmall?.copyWith(fontSize: 12.5, decoration: TextDecoration.underline)),
-              onPressed: () => showViReport(context, ref, answer: message.text, companyId: companyId),
+              style: TextButton.styleFrom(
+                minimumSize: const Size(48, 48),
+                foregroundColor: AP.t3,
+                padding: const EdgeInsets.symmetric(horizontal: AP.s2),
+                textStyle: Theme.of(context).textTheme.bodySmall?.copyWith(
+                  fontSize: 12.5,
+                  decoration: TextDecoration.underline,
+                ),
+              ),
+              onPressed: () => showViReport(
+                context,
+                ref,
+                answer: message.text,
+                companyId: companyId,
+              ),
               child: Text(context.l10n.viReport),
             ),
           );
     if (message.cards.isEmpty || companyId == null) {
-      return report == null ? bubble : Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [bubble, report]);
+      return report == null
+          ? bubble
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [bubble, report],
+            );
     }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1069,11 +1150,25 @@ class _History extends ConsumerWidget {
   /// Deletes one past chat, after asking. Same rows the website lists, so it goes from both.
   Future<void> _delete(BuildContext context, WidgetRef ref, Json row) async {
     final l = context.l10n;
-    final yes = await confirmFirst(context, title: l.viDeleteChat, body: l.viDeleteChatBody, action: l.delete, danger: true, icon: TI.trash);
+    final yes = await confirmFirst(
+      context,
+      title: l.viDeleteChat,
+      body: l.viDeleteChatBody,
+      action: l.delete,
+      danger: true,
+      icon: TI.trash,
+    );
     if (!yes || !context.mounted) return;
     final id = row['id'] as String? ?? '';
     final kind = row['kind'] as String? ?? 'general';
-    final done = await attempt(context, () => ref.read(workspaceProvider).delete('/chats?kind=${Uri.encodeQueryComponent(kind)}&id=${Uri.encodeQueryComponent(id)}'));
+    final done = await attempt(
+      context,
+      () => ref
+          .read(workspaceProvider)
+          .delete(
+            '/chats?kind=${Uri.encodeQueryComponent(kind)}&id=${Uri.encodeQueryComponent(id)}',
+          ),
+    );
     if (!done) return;
     ref.invalidate(remoteProvider('/chats'));
     onDeleted(id);
@@ -1166,7 +1261,12 @@ class _History extends ConsumerWidget {
 }
 
 /// "Report this answer": a reason and an optional note, sent to the AskVi team as a support ticket.
-Future<void> showViReport(BuildContext context, WidgetRef ref, {required String answer, String? companyId}) async {
+Future<void> showViReport(
+  BuildContext context,
+  WidgetRef ref, {
+  required String answer,
+  String? companyId,
+}) async {
   final l = context.l10n;
   var reason = 'wrong';
   final note = TextEditingController();
@@ -1182,24 +1282,45 @@ Future<void> showViReport(BuildContext context, WidgetRef ref, {required String 
           RadioGroup<String>(
             groupValue: reason,
             onChanged: (v) => update(() => reason = v ?? reason),
-            child: Column(children: [
-              for (final (key, label) in [('wrong', l.viReportWrong), ('offensive', l.viReportOffensive), ('other', l.viReportOther)])
-                RadioListTile<String>(value: key, title: Text(label), contentPadding: EdgeInsets.zero),
-            ]),
+            child: Column(
+              children: [
+                for (final (key, label) in [
+                  ('wrong', l.viReportWrong),
+                  ('offensive', l.viReportOffensive),
+                  ('other', l.viReportOther),
+                ])
+                  RadioListTile<String>(
+                    value: key,
+                    title: Text(label),
+                    contentPadding: EdgeInsets.zero,
+                  ),
+              ],
+            ),
           ),
-          TextField(controller: note, maxLines: 3, maxLength: 1000, decoration: InputDecoration(hintText: l.viReportNote, counterText: '')),
+          TextField(
+            controller: note,
+            maxLines: 3,
+            maxLength: 1000,
+            decoration: InputDecoration(
+              hintText: l.viReportNote,
+              counterText: '',
+            ),
+          ),
           const SizedBox(height: AP.s3),
           ApButton(
             l.viReportSend,
             loading: busy,
             onPressed: () async {
               update(() => busy = true);
-              final ok = await attempt(sheet, () => ref.read(workspaceProvider).post('/chats/report', {
-                'companyId': ?companyId,
-                'reason': reason,
-                'note': note.text,
-                'answer': answer,
-              }));
+              final ok = await attempt(
+                sheet,
+                () => ref.read(workspaceProvider).post('/chats/report', {
+                  'companyId': ?companyId,
+                  'reason': reason,
+                  'note': note.text,
+                  'answer': answer,
+                }),
+              );
               if (!sheet.mounted) return;
               update(() => busy = false);
               if (ok) Navigator.of(sheet).pop(true);

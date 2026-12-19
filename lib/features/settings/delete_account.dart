@@ -6,6 +6,7 @@ import '../../design/tokens.dart';
 import '../../design/widgets.dart';
 import '../../l10n/l10n.dart';
 import '../auth/auth_repository.dart';
+import '../books/forms.dart' show confirmFirst;
 import '../workspace/workspace.dart';
 
 /// "Delete account": says what goes, asks for a code from the account's email,
@@ -49,6 +50,22 @@ class _DeleteAccountState extends ConsumerState<_DeleteAccount> {
       _busy = false;
       _sent = _sent || done;
     });
+  }
+
+  /// Cancels the paid card plan here, as "Cancel plan" in Billing on the website: it runs to the end
+  /// of the paid period and is not renewed. Nothing is bought. Then deletion can go on.
+  Future<void> _cancelPlan() async {
+    final l = context.l10n;
+    final yes = await confirmFirst(context, title: l.cancelPlanTitle, body: l.cancelPlanBody, action: l.cancelPlanAction, danger: true);
+    if (!yes || !mounted) return;
+    setState(() => _busy = true);
+    final done = await attempt(context, () => ref.read(workspaceProvider).post('/account', {'action': 'cancel_plans'}));
+    if (!mounted) return;
+    setState(() => _busy = false);
+    if (!done) return;
+    toast(context, l.cancelPlanDone);
+    ref.invalidate(remoteProvider('/account'));
+    ref.invalidate(remoteProvider('/billing'));
   }
 
   Future<void> _delete() async {
@@ -105,7 +122,7 @@ class _DeleteAccountState extends ConsumerState<_DeleteAccount> {
                   if (plans['card'] == true) ...[const SizedBox(height: AP.s2), Text(l.cancelPlanFirst, style: note.copyWith(color: AP.neg))],
                   const SizedBox(height: AP.s4),
                   if (plans['card'] == true)
-                    const SizedBox.shrink()
+                    ApButton(l.cancelPlanAction, kind: BtnKind.secondary, loading: _busy, onPressed: _cancelPlan)
                   else if (_sent) ...[
                     ApField(label: l.emailCodeLabel, controller: _code, keyboard: TextInputType.number),
                     const SizedBox(height: AP.s3),

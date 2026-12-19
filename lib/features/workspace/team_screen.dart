@@ -9,22 +9,26 @@ import '../../design/icons.dart';
 import '../../design/tokens.dart';
 import '../../design/widgets.dart';
 import '../../l10n/l10n.dart';
+import '../home/invitation_banner.dart' show IncomingInvitations;
 import '../vi/vi_chat.dart' show newViId;
 import 'labels.dart';
 import 'parts.dart';
 import 'workspace.dart';
 
-/// Staff access needs permissions picked one by one, which stays on the website.
-const _roles = ['partner', 'manager', 'accountant', 'compliance_manager'];
+/// The roles the website can grant, in its order, when the server's list is not there.
+const _fallbackRoles = ['partner', 'manager', 'accountant', 'compliance_manager', 'staff'];
+
+String teamRoleName(AppLocalizations l, Object? role) => role == 'staff' ? l.teamRoleStaff : roleLabel(l, role);
 
 String _roleNote(AppLocalizations l, String role) => switch (role) {
   'partner' => l.notePartner,
   'manager' => l.noteManager,
   'accountant' => l.noteAccountant,
+  'staff' => l.teamNoteStaff,
   _ => l.noteCompliance,
 };
 
-/// Who can open this company; the owner invites and removes them.
+/// Who can open this company, as the website's Team access shows it: your own invitations, active people, pending invitations.
 class TeamScreen extends ConsumerWidget {
   const TeamScreen({super.key});
   @override
@@ -35,12 +39,34 @@ class TeamScreen extends ConsumerWidget {
       body: (company) => Remote(
         '/team?companyId=${company.id}',
         builder: (data, refresh) {
+          final roles = rowsOf(data['roles']);
           final team = rowsOf(data['team']);
-          if (data['canManage'] != true) return ApMessage(title: l.whoHasAccess, body: l.ownerOnly, icon: TI.lock);
+          // Older servers send no section: the website's rule is that invitations and "pending" rows wait.
+          bool waiting(Json m) => m['section'] == 'pending' || (m['section'] == null && (m['kind'] == 'invitation' || m['status'] == 'pending'));
+          final active = team.where((m) => !waiting(m)).toList();
+          final pending = team.where(waiting).toList();
 
           Future<void> invite() async {
-            final sent = await showApSheet<bool>(context, title: l.invitePerson, builder: (_) => _InviteForm(company.id));
+            final sent = await showApSheet<bool>(context, title: l.invitePerson, builder: (_) => _AccessForm(companyId: company.id, roles: roles));
             if (sent == true) await refresh();
+          }
+
+          Future<void> resend(Json member) async {
+            var emailFailed = false;
+            final done = await attempt(context, () async {
+              final answer = await ref.read(workspaceProvider).post('/team', {
+                'action': 'resend',
+                'companyId': company.id,
+                'id': member['id'],
+                'email': member['email'],
+                'role': member['accessRole'],
+                'actions': member['actions'] ?? const <String>[],
+              });
+              emailFailed = answer['emailFailed'] == true;
+            });
+            if (!done || !context.mounted) return;
+            toast(context, emailFailed ? l.inviteEmailFailed : l.teamResent);
+            await refresh();
           }
 
           Future<void> end(Json member, {required bool invitation}) async {
@@ -65,24 +91,44 @@ class TeamScreen extends ConsumerWidget {
             if (done) await refresh();
           }
 
-          Widget? trailing(Json m) {
-            final invitation = m['kind'] == 'invitation';
-            final waiting = m['status'] != 'active' && m['status'] != 'accepted';
-            final removable = m['canRevoke'] == true && (invitation ? m['status'] == 'pending' : m['userId'] != null);
-            if (!waiting && !removable) return null;
+          String status(Json m) => switch (m['status']) {
+            'active' || 'accepted' => l.teamActive,
+            'pending' => l.teamPending,
+            'expired' => l.teamExpired,
+            _ => '${m['statusLabel'] ?? m['status']}',
+          };
+
+          Widget menu(Json m, {required bool invitation}) {
+            final actions = <(String, IconData, VoidCallback, bool)>[
+              if (invitation && m['canRevoke'] == true && data['invitationEnabled'] == true && _fallbackRoles.contains(m['accessRole'])) (l.teamResend, TI.send, () => resend(m), false),
+              if (m['canRevoke'] == true && (invitation || m['userId'] != null)) (invitation ? l.cancelInvite : l.removeAccess, TI.close, () => end(m, invitation: invitation), true),
+            ];
+            final badge = ApBadge(status(m), kind: m['status'] == 'active' || m['status'] == 'accepted' ? BadgeKind.pos : BadgeKind.warn);
+            if (actions.isEmpty) return badge;
             return Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                if (waiting) ApBadge('${m['status']}', kind: BadgeKind.warn),
-                if (removable)
-                  IconButton(
-                    tooltip: invitation ? l.cancelInvite : l.removeAccess,
-                    icon: const Icon(TI.close, size: 18, color: AP.t2),
-                    onPressed: () => end(m, invitation: invitation),
-                  ),
+                badge,
+                PopupMenuButton<int>(
+                  icon: const Icon(TI.more, size: 18, color: AP.t2),
+                  itemBuilder: (_) => [
+                    for (var i = 0; i < actions.length; i++)
+                      PopupMenuItem(
+                        value: i,
+                        child: Row(children: [Icon(actions[i].$2, size: 18, color: actions[i].$4 ? AP.neg : AP.t2), const SizedBox(width: AP.s2), Flexible(child: Text(actions[i].$1, style: TextStyle(color: actions[i].$4 ? AP.neg : null)))]),
+                      ),
+                  ],
+                  onSelected: (i) => actions[i].$3(),
+                ),
               ],
             );
           }
+
+          String details(Json m) => joined([
+            if (m['displayName'] != null) m['email'],
+            m['kind'] == 'owner' ? l.roleOwner : teamRoleName(l, m['accessRole']),
+            m['jobRole'],
+          ]);
 
           return ApScroll(
             maxWidth: 720,
@@ -90,20 +136,31 @@ class TeamScreen extends ConsumerWidget {
             children: [
               ApHero(title: l.navTeam, sub: l.teamSub),
               const SizedBox(height: AP.s3),
-              if (data['invitationEnabled'] == true) ...[ApButton(l.invitePerson, icon: TI.plus, onPressed: invite), const SizedBox(height: AP.s4)],
-              ApSectionTitle(l.whoHasAccess),
-              if (team.isNotEmpty)
+              // The website shows your own waiting invitations on this page too.
+              const IncomingInvitations(),
+              if (data['canManage'] != true)
+                ApMessage(title: l.whoHasAccess, body: l.ownerOnly, icon: TI.lock)
+              else ...[
+                if (data['invitationEnabled'] == true) ...[ApButton(l.invitePerson, icon: TI.plus, onPressed: invite), const SizedBox(height: AP.s2)],
+                ApSectionTitle(l.whoHasAccess),
                 CardList([
-                  for (final m in team)
+                  if (active.isEmpty) ApRow(title: l.teamNoActive, icon: TI.team),
+                  for (final m in active)
                     ApRow(
                       title: '${m['displayName'] ?? m['email']}',
-                      subtitle: joined([if (m['displayName'] != null) m['email'], roleLabel(l, m['accessRole']), m['jobRole']]),
+                      subtitle: details(m),
                       icon: TI.team,
-                      trailing: trailing(m),
+                      trailing: m['kind'] == 'owner' ? ApBadge(l.roleOwner, kind: BadgeKind.info) : menu(m, invitation: false),
                     ),
                 ]),
-              const SizedBox(height: AP.s3),
-              Text(l.manageOnWeb, style: const TextStyle(color: AP.t2, fontSize: 12.5)),
+                if (pending.isNotEmpty) ...[
+                  ApSectionTitle(l.teamPendingTitle),
+                  CardList([
+                    for (final m in pending)
+                      ApRow(title: '${m['email']}', subtitle: teamRoleName(l, m['accessRole']), icon: TI.mail, trailing: menu(m, invitation: true)),
+                  ]),
+                ],
+              ],
             ],
           );
         },
@@ -112,14 +169,16 @@ class TeamScreen extends ConsumerWidget {
   }
 }
 
-class _InviteForm extends ConsumerStatefulWidget {
-  const _InviteForm(this.companyId);
+/// Invite someone with a simple role. Detailed permissions stay on the website.
+class _AccessForm extends ConsumerStatefulWidget {
+  const _AccessForm({required this.companyId, required this.roles});
   final String companyId;
+  final List<Json> roles;
   @override
-  ConsumerState<_InviteForm> createState() => _InviteFormState();
+  ConsumerState<_AccessForm> createState() => _AccessFormState();
 }
 
-class _InviteFormState extends ConsumerState<_InviteForm> {
+class _AccessFormState extends ConsumerState<_AccessForm> {
   final _email = TextEditingController();
   String _role = 'manager';
   bool _busy = false;
@@ -127,6 +186,8 @@ class _InviteFormState extends ConsumerState<_InviteForm> {
   /// The same key goes with a retry, so one invitation is issued once.
   String _key = newViId();
   String _sent = '';
+
+  List<String> get _roleIds => widget.roles.isEmpty ? _fallbackRoles : [for (final r in widget.roles) '${r['id']}'];
 
   @override
   void dispose() {
@@ -150,7 +211,7 @@ class _InviteFormState extends ConsumerState<_InviteForm> {
         'companyIds': [widget.companyId],
         'email': email,
         'assignments': [
-          {'companyId': widget.companyId, 'role': _role, 'actions': <String>[]},
+          {'companyId': widget.companyId, 'role': _role, 'actions': const <String>[]},
         ],
         'idempotencyKey': _key,
       });
@@ -178,12 +239,13 @@ class _InviteFormState extends ConsumerState<_InviteForm> {
             spacing: AP.s2,
             runSpacing: AP.s2,
             children: [
-              for (final role in _roles)
-                ChoiceChip(label: Text(roleLabel(l, role)), selected: _role == role, onSelected: (_) => setState(() => _role = role)),
+              for (final role in _roleIds) ChoiceChip(label: Text(teamRoleName(l, role)), selected: _role == role, onSelected: (_) => setState(() => _role = role)),
             ],
           ),
           const SizedBox(height: AP.s2),
           Text(_roleNote(l, _role), style: const TextStyle(color: AP.t2, fontSize: 13)),
+          const SizedBox(height: AP.s2),
+          Text(l.lightRolesOnWeb, style: const TextStyle(color: AP.t3, fontSize: 12.5)),
           const SizedBox(height: AP.s4),
           ApButton(l.sendInvite, loading: _busy, onPressed: _send),
         ],

@@ -49,7 +49,7 @@ void main() {
 
   testWidgets('an issued invoice offers its PDF', (t) async {
     await ws.start(t, '/books/invoices/inv-1');
-    expect(find.text(l.savePdfLabel), findsOneWidget);
+    expect(find.text(l.lightPreview), findsOneWidget);
   });
 
   testWidgets('a scanned receipt fills the form, and saves with its VAT', (t) async {

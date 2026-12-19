@@ -6,6 +6,8 @@ import '../features/settings/profile_screen.dart';
 import '../features/auth/auth_repository.dart';
 import '../features/auth/intro_screen.dart';
 import 'onboarding.dart';
+import '../features/legal/agreements_screen.dart';
+import '../features/legal/legal_screen.dart';
 import '../features/auth/setup_screen.dart';
 import '../features/settings/language_about.dart';
 import '../features/auth/sign_in_screen.dart';
@@ -19,8 +21,15 @@ import '../features/books/spend_screens.dart';
 import '../features/books/invoice_screens.dart';
 import '../features/books/payroll_edit.dart';
 import '../features/books/payroll_settings.dart';
+import '../features/books/receipts_screens.dart';
+import '../features/help/help_screens.dart';
 import '../features/books/payroll_payments.dart';
 import '../features/books/payslips.dart';
+import '../features/books/sales_more.dart';
+import '../features/books/reports_more.dart';
+import '../features/books/profit_loss.dart';
+import '../features/books/payroll_reports.dart';
+import '../features/settings/more_settings.dart';
 import '../features/books/payroll_screens.dart';
 import '../features/support/help_billing_screens.dart';
 import '../features/support/ticket_screens.dart';
@@ -63,6 +72,7 @@ Widget _page(NavPage page) => switch (page.path) {
   '/books/invoices' => const InvoicesScreen(),
   '/books/estimates' => const EstimatesScreen(),
   '/books/products' => const ProductsScreen(),
+  '/books/profit-loss' => const ProfitLossScreen(),
   '/books/journals' => const JournalsScreen(),
   '/books/bills' => const SpendScreen('bill'),
   '/books/expenses' => const SpendScreen('expense'),
@@ -72,11 +82,26 @@ Widget _page(NavPage page) => switch (page.path) {
   '/books/customers' => const CustomersScreen(),
   '/books/payroll' => const PayrollScreen(),
   '/books/gratuity' => const GratuityScreen(),
+  '/books/credit-notes' => const CreditNotesScreen(),
+  '/books/payments-received' => const PaymentsListScreen(incoming: true),
+  '/books/suppliers' => const SuppliersScreen(),
+  '/books/payments-made' => const PaymentsListScreen(incoming: false),
+  '/books/vendor-credits' => const VendorCreditsScreen(),
+  '/books/chart' => const ChartScreen(),
+  '/books/ledger' => const LedgerScreen(),
+  '/more/reminders' => const RemindersSettingsScreen(),
+  '/more/books-settings' => const BooksSettingsScreen(),
+  '/more/security' => const SecurityScreen(),
+  '/more/api-keys' => const ApiKeysScreen(),
   '/more/support' => const TicketsScreen(),
-  '/more/help' => const HelpScreen(),
+  '/more/help' => const HelpHomeScreen(),
+  '/books/receipts' => const ReceiptsScreen(),
   '/more/billing' => const BillingScreen(),
   '/more/refer' => const ReferralScreen(),
   '/more/team' => const TeamScreen(),
+  '/more/documents' => const DocumentsScreen(),
+  '/more/inbox' => const InboxScreen(),
+  '/more/notifications' => const NotificationsScreen(),
   '/more/profile' => const ProfileScreen(),
   '/more/alerts' => const NoticeSettingsScreen(),
   '/more/settings' => const SettingsScreen(),
@@ -109,6 +134,8 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/sign-in', builder: (_, _) => const SignInScreen()),
       GoRoute(path: '/create-account', builder: (_, _) => const CreateAccountScreen()),
       GoRoute(path: '/two-step', builder: (_, _) => const TwoStepScreen()),
+      GoRoute(path: '/agreements', builder: (_, _) => const AgreementsScreen()),
+      GoRoute(path: '/legal', builder: (_, _) => const LegalScreen()),
       StatefulShellRoute.indexedStack(
         builder: (_, state, shell) => AppShell(shell: shell, location: state.uri.path),
         branches: [
@@ -119,7 +146,7 @@ final routerProvider = Provider<GoRouter>((ref) {
                   path: area.path,
                   builder: (_, _) => _areaRoot(area),
                   routes: [
-                    for (final page in area.pages)
+                    for (final page in routedPages(area))
                       GoRoute(
                         path: page.path.substring(area.path.length + 1),
                         builder: (_, _) => _page(page),
@@ -152,6 +179,7 @@ final routerProvider = Provider<GoRouter>((ref) {
                               ],
                             ),
                             GoRoute(path: 'settings', builder: (_, _) => const PayrollSettingsScreen()),
+                            GoRoute(path: 'reports', builder: (_, _) => const PayrollReportsScreen()),
                             GoRoute(path: 'payslips', builder: (_, _) => const RunsIndexScreen(payments: false)),
                             GoRoute(path: 'payments', builder: (_, _) => const RunsIndexScreen(payments: true)),
                             GoRoute(
@@ -167,8 +195,20 @@ final routerProvider = Provider<GoRouter>((ref) {
                             GoRoute(path: 'new', builder: (_, _) => const NewTicketScreen()),
                             GoRoute(path: ':id', builder: (_, state) => TicketScreen(state.pathParameters['id']!)),
                           ],
+                          if (page.path == '/more/help')
+                            GoRoute(path: ':id', builder: (_, state) => HelpArticleScreen(state.pathParameters['id']!)),
+                          if (page.path == '/books/receipts') ...[
+                            GoRoute(path: 'new', builder: (_, _) => const NewReceiptScreen()),
+                            GoRoute(path: ':id', builder: (_, state) => ReceiptScreen(state.pathParameters['id']!)),
+                          ],
                           if (page.path == '/books/bank')
-                            GoRoute(path: ':code', builder: (_, state) => StatementScreen(state.pathParameters['code']!)),
+                            GoRoute(
+                              path: ':code',
+                              builder: (_, state) => StatementScreen(state.pathParameters['code']!),
+                              routes: [GoRoute(path: 'reconcile', builder: (_, state) => ReconcileScreen(state.pathParameters['code']!))],
+                            ),
+                          if (page.path == '/books/reports')
+                            GoRoute(path: ':kind', builder: (_, state) => ReportDetailScreen(state.pathParameters['kind']!)),
                         ],
                       ),
                     if (area.path == '/company') GoRoute(path: 'add', builder: (_, _) => const AddCompanyScreen()),

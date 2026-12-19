@@ -16,6 +16,25 @@ String formatDay(BuildContext context, DateTime d) =>
 ApBadge licenceBadge(AppLocalizations l, int days) =>
     days < 0 ? ApBadge(l.expired, kind: BadgeKind.neg) : ApBadge(l.daysLeft(days), kind: days <= 60 ? BadgeKind.warn : BadgeKind.info);
 
+/// Licence state from the expiry date, the website's rule (src/lib/workspace/expiry-status.ts):
+/// past the date Expired, within 30 days Renew soon, otherwise Active.
+const renewSoonDays = 30;
+ApBadge? licenceStatusBadge(AppLocalizations l, int? days) => days == null
+    ? null
+    : days < 0
+    ? ApBadge(l.expired, kind: BadgeKind.neg)
+    : days <= renewSoonDays
+    ? ApBadge(l.coRenewSoon, kind: BadgeKind.warn)
+    : ApBadge(l.activeLabel, kind: BadgeKind.pos);
+
+/// Whole days from today (UAE) to an ISO date; negative once it has passed.
+int? daysFromToday(Object? iso) {
+  final d = DateTime.tryParse(iso is String ? iso : '');
+  if (d == null) return null;
+  final now = DateTime.now().toUtc().add(const Duration(hours: 4));
+  return DateTime.utc(d.year, d.month, d.day).difference(DateTime.utc(now.year, now.month, now.day)).inDays;
+}
+
 Future<void> pickCompany(BuildContext context, WidgetRef ref) {
   final all = ref.read(companiesProvider).value ?? const [];
   final current = ref.read(currentCompanyProvider)?.id;

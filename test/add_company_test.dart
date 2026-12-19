@@ -11,7 +11,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
+import 'package:askvi_app/features/workspace/workspace.dart';
+
 import 'app_helpers.dart';
+import 'legal_test.dart' show Pending;
 
 class FakePicker implements LicencePicker {
   PickedDocument? next = PickedDocument('licence.pdf', Uint8List(10));
@@ -28,9 +31,19 @@ class FakeIntake extends DemoCompanyIntake {
   int created = 0, failConfirms = 0;
   List<String>? rejected;
   Map<String, String>? confirmed;
+  /// The server asks for the agreement first; [failResend] loses the second send.
+  bool agreement = false, failResend = false;
+  final sent = <String?>[];
+
   @override
-  Future<CompanyDraft> scan(PickedDocument document) async {
+  Future<CompanyDraft> scan(PickedDocument document, {String? companyId}) async {
     if (scanError case final e?) throw e;
+    sent.add(companyId);
+    if (agreement && companyId == null) {
+      return const CompanyDraft(
+          companyId: 'demo-new', values: {'legalName': 'Sample Scanned LLC'}, stored: false, agreementRequired: true);
+    }
+    if (failResend) throw const ApiException(ApiError.offline);
     return super.scan(document);
   }
 
@@ -51,7 +64,7 @@ class FakeIntake extends DemoCompanyIntake {
 
 final l = lookupAppLocalizations(const Locale('en'));
 
-Future<(FakeIntake, FakePicker)> open(WidgetTester t, [Size size = const Size(390, 844)]) async {
+Future<(FakeIntake, FakePicker)> open(WidgetTester t, [Size size = const Size(390, 844), Pending? agreements]) async {
   t.view.physicalSize = size;
   t.view.devicePixelRatio = 1;
   addTearDown(t.view.reset);
@@ -59,7 +72,11 @@ Future<(FakeIntake, FakePicker)> open(WidgetTester t, [Size size = const Size(39
   final intake = FakeIntake();
   final picker = FakePicker();
   await t.pumpWidget(ProviderScope(
-    overrides: [companyIntakeProvider.overrideWithValue(intake), licencePickerProvider.overrideWithValue(picker)],
+    overrides: [
+      companyIntakeProvider.overrideWithValue(intake),
+      licencePickerProvider.overrideWithValue(picker),
+      if (agreements != null) workspaceProvider.overrideWithValue(agreements),
+    ],
     child: const AskViApp(),
   ));
   await t.pumpAndSettle();
@@ -104,6 +121,53 @@ void main() {
     await press(t, find.widgetWithText(ApButton, l.confirmAdd));
     expect(intake.created, 1);
     expect(find.text('Typed LLC'), findsWidgets);
+  });
+
+  testWidgets('a new company: agreement first, then the file is sent again for the same draft', (t) async {
+    final (intake, _) = await open(t);
+    intake.agreement = true;
+    await press(t, find.text(l.scanFile));
+    // The demo has nothing pending, so the agreements screen closes itself.
+    expect(intake.sent, [null, 'demo-new']);
+    expect(find.text(l.scanNotStored), findsNothing);
+    expect(find.text('Sample Scanned LLC'), findsOneWidget);
+  });
+
+  testWidgets('the file is not sent again until the owner accepts', (t) async {
+    final agreements = Pending()..accepted = true;
+    final (intake, _) = await open(t, const Size(390, 844), agreements);
+    agreements.accepted = false;
+    intake.agreement = true;
+    await t.ensureVisible(find.text(l.scanFile));
+    await t.tap(find.text(l.scanFile));
+    // The screen behind keeps its spinner turning, so settling would never end.
+    for (var i = 0; i < 10; i++) {
+      await t.pump(const Duration(milliseconds: 100));
+    }
+    expect(find.text('Synthetic agreement wording'), findsOneWidget);
+    expect(intake.sent, [null], reason: 'nothing more is sent before acceptance');
+    for (final target in [find.byType(Checkbox), find.text(l.continueLabel)]) {
+      await t.ensureVisible(target);
+      await t.tap(target);
+      await t.pump(const Duration(milliseconds: 300));
+    }
+    await t.pumpAndSettle();
+    expect(agreements.accepted, isTrue);
+    expect(intake.sent, [null, 'demo-new']);
+    expect(find.text('Sample Scanned LLC'), findsOneWidget);
+    expect(find.text(l.scanNotStored), findsNothing);
+  });
+
+  testWidgets('if sending again fails, what was read is kept', (t) async {
+    final (intake, _) = await open(t);
+    intake
+      ..agreement = true
+      ..failResend = true;
+    await press(t, find.text(l.scanFile));
+    expect(find.text('Sample Scanned LLC'), findsOneWidget);
+    expect(find.text(l.scanNotStored), findsOneWidget);
+    await press(t, find.widgetWithText(ApButton, l.confirmAdd));
+    expect(intake.created, 0, reason: 'the draft already exists');
   });
 
   testWidgets('a bad scan says what to do and keeps the choices', (t) async {

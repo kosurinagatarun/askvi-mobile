@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import '../books/forms.dart' show SheetForm, isoDay;
 import '../../design/adaptive/date_sheet.dart';
@@ -11,10 +12,19 @@ import '../../design/icons.dart';
 import '../../design/tokens.dart';
 import '../../design/widgets.dart';
 import '../../l10n/l10n.dart';
+import '../company/companies.dart';
 import '../company/intake.dart';
 import 'labels.dart';
 import 'parts.dart';
 import 'workspace.dart';
+
+/// One page of a company's documents (50, newest first), optionally only those whose file name has [q].
+String documentsPath(String companyId, {String q = '', int offset = 0}) {
+  final params = {if (q.isNotEmpty) 'q': q, if (offset > 0) 'offset': '$offset'};
+  return params.isEmpty ? '/companies/$companyId/documents' : '/companies/$companyId/documents?${Uri(queryParameters: params).query}';
+}
+
+const _pageSize = 50;
 
 class DocumentsScreen extends ConsumerStatefulWidget {
   const DocumentsScreen({super.key});
@@ -24,6 +34,36 @@ class DocumentsScreen extends ConsumerStatefulWidget {
 
 class _DocumentsState extends ConsumerState<DocumentsScreen> {
   bool _uploading = false;
+
+  /// Every company's documents in one list, like the website's Documents page.
+  bool _all = false;
+
+  /// The search in file names, and how many pages of 50 are shown.
+  final _search = TextEditingController();
+  String _query = '';
+  int _pages = 1;
+  Timer? _typing;
+
+  @override
+  void dispose() {
+    _typing?.cancel();
+    _search.dispose();
+    super.dispose();
+  }
+
+  void _find(String text) {
+    _typing?.cancel();
+    _typing = Timer(const Duration(milliseconds: 350), () {
+      if (!mounted || text.trim() == _query) return;
+      setState(() {
+        _query = text.trim();
+        _pages = 1;
+      });
+    });
+  }
+
+  /// Every page and search of this company's list is read again.
+  void _reload(String companyId) => ref.invalidate(remoteProvider);
 
   Future<void> _upload(String companyId) async {
     final l = context.l10n;
@@ -93,7 +133,7 @@ class _DocumentsState extends ConsumerState<DocumentsScreen> {
       setState(() => _uploading = true);
       await ref.read(workspaceProvider).upload(companyId, type, document!, expiry: expiry == null ? null : isoDay(expiry!));
       if (!mounted) return;
-      ref.invalidate(remoteProvider('/companies/$companyId/documents'));
+      _reload(companyId);
       toast(context, l.uploaded);
     });
     if (mounted) setState(() => _uploading = false);
@@ -118,8 +158,8 @@ class _DocumentsState extends ConsumerState<DocumentsScreen> {
     );
     if (!mounted) return;
     if (choice == 'open') await openFile(context, ref, path);
-    if (choice == 'download') await downloadFile(context, ref, path, '${document['filename']}', ref.read(fileSaverProvider));
-    if (choice == 'share') await downloadFile(context, ref, path, '${document['filename']}', ref.read(fileSharerProvider), toastSaved: false);
+    if (choice == 'download' && mounted) await downloadFile(context, ref, path, '${document['filename']}', ref.read(fileSaverProvider));
+    if (choice == 'share' && mounted) await downloadFile(context, ref, path, '${document['filename']}', ref.read(fileSharerProvider), toastSaved: false);
     if (choice == 'rename' && mounted) {
       final name = TextEditingController(text: '${document['filename']}');
       final next = await showApSheet<String>(
@@ -133,7 +173,7 @@ class _DocumentsState extends ConsumerState<DocumentsScreen> {
       name.dispose();
       if (next != null && next.isNotEmpty && next != '${document['filename']}' && mounted) {
         if (await attempt(context, () => ref.read(workspaceProvider).patch(path, {'filename': next})) && mounted) {
-          ref.invalidate(remoteProvider('/companies/$companyId/documents'));
+          _reload(companyId);
         }
       }
     }
@@ -141,7 +181,7 @@ class _DocumentsState extends ConsumerState<DocumentsScreen> {
     final sure = await confirmFirst(context, title: l.deleteTitle, body: l.deleteBody('${document['filename']}'), action: l.delete, danger: true);
     if (!sure || !mounted) return;
     if (await attempt(context, () => ref.read(workspaceProvider).delete(path)) && mounted) {
-      ref.invalidate(remoteProvider('/companies/$companyId/documents'));
+      _reload(companyId);
     }
   }
 
@@ -153,49 +193,165 @@ class _DocumentsState extends ConsumerState<DocumentsScreen> {
       body: (company) {
         // Only the owner may upload or delete; the server checks again.
         final canEdit = ref.watch(remoteProvider('/companies/${company.id}')).value?['canEdit'] == true;
+        final companies = ref.watch(companiesProvider).value ?? const <Company>[];
+        final switcher = companies.length > 1
+            ? Padding(
+                padding: EdgeInsets.fromLTRB(pageGutter(context), AP.s3, pageGutter(context), 0),
+                child: SegmentedButton<bool>(
+                  segments: [ButtonSegment(value: false, label: Text(l.docThisCompany)), ButtonSegment(value: true, label: Text(l.docAllCompanies))],
+                  selected: {_all},
+                  onSelectionChanged: (v) => setState(() => _all = v.first),
+                ),
+              )
+            : null;
+        if (_all && switcher != null) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              switcher,
+              Expanded(
+                child: ApScroll(
+                  maxWidth: 860,
+                  onRefresh: () async {
+                    for (final c in companies) {
+                      ref.invalidate(remoteProvider('/companies/${c.id}/documents'));
+                    }
+                  },
+                  children: [
+                    for (final c in companies)
+                      _CompanyDocuments(
+                        company: c,
+                        onChoose: (d) => _choose(c.id, d, false),
+                        onAll: () {
+                          ref.read(selectedCompanyIdProvider.notifier).select(c.id);
+                          setState(() {
+                            _all = false;
+                            _pages = 1;
+                          });
+                        },
+                      ),
+                  ],
+                ),
+              ),
+            ],
+          );
+        }
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            ?switcher,
             if (_uploading) const LinearProgressIndicator(minHeight: 2),
-            Expanded(
-              child: Remote(
-                '/companies/${company.id}/documents',
-                builder: (data, refresh) {
-                  final documents = rowsOf(data['documents']);
-                  return ApScroll(
-                    maxWidth: 860,
-                    onRefresh: refresh,
-                    children: [
-                      if (canEdit) ...[
-                        ApButton(l.uploadDocument, icon: TI.upload, loading: _uploading, onPressed: () => _upload(company.id)),
-                        const SizedBox(height: AP.s4),
-                      ],
-                      if (documents.isEmpty)
-                        ApMessage(title: l.noDocuments, body: l.noDocumentsBody, icon: TI.documents)
-                      else
-                        CardList([
-                          for (final d in documents)
-                            ApRow(
-                              title: documentLabel(l, d['type']),
-                              subtitle: joined([d['filename'], dayText(context, d['createdAt']), if (d['expiry'] != null) '${l.expiresOn} ${dayText(context, d['expiry'])}']),
-                              icon: TI.documents,
-                              trailing: const Icon(TI.more, size: 20, color: AP.t3),
-                              onTap: () => _choose(company.id, d, canEdit),
-                            ),
-                        ]),
-                      if (data['hasMore'] == true)
-                        Padding(
-                          padding: const EdgeInsets.only(top: AP.s3),
-                          child: Text(l.moreOnWeb, style: const TextStyle(color: AP.t2, fontSize: 12.5)),
-                        ),
-                    ],
-                  );
-                },
-              ),
-            ),
+            Expanded(child: _pagedList(company, canEdit)),
           ],
         );
       },
+    );
+  }
+
+  /// The pages loaded so far, a search, and "Show more" while there are more.
+  Widget _pagedList(Company company, bool canEdit) {
+    final l = context.l10n;
+    final pages = [for (var i = 0; i < _pages; i++) ref.watch(remoteProvider(documentsPath(company.id, q: _query, offset: i * _pageSize)))];
+    final first = pages.first;
+    if (first.hasError && !first.isLoading && first.value == null) {
+      return ApAsync<Json>(value: first, onRetry: () => _reload(company.id), data: (_) => const SizedBox.shrink());
+    }
+    final documents = [for (final page in pages) ...rowsOf(page.value?['documents'])];
+    final last = pages.last;
+    final loading = pages.any((page) => page.isLoading && page.value == null);
+    final total = (first.value?['total'] as num?)?.toInt();
+    return ApScroll(
+      maxWidth: 860,
+      onRefresh: () async => _reload(company.id),
+      children: [
+        if (canEdit) ...[
+          ApButton(l.uploadDocument, icon: TI.upload, loading: _uploading, onPressed: () => _upload(company.id)),
+          const SizedBox(height: AP.s4),
+        ],
+        ApTextField(
+          controller: _search,
+          onChanged: _find,
+          textInputAction: TextInputAction.search,
+          decoration: InputDecoration(labelText: l.docSearch, prefixIcon: const Icon(TI.search, size: 18)),
+        ),
+        const SizedBox(height: AP.s3),
+        if (documents.isEmpty && loading)
+          const ApLoading()
+        else if (documents.isEmpty)
+          _query.isEmpty ? ApMessage(title: l.noDocuments, body: l.noDocumentsBody, icon: TI.documents) : ApMessage(title: l.docNoMatch(_query), icon: TI.search)
+        else
+          CardList([
+            for (final d in documents)
+              ApRow(
+                title: documentLabel(l, d['type']),
+                subtitle: joined([d['filename'], dayText(context, d['createdAt']), if (d['expiry'] != null) '${l.expiresOn} ${dayText(context, d['expiry'])}']),
+                icon: TI.documents,
+                trailing: const Icon(TI.more, size: 20, color: AP.t3),
+                onTap: () => _choose(company.id, d, canEdit),
+              ),
+          ]),
+        if (total != null && documents.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(top: AP.s3),
+            child: Text(l.docShowing(documents.length, total), style: const TextStyle(color: AP.t2, fontSize: 12.5)),
+          ),
+        if (last.value?['hasMore'] == true || (loading && _pages > 1)) ...[
+          const SizedBox(height: AP.s2),
+          ApButton(l.docShowMore, icon: TI.chevronDown, kind: BtnKind.secondary, loading: loading, onPressed: () => setState(() => _pages++)),
+        ],
+      ],
+    );
+  }
+}
+
+/// One company's documents inside the all-companies list (view, download and share only).
+class _CompanyDocuments extends ConsumerWidget {
+  const _CompanyDocuments({required this.company, required this.onChoose, required this.onAll});
+  final Company company;
+  final void Function(Json document) onChoose;
+
+  /// Opens this company's own list, with search and every page.
+  final VoidCallback onAll;
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
+    final value = ref.watch(remoteProvider('/companies/${company.id}/documents'));
+    final data = value.value;
+    final documents = rowsOf(data?['documents']);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        ApSectionTitle(company.name),
+        if (data == null && value.hasError && !value.isLoading)
+          ApCard(
+            child: ApRow(
+              title: describeError(l, value.error!).$1,
+              subtitle: l.retry,
+              icon: TI.refresh,
+              onTap: () => ref.invalidate(remoteProvider('/companies/${company.id}/documents')),
+            ),
+          )
+        else if (data == null)
+          const ApLoading()
+        else if (documents.isEmpty)
+          ApCard(child: ApRow(title: l.noDocuments, icon: TI.documents))
+        else
+          CardList([
+            for (final d in documents)
+              ApRow(
+                title: documentLabel(l, d['type']),
+                subtitle: joined([d['filename'], dayText(context, d['createdAt']), if (d['expiry'] != null) '${l.expiresOn} ${dayText(context, d['expiry'])}']),
+                icon: TI.documents,
+                trailing: const Icon(TI.more, size: 20, color: AP.t3),
+                onTap: () => onChoose(d),
+              ),
+          ]),
+        if (data?['hasMore'] == true)
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: ApButton(l.docSeeAll(data?['total'] as num? ?? 0), icon: TI.chevronForward, kind: BtnKind.ghost, onPressed: onAll),
+          ),
+      ],
     );
   }
 }

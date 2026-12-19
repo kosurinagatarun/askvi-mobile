@@ -12,7 +12,7 @@ import '../workspace/workspace.dart';
 import 'books_screens.dart';
 import 'forms.dart';
 import 'invoice_screens.dart' show TotalsCard;
-import 'sales_actions.dart' show fileSharerProvider;
+import 'sales_actions.dart' show fileSharerProvider, pdfOpenerProvider;
 import 'money.dart';
 import 'payroll_screens.dart' show monthText;
 import 'sales_actions.dart' show fileSaverProvider;
@@ -73,18 +73,19 @@ class _Payslip extends ConsumerStatefulWidget {
 class _PayslipState extends ConsumerState<_Payslip> {
   bool _busy = false;
 
-  Future<void> _save({bool share = false}) async {
+  Future<void> _save({bool share = false, bool preview = false}) async {
     if (_busy) return;
     final l = context.l10n;
     setState(() => _busy = true);
     var saved = false;
     final ok = await attempt(context, () async {
       final file = await ref.read(workspaceProvider).post('/payroll/${widget.companyId}/runs/${widget.runId}/payslips/${widget.slip['employeeId']}', const {});
-      saved = await ref.read(share ? fileSharerProvider : fileSaverProvider)('${file['fileName']}', base64Decode('${file['data']}'));
+      saved = await ref.read(preview ? pdfOpenerProvider : share ? fileSharerProvider : fileSaverProvider)('${file['fileName']}', base64Decode('${file['data']}'));
     });
     if (!mounted) return;
     setState(() => _busy = false);
-    if (ok && saved && !share) toast(context, l.pdfSaved);
+    if (ok && !saved && preview) toast(context, l.lightNoPdfViewer);
+    if (ok && saved && !share && !preview) toast(context, l.pdfSaved);
   }
 
   @override
@@ -103,9 +104,11 @@ class _PayslipState extends ConsumerState<_Payslip> {
         TotalsCard([...rows('deductions'), (l.totalDeductions, slip['totalDeductions'])]),
         TotalsCard([(l.netPay, slip['net'])]),
         Row(children: [
-          Expanded(child: ApButton(l.shareLabel, kind: BtnKind.secondary, icon: TI.send, onPressed: _busy ? null : () => _save(share: true))),
+          Expanded(child: ApButton(l.lightPreview, kind: BtnKind.secondary, icon: TI.eye, onPressed: _busy ? null : () => _save(preview: true))),
           const SizedBox(width: AP.s2),
-          Expanded(child: ApButton(l.savePdfLabel, icon: TI.download, loading: _busy, onPressed: _save)),
+          Expanded(child: ApButton(l.lightDownload, kind: BtnKind.secondary, icon: TI.download, loading: _busy, onPressed: _save)),
+          const SizedBox(width: AP.s2),
+          Expanded(child: ApButton(l.lightShare, kind: BtnKind.secondary, icon: TI.share, onPressed: _busy ? null : () => _save(share: true))),
         ]),
       ],
     );

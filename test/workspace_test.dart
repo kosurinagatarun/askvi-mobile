@@ -25,7 +25,7 @@ class Fake extends DemoWorkspace {
   @override
   Future<Json> get(String path) async {
     gets.add(path);
-    if (path == '/home' && home != null) return home!;
+    if ((path == '/home' || path.startsWith('/home?')) && home != null) return home!;
     if (path.contains('/documents/')) return {'url': 'https://console.askvi.ae/api/files/token'};
     return super.get(path);
   }
@@ -96,7 +96,8 @@ void main() {
     String tile(String label) =>
         (t.widgetList<Text>(find.descendant(of: find.ancestor(of: find.descendant(of: find.byType(ApStats), matching: find.text(label)), matching: find.byType(Column)).first, matching: find.byType(Text))).last).data!;
     expect(tile(l.navPeople), '2');
-    expect(tile(l.navDocuments), '2');
+    // The demo company keeps more than a page of papers (two recent ones and older receipts).
+    expect(tile(l.navDocuments), '50+');
   });
 
   testWidgets('documents: upload, open, and delete only after confirming', (t) async {

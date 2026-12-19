@@ -14,6 +14,7 @@ import '../../l10n/l10n.dart';
 import '../auth/auth_repository.dart';
 import '../company/company_widgets.dart';
 import 'nav.dart';
+import '../legal/legal_watcher.dart';
 import '../vi/vi_screen.dart';
 import '../../design/icons.dart';
 
@@ -25,7 +26,9 @@ class AppShell extends StatelessWidget {
   final String location;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => LegalWatcher(child: _frame(context));
+
+  Widget _frame(BuildContext context) {
     final size = ScreenSize.of(context);
     final tab = tabOf(location);
     if (size == ScreenSize.phone) {

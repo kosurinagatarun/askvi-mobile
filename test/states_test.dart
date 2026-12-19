@@ -34,6 +34,9 @@ void main() {
     await start(t, () => load());
     expect(find.text(l.offlineTitle), findsOneWidget);
     load = () async => one;
+    // Home may show an invitation above it, so bring the button into view first.
+    await t.ensureVisible(find.text(l.retry));
+    await t.pumpAndSettle();
     await t.tap(find.text(l.retry));
     await t.pumpAndSettle();
     expect(find.text('First Account LLC'), findsWidgets);

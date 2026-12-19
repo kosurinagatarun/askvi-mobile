@@ -55,7 +55,7 @@ void main() {
     await t.enterText(field('${l.discountLabel} (%)'), '15');
     await t.drag(find.byType(Scrollable).last, const Offset(0, -1500));
     await t.pumpAndSettle();
-    await ws.tap(t, find.text(l.saveChanges));
+    await ws.tap(t, find.text(l.lightSave));
     final (_, body) = fake.puts.single;
     expect(body['discount'], {'type': 'percent', 'value': '15'});
     expect(body['lines'], [
@@ -71,7 +71,7 @@ void main() {
     await t.pumpAndSettle();
     // Typing does not rebuild the form from scratch.
     expect(t.testTextInput.isVisible, isTrue);
-    await ws.tap(t, find.text(l.saveChanges));
+    await ws.tap(t, find.text(l.lightSave));
     final (path, body) = fake.puts.single;
     expect(path, endsWith('/invoices/inv-1'));
     expect(body['revision'], 3);
@@ -85,7 +85,8 @@ void main() {
     final fake = await ws.start(t, '/books/bills', fake: Editing()) as Editing;
     await ws.tap(t, find.text('Marina Print House'));
     await ws.tap(t, find.text(l.editLabel));
-    await t.enterText(field('${l.amountLabel} (AED)'), '630');
+    // The bill editor has lines now: the one line's price, VAT included.
+    await t.enterText(field('${l.linePrice} (AED)'), '630');
     await ws.tap(t, find.text(l.saveChanges));
     final (path, body) = fake.patches.single;
     expect(path, endsWith('/spend/b-2/draft'));
@@ -130,7 +131,7 @@ void main() {
     ]);
     await ws.tap(t, find.text('Priya Menon'));
     expect(find.text(l.totalEarnings), findsOneWidget);
-    await ws.tap(t, find.text(l.savePdfLabel));
+    await ws.tap(t, find.text(l.lightDownload));
     expect(fake.posts.single.$1, endsWith('/payslips/emp-1'));
     expect(saved, ['sample.pdf']);
   });

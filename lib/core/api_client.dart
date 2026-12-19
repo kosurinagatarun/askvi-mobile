@@ -3,6 +3,7 @@ import 'package:package_info_plus/package_info_plus.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../features/auth/auth_repository.dart';
 import 'env.dart';
+import 'legal_signal.dart';
 
 enum ApiError { offline, signedOut, forbidden, notFound, tooMany, rejected, unavailable }
 
@@ -71,6 +72,7 @@ class ApiClient {
           throw ApiException(_auth.signedIn ? ApiError.unavailable : ApiError.signedOut);
         }
         final body = e.response?.data;
+        if (status == 428 && body is Map && body['code'] == 'legal_acceptance_required') legalRequired.value++;
         final reason = body is Map && body['message'] is String
             ? body['message'] as String
             : (body is Map && body['error'] is String ? body['error'] as String : null);
@@ -78,7 +80,7 @@ class ApiClient {
         throw ApiException(
           switch (status) {
             null => ApiError.offline,
-            400 || 409 || 413 || 415 || 422 => ApiError.rejected,
+            400 || 409 || 413 || 415 || 422 || 428 => ApiError.rejected,
             403 => ApiError.forbidden,
             404 => ApiError.notFound,
             429 => ApiError.tooMany,

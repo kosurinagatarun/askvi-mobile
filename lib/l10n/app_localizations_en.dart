@@ -116,7 +116,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get signOut => 'Sign out';
 
   @override
-  String get talkToAdvisor => 'Talk to an advisor';
+  String get talkToAdvisor => 'Connect with a specialist';
 
   @override
   String get searchOrAsk => 'Search or ask Vi';
@@ -239,7 +239,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navSupport => 'Support';
 
   @override
-  String get navHelp => 'Help and advisor';
+  String get navHelp => 'Help and specialists';
 
   @override
   String get navTeam => 'Team';
@@ -355,7 +355,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get scanNotStored =>
-      'The file itself could not be saved. Upload it later on askvi.ae.';
+      'The file itself could not be saved. Upload it later in Documents.';
 
   @override
   String get checkDetails => 'Check what was read and correct anything wrong.';
@@ -470,7 +470,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noPeopleBody =>
-      'Owners, managers and employees appear here. Add them on askvi.ae.';
+      'Owners, managers and employees appear here. Add them with Add person.';
 
   @override
   String get newRequest => 'New request';
@@ -480,7 +480,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noRequestsBody =>
-      'Start a request and an advisor will pick it up.';
+      'Start a request for professional assistance. Nothing is shared with a provider until you authorise it.';
 
   @override
   String get requestKind => 'What do you need help with?';
@@ -967,8 +967,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get equityLabel => 'Equity';
 
   @override
-  String get sheetNotBalanced =>
-      'The balance sheet does not balance. Check it on the website.';
+  String get sheetNotBalanced => 'The balance sheet does not balance.';
 
   @override
   String get vatOnSales => 'VAT on sales';
@@ -1278,7 +1277,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get helpAskViBody => 'Quick answers about your company';
 
   @override
-  String get helpAdvisorBody => 'Ask for a person to do the work';
+  String get helpAdvisorBody => 'Request professional assistance';
 
   @override
   String get helpTicketBody => 'Report a problem to the AskVi team';
@@ -1545,7 +1544,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cancelPlanFirst =>
-      'First cancel your paid plan on the website, under Billing. Deleting the account would not stop the card payments.';
+      'Your paid plan is still renewing by card. Deleting the account would not stop the card payments, so cancel the plan first. It runs to the end of the period you paid for.';
 
   @override
   String get recordPayment => 'Record payment';
@@ -1571,7 +1570,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noOpenPeriod =>
-      'No accounting period is open. Open Books on the website.';
+      'No accounting period is open. Open the books in Books settings, then try again.';
 
   @override
   String get savePdfLabel => 'Save PDF';
@@ -1718,8 +1717,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get productGoods => 'Product';
 
   @override
-  String get productIncomplete =>
-      'Enter a name, a code, a description and a price.';
+  String get productIncomplete => 'Enter a name and a price.';
+
+  @override
+  String get optionalLabel => 'optional';
 
   @override
   String get navJournals => 'Journals';
@@ -2183,7 +2184,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get setupNotifyBody =>
-      'We remind you before a licence, visa or VAT date, and when your advisor replies.';
+      'We remind you before a licence, visa or VAT date, and when your specialist replies.';
 
   @override
   String get setupCameraTitle => 'Camera and microphone';
@@ -2376,7 +2377,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noticeRequestsNote =>
-      'When your advisor needs something or finishes';
+      'When your specialist needs something or finishes';
 
   @override
   String get noticeTickets => 'Support tickets';
@@ -2611,7 +2612,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get earlier => 'Earlier';
 
   @override
-  String get yourAdvisor => 'Your advisor';
+  String get yourAdvisor => 'Your specialist';
 
   @override
   String get callUs => 'Call us';
@@ -3410,4 +3411,3190 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get viReportThanks =>
       'Thanks, the AskVi team will look at this answer.';
+
+  @override
+  String get navCreditNotes => 'Credit notes';
+
+  @override
+  String get navPaymentsIn => 'Payments received';
+
+  @override
+  String get navPaymentsOut => 'Payments made';
+
+  @override
+  String get navSuppliers => 'Suppliers';
+
+  @override
+  String get navVendorCredits => 'Supplier credits';
+
+  @override
+  String get navChart => 'Chart of accounts';
+
+  @override
+  String get navLedger => 'General ledger';
+
+  @override
+  String get navReconcile => 'Reconcile';
+
+  @override
+  String get navPayrollReports => 'Payroll reports';
+
+  @override
+  String get navReminders => 'Reminders';
+
+  @override
+  String get navBooksSettings => 'Books settings';
+
+  @override
+  String get navSecurity => 'Sign-in security';
+
+  @override
+  String get navApiKeys => 'API keys';
+
+  @override
+  String get payDraftTitle => 'Monthly draft';
+
+  @override
+  String get payDraftBody =>
+      'On this day each month AskVi prepares the payroll draft and emails the owner and payroll admin. Nothing is approved or paid automatically.';
+
+  @override
+  String get payDraftDay => 'Day of the month (1 to 28)';
+
+  @override
+  String get payDraftOffHelp => 'Leave empty to turn it off.';
+
+  @override
+  String get payDraftSave => 'Save draft day';
+
+  @override
+  String get payPaidBy => 'Paid by';
+
+  @override
+  String get payGrossMonthly => 'Gross monthly';
+
+  @override
+  String get payViewOnly =>
+      'Only the payroll owner or payroll admin can change employees.';
+
+  @override
+  String get payEmployeeTitle => 'Employee';
+
+  @override
+  String get payMissingWps => 'Missing WPS details';
+
+  @override
+  String get payMissingWpsNote => 'Cannot go into the WPS file';
+
+  @override
+  String get payBlocked => 'Cannot be paid in Stage 1';
+
+  @override
+  String get payBlockedNote => 'Not yet supported';
+
+  @override
+  String get payRepRun => 'Payroll';
+
+  @override
+  String get payRepCompare => 'Compare with (variance)';
+
+  @override
+  String get payRepNone => 'None';
+
+  @override
+  String payRepDraftRun(String month, int version) {
+    return '$month · v$version (draft)';
+  }
+
+  @override
+  String payRepRunLabel(String month, int version) {
+    return '$month · v$version';
+  }
+
+  @override
+  String get payRepDraftWarn =>
+      'This payroll is not approved. Reports are marked DRAFT and may change.';
+
+  @override
+  String get payRepSummary => 'Monthly payroll summary';
+
+  @override
+  String get payRepEmployeesPaid => 'Employees paid';
+
+  @override
+  String get payRepBasic => 'Basic salaries';
+
+  @override
+  String get payRepAllowances => 'Recurring allowances';
+
+  @override
+  String get payRepGrossRegular => 'Gross regular salary';
+
+  @override
+  String get payRepOvertime => 'Overtime';
+
+  @override
+  String get payRepBonus => 'Bonuses';
+
+  @override
+  String get payRepExtras => 'Additional payments';
+
+  @override
+  String get payRepUnpaidLeave => 'Unpaid leave deductions';
+
+  @override
+  String get payRepAuthorised => 'Authorised deductions';
+
+  @override
+  String get payRepTotalDeductions => 'Total deductions';
+
+  @override
+  String get payRepNet => 'Net payroll';
+
+  @override
+  String get payRepDue => 'Wages due date';
+
+  @override
+  String get payRepVariance => 'Salary variance';
+
+  @override
+  String payRepVs(String now, String before) {
+    return '$now vs $before';
+  }
+
+  @override
+  String get payRepChange => 'Change';
+
+  @override
+  String get payRepNewPerson => 'new';
+
+  @override
+  String get payRepTotal => 'Total';
+
+  @override
+  String get payRepNoChange => 'No change';
+
+  @override
+  String get payDrvJoined => 'Joined';
+
+  @override
+  String get payDrvNotInCurrent => 'Not in current';
+
+  @override
+  String get payDrvSalary => 'Salary change';
+
+  @override
+  String get payDrvOvertime => 'Overtime';
+
+  @override
+  String get payDrvUnpaidLeave => 'Unpaid leave';
+
+  @override
+  String get payDrvBonus => 'Bonus';
+
+  @override
+  String get payRepFiles => 'Reports';
+
+  @override
+  String get payRepFilesNote =>
+      'Every export is recorded in the audit log. The WPS file itself is downloaded from WPS & payments.';
+
+  @override
+  String get payRepCsv => 'CSV';
+
+  @override
+  String get payRepApproveFirst => 'Approve first';
+
+  @override
+  String get payRepNotYet => 'Not yet';
+
+  @override
+  String get payRepNoRuns => 'No payroll runs yet';
+
+  @override
+  String get payRepNoRunsBody =>
+      'Payslips and reports appear once a month has been run.';
+
+  @override
+  String get payRepAllPayslips => 'All payslips';
+
+  @override
+  String get payExpSummary => 'Monthly payroll summary';
+
+  @override
+  String get payExpSummarySub => 'Totals by component for management';
+
+  @override
+  String get payExpSalary => 'Employee salary breakdown';
+
+  @override
+  String get payExpSalarySub =>
+      'Basic, allowances, overtime, bonus, deductions and net';
+
+  @override
+  String get payExpBank => 'Bank transfer instruction summary';
+
+  @override
+  String get payExpBankSub =>
+      'Who to pay, IBAN, routing code and amount. Contains bank details.';
+
+  @override
+  String get payExpWps => 'WPS file validation report';
+
+  @override
+  String get payExpWpsSub => 'Identifier, IBAN, routing and total checks';
+
+  @override
+  String get payExpStatus => 'Payment status report';
+
+  @override
+  String get payExpStatusSub =>
+      'Per-employee reported, verified and unpaid status';
+
+  @override
+  String get payExpUnpaid => 'Unpaid and partially paid employees';
+
+  @override
+  String get payExpUnpaidSub => 'Across all approved payrolls';
+
+  @override
+  String get payExpVariance => 'Salary variance report';
+
+  @override
+  String get payExpVarianceSub => 'Needs a second payroll';
+
+  @override
+  String get payExpGratuity => 'Gratuity liability';
+
+  @override
+  String get payExpGratuitySub => 'Estimated as of today, federal scheme';
+
+  @override
+  String get payExpJournal => 'Payroll journals';
+
+  @override
+  String get payExpJournalSub => 'Every journal line';
+
+  @override
+  String get payExpAudit => 'Audit trail';
+
+  @override
+  String get payExpAuditSub => 'Every action, newest first';
+
+  @override
+  String get viDeleteChat => 'Delete chat';
+
+  @override
+  String get viDeleteChatBody =>
+      'This chat and its messages will be deleted from the app and the website. This cannot be undone.';
+
+  @override
+  String get viChatDeleted => 'Chat deleted.';
+
+  @override
+  String viWorkedSteps(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Worked through $count steps',
+      one: 'Worked through 1 step',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get salesAddDiscount => 'Add a discount';
+
+  @override
+  String get salesWholeQuantity =>
+      'Quantities must be whole numbers, as on the website.';
+
+  @override
+  String get salesPreparingPdf =>
+      'Preparing your PDF. This takes a few seconds.';
+
+  @override
+  String salesQuoteSubject(String number, String company) {
+    return 'Quotation $number · $company';
+  }
+
+  @override
+  String get salesQuoteEmailNote =>
+      'This is a quote only. It is not an invoice and does not post revenue, receivables or VAT.';
+
+  @override
+  String get salesNoCreditNotes => 'No credit notes yet';
+
+  @override
+  String get salesNoCreditNotesBody =>
+      'To issue one, open an issued invoice and choose Credit note.';
+
+  @override
+  String get salesIssued => 'Issued';
+
+  @override
+  String salesAgainstInvoice(String number) {
+    return 'Against $number';
+  }
+
+  @override
+  String get salesOpenInvoice => 'Open the invoice';
+
+  @override
+  String get salesNoPaymentsIn => 'No payments received yet';
+
+  @override
+  String get salesNoPaymentsInBody => 'Record a payment on an issued invoice.';
+
+  @override
+  String get salesNoPaymentsOut => 'No payments made yet';
+
+  @override
+  String get salesNoPaymentsOutBody => 'Record a payment on a bill.';
+
+  @override
+  String get salesCustomersOwe => 'Customers still owe';
+
+  @override
+  String get salesYouStillOwe => 'You still owe';
+
+  @override
+  String get salesAppliedTo => 'Applied to';
+
+  @override
+  String get salesMethod => 'Method';
+
+  @override
+  String get salesAddSupplier => 'Add supplier';
+
+  @override
+  String get salesEditSupplier => 'Edit supplier';
+
+  @override
+  String get salesNoSuppliers => 'No suppliers yet';
+
+  @override
+  String get salesUsualCategory => 'Usual expense category';
+
+  @override
+  String get salesNoSupplierCredits => 'No supplier credits yet';
+
+  @override
+  String get salesNoSupplierCreditsBody =>
+      'Post a bill first, then record the supplier\'s credit against it.';
+
+  @override
+  String get salesNewSupplierCredit => 'New supplier credit';
+
+  @override
+  String get salesSupplierCreditIntro =>
+      'Credits your suppliers give you. A credit lowers a posted bill, its cost and the VAT you claimed.';
+
+  @override
+  String get salesBillLabel => 'Bill';
+
+  @override
+  String get salesExpenseAccount => 'Expense account';
+
+  @override
+  String get salesSupplierCreditDone => 'Supplier credit recorded.';
+
+  @override
+  String get salesSupplierCreditConfirm => 'Record this supplier credit?';
+
+  @override
+  String salesSupplierCreditConfirmBody(String amount) {
+    return '$amount comes off this bill. A posted credit cannot be edited.';
+  }
+
+  @override
+  String get salesNoOpenBills => 'No bills have a balance to credit.';
+
+  @override
+  String get salesSeveralReceipts => 'Several receipts';
+
+  @override
+  String get salesBulkIntro =>
+      'Add receipts one at a time. Each is read, then saved as a draft expense for you to check before it goes into the books.';
+
+  @override
+  String get salesAddReceipt => 'Add a receipt';
+
+  @override
+  String salesSaveDrafts(int count) {
+    return 'Save $count as drafts';
+  }
+
+  @override
+  String get salesReceiptIncomplete =>
+      'The supplier, receipt number or amount could not be read. Add this one on its own.';
+
+  @override
+  String salesBulkSaved(int count) {
+    return '$count saved. Check each one, then record it in the books.';
+  }
+
+  @override
+  String get salesNotSaved => 'Not saved';
+
+  @override
+  String get compRenewed => 'I have already renewed';
+
+  @override
+  String get compPausedNote =>
+      'You told us this is renewed. Reminders are paused while our team checks. Upload the new document so the date can be updated.';
+
+  @override
+  String get compRenewedTitle => 'Already renewed?';
+
+  @override
+  String get compRenewedBody =>
+      'Reminders for this date stop while our team checks. Upload the new document so the date can be updated.';
+
+  @override
+  String get compAskHelp => 'Ask our team for help';
+
+  @override
+  String get remTitle => 'Reminders before anything expires.';
+
+  @override
+  String get remSub => 'Dates for the companies you own or follow.';
+
+  @override
+  String get remNoneTitle => 'No reminders yet';
+
+  @override
+  String get remNoneBody =>
+      'Reminders are shown to company owners and the people they choose.';
+
+  @override
+  String get remOpenDates => 'Open dates';
+
+  @override
+  String get remNoDates => 'No open dates are recorded.';
+
+  @override
+  String get remEmailKinds => 'Which reminders to email me';
+
+  @override
+  String get remSaveChoices => 'Save choices';
+
+  @override
+  String get remKindsNote =>
+      'Applies while reminder emails are on in Settings.';
+
+  @override
+  String remTeamTitle(String company) {
+    return 'Also email these people about $company';
+  }
+
+  @override
+  String get remSavePeople => 'Save people';
+
+  @override
+  String get remTeamNote =>
+      'Each person must also switch on reminder emails in their own settings.';
+
+  @override
+  String get pplEmployees => 'Employees';
+
+  @override
+  String get pplWindowAll => 'All';
+
+  @override
+  String pplWindowDays(int days) {
+    return '$days days';
+  }
+
+  @override
+  String get pplNoEmployees => 'No employees yet';
+
+  @override
+  String get pplNoEmployeesBody =>
+      'Visa, Emirates ID and labour card expiries appear here once employees are added.';
+
+  @override
+  String get pplNoExpiries => 'No expiries in this window';
+
+  @override
+  String get pplNoExpiriesBody =>
+      'Visa, Emirates ID and labour card expiries appear here once they are recorded.';
+
+  @override
+  String get pplPassport => 'Passport';
+
+  @override
+  String get pplVisa => 'Residence visa';
+
+  @override
+  String get pplEid => 'Emirates ID';
+
+  @override
+  String get pplNotApplicable => 'Not applicable';
+
+  @override
+  String get pplNotProvided => 'Not provided';
+
+  @override
+  String get pplOnFile => 'On file';
+
+  @override
+  String pplExpires(String date) {
+    return 'Expires $date';
+  }
+
+  @override
+  String get pplNoConfirmedExpiry => 'No confirmed expiry';
+
+  @override
+  String get pplIdentity => 'Identity';
+
+  @override
+  String get pplNationality => 'Nationality';
+
+  @override
+  String get pplDob => 'Date of birth';
+
+  @override
+  String get pplRoleTitle => 'Role in the company';
+
+  @override
+  String get pplEmployment => 'Employment';
+
+  @override
+  String get pplNotEmployee => 'Not an employee';
+
+  @override
+  String get pplNoRoles => 'No roles recorded';
+
+  @override
+  String get pplCorporate => 'Corporate entity';
+
+  @override
+  String get pplInactive => 'Inactive';
+
+  @override
+  String get pplEnded => 'Ended';
+
+  @override
+  String get pplPassportExpiry => 'Passport expiry';
+
+  @override
+  String get pplVisaExpiry => 'Residence visa expiry';
+
+  @override
+  String get pplEidExpiry => 'Emirates ID expiry';
+
+  @override
+  String get homeOwedToYou => 'Who owes you';
+
+  @override
+  String get homeYouOwe => 'You owe';
+
+  @override
+  String get homeCash => 'Cash';
+
+  @override
+  String get homeProfitYear => 'Profit this year';
+
+  @override
+  String homeMoneyNote(String company) {
+    return '$company, posted books';
+  }
+
+  @override
+  String get homeMoneyEmpty => 'Opens when Books has entries';
+
+  @override
+  String get homeMoneyTitle => 'Money';
+
+  @override
+  String get coRenewSoon => 'Renew soon';
+
+  @override
+  String get coLicenceRenewsIn => 'Licence renews in';
+
+  @override
+  String get coLicenceExpired => 'Licence expired';
+
+  @override
+  String coDaysCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String coDaysAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days ago',
+      one: '1 day ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get coToday => 'Today';
+
+  @override
+  String get coOpenRequests => 'Open requests';
+
+  @override
+  String get coLicenceStatus => 'Licence status';
+
+  @override
+  String get docThisCompany => 'This company';
+
+  @override
+  String get docAllCompanies => 'All companies';
+
+  @override
+  String get bsetProfile => 'Business profile';
+
+  @override
+  String get bsetProfileNote =>
+      'Legal details come from your company record. To change them, update the company profile.';
+
+  @override
+  String get bsetLegalName => 'Legal name';
+
+  @override
+  String get bsetLicenceNo => 'Trading / licence no.';
+
+  @override
+  String get bsetJurisdiction => 'Jurisdiction / form';
+
+  @override
+  String get bsetIncorporated => 'Incorporated';
+
+  @override
+  String get bsetCurrency => 'Currency';
+
+  @override
+  String get bsetCurrencyValue => 'AED · UAE dirham';
+
+  @override
+  String get bsetContact => 'Contact details printed on invoices';
+
+  @override
+  String get bsetPhone => 'Phone';
+
+  @override
+  String get bsetDefaults => 'Defaults for new invoices';
+
+  @override
+  String get bsetDefaultsNote =>
+      'Used when you start a new invoice. You can still change them on each invoice.';
+
+  @override
+  String get bsetTerms => 'Payment terms';
+
+  @override
+  String get bsetEmirate => 'Emirate';
+
+  @override
+  String get bsetNoEmirate => 'Not set';
+
+  @override
+  String get bsetNotes => 'Notes';
+
+  @override
+  String get bsetNumbering => 'Numbering';
+
+  @override
+  String get bsetNextNumber => 'Next invoice number';
+
+  @override
+  String get bsetNumberNote =>
+      'The final number is given when the invoice is saved to the books.';
+
+  @override
+  String get bsetVat => 'Value Added Tax';
+
+  @override
+  String get bsetVatRegistered => 'VAT registered';
+
+  @override
+  String get bsetTrn => 'TRN';
+
+  @override
+  String get bsetRegisteredSince => 'Registered since';
+
+  @override
+  String get bsetReturnPeriod => 'Return period';
+
+  @override
+  String get bsetSalesRate => 'Default sales rate';
+
+  @override
+  String get bsetStandardRate => 'Standard 5%';
+
+  @override
+  String get bsetCt => 'Corporate Tax';
+
+  @override
+  String get bsetCtRegistered => 'Registered for Corporate Tax';
+
+  @override
+  String get bsetCtTrn => 'CT TRN';
+
+  @override
+  String get bsetNotOnFile => 'Not on file';
+
+  @override
+  String get bsetAccounting => 'Accounting';
+
+  @override
+  String get bsetYearStarts => 'Financial year starts';
+
+  @override
+  String get bsetYearValue => '1 January · locked';
+
+  @override
+  String get bsetYearNote => 'Changing it needs AskVi support';
+
+  @override
+  String get bsetBaseCurrency => 'Base currency';
+
+  @override
+  String get bsetBaseCurrencyNote => 'Cannot change once journals exist';
+
+  @override
+  String get bsetAppearance => 'Appearance';
+
+  @override
+  String get bsetAppearanceNote =>
+      'Design the tax invoice. Posted amounts, VAT and journals do not change.';
+
+  @override
+  String get bsetTemplate => 'Template';
+
+  @override
+  String get bsetColour => 'Colour';
+
+  @override
+  String get bsetLogo => 'Company logo';
+
+  @override
+  String get bsetNoLogo => 'No logo yet. Invoices show your company name.';
+
+  @override
+  String get bsetSaveDesign => 'Save company default';
+
+  @override
+  String get bsetOwnerOnly => 'Only the company owner can change this.';
+
+  @override
+  String get bsetFields => 'Industry and invoice fields';
+
+  @override
+  String get bsetFieldsNote =>
+      'Pick your industry to add the details your customers expect, like chassis numbers, B/L numbers or project names. These never change amounts or VAT.';
+
+  @override
+  String get bsetIndustry => 'Industry';
+
+  @override
+  String get bsetNoIndustry => 'No industry pack';
+
+  @override
+  String bsetSuggested(String name) {
+    return '$name (suggested)';
+  }
+
+  @override
+  String get bsetOnInvoice => 'On the invoice';
+
+  @override
+  String get bsetOnLine => 'On each line';
+
+  @override
+  String get bsetAddField => 'Add a field';
+
+  @override
+  String get bsetFieldLabel => 'Field name';
+
+  @override
+  String get bsetFieldWhere => 'Where';
+
+  @override
+  String get bsetSaveFields => 'Save fields';
+
+  @override
+  String get bsetTooManyFields => 'That is the most fields allowed there.';
+
+  @override
+  String get secIntro =>
+      'Off unless you turn it on. When it is on, AskVi asks for a 6-digit code from your authenticator app after your email or Google sign-in, to protect your companies, documents and accounting data.';
+
+  @override
+  String get secTitle => 'Two-step verification';
+
+  @override
+  String get secOn => 'On · Authenticator connected';
+
+  @override
+  String get secOff => 'Off · not set up';
+
+  @override
+  String get secSetUp => 'Set up authenticator';
+
+  @override
+  String get secAddBackup => 'Add backup authenticator';
+
+  @override
+  String get secEnrollHelp =>
+      'In your authenticator app, add an account with this setup key, or open it straight in the authenticator app on this phone.';
+
+  @override
+  String get secOpenApp => 'Open in authenticator app';
+
+  @override
+  String get secKeyLabel => 'Setup key · keep private';
+
+  @override
+  String get secThenCode =>
+      'Then enter a code below to finish. Setup is not active until that code is verified.';
+
+  @override
+  String get secCode => 'Authenticator code';
+
+  @override
+  String get secEnable => 'Enable two-step verification';
+
+  @override
+  String get secEnabled =>
+      'Two-step verification is on. You can add a backup authenticator below.';
+
+  @override
+  String get secPrimary => 'Primary · connected';
+
+  @override
+  String get secBackup => 'Backup · connected';
+
+  @override
+  String get secRemove => 'Remove authenticator';
+
+  @override
+  String get secRemoveHelp =>
+      'Enter a fresh code to confirm removal. Removing your last authenticator turns off two-step verification.';
+
+  @override
+  String get secConfirmRemove => 'Confirm removal';
+
+  @override
+  String get secRemoved => 'Authenticator removed.';
+
+  @override
+  String get secDiscard => 'Discard unfinished setup';
+
+  @override
+  String get secCodeSix => 'Enter the 6-digit code from your authenticator.';
+
+  @override
+  String get secFooter =>
+      'Keep a backup authenticator before changing phones. Lost access? Try another enrolled authenticator; email sign-in alone cannot remove this protection.';
+
+  @override
+  String secAuthenticatorN(int n) {
+    return 'Authenticator $n';
+  }
+
+  @override
+  String get secCopyKey => 'Copy setup key';
+
+  @override
+  String get secCopied => 'Copied';
+
+  @override
+  String get akeyIntro =>
+      'Let another system send customers, invoices, expenses and employees into AskVi.';
+
+  @override
+  String get akeyOwnersOnly => 'Only company owners can make keys';
+
+  @override
+  String get akeyOwnersOnlyBody =>
+      'Ask the owner of your company to make a key, or add your own company first.';
+
+  @override
+  String get akeyMake => 'Make a key';
+
+  @override
+  String get akeyMakeHelp =>
+      'A key works for one company only. Whatever it sends is saved as if you entered it yourself, so keep it secret. You can remove a key at any time.';
+
+  @override
+  String get akeyCompany => 'Company';
+
+  @override
+  String get akeyName => 'Key name (which system will use it)';
+
+  @override
+  String get akeyNameHint => 'For example: Shopify store';
+
+  @override
+  String get akeyMakeButton => 'Make API key';
+
+  @override
+  String akeyNew(String company) {
+    return 'Your new key for $company. Copy it now: it will not be shown again.';
+  }
+
+  @override
+  String get akeyCopy => 'Copy key';
+
+  @override
+  String get akeyYours => 'Your keys';
+
+  @override
+  String get akeyNone => 'No keys yet.';
+
+  @override
+  String akeyLive(int count) {
+    return '$count live';
+  }
+
+  @override
+  String akeyMeta(String made, String used) {
+    return 'made $made · last used $used';
+  }
+
+  @override
+  String get akeyNever => 'Never';
+
+  @override
+  String get akeyRemove => 'Remove';
+
+  @override
+  String get akeyRemoveTitle => 'Remove this key?';
+
+  @override
+  String akeyRemoveBody(String name) {
+    return '$name stops working at once.';
+  }
+
+  @override
+  String get akeyHowTo => 'How to use it';
+
+  @override
+  String akeyHowToBody(String base) {
+    return 'Send JSON to $base with the header Authorization: Bearer askvi_… Amounts are AED before VAT. Add an Idempotency-Key header so a retried invoice or expense is saved only once.';
+  }
+
+  @override
+  String get akeyNameNeeded =>
+      'Give the key a name, such as the system that will use it.';
+
+  @override
+  String get rptPnlNote => 'Income minus expenses';
+
+  @override
+  String get rptBsNote => 'Assets, liabilities and equity';
+
+  @override
+  String get rptCashFlow => 'Cash flow';
+
+  @override
+  String get rptCfNote => 'Cash in and out';
+
+  @override
+  String get rptTrialBalance => 'Trial balance';
+
+  @override
+  String get rptTbNote => 'Debits and credits by account';
+
+  @override
+  String get rptReceivables => 'Receivables';
+
+  @override
+  String get rptPayables => 'Payables';
+
+  @override
+  String get rptLedgerNote => 'Account activity with running balance';
+
+  @override
+  String get rptChartNote => 'Categories behind every number';
+
+  @override
+  String get rptPeriod => 'Period';
+
+  @override
+  String get rptPeriodYtd => 'Year to date';
+
+  @override
+  String get rptPeriodMonth => 'This month';
+
+  @override
+  String get rptPeriodLastMonth => 'Last month';
+
+  @override
+  String get rptPeriodLastQuarter => 'Last quarter';
+
+  @override
+  String get rptPeriodLastYear => 'Last year';
+
+  @override
+  String get rptPeriodCustom => 'Choose dates';
+
+  @override
+  String rptAsAt(String date) {
+    return 'As at $date';
+  }
+
+  @override
+  String get rptUnknown => 'This report is not available.';
+
+  @override
+  String get rptFootnote => 'From posted journals only. Not a tax filing.';
+
+  @override
+  String get rptTbNotBalanced =>
+      'The trial balance does not balance. Totals are not shown as checked.';
+
+  @override
+  String get rptTotalIncome => 'Total income';
+
+  @override
+  String get rptOperatingExpenses => 'Operating expenses';
+
+  @override
+  String get rptTotalOperatingExpenses => 'Total operating expenses';
+
+  @override
+  String get rptNetProfit => 'Net profit';
+
+  @override
+  String get rptRevenue => 'Revenue';
+
+  @override
+  String get rptNetMargin => 'Net margin';
+
+  @override
+  String get rptTotalAssets => 'Total assets';
+
+  @override
+  String get rptTotalLiabilities => 'Total liabilities';
+
+  @override
+  String get rptTotalEquity => 'Total equity';
+
+  @override
+  String get rptNetWorth => 'Net worth';
+
+  @override
+  String get rptTotalLiabEquity => 'Total liabilities and equity';
+
+  @override
+  String rptPriorYearsEarnings(String year) {
+    return 'Profit from earlier years (before $year)';
+  }
+
+  @override
+  String rptCurrentYearEarnings(String year) {
+    return 'Current year earnings ($year to date)';
+  }
+
+  @override
+  String get rptTotals => 'Totals';
+
+  @override
+  String get rptTotalDebit => 'Total debits';
+
+  @override
+  String get rptTotalCredit => 'Total credits';
+
+  @override
+  String get rptCashIn => 'Cash in';
+
+  @override
+  String get rptCashOut => 'Cash out';
+
+  @override
+  String get rptNetChange => 'Net change';
+
+  @override
+  String get rptCashAtStart => 'Cash at start of period';
+
+  @override
+  String get rptOperating => 'Operating activities';
+
+  @override
+  String get rptInvesting => 'Investing activities';
+
+  @override
+  String get rptFinancing => 'Financing activities';
+
+  @override
+  String get rptCashReceived => 'Cash received';
+
+  @override
+  String get rptCashPaid => 'Cash paid';
+
+  @override
+  String get rptOperatingNet => 'Net cash from operating activities';
+
+  @override
+  String get rptInvestingNet => 'Net cash from investing activities';
+
+  @override
+  String get rptFinancingNet => 'Net cash from financing activities';
+
+  @override
+  String get rptNetChangeInCash => 'Net change in cash';
+
+  @override
+  String get rptCashAtEnd => 'Cash at end of period';
+
+  @override
+  String get rptTotalReceivable => 'Total receivable';
+
+  @override
+  String get rptTotalPayable => 'Total payable';
+
+  @override
+  String get rptPastDue => 'Past due';
+
+  @override
+  String get rptPaidAheadCustomers =>
+      'Paid by customers ahead (not yet matched to an invoice)';
+
+  @override
+  String get rptPaidAheadSuppliers =>
+      'Paid to suppliers ahead (not yet matched to a bill)';
+
+  @override
+  String get rptNetOwedCustomers => 'Net owed by customers (balance sheet)';
+
+  @override
+  String get rptNetOwedSuppliers => 'Net owed to suppliers (balance sheet)';
+
+  @override
+  String rptOverdueInvoices(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count invoices overdue',
+      one: '1 invoice overdue',
+      zero: 'No invoices overdue',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rptOverdueBills(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count bills overdue',
+      one: '1 bill overdue',
+      zero: 'No bills overdue',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rptVatThisQuarter => 'VAT so far this quarter';
+
+  @override
+  String get lgrChooseAccount => 'Choose an account';
+
+  @override
+  String get lgrOpening => 'Opening balance';
+
+  @override
+  String get lgrClosing => 'Closing balance';
+
+  @override
+  String lgrEntries(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count entries',
+      one: '1 entry',
+      zero: 'No entries',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get lgrNoEntries =>
+      'Nothing was posted to this account in the period.';
+
+  @override
+  String get lgrReversal => 'Reversal';
+
+  @override
+  String get lgrSrcInvoice => 'Invoice';
+
+  @override
+  String get lgrSrcBill => 'Bill';
+
+  @override
+  String get lgrSrcExpense => 'Expense';
+
+  @override
+  String get lgrSrcPayment => 'Payment';
+
+  @override
+  String get lgrSrcCreditNote => 'Credit note';
+
+  @override
+  String get lgrSrcJournal => 'Journal';
+
+  @override
+  String get lgrAddAccount => 'Add account';
+
+  @override
+  String get lgrAddNote =>
+      'The account code is given for you. It starts with no entries.';
+
+  @override
+  String get lgrRenameNote =>
+      'The new name is shown for this account. Posted amounts stay as they were.';
+
+  @override
+  String get lgrAccountName => 'Account name';
+
+  @override
+  String get lgrAccountType => 'Account type';
+
+  @override
+  String get lgrNameNeeded =>
+      'Enter an account name, for example ENBD current or Office float.';
+
+  @override
+  String lgrAccountSaved(String name) {
+    return '$name saved.';
+  }
+
+  @override
+  String lgrAccountUpdated(String code) {
+    return '$code updated.';
+  }
+
+  @override
+  String get lgrSwitchOff => 'Switch off';
+
+  @override
+  String get lgrSwitchOn => 'Switch on';
+
+  @override
+  String get lgrSwitchedOff => 'Switched off';
+
+  @override
+  String lgrSwitchOffTitle(String name) {
+    return 'Switch off $name?';
+  }
+
+  @override
+  String get lgrSwitchOffBody =>
+      'It is no longer offered for new entries. Posted amounts stay in the books.';
+
+  @override
+  String get lgrEarningsThisYear => 'Earnings this year';
+
+  @override
+  String get lgrBooksBalance => 'Books balance';
+
+  @override
+  String get lgrOutOfBalance => 'Out of balance';
+
+  @override
+  String get lgrSearch => 'Search accounts';
+
+  @override
+  String get bnkAddAccount => 'Add bank account';
+
+  @override
+  String get bnkAddNote =>
+      'The account code is given for you. It starts with no entries.';
+
+  @override
+  String get bnkNameHint => 'e.g. Current account, main';
+
+  @override
+  String get bnkCannotRename =>
+      'This account cannot be renamed yet. Try again later.';
+
+  @override
+  String get bnkBookBalances =>
+      'Cash accounts from your chart of accounts. These are book balances, not bank balances.';
+
+  @override
+  String get bnkNoFeeds =>
+      'Bank feeds are not connected. Import a statement to reconcile.';
+
+  @override
+  String get bnkReconcileButton => 'Reconcile';
+
+  @override
+  String get bnkIntro =>
+      'Match your books to a statement. Import a CSV file from your bank. Matching never changes the books.';
+
+  @override
+  String get bnkImportCsv => 'Import statement (CSV)';
+
+  @override
+  String get bnkImportTitle => 'Import statement';
+
+  @override
+  String get bnkNoLines => 'No statement lines found in that file.';
+
+  @override
+  String bnkLinesFound(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count statement lines found',
+      one: '1 statement line found',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bnkImportLines(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Import $count lines',
+      one: 'Import 1 line',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bnkImportNote => 'Importing the same file twice adds nothing.';
+
+  @override
+  String bnkAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lines added.',
+      one: '1 line added.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bnkAddedSkipped(int added, int skipped) {
+    return '$added added, $skipped already imported and skipped.';
+  }
+
+  @override
+  String get bnkNoStatement => 'No statement imported for this account';
+
+  @override
+  String get bnkNoStatementBody =>
+      'Download a CSV from your bank with a Date column, a description and either Amount or Debit and Credit columns, then import it.';
+
+  @override
+  String get bnkNotReconciled => 'Not reconciled';
+
+  @override
+  String bnkReconciledTo(String date) {
+    return 'Reconciled to $date';
+  }
+
+  @override
+  String get bnkBooksBalance => 'Books balance';
+
+  @override
+  String get bnkToMatch => 'Lines to match';
+
+  @override
+  String bnkStatementLines(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count statement lines',
+      one: '1 statement line',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bnkMatched(String name) {
+    return 'Matched: $name';
+  }
+
+  @override
+  String get bnkIgnored => 'Ignored';
+
+  @override
+  String bnkSuggested(String name) {
+    return 'Suggested: $name';
+  }
+
+  @override
+  String get bnkNoMatch => 'No match found';
+
+  @override
+  String get bnkNoMatchNote =>
+      'A line with no match is not in the books yet. Record the payment or expense, then come back, or ignore the line if it should stay out.';
+
+  @override
+  String bnkMatchTo(String name) {
+    return 'Match to $name';
+  }
+
+  @override
+  String get bnkRecordFirst => 'Record it first, then match it here';
+
+  @override
+  String get bnkRecordPayment => 'Record a payment received';
+
+  @override
+  String get bnkIgnore => 'Ignore';
+
+  @override
+  String get bnkIgnoreNote =>
+      'Leave this line out, for example a fee you will book later';
+
+  @override
+  String get bnkUndo => 'Undo';
+
+  @override
+  String get bnkFinish => 'Finish';
+
+  @override
+  String get bnkStatementEnd => 'Statement end date';
+
+  @override
+  String get bnkClosingBalance => 'Statement closing balance (AED)';
+
+  @override
+  String get bnkAmountInvalid => 'Enter an amount, for example 12500.00';
+
+  @override
+  String get bnkBooksOnDate => 'Books balance on that date:';
+
+  @override
+  String get bnkEnterBalance =>
+      'Enter the closing balance from your statement to see the difference.';
+
+  @override
+  String get bnkDifference => 'Difference:';
+
+  @override
+  String bnkBooksNotOnStatement(String amount) {
+    return 'Books entries not on the statement yet: $amount';
+  }
+
+  @override
+  String bnkLinesOpen(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count statement lines are not matched or ignored yet.',
+      one: '1 statement line is not matched or ignored yet.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bnkNotAgree =>
+      'The statement balance does not agree with the books yet.';
+
+  @override
+  String get bnkFinishButton => 'Finish reconciliation';
+
+  @override
+  String get bsetTermReceipt => 'Due on receipt';
+
+  @override
+  String bsetTermNet(int days) {
+    return 'Net $days days';
+  }
+
+  @override
+  String get bsetAbuDhabi => 'Abu Dhabi';
+
+  @override
+  String get bsetDubai => 'Dubai';
+
+  @override
+  String get bsetSharjah => 'Sharjah';
+
+  @override
+  String get bsetAjman => 'Ajman';
+
+  @override
+  String get bsetUaq => 'Umm Al Quwain';
+
+  @override
+  String get bsetRak => 'Ras Al Khaimah';
+
+  @override
+  String get bsetFujairah => 'Fujairah';
+
+  @override
+  String get pplType => 'Type';
+
+  @override
+  String get payOvGrossRegular => 'Gross regular';
+
+  @override
+  String get payOvAdditional => 'Additional earnings';
+
+  @override
+  String get payOvAdditionalNote => 'Overtime, bonus and extras';
+
+  @override
+  String get payOvDeductions => 'Deductions';
+
+  @override
+  String get payOvDeductionsNote => 'Unpaid leave + authorised';
+
+  @override
+  String get payOvCost => 'Payroll cost';
+
+  @override
+  String get payOvChartTitle => 'Monthly payroll cost';
+
+  @override
+  String get payOvChartEmpty => 'No cost to show yet';
+
+  @override
+  String get payOvChartEmptyBody => 'Run a payroll to see the monthly cost.';
+
+  @override
+  String get payOvChartNote =>
+      'Payroll cost from saved runs: wages earned (basic + allowances + overtime, bonus and extras) less unpaid leave.';
+
+  @override
+  String get payOvKeyVerified => 'Verified';
+
+  @override
+  String get payOvKeyApproved => 'Approved / awaiting payment';
+
+  @override
+  String get payOvKeyDraft => 'Draft (not approved)';
+
+  @override
+  String get payOvChecks => 'AskVi checks';
+
+  @override
+  String get payOvChecksEmpty => 'Nothing to flag yet';
+
+  @override
+  String get payOvChecksEmptyBody => 'Add employees and run a payroll.';
+
+  @override
+  String get payOvChecksNote =>
+      'Rule-based checks on your data · no AI service involved.';
+
+  @override
+  String get payOvStand => 'Where things stand';
+
+  @override
+  String get payOvActive => 'Active employees';
+
+  @override
+  String payOvInactive(int count) {
+    return '$count inactive';
+  }
+
+  @override
+  String get payOvBasic => 'Total basic salaries';
+
+  @override
+  String get payOvBasicNote => 'Current monthly basic';
+
+  @override
+  String get payOvMonthlyGross => 'Monthly gross payroll';
+
+  @override
+  String get payOvTotalDeductions => 'Total deductions';
+
+  @override
+  String get payOvNet => 'Total net payroll';
+
+  @override
+  String get payOvAwaitingApproval => 'Awaiting approval';
+
+  @override
+  String get payOvNothingPending => 'Nothing pending';
+
+  @override
+  String get payOvAwaitingPayment => 'Awaiting payment confirmation';
+
+  @override
+  String payOvBatches(int count) {
+    return '$count payroll batch(es)';
+  }
+
+  @override
+  String get payOvReported => 'Reported, awaiting verification';
+
+  @override
+  String get payOvGratuity => 'Estimated gratuity liability';
+
+  @override
+  String get payOvGratuityNote => 'Federal scheme, as of today';
+
+  @override
+  String get payOvVerified => 'Verified payment records';
+
+  @override
+  String get payOvActivity => 'Recent activity';
+
+  @override
+  String get payOvActivityEmpty => 'No activity yet';
+
+  @override
+  String get payOvActivityEmptyBody =>
+      'What your payroll team does is listed here.';
+
+  @override
+  String get payOvAuditLog => 'Audit log';
+
+  @override
+  String get payOvHistory => 'Payroll history';
+
+  @override
+  String get payOvHistorySub =>
+      'Every version, its journals and the audit trail';
+
+  @override
+  String payOvDueBanner(String month, int days) {
+    return 'Wages for $month are due in $days days.';
+  }
+
+  @override
+  String payOvDueTodayBanner(String month) {
+    return 'Wages for $month are due today.';
+  }
+
+  @override
+  String payOvOverdueBanner(String month, int days) {
+    return 'Wages for $month are $days days overdue.';
+  }
+
+  @override
+  String get payOvFine =>
+      'AskVi calculates payroll and prepares files. Salaries are paid outside AskVi through the employer’s bank, exchange house or WPS agent. “Verified” means an internal review of the employer’s evidence, not confirmation from a bank or MOHRE.';
+
+  @override
+  String get payStDraft => 'Draft';
+
+  @override
+  String get payStCalculated => 'Pending approval';
+
+  @override
+  String get payStSuperseded => 'Superseded';
+
+  @override
+  String get payStApproved => 'Approved';
+
+  @override
+  String get payStExported => 'Awaiting payment confirmation';
+
+  @override
+  String get payStPartly => 'Partially paid';
+
+  @override
+  String get payStReported => 'Pending verification';
+
+  @override
+  String get payStVerified => 'Paid and recorded';
+
+  @override
+  String get payStRejected => 'Payment rejected';
+
+  @override
+  String get payStCorrection => 'Correction required';
+
+  @override
+  String get payHLede =>
+      'Every payroll version, the accounting journals it produced and the full audit trail.';
+
+  @override
+  String payHTabRuns(int count) {
+    return 'Payroll runs ($count)';
+  }
+
+  @override
+  String payHTabJournals(int count) {
+    return 'Journal & ledger ($count)';
+  }
+
+  @override
+  String payHTabAudit(int count) {
+    return 'Audit log ($count)';
+  }
+
+  @override
+  String payHVersion(int n) {
+    return 'Version $n';
+  }
+
+  @override
+  String get payHRevision => 'revision';
+
+  @override
+  String payHReplacedBy(int n) {
+    return 'replaced by v$n';
+  }
+
+  @override
+  String get payHApproved => 'Approved';
+
+  @override
+  String get payHViewSnapshot => 'View snapshot';
+
+  @override
+  String get payHContinue => 'Continue';
+
+  @override
+  String get payHNoRuns => 'No payroll runs yet';
+
+  @override
+  String get payHNoRunsBody => 'Each month you run is listed here.';
+
+  @override
+  String get payHLockNote =>
+      'Approved payrolls are immutable snapshots. To correct one before payment, create a controlled revision (the original is kept as “Superseded”). After payment, record an adjustment in the next payroll.';
+
+  @override
+  String get payHJournals => 'Payroll journals';
+
+  @override
+  String get payHJournalsHelp =>
+      'Posted to AskVi Books automatically: the accrual on approval, a payment once verified · Prepared = still waiting';
+
+  @override
+  String get payHNoJournals => 'No journals yet';
+
+  @override
+  String get payHNoJournalsBody =>
+      'Approving a payroll prepares its accrual journal.';
+
+  @override
+  String get payHAccrual => 'Accrual on approval';
+
+  @override
+  String get payHPayment => 'Payment';
+
+  @override
+  String get payHBalanced => 'Balanced';
+
+  @override
+  String get payHNotBalanced => 'NOT BALANCED';
+
+  @override
+  String get payHPosted => 'Posted';
+
+  @override
+  String get payHPrepared => 'Prepared';
+
+  @override
+  String get payHReversed => 'Replaced · reversed in Books';
+
+  @override
+  String get payHWaitingPayment =>
+      'Waiting for the payment to be verified before posting.';
+
+  @override
+  String get payHPost => 'Post to Books';
+
+  @override
+  String get payHPostedToast => 'Journal posted to AskVi Books.';
+
+  @override
+  String get payHDebit => 'Debit';
+
+  @override
+  String get payHCredit => 'Credit';
+
+  @override
+  String get payHTotal => 'Total';
+
+  @override
+  String get payHLedger => 'Payroll ledger';
+
+  @override
+  String get payHLedgerHelp => 'Balances from payroll journals posted to Books';
+
+  @override
+  String get payHLedgerEmpty => 'Nothing posted yet.';
+
+  @override
+  String get payHLedgerNote =>
+      'Each journal has a unique key (accrual per payroll version, payment per payment record), so the same event can never be posted twice. Gratuity accruals and pension liabilities are not included.';
+
+  @override
+  String payHDr(String amount) {
+    return '$amount Dr';
+  }
+
+  @override
+  String payHCr(String amount) {
+    return '$amount Cr';
+  }
+
+  @override
+  String get payHExportAudit => 'Export audit CSV';
+
+  @override
+  String get payHExportJournal => 'Export journals CSV';
+
+  @override
+  String payWApprovedLine(String due, String when, String who) {
+    return 'Wages due $due · approved $when by $who';
+  }
+
+  @override
+  String get payWRecords => 'Records in file';
+
+  @override
+  String get payWValid => 'Valid';
+
+  @override
+  String get payWNotValid => 'Not valid';
+
+  @override
+  String get payWFileTotal => 'File total';
+
+  @override
+  String payWFileTotalNote(String scr, String net) {
+    return 'SCR total $scr · payroll net $net';
+  }
+
+  @override
+  String get payWMarkedPaid => 'Marked paid';
+
+  @override
+  String payWOf(int a, int b) {
+    return '$a of $b';
+  }
+
+  @override
+  String get payWValidation => 'WPS file validation';
+
+  @override
+  String payWEmployerLine(String id, String routing) {
+    return 'Employer $id · routing $routing';
+  }
+
+  @override
+  String get payWNotSet => 'not set';
+
+  @override
+  String get payWAllPassed =>
+      'All checks passed: employer ID, routing codes, person IDs, UAE IBAN check digits, positive salaries and matching totals.';
+
+  @override
+  String get payWFixBefore => 'Fix the errors below before downloading.';
+
+  @override
+  String payWLastDownloaded(String when) {
+    return 'Last downloaded $when';
+  }
+
+  @override
+  String get payWNotDownloaded => 'Not downloaded yet';
+
+  @override
+  String get payWVerification => 'Verification';
+
+  @override
+  String get payWPendingPayments => 'Pending employee payments';
+
+  @override
+  String get payWReview => 'Internal documentary review';
+
+  @override
+  String get payWComplete => 'Complete';
+
+  @override
+  String payWToReview(int count) {
+    return '$count to review';
+  }
+
+  @override
+  String payWDownloadTemplate(String name) {
+    return 'Download $name';
+  }
+
+  @override
+  String get payWEditTemplates => 'Edit templates';
+
+  @override
+  String get payWCreateTemplate => 'Create a template';
+
+  @override
+  String get payWTemplatesNote =>
+      'Your bank file templates are arranged from the approved figures. Not validated as WPS compliant: confirm the layout with your bank or exchange house.';
+
+  @override
+  String get payWJournals => 'Accounting journals';
+
+  @override
+  String get payWJournalsHelp =>
+      'Posted to AskVi Books automatically: the accrual when the payroll is approved, a payment once it is verified. Post to Books retries anything still waiting.';
+
+  @override
+  String get payWCanPostLater => 'Can be posted once the payment is verified';
+
+  @override
+  String get payWNoJournals => 'No journals yet.';
+
+  @override
+  String get payWAudit => 'Audit history';
+
+  @override
+  String get payWAuditHelp => 'Every action on this batch';
+
+  @override
+  String payWRecordedBy(String who, String when) {
+    return 'Recorded by $who · $when';
+  }
+
+  @override
+  String payWReviewedBy(String who, String when) {
+    return 'Reviewed by $who · $when';
+  }
+
+  @override
+  String payWNotes(String text) {
+    return 'Notes: $text';
+  }
+
+  @override
+  String get payTTitle => 'Bank file templates';
+
+  @override
+  String get payTSub =>
+      'Your own column layouts for your bank or exchange house';
+
+  @override
+  String get payTHelp =>
+      'Arrange the approved salaries in the columns your bank or exchange house asks for. A template of your own is not automatically WPS compliant: confirm it with them before you rely on it.';
+
+  @override
+  String get payTAdd => 'Add or replace a template';
+
+  @override
+  String get payTName => 'Template name';
+
+  @override
+  String get payTNameHint => 'Using an existing name replaces that template.';
+
+  @override
+  String get payTSeparator => 'Separator';
+
+  @override
+  String get payTHeader => 'First line shows the column headings';
+
+  @override
+  String get payTWpsOnly => 'Only employees paid through WPS';
+
+  @override
+  String payTColumn(int n) {
+    return 'Column $n';
+  }
+
+  @override
+  String get payTNotUsed => 'Not used';
+
+  @override
+  String get payTHeading => 'Heading (optional)';
+
+  @override
+  String get payTAddColumn => 'Add a column';
+
+  @override
+  String get payTSave => 'Save template';
+
+  @override
+  String get payTSaved => 'Template saved.';
+
+  @override
+  String payTDelete(String name) {
+    return 'Delete $name';
+  }
+
+  @override
+  String get payTDeleteBody =>
+      'The template is removed. Files already downloaded are not changed.';
+
+  @override
+  String get payTEmpty => 'No templates yet';
+
+  @override
+  String get teamActive => 'Active';
+
+  @override
+  String get teamPending => 'Pending';
+
+  @override
+  String get teamExpired => 'Expired';
+
+  @override
+  String get teamPendingTitle => 'Pending invitations';
+
+  @override
+  String get teamNoActive => 'No active teammates for this company yet.';
+
+  @override
+  String get teamEditRole => 'Edit role';
+
+  @override
+  String get teamResend => 'Resend';
+
+  @override
+  String get teamResent => 'Invitation sent again.';
+
+  @override
+  String get teamPermissions => 'Permissions';
+
+  @override
+  String get teamSaveAccess => 'Save access';
+
+  @override
+  String get teamRoleStaff => 'Staff';
+
+  @override
+  String get teamNoteStaff =>
+      'Starts with no modules. Select only the staff permissions needed.';
+
+  @override
+  String get teamYourInvites => 'Invitations for you';
+
+  @override
+  String teamInviteTo(String company) {
+    return 'Invitation to $company';
+  }
+
+  @override
+  String get teamAccept => 'Accept';
+
+  @override
+  String get teamDecline => 'Decline';
+
+  @override
+  String teamAcceptedToast(String company) {
+    return 'Invitation accepted. $company is now in your companies.';
+  }
+
+  @override
+  String get teamDeclinedToast => 'Invitation declined.';
+
+  @override
+  String get teamDeclineTitle => 'Decline this invitation?';
+
+  @override
+  String teamDeclineBody(String company) {
+    return 'You will not join $company. The owner can invite you again.';
+  }
+
+  @override
+  String get teamAcceptClosed => 'Accepting invitations is not open yet.';
+
+  @override
+  String teamExpires(String date) {
+    return 'Expires $date';
+  }
+
+  @override
+  String get payOvWps => 'WPS & payments';
+
+  @override
+  String get salesCurrency => 'Currency';
+
+  @override
+  String get salesBooksAed => 'Books (AED)';
+
+  @override
+  String salesRateCaption(String currency, String rate, String date) {
+    return '1 $currency = $rate AED · CBUAE · $date';
+  }
+
+  @override
+  String get salesRateLastTable => 'last published table';
+
+  @override
+  String get salesRateLoading => 'Loading live rate…';
+
+  @override
+  String get salesRateUnavailable => 'Live AED rate is not available yet.';
+
+  @override
+  String get ledgerPartly => 'partly';
+
+  @override
+  String get ledgerInBooksAed => 'In the books (AED)';
+
+  @override
+  String ledgerAedInBooks(String amount) {
+    return '$amount in the books';
+  }
+
+  @override
+  String ledgerPartlyNote(String amount, String currency) {
+    return '$amount of entries have no $currency amount yet';
+  }
+
+  @override
+  String get bnkCurrency => 'Currency';
+
+  @override
+  String get bnkCurrencyNote =>
+      'A EUR or USD account shows its balance in that currency, with the AED value the books carry beside it.';
+
+  @override
+  String get rptCompare => 'Compare';
+
+  @override
+  String get rptCompareNone => 'No comparison';
+
+  @override
+  String get rptCompareYear => 'Same period last year';
+
+  @override
+  String get rptComparePeriod => 'Previous period';
+
+  @override
+  String rptVs(String amount) {
+    return 'vs $amount';
+  }
+
+  @override
+  String get rptExportCsv => 'CSV';
+
+  @override
+  String get rptExportExcel => 'Excel';
+
+  @override
+  String get rptFileSaved => 'File saved';
+
+  @override
+  String get impTitle => 'Import data';
+
+  @override
+  String get impEntryNote =>
+      'Move from QuickBooks, Zoho Books or another system';
+
+  @override
+  String impIntro(String company) {
+    return 'Bring your chart of accounts, customers, vendors and opening balances into $company. Nothing in your old system is changed, and you can run this again safely: anything already here is reused.';
+  }
+
+  @override
+  String get impWhat =>
+      'What this brings in: chart of accounts (bank accounts become AskVi bank accounts), customers and vendors, products and services, and opening balances. Unpaid invoices and bills come in one by one with their original numbers, so they can be paid in AskVi Books. Customer payments and credit notes not yet applied to an invoice go to Customer Deposits.';
+
+  @override
+  String get impStepSource => '1 · Where are you coming from?';
+
+  @override
+  String get impSourceQbo => 'QuickBooks Online';
+
+  @override
+  String get impSourceZoho => 'Zoho Books';
+
+  @override
+  String get impSourceOther => 'Another system or the AskVi template';
+
+  @override
+  String get impSourceFilesNote => 'Export three reports, upload them here';
+
+  @override
+  String get impSourceOtherNote => 'Sample files you can fill in';
+
+  @override
+  String impConnectTitle(String system) {
+    return 'Connect $system directly';
+  }
+
+  @override
+  String impNotSwitchedOn(String system) {
+    return 'Live connection is not switched on for $system yet. Import from files below, which works today.';
+  }
+
+  @override
+  String get impConnected => 'Connected (read-only)';
+
+  @override
+  String impConnectedTo(String name) {
+    return 'Connected to $name (read-only)';
+  }
+
+  @override
+  String impLoadFrom(String system) {
+    return 'Load from $system';
+  }
+
+  @override
+  String get impDisconnect => 'Disconnect';
+
+  @override
+  String impConnectButton(String system) {
+    return 'Connect $system';
+  }
+
+  @override
+  String get impConnectNote =>
+      'You approve read-only access on their site. AskVi never changes your data there.';
+
+  @override
+  String get impConnectOk => 'Connected. You can now load your data below.';
+
+  @override
+  String get impConnectDenied =>
+      'Access was not approved, so nothing was connected.';
+
+  @override
+  String get impConnectFailed =>
+      'The connection could not be completed. Please try again.';
+
+  @override
+  String impHowTitle(String system) {
+    return 'In $system';
+  }
+
+  @override
+  String get impHowQbo1 => 'Reports → Account List → Export to Excel (or CSV).';
+
+  @override
+  String get impHowQbo2 =>
+      'Reports → Customer Contact List and Vendor Contact List → Export.';
+
+  @override
+  String get impHowQbo3 =>
+      'Reports → Trial Balance, set the date you are moving from → Export.';
+
+  @override
+  String get impHowZoho1 =>
+      'Accountant → Chart of Accounts → ⋯ → Export Chart of Accounts.';
+
+  @override
+  String get impHowZoho2 =>
+      'Sales → Customers and Purchases → Vendors → ⋯ → Export (or Settings → Data Backup).';
+
+  @override
+  String get impHowZoho3 =>
+      'Reports → Accountant → Trial Balance, set the date you are moving from → Export.';
+
+  @override
+  String get impHowOther1 =>
+      'Use the sample files below as a guide: one for accounts, one for customers or vendors, one for the trial balance.';
+
+  @override
+  String get impHowOther2 =>
+      'Any system that can export a list to CSV or Excel works if it has the same columns.';
+
+  @override
+  String get impHowNote =>
+      'Menu names differ a little between versions. Excel (.xlsx) and CSV files both work.';
+
+  @override
+  String get impStepFiles => '2 · Upload what you have (all optional)';
+
+  @override
+  String get impFileAccounts => 'Chart of accounts';
+
+  @override
+  String get impFileAccountsHint => 'Columns: Account name and Account type.';
+
+  @override
+  String get impFileTb => 'Trial balance';
+
+  @override
+  String get impFileTbHint =>
+      'Columns: Account, Debit, Credit (or one Balance column).';
+
+  @override
+  String get impFileCustomers => 'Customers';
+
+  @override
+  String get impFileCustomersHint =>
+      'Name, email, phone, address, tax number, terms, currency.';
+
+  @override
+  String get impFileVendors => 'Vendors';
+
+  @override
+  String get impFileVendorsHint => 'Same columns as customers.';
+
+  @override
+  String get impFileItems => 'Products and services';
+
+  @override
+  String get impFileItemsHint =>
+      'Item name, SKU, type, selling price, purchase cost, tax.';
+
+  @override
+  String get impFileInvoices => 'Open invoices (unpaid)';
+
+  @override
+  String get impFileInvoicesHint =>
+      'Invoice number, customer, date, due date, balance. The A/R Aging Detail report works.';
+
+  @override
+  String get impFileBills => 'Open bills (unpaid)';
+
+  @override
+  String get impFileBillsHint =>
+      'Bill number, vendor, date, due date, balance. The A/P Aging Detail report works.';
+
+  @override
+  String get impFileCredits => 'Customer credits (unapplied)';
+
+  @override
+  String get impFileCreditsHint =>
+      'Customer, date, number, unapplied amount. Filled from the A/R Aging Detail report if you upload it as open invoices.';
+
+  @override
+  String get impChooseFile => 'Choose file';
+
+  @override
+  String get impReplaceFile => 'Choose another file';
+
+  @override
+  String get impRemoveFile => 'Remove';
+
+  @override
+  String get impSample => 'Save the sample file';
+
+  @override
+  String impRows(int count) {
+    return '$count rows';
+  }
+
+  @override
+  String impSkippedContacts(int count) {
+    return '$count contact(s) will be skipped';
+  }
+
+  @override
+  String impSkippedItems(int count) {
+    return '$count product(s) will be skipped';
+  }
+
+  @override
+  String get impStepAccounts => '3 · Check how each account is classified';
+
+  @override
+  String impChooseTypes(int count) {
+    return 'Choose a type for the $count account(s) marked below. AskVi Books needs one for each.';
+  }
+
+  @override
+  String get impUsesReceivable =>
+      'Uses the built-in Accounts receivable account';
+
+  @override
+  String get impUsesPayable => 'Uses the built-in Accounts payable account';
+
+  @override
+  String get impBecomesBank => 'Becomes an AskVi bank account';
+
+  @override
+  String get impNotInChart => 'not in the chart file';
+
+  @override
+  String get impChooseType => 'Choose a type';
+
+  @override
+  String get impStepOpening => '4 · Opening balances';
+
+  @override
+  String get impBalancesAsAt => 'Balances as at';
+
+  @override
+  String impPeriodNote(String start, String end) {
+    return 'The date must fall inside your open period ($start to $end).';
+  }
+
+  @override
+  String get impNoPeriod =>
+      'There is no open accounting period yet, so opening balances cannot be posted.';
+
+  @override
+  String get impIncludePnl => 'Include income and expense balances';
+
+  @override
+  String get impIncludePnlNote =>
+      'Tick this if you are moving part-way through a year and want year-to-date profit carried over; leave it off to start the year fresh and move last year\'s result into equity.';
+
+  @override
+  String impCreditsNote(int count, int customers, String amount) {
+    return 'Customer credits not yet applied to an invoice ($count from $customers customers, $amount) go to Customer Deposits, one entry per customer.';
+  }
+
+  @override
+  String impCreditsNeedInvoices(String amount) {
+    return 'Customer credits ($amount) are only posted together with open invoices. Load the open invoices too.';
+  }
+
+  @override
+  String impDocsNote(
+    int invoices,
+    String invoiceTotal,
+    int bills,
+    String billTotal,
+  ) {
+    return 'Open invoices ($invoices, $invoiceTotal) and bills ($bills, $billTotal) are posted one by one, so the receivable and payable lines of the trial balance are not posted again. Any difference between them goes to opening equity.';
+  }
+
+  @override
+  String impTbTotals(String debit, String credit) {
+    return 'Trial balance in your file: debits $debit · credits $credit';
+  }
+
+  @override
+  String get impBalanced => 'balanced';
+
+  @override
+  String impDifference(String amount) {
+    return 'difference $amount';
+  }
+
+  @override
+  String get impRun => 'Import into AskVi Books';
+
+  @override
+  String get impRunning => 'Importing…';
+
+  @override
+  String get impFailed =>
+      'The import stopped unexpectedly. Nothing is lost: run it again and it will skip what is already there.';
+
+  @override
+  String get impDone => 'Import finished';
+
+  @override
+  String impResAccounts(int added, int reused, int failed) {
+    return 'Accounts: $added added, $reused already there, $failed not added.';
+  }
+
+  @override
+  String impResContacts(int saved, int failed) {
+    return 'Customers and vendors: $saved saved, $failed not saved.';
+  }
+
+  @override
+  String impResItems(int added, int reused, int failed) {
+    return 'Products and services: $added added, $reused already there, $failed not added.';
+  }
+
+  @override
+  String impResDocs(int posted, String amount, int reused, int failed) {
+    return 'Open invoices and bills: $posted posted ($amount), $reused already there, $failed not posted.';
+  }
+
+  @override
+  String impResCredits(int posted, String amount, int reused) {
+    return 'Customer credits: $posted customers posted ($amount), $reused already there.';
+  }
+
+  @override
+  String impResOpeningPosted(int lines) {
+    return 'Opening balances: posted ($lines lines).';
+  }
+
+  @override
+  String get impResOpeningAlready =>
+      'Opening balances: already posted earlier, so not posted again.';
+
+  @override
+  String impResOpeningFailed(String message) {
+    return 'Opening balances: not posted. $message';
+  }
+
+  @override
+  String get impResOpeningSkipped => 'Opening balances: not included.';
+
+  @override
+  String get impNotAdded => 'What was not added';
+
+  @override
+  String get impStartOver => 'Start again';
+
+  @override
+  String get impHistTitle => 'Full history from QuickBooks';
+
+  @override
+  String get impHistNote =>
+      'Every invoice, payment, bill, expense, transfer and journal from a start date, with balances on that date. Your reports, unpaid invoices and VAT then continue here. Run it again any time before you stop using QuickBooks to bring in what changed.';
+
+  @override
+  String get impHistStart => 'Start date';
+
+  @override
+  String get impHistCheck => 'Check what will come in';
+
+  @override
+  String impHistPreview(int count, String date, int accounts) {
+    return '$count entries since $date. $accounts accounts will be added.';
+  }
+
+  @override
+  String impHistFresh(int count) {
+    return 'Books already has $count entries. Start a fresh book: they are archived (kept, not shown in reports) and the QuickBooks history replaces them. Only the company owner can do this.';
+  }
+
+  @override
+  String get impHistRun => 'Import full history';
+
+  @override
+  String get impHistReading => 'Reading QuickBooks…';
+
+  @override
+  String get impHistAccounts => 'Setting up accounts…';
+
+  @override
+  String get impHistOpening => 'Opening balances…';
+
+  @override
+  String impHistMonth(String month, int n, int total) {
+    return '$month ($n of $total)…';
+  }
+
+  @override
+  String get impHistFx => 'Euro, dollar and other currency accounts…';
+
+  @override
+  String impHistFxGap(String name, int count, String currency) {
+    return '$name: $count entries have no $currency amount (AED is right)';
+  }
+
+  @override
+  String impHistFxFailed(String message) {
+    return 'Currency accounts: $message (AED balances are right)';
+  }
+
+  @override
+  String get impHistComparing => 'Comparing with QuickBooks…';
+
+  @override
+  String get impHistDone => 'Done.';
+
+  @override
+  String impHistCounts(int posted, int replayed, int changed, int failed) {
+    return '$posted added, $replayed already here, $changed to review, $failed not imported.';
+  }
+
+  @override
+  String impHistMatch(String date, int count) {
+    return '$date: all $count accounts match QuickBooks';
+  }
+
+  @override
+  String impHistDiffer(String date, int count, int total) {
+    return '$date: $count of $total accounts differ from QuickBooks';
+  }
+
+  @override
+  String impHistDiffLine(String name, String qbo, String askvi) {
+    return '$name: QuickBooks $qbo, AskVi $askvi';
+  }
+
+  @override
+  String impHistProblems(int count) {
+    return '$count entries need a look';
+  }
+
+  @override
+  String get impHistKept =>
+      'What was imported so far is kept; press Import again to carry on.';
+
+  @override
+  String get impHistNoAnswer => 'QuickBooks did not answer. Try again.';
+
+  @override
+  String get salesCannotEdit =>
+      'You can view this invoice but your role cannot change it.';
+
+  @override
+  String get salesNoLinesToEdit =>
+      'This invoice has no lines to change. Delete it and make a new one.';
+
+  @override
+  String get salesDueCustom => 'Choose a date';
+
+  @override
+  String get salesDueDate => 'Due date';
+
+  @override
+  String rptUnbalancedDiff(String amount) {
+    return 'Difference: $amount';
+  }
+
+  @override
+  String get rptUnbalancedHelp =>
+      'Every entry posts equal debits and credits, so a difference usually comes from opening balances brought in unevenly or an entry on an account missing from the chart. Open the trial balance to see which accounts carry it, open that account\'s ledger, and correct the entry with a journal.';
+
+  @override
+  String get vatBox => 'Box';
+
+  @override
+  String vatBoxStandardIn(String emirate) {
+    return 'Standard rated supplies, $emirate';
+  }
+
+  @override
+  String get vatBoxStandardNoEmirate =>
+      'Standard rated supplies, emirate not set';
+
+  @override
+  String get vatBoxTotalOutputs => 'Total outputs';
+
+  @override
+  String get vatBoxExpenses => 'Standard rated expenses';
+
+  @override
+  String get vatBoxTotalInputs => 'Total inputs';
+
+  @override
+  String get vatReturnTitle => 'VAT 201 return';
+
+  @override
+  String vatUnassignedNote(int count) {
+    return '$count invoices have no place of supply, so they sit in the “emirate not set” row. The FTA return needs each sale in an emirate: set the place of supply on those invoices before you file.';
+  }
+
+  @override
+  String vatWorkingPaper(int count) {
+    return 'Built from $count posted documents. Credit notes appear as adjustments. Boxes for reverse charge, imports and tourist refunds are not tracked, so enter those on the FTA portal. This is a working paper, not a filed return.';
+  }
+
+  @override
+  String get vatReturnsOnRecord => 'VAT returns on record';
+
+  @override
+  String get vatMarkFiled => 'Mark as filed';
+
+  @override
+  String vatMarkFiledTitle(String period) {
+    return 'Mark $period as filed?';
+  }
+
+  @override
+  String get vatMarkFiledBody =>
+      'Record that this return was filed with the Federal Tax Authority outside AskVi.';
+
+  @override
+  String get vatMarkedFiled => 'Recorded as filed outside AskVi.';
+
+  @override
+  String salesFxBalance(String foreign, String aed) {
+    return 'Still owed: $foreign ($aed in the books)';
+  }
+
+  @override
+  String salesFxRate(String currency) {
+    return 'Rate (1 $currency in AED)';
+  }
+
+  @override
+  String get salesFxAedReceived => 'AED received by the bank';
+
+  @override
+  String get salesFxEnterBoth =>
+      'Enter the amount in the invoice currency and the AED received.';
+
+  @override
+  String salesFxGain(String amount) {
+    return 'Exchange gain $amount';
+  }
+
+  @override
+  String salesFxLoss(String amount) {
+    return 'Exchange loss $amount';
+  }
+
+  @override
+  String get salesFxMarksPaid => 'Invoice will be marked Paid.';
+
+  @override
+  String salesFxStaysOpen(String currency) {
+    return 'Invoice stays awaiting payment until the balance in $currency is cleared.';
+  }
+
+  @override
+  String salesFxKeptInAccount(String currency) {
+    return 'This account is kept in $currency: the amount received in $currency is recorded on it too.';
+  }
+
+  @override
+  String salesFxCreditRate(String currency) {
+    return 'Credited in $currency at the invoice\'s own rate, so it clears the same AED the invoice was booked at.';
+  }
+
+  @override
+  String get cancelPlanTitle => 'Cancel your paid plan?';
+
+  @override
+  String get cancelPlanBody =>
+      'The plan stays on until the end of the period you paid for, then stops. No more card payments are taken. Nothing is bought or charged now.';
+
+  @override
+  String get cancelPlanAction => 'Cancel paid plan';
+
+  @override
+  String get cancelPlanDone => 'Plan cancelled. It will not renew.';
+
+  @override
+  String get spendWholeQuantity =>
+      'Use whole quantities on a bill or expense (no 1.5). Put the price for the whole amount instead.';
+
+  @override
+  String get spendFileTooLarge => 'The file is larger than 8 MB.';
+
+  @override
+  String get spendFiles => 'Files';
+
+  @override
+  String get spendNoFiles => 'No files kept with this one';
+
+  @override
+  String get spendAddFile => 'Add a file';
+
+  @override
+  String spendRateKept(String rate) {
+    return 'VAT at $rate%, as saved on this one.';
+  }
+
+  @override
+  String get spendPostedTitle => 'Already in the books';
+
+  @override
+  String get spendPostedBody =>
+      'Only a draft can be changed. To correct this one, reverse its journal in Journals, then record it again.';
+
+  @override
+  String get spendArchived => 'This one is archived. Restore it to change it.';
+
+  @override
+  String get spendRestore => 'Restore';
+
+  @override
+  String get periodOpenTitle => 'Open the books?';
+
+  @override
+  String get periodOpenBody =>
+      'No accounting period is open for this company yet. Opening the books sets up its accounts and an open period, as opening Books on the website does. Nothing is posted.';
+
+  @override
+  String get periodOpenAction => 'Open the books';
+
+  @override
+  String get periodOpened => 'The books are open.';
+
+  @override
+  String get periodTitle => 'Accounting period';
+
+  @override
+  String get periodOpenLabel => 'Open period';
+
+  @override
+  String get periodNone => 'No period is open';
+
+  @override
+  String get periodOpenBadge => 'Open';
+
+  @override
+  String estEditTitle(String number) {
+    return 'Change $number';
+  }
+
+  @override
+  String get estExpiryRule =>
+      'The valid-until date cannot be before the estimate date.';
+
+  @override
+  String get estDiscountTooBig =>
+      'The discount is not valid, or it is more than the estimate total.';
+
+  @override
+  String get estValidUntil => 'Valid until';
+
+  @override
+  String get estPaymentTerms => 'Payment terms';
+
+  @override
+  String get docSearch => 'Search file names';
+
+  @override
+  String docNoMatch(String query) {
+    return 'No file name has “$query”';
+  }
+
+  @override
+  String docShowing(int shown, int total) {
+    return '$shown of $total';
+  }
+
+  @override
+  String get docShowMore => 'Show more';
+
+  @override
+  String docSeeAll(num total) {
+    return 'See all $total';
+  }
+
+  @override
+  String get bsetImportTitle => 'Import';
+
+  @override
+  String get bsetImportData => 'Import data';
+
+  @override
+  String get bsetImportBody =>
+      'Bring in history from QuickBooks or a spreadsheet';
+
+  @override
+  String get bsetLogoSaved => 'Logo saved. All invoices now show it.';
+
+  @override
+  String get bsetLogoRemoved =>
+      'Logo removed. Invoices now show your company name.';
+
+  @override
+  String get bsetLogoGallery => 'Choose a photo';
+
+  @override
+  String get bsetLogoFile => 'Choose a file';
+
+  @override
+  String get bsetLogoType => 'Use a PNG or JPG image.';
+
+  @override
+  String get bsetLogoTooBig => 'Keep the logo under 280 KB.';
+
+  @override
+  String get bsetLogoReplace => 'Replace';
+
+  @override
+  String get bsetLogoRule =>
+      'PNG or JPG, up to 280 KB. Shown on all your invoices, old and new. With no logo, invoices show your company name.';
+
+  @override
+  String get helpSearchHint => 'Search help, for example \"add an employee\"';
+
+  @override
+  String get helpTopics => 'Topics';
+
+  @override
+  String get helpPopular => 'Popular articles';
+
+  @override
+  String get helpResults => 'Results';
+
+  @override
+  String get helpNoResults => 'Nothing found';
+
+  @override
+  String get helpNoResultsBody =>
+      'Try other words, or ask Vi. Vi answers in your own books.';
+
+  @override
+  String get helpOfflineShowing =>
+      'No connection. Showing what was loaded before.';
+
+  @override
+  String helpArticleCount(int count) {
+    return '$count articles';
+  }
+
+  @override
+  String get helpStepsTitle => 'Steps';
+
+  @override
+  String get helpTipsTitle => 'Tips';
+
+  @override
+  String get helpRelatedTitle => 'Related articles';
+
+  @override
+  String get helpOpenScreen => 'Open this screen';
+
+  @override
+  String get helpAskViAbout => 'Ask Vi about this';
+
+  @override
+  String get helpStillStuck => 'Still stuck? Open a support ticket';
+
+  @override
+  String get helpArticleMissing => 'This article is not available';
+
+  @override
+  String get helpArticleMissingBody =>
+      'It may have been renamed. Go back and search again.';
+
+  @override
+  String get rcptTitle => 'Sales receipts';
+
+  @override
+  String get rcptNew => 'New sales receipt';
+
+  @override
+  String get rcptSearchHint => 'Search by customer or number';
+
+  @override
+  String get rcptEmpty => 'No sales receipts yet';
+
+  @override
+  String get rcptEmptyBody =>
+      'Use a sales receipt when the customer pays at the time of sale.';
+
+  @override
+  String get rcptNoMatch => 'No receipt matches your search';
+
+  @override
+  String get rcptTotalSum => 'Total of the receipts shown';
+
+  @override
+  String get rcptViewTitle => 'Sales receipt';
+
+  @override
+  String get rcptMethod => 'Payment method';
+
+  @override
+  String get rcptMethodCash => 'Cash';
+
+  @override
+  String get rcptMethodCard => 'Card';
+
+  @override
+  String get rcptMethodBank => 'Bank transfer';
+
+  @override
+  String get rcptMethodCheque => 'Cheque';
+
+  @override
+  String get rcptSave => 'Save receipt';
+
+  @override
+  String get rcptSaveSend => 'Save and send receipt';
+
+  @override
+  String get rcptSaved => 'Receipt saved';
+
+  @override
+  String get rcptNoAccount =>
+      'Choose the bank or cash account the money went into.';
+
+  @override
+  String get rcptNoAccounts =>
+      'No bank or cash account found. Add one on the website first.';
+
+  @override
+  String get rcptCannotPost =>
+      'You can read receipts, but your role cannot create them.';
+
+  @override
+  String rcptPaidOn(String method) {
+    return 'Paid by $method';
+  }
+
+  @override
+  String get rcptPreview => 'Preview';
+
+  @override
+  String get rcptShare => 'Share';
+
+  @override
+  String get rcptLineTotal => 'Total';
+
+  @override
+  String get lightSalesReceipts => 'Sales receipts';
+
+  @override
+  String get lightSubscription => 'Subscription';
+
+  @override
+  String get lightSubscriptionSub => 'Your plan, usage and renewal date';
+
+  @override
+  String lightRenewsOn(String date) {
+    return 'Renews on $date';
+  }
+
+  @override
+  String lightEndsOn(String date) {
+    return 'Ends on $date';
+  }
+
+  @override
+  String lightFreeMonthNote(String date) {
+    return 'AskVi Business is included until $date. After that the company moves to the Free plan.';
+  }
+
+  @override
+  String get lightFullReports => 'Full reports on the website';
+
+  @override
+  String get lightFullReportsSub =>
+      'Balance sheet, cash flow, comparisons and downloads';
+
+  @override
+  String get lightSave => 'Save';
+
+  @override
+  String get lightSaveSend => 'Save & send';
+
+  @override
+  String get lightSaveSendEstimate => 'Save and send';
+
+  @override
+  String get lightPreview => 'Preview';
+
+  @override
+  String get lightDownload => 'Download';
+
+  @override
+  String get lightShare => 'Share';
+
+  @override
+  String get lightNoPdfViewer =>
+      'No app on this phone can open PDFs. Use Download or Share instead.';
+
+  @override
+  String get lightSavedNotIssued =>
+      'Saved, but it could not be issued yet, so it was not sent.';
+
+  @override
+  String get lightRolesOnWeb =>
+      'Detailed permissions can be set on the website.';
+
+  @override
+  String get lightSettingsProfile => 'Your profile';
+
+  @override
+  String get invProduct => 'Product or service';
+
+  @override
+  String get invProductHint => 'Choose a saved item, or type below';
+
+  @override
+  String get invProductSearch => 'Search products and services';
+
+  @override
+  String get invProductNone => 'No saved product matches.';
+
+  @override
+  String get invProductAdd => 'Add a new product';
+
+  @override
+  String get invProductClear => 'Remove the link to the saved item';
+
+  @override
+  String get invCustomerPick => 'Choose a saved customer';
+
+  @override
+  String get invCustomerSearch => 'Search customers';
+
+  @override
+  String get invCustomerNone => 'No saved customer matches.';
+
+  @override
+  String get invBillTo => 'Bill to details';
+
+  @override
+  String get invBillToNote =>
+      'Saved on the customer, so the next invoice has them too.';
+
+  @override
+  String get invEmail => 'Email';
+
+  @override
+  String get invPhone => 'Phone';
+
+  @override
+  String get invTrn => 'TRN (15 digits)';
+
+  @override
+  String get invAddress => 'Address';
+
+  @override
+  String get invReference => 'PO / reference';
+
+  @override
+  String get invTrnBad => 'A TRN has 15 digits.';
+
+  @override
+  String get invEmailBad => 'Check the email address.';
+
+  @override
+  String get invDetails => 'Details';
+
+  @override
+  String get invLineDetails => 'Line details';
+
+  @override
+  String invFilled(int count) {
+    return '$count filled';
+  }
+
+  @override
+  String invPackHint(String pack) {
+    return 'This looks like a $pack business. Turn on its invoice fields on the website (Books settings).';
+  }
+
+  @override
+  String get invFieldNone => 'None';
+
+  @override
+  String get invFieldDate => 'Choose a date';
+
+  @override
+  String invFieldBad(String field) {
+    return 'Check $field.';
+  }
+
+  @override
+  String get legalTitle => 'Legal & agreements';
+
+  @override
+  String get legalAgreeTitle => 'Please review and agree';
+
+  @override
+  String get legalAgreeLede =>
+      'Tick each box to continue. You can read every document first.';
+
+  @override
+  String get legalSupport => 'Help and support';
+
+  @override
+  String get legalSecurity => 'Security';
+
+  @override
+  String get legalDpa => 'Data processing agreement';
+
+  @override
+  String get legalServiceTerms => 'Professional services terms';
+
+  @override
+  String get legalHistory => 'What you accepted';
+
+  @override
+  String get legalNoHistory => 'Nothing recorded yet.';
+
+  @override
+  String get aiConsentTitle => 'Share data with AI providers?';
+
+  @override
+  String get aiConsentBody =>
+      'To answer in Vi, turn speech into text and read documents, AskVi sends what you type, say or attach, with the company records needed, to Anthropic and OpenAI. They may process it outside your country.';
+
+  @override
+  String get aiAllow => 'Allow';
+
+  @override
+  String get aiNotAllowed =>
+      'Not sent. Vi, voice and document reading need your permission to share data with the AI providers.';
+
+  @override
+  String get aiSharing => 'AI data sharing';
 }

@@ -1,3 +1,5 @@
+import '../../core/api_client.dart' show ApiException;
+import 'open_period.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../design/adaptive/sheet.dart';
@@ -57,8 +59,13 @@ class ProductsScreen extends ConsumerWidget {
   }
 }
 
+/// The add / edit product form as a pop-up, for the screens that pick a product (invoice, estimate, sales receipt lines).
+Future<bool?> showProductForm(BuildContext context, String companyId, {Json? existing, ValueChanged<String>? onSaved}) =>
+    showApSheet<bool>(context, title: existing == null ? context.l10n.addProduct : context.l10n.editProduct, builder: (_) => _NewProduct(companyId, existing: existing, onSaved: onSaved));
+
 class _NewProduct extends ConsumerStatefulWidget {
-  const _NewProduct(this.companyId, {this.existing});
+  const _NewProduct(this.companyId, {this.existing, this.onSaved});
+  final ValueChanged<String>? onSaved;
   final String companyId;
   final Json? existing;
   @override
@@ -109,10 +116,13 @@ class _NewProductState extends ConsumerState<_NewProduct> {
   Future<void> _save() async {
     if (_busy) return;
     final price = cleanPrice(_price.text);
-    final sku = _sku.text.trim().toUpperCase();
-    if (_name.text.trim().length < 2 || _description.text.trim().isEmpty || price == null || !RegExp(r'^[A-Z0-9-]{2,24}$').hasMatch(sku)) {
+    var sku = cleanCode(_sku.text);
+    // Only a name and a price are needed, as on the website: the code and description fill themselves in.
+    if (_name.text.trim().length < 2 || price == null) {
       return setState(() => _error = context.l10n.productIncomplete);
     }
+    if (sku.length < 2) sku = _suggestCode(_type, _name.text);
+    final description = _description.text.trim().isEmpty ? _name.text.trim() : _description.text.trim();
     setState(() {
       _busy = true;
       _error = null;
@@ -124,7 +134,7 @@ class _NewProductState extends ConsumerState<_NewProduct> {
       'item': {
         'name': _name.text.trim(),
         'sku': sku,
-        'description': _description.text.trim(),
+        'description': description,
         'type': _type,
         'sellingPrice': price,
         'purchaseCost': '${old?['purchaseCost'] ?? '0'}',
@@ -134,15 +144,22 @@ class _NewProductState extends ConsumerState<_NewProduct> {
         'unit': '${old?['unit'] ?? 'Each'}',
       },
     };
-    final done = await attempt(context, () {
+    try {
       final workspace = ref.read(workspaceProvider);
-      return old == null
+      await (old == null
           ? workspace.post(sharedBooks(widget.companyId, 'items'), body)
-          : workspace.patch(sharedBooks(widget.companyId, 'items/${old['id']}'), body);
-    });
+          : workspace.patch(sharedBooks(widget.companyId, 'items/${old['id']}'), body));
+    } catch (e) {
+      if (!mounted) return;
+      final said = e is ApiException && (e.code?.contains(' ') ?? false) ? e.code! : describeError(context.l10n, e).$1;
+      return setState(() {
+        _busy = false;
+        _error = said;
+      });
+    }
     if (!mounted) return;
-    if (done) return Navigator.of(context).pop(true);
-    setState(() => _busy = false);
+    widget.onSaved?.call(sku);
+    Navigator.of(context).pop(true);
   }
 
   @override
@@ -151,18 +168,20 @@ class _NewProductState extends ConsumerState<_NewProduct> {
     return SheetForm(
       children: [
         ApTextField(controller: _name, decoration: InputDecoration(labelText: l.productName)),
-        ApTextField(controller: _sku, textCapitalization: TextCapitalization.characters, decoration: InputDecoration(labelText: l.productCode)),
-        ApTextField(controller: _description, decoration: InputDecoration(labelText: l.lineDescription)),
+        ApTextField(
+          controller: _price,
+          keyboardType: const TextInputType.numberWithOptions(decimal: true),
+          decoration: InputDecoration(labelText: '${l.linePrice} (AED)'),
+          textInputAction: TextInputAction.done,
+          onSubmitted: (_) => _save(),
+        ),
+        ApTextField(controller: _sku, textCapitalization: TextCapitalization.characters, decoration: InputDecoration(labelText: '${l.productCode} (${l.optionalLabel})')),
+        ApTextField(controller: _description, decoration: InputDecoration(labelText: '${l.lineDescription} (${l.optionalLabel})')),
         PickField<String>(
           label: l.productType,
           value: _type,
           options: {'Service': l.productService, 'Product': l.productGoods},
           onChanged: (v) => setState(() => _type = v),
-        ),
-        ApTextField(
-          controller: _price,
-          keyboardType: const TextInputType.numberWithOptions(decimal: true),
-          decoration: InputDecoration(labelText: '${l.linePrice} (AED)'),
         ),
         PickField<String>(
           label: l.vatLabel,
@@ -176,6 +195,20 @@ class _NewProductState extends ConsumerState<_NewProduct> {
       ],
     );
   }
+}
+
+/// A typed code as the books keep it (capitals, numbers, hyphens), so "est new" is saved as EST-NEW, not refused.
+String cleanCode(String typed) {
+  final code = typed.trim().toUpperCase().replaceAll(RegExp(r'[^A-Z0-9]+'), '-').replaceAll(RegExp(r'^-+|-+$'), '');
+  return (code.length <= 24 ? code : code.substring(0, 24)).replaceAll(RegExp(r'-+$'), '');
+}
+
+/// A code for a new product when none is typed, like the website's "Suggest a code", e.g. SRV-LOGO-DE-482.
+String _suggestCode(String type, String name) {
+  final slug = name.trim().toUpperCase().replaceAll(RegExp(r'[^A-Z0-9]+'), '-').replaceAll(RegExp(r'^-+|-+$'), '');
+  final short = slug.isEmpty ? 'ITEM' : slug.substring(0, slug.length < 8 ? slug.length : 8).replaceAll(RegExp(r'-+$'), '');
+  final tail = (DateTime.now().millisecondsSinceEpoch % 1000).toString().padLeft(3, '0');
+  return '${type == 'Service' ? 'SRV' : 'PRD'}-${short.isEmpty ? 'ITEM' : short}-$tail';
 }
 
 /// Journal money arrives as text, so that large amounts stay exact.
@@ -292,7 +325,7 @@ class _NewJournalState extends ConsumerState<_NewJournal> {
     });
     final done = await attempt(context, () async {
       final workspace = ref.read(workspaceProvider);
-      final period = await openPeriodId(workspace, widget.companyId, l.noOpenPeriod);
+      final period = await openPeriodOrAsk(context, workspace, widget.companyId);
       await workspace.post(sharedBooks(widget.companyId, 'journals'), {...body, 'periodId': period, 'idempotencyKey': _once.of(body)});
     });
     if (!mounted) return;

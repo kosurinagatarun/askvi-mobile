@@ -74,7 +74,7 @@ void main() {
     t.view.physicalSize = const Size(1440, 900);
     await t.pumpAndSettle();
     expect(find.text(l.talkToAdvisor), findsOneWidget);
-    expect(find.text(l.fieldExpiry), findsOneWidget);
+    expect(find.text(l.fieldExpiry), findsWidgets);
     await t.tap(find.text(l.navDocuments));
     await t.pumpAndSettle();
     expect(find.text(l.uploadDocument), findsOneWidget);

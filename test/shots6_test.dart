@@ -1,10 +1,6 @@
 // The screens the other picture tests do not reach. Runs only with SHOTS=1.
 import 'dart:io';
-import 'package:askvi_app/core/prefs.dart';
-import 'package:askvi_app/design/theme.dart';
-import 'package:askvi_app/features/auth/setup_screen.dart';
 import 'package:askvi_app/l10n/l10n.dart';
-import 'package:askvi_app/design/widgets.dart';
 
 import 'package:askvi_app/main.dart';
 import 'package:flutter/material.dart';

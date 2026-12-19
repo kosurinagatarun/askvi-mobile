@@ -1,4 +1,4 @@
-import 'package:flutter/foundation.dart';
+import 'package:askvi_app/design/widgets.dart';
 import 'package:askvi_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -36,11 +36,10 @@ void main() {
     expect(ws.opened, hasLength(1));
   });
 
-  testWidgets('help and billing lead to the website for what the app does not do', (t) async {
-    debugDefaultTargetPlatformOverride = TargetPlatform.windows;
+  testWidgets('the subscription page has no way to pay or to open the website billing page', (t) async {
     await ws.start(t, '/more/billing');
-    await ws.tap(t, find.text(l.billingOnWebsite));
-    expect('${ws.opened.single}', 'https://console.askvi.ae/app/billing');
-    debugDefaultTargetPlatformOverride = null;
+    expect(find.text(l.billingOnWebsite), findsNothing);
+    expect(find.byType(ApButton), findsNothing);
+    expect(ws.opened, isEmpty);
   });
 }

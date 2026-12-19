@@ -10,12 +10,16 @@ import 'package:path_provider/path_provider.dart';
 /// A new [AppPrefs] has nothing pending, which is what tests and demo runs want;
 /// [load] turns the first-run screens on for a new install.
 class AppPrefs extends ChangeNotifier {
-  AppPrefs({this.intro = false, this.setup = false, this.referrer = false, this.language, Set<String>? freeMonthSeen, File? file})
+  AppPrefs({this.intro = false, this.setup = false, this.referrer = false, this.language, Set<String>? freeMonthSeen, Set<String>? aiAllowed, File? file})
       : freeMonthSeen = freeMonthSeen ?? <String>{},
+        aiAllowed = aiAllowed ?? <String>{},
         _file = file;
 
   /// Companies whose "free month of Business" welcome was already shown on this device.
   final Set<String> freeMonthSeen;
+
+  /// Accounts that allowed data to go to third-party AI providers on this device.
+  final Set<String> aiAllowed;
 
   /// The three intro screens still have to be shown.
   bool intro;
@@ -41,6 +45,7 @@ class AppPrefs extends ChangeNotifier {
         referrer: !signedIn && !lines.contains('referrer'),
         language: lines.where((l) => l.startsWith('language=')).map((l) => l.substring(9)).firstOrNull,
         freeMonthSeen: lines.where((l) => l.startsWith('freemonth=')).map((l) => l.substring(10)).toSet(),
+        aiAllowed: lines.where((l) => l.startsWith('ai=')).map((l) => l.substring(3)).toSet(),
         file: file,
       );
       if (signedIn && lines.isEmpty) await prefs._save();
@@ -56,6 +61,9 @@ class AppPrefs extends ChangeNotifier {
   void useLanguage(String? code) => _change(() => language = code);
   void freeMonthShown(String companyId) => _change(() => freeMonthSeen.add(companyId));
 
+  void allowAi(String user) => _change(() => aiAllowed.add(user));
+  void withdrawAi(String user) => _change(() => aiAllowed.remove(user));
+
   void _change(VoidCallback change) {
     change();
     notifyListeners();
@@ -64,7 +72,7 @@ class AppPrefs extends ChangeNotifier {
 
   Future<void> _save() async {
     try {
-      await _file?.writeAsString([if (!intro) 'intro', if (!setup) 'setup', if (!referrer) 'referrer', if (language != null) 'language=$language', for (final id in freeMonthSeen) 'freemonth=$id'].join('\n'));
+      await _file?.writeAsString([if (!intro) 'intro', if (!setup) 'setup', if (!referrer) 'referrer', if (language != null) 'language=$language', for (final id in freeMonthSeen) 'freemonth=$id', for (final user in aiAllowed) 'ai=$user'].join('\n'));
     } catch (_) {} // Asked again next time, nothing worse.
   }
 }

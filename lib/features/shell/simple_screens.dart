@@ -45,8 +45,8 @@ class MoreScreen extends ConsumerWidget {
         if (ScreenSize.of(context) == ScreenSize.phone) ...[
           for (final (title, paths) in [
             (context.l10n.groupHelp, ['/more/support', '/more/help']),
-            (context.l10n.groupCompany, ['/more/team', '/more/billing', '/more/refer']),
-            (context.l10n.groupYou, ['/more/profile', '/more/settings', '/more/language', '/more/about']),
+            (context.l10n.groupCompany, ['/more/documents', '/more/team', '/more/billing', '/more/refer']),
+            (context.l10n.groupYou, ['/more/settings', '/more/language', '/more/notifications', '/more/inbox', '/more/about']),
           ]) ...[
             ApSectionTitle(title),
             _MoreGroup(paths),
@@ -64,7 +64,7 @@ class _MoreGroup extends StatelessWidget {
   final List<String> paths;
   @override
   Widget build(BuildContext context) {
-    final pages = [for (final p in paths) navAreas.firstWhere((a) => a.path == '/more').pages.firstWhere((x) => x.path == p)];
+    final pages = [for (final p in paths) pageAt(p)];
     return ApCard(
       child: Column(
         children: [
@@ -76,9 +76,8 @@ class _MoreGroup extends StatelessWidget {
                 '/more/support' => context.l10n.moreSupport,
                 '/more/help' => context.l10n.moreHelp,
                 '/more/team' => context.l10n.moreTeam,
-                '/more/billing' => context.l10n.moreBilling,
+                '/more/billing' => context.l10n.lightSubscriptionSub,
                 '/more/refer' => context.l10n.moreRefer,
-                '/more/profile' => context.l10n.moreProfile,
                 '/more/settings' => context.l10n.moreSettings,
                 '/more/language' => context.l10n.moreLanguage,
                 '/more/about' => context.l10n.moreAbout,

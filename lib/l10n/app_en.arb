@@ -47,7 +47,7 @@
   "retry": "Try again",
   "refresh": "Refresh",
   "signOut": "Sign out",
-  "talkToAdvisor": "Talk to an advisor",
+  "talkToAdvisor": "Connect with a specialist",
   "searchOrAsk": "Search or ask Vi",
   "chooseCompany": "Choose a company",
   "yourCompanies": "Your companies",
@@ -88,7 +88,7 @@
   "navPayroll": "Payroll",
   "navGratuity": "Gratuity",
   "navSupport": "Support",
-  "navHelp": "Help and advisor",
+  "navHelp": "Help and specialists",
   "navTeam": "Team",
   "navSettings": "Settings",
   "navBilling": "Plan and billing",
@@ -128,7 +128,7 @@
   "scanUnsupported": "Choose a PDF or a picture (JPEG, PNG, WebP, HEIC).",
   "scanTooLarge": "This file is larger than 9 MB. Choose a smaller one.",
   "scanUnavailable": "Reading documents is not available right now. You can type the details in.",
-  "scanNotStored": "The file itself could not be saved. Upload it later on askvi.ae.",
+  "scanNotStored": "The file itself could not be saved. Upload it later in Documents.",
   "checkDetails": "Check what was read and correct anything wrong.",
   "fieldLegalName": "Legal name",
   "fieldLegalForm": "Legal form",
@@ -171,10 +171,10 @@
   "uploaded": "Document uploaded",
   "moreOnWeb": "Only the newest 50 are shown. See the rest on askvi.ae.",
   "noPeople": "No people recorded",
-  "noPeopleBody": "Owners, managers and employees appear here. Add them on askvi.ae.",
+  "noPeopleBody": "Owners, managers and employees appear here. Add them with Add person.",
   "newRequest": "New request",
   "noRequests": "No requests yet",
-  "noRequestsBody": "Start a request and an advisor will pick it up.",
+  "noRequestsBody": "Start a request for professional assistance. Nothing is shared with a provider until you authorise it.",
   "requestKind": "What do you need help with?",
   "describeNeed": "Describe what you need",
   "sendRequest": "Send request",
@@ -347,7 +347,7 @@
   "assetsLabel": "Assets",
   "liabilitiesLabel": "Liabilities",
   "equityLabel": "Equity",
-  "sheetNotBalanced": "The balance sheet does not balance. Check it on the website.",
+  "sheetNotBalanced": "The balance sheet does not balance.",
   "vatOnSales": "VAT on sales",
   "vatToRecover": "VAT to recover",
   "vatPayable": "VAT to pay",
@@ -477,7 +477,7 @@
   "ticketClosed": "Closed",
   "helpAskVi": "Ask Vi",
   "helpAskViBody": "Quick answers about your company",
-  "helpAdvisorBody": "Ask for a person to do the work",
+  "helpAdvisorBody": "Request professional assistance",
   "helpTicketBody": "Report a problem to the AskVi team",
   "contactUs": "Contact us",
   "privacyPolicy": "Privacy policy",
@@ -616,7 +616,7 @@
   "manageSubscription": "Manage subscription",
   "autoRenewNote": "AskVi Books AI renews each month or year until you cancel. Payment is taken by Apple. Cancel at least a day before renewal in your Apple account's Subscriptions.",
   "appleKeepsCharging": "Your plan is billed by Apple and goes on charging until you cancel it: Settings, your name, Subscriptions.",
-  "cancelPlanFirst": "First cancel your paid plan on the website, under Billing. Deleting the account would not stop the card payments.",
+  "cancelPlanFirst": "Your paid plan is still renewing by card. Deleting the account would not stop the card payments, so cancel the plan first. It runs to the end of the period you paid for.",
   "recordPayment": "Record payment",
   "chooseAccount": "Choose the bank or cash account.",
   "amountLabel": "Amount",
@@ -624,7 +624,7 @@
   "paidInto": "Paid into",
   "paidFrom": "Paid from",
   "paymentOnlyRecords": "This records the payment in your books. No money is moved.",
-  "noOpenPeriod": "No accounting period is open. Open Books on the website.",
+  "noOpenPeriod": "No accounting period is open. Open the books in Books settings, then try again.",
   "savePdfLabel": "Save PDF",
   "pdfSaved": "PDF saved.",
   "emailDocument": "Email",
@@ -672,7 +672,8 @@
   "productType": "Type",
   "productService": "Service",
   "productGoods": "Product",
-  "productIncomplete": "Enter a name, a code, a description and a price.",
+  "productIncomplete": "Enter a name and a price.",
+  "optionalLabel": "optional",
   "navJournals": "Journals",
   "newJournal": "New journal",
   "paymentLabel": "Payment",
@@ -897,7 +898,7 @@
   "notNow": "Not now",
   "goHome": "Go to Home",
   "setupNotifyTitle": "Allow notifications",
-  "setupNotifyBody": "We remind you before a licence, visa or VAT date, and when your advisor replies.",
+  "setupNotifyBody": "We remind you before a licence, visa or VAT date, and when your specialist replies.",
   "setupCameraTitle": "Camera and microphone",
   "setupCameraBody": "Photograph a licence or a receipt, and speak to Vi instead of typing.",
   "allowLabel": "Allow",
@@ -972,7 +973,7 @@
   "noticeDates": "Dates coming up",
   "noticeDatesNote": "Licences, visas, VAT and corporate tax",
   "noticeRequests": "Requests",
-  "noticeRequestsNote": "When your advisor needs something or finishes",
+  "noticeRequestsNote": "When your specialist needs something or finishes",
   "noticeTickets": "Support tickets",
   "noticeTicketsNote": "Replies and status changes",
   "updateNeededTitle": "Update needed",
@@ -1070,7 +1071,7 @@
   },
   "thisWeek": "This week",
   "earlier": "Earlier",
-  "yourAdvisor": "Your advisor",
+  "yourAdvisor": "Your specialist",
   "callUs": "Call us",
   "askViTitle": "Ask Vi",
   "aboutAskVi": "About AskVi",
@@ -1452,7 +1453,13 @@
   "viDocsOther": "Other",
   "viDocsNone": "No documents match.",
   "viDocsAttach": "{count, plural, =0{Attach} =1{Attach 1 document} other{Attach {count} documents}}",
-  "@viDocsAttach": {"placeholders": {"count": {"type": "int"}}},
+  "@viDocsAttach": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "viDocsAttaching": "Attaching…",
   "viAttachMenu": "Add files or photos",
   "viReport": "Report this answer",
@@ -1461,5 +1468,2000 @@
   "viReportOther": "Something else",
   "viReportNote": "What was wrong? (optional)",
   "viReportSend": "Send report",
-  "viReportThanks": "Thanks, the AskVi team will look at this answer."
+  "viReportThanks": "Thanks, the AskVi team will look at this answer.",
+  "navCreditNotes": "Credit notes",
+  "navPaymentsIn": "Payments received",
+  "navPaymentsOut": "Payments made",
+  "navSuppliers": "Suppliers",
+  "navVendorCredits": "Supplier credits",
+  "navChart": "Chart of accounts",
+  "navLedger": "General ledger",
+  "navReconcile": "Reconcile",
+  "navPayrollReports": "Payroll reports",
+  "navReminders": "Reminders",
+  "navBooksSettings": "Books settings",
+  "navSecurity": "Sign-in security",
+  "navApiKeys": "API keys",
+  "payDraftTitle": "Monthly draft",
+  "payDraftBody": "On this day each month AskVi prepares the payroll draft and emails the owner and payroll admin. Nothing is approved or paid automatically.",
+  "payDraftDay": "Day of the month (1 to 28)",
+  "payDraftOffHelp": "Leave empty to turn it off.",
+  "payDraftSave": "Save draft day",
+  "payPaidBy": "Paid by",
+  "payGrossMonthly": "Gross monthly",
+  "payViewOnly": "Only the payroll owner or payroll admin can change employees.",
+  "payEmployeeTitle": "Employee",
+  "payMissingWps": "Missing WPS details",
+  "payMissingWpsNote": "Cannot go into the WPS file",
+  "payBlocked": "Cannot be paid in Stage 1",
+  "payBlockedNote": "Not yet supported",
+  "payRepRun": "Payroll",
+  "payRepCompare": "Compare with (variance)",
+  "payRepNone": "None",
+  "payRepDraftRun": "{month} · v{version} (draft)",
+  "@payRepDraftRun": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "version": {
+        "type": "int"
+      }
+    }
+  },
+  "payRepRunLabel": "{month} · v{version}",
+  "@payRepRunLabel": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "version": {
+        "type": "int"
+      }
+    }
+  },
+  "payRepDraftWarn": "This payroll is not approved. Reports are marked DRAFT and may change.",
+  "payRepSummary": "Monthly payroll summary",
+  "payRepEmployeesPaid": "Employees paid",
+  "payRepBasic": "Basic salaries",
+  "payRepAllowances": "Recurring allowances",
+  "payRepGrossRegular": "Gross regular salary",
+  "payRepOvertime": "Overtime",
+  "payRepBonus": "Bonuses",
+  "payRepExtras": "Additional payments",
+  "payRepUnpaidLeave": "Unpaid leave deductions",
+  "payRepAuthorised": "Authorised deductions",
+  "payRepTotalDeductions": "Total deductions",
+  "payRepNet": "Net payroll",
+  "payRepDue": "Wages due date",
+  "payRepVariance": "Salary variance",
+  "payRepVs": "{now} vs {before}",
+  "@payRepVs": {
+    "placeholders": {
+      "now": {
+        "type": "String"
+      },
+      "before": {
+        "type": "String"
+      }
+    }
+  },
+  "payRepChange": "Change",
+  "payRepNewPerson": "new",
+  "payRepTotal": "Total",
+  "payRepNoChange": "No change",
+  "payDrvJoined": "Joined",
+  "payDrvNotInCurrent": "Not in current",
+  "payDrvSalary": "Salary change",
+  "payDrvOvertime": "Overtime",
+  "payDrvUnpaidLeave": "Unpaid leave",
+  "payDrvBonus": "Bonus",
+  "payRepFiles": "Reports",
+  "payRepFilesNote": "Every export is recorded in the audit log. The WPS file itself is downloaded from WPS & payments.",
+  "payRepCsv": "CSV",
+  "payRepApproveFirst": "Approve first",
+  "payRepNotYet": "Not yet",
+  "payRepNoRuns": "No payroll runs yet",
+  "payRepNoRunsBody": "Payslips and reports appear once a month has been run.",
+  "payRepAllPayslips": "All payslips",
+  "payExpSummary": "Monthly payroll summary",
+  "payExpSummarySub": "Totals by component for management",
+  "payExpSalary": "Employee salary breakdown",
+  "payExpSalarySub": "Basic, allowances, overtime, bonus, deductions and net",
+  "payExpBank": "Bank transfer instruction summary",
+  "payExpBankSub": "Who to pay, IBAN, routing code and amount. Contains bank details.",
+  "payExpWps": "WPS file validation report",
+  "payExpWpsSub": "Identifier, IBAN, routing and total checks",
+  "payExpStatus": "Payment status report",
+  "payExpStatusSub": "Per-employee reported, verified and unpaid status",
+  "payExpUnpaid": "Unpaid and partially paid employees",
+  "payExpUnpaidSub": "Across all approved payrolls",
+  "payExpVariance": "Salary variance report",
+  "payExpVarianceSub": "Needs a second payroll",
+  "payExpGratuity": "Gratuity liability",
+  "payExpGratuitySub": "Estimated as of today, federal scheme",
+  "payExpJournal": "Payroll journals",
+  "payExpJournalSub": "Every journal line",
+  "payExpAudit": "Audit trail",
+  "payExpAuditSub": "Every action, newest first",
+  "viDeleteChat": "Delete chat",
+  "viDeleteChatBody": "This chat and its messages will be deleted from the app and the website. This cannot be undone.",
+  "viChatDeleted": "Chat deleted.",
+  "viWorkedSteps": "{count, plural, =1{Worked through 1 step} other{Worked through {count} steps}}",
+  "@viWorkedSteps": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "salesAddDiscount": "Add a discount",
+  "salesWholeQuantity": "Quantities must be whole numbers, as on the website.",
+  "salesPreparingPdf": "Preparing your PDF. This takes a few seconds.",
+  "salesQuoteSubject": "Quotation {number} · {company}",
+  "@salesQuoteSubject": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "salesQuoteEmailNote": "This is a quote only. It is not an invoice and does not post revenue, receivables or VAT.",
+  "salesNoCreditNotes": "No credit notes yet",
+  "salesNoCreditNotesBody": "To issue one, open an issued invoice and choose Credit note.",
+  "salesIssued": "Issued",
+  "salesAgainstInvoice": "Against {number}",
+  "@salesAgainstInvoice": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "salesOpenInvoice": "Open the invoice",
+  "salesNoPaymentsIn": "No payments received yet",
+  "salesNoPaymentsInBody": "Record a payment on an issued invoice.",
+  "salesNoPaymentsOut": "No payments made yet",
+  "salesNoPaymentsOutBody": "Record a payment on a bill.",
+  "salesCustomersOwe": "Customers still owe",
+  "salesYouStillOwe": "You still owe",
+  "salesAppliedTo": "Applied to",
+  "salesMethod": "Method",
+  "salesAddSupplier": "Add supplier",
+  "salesEditSupplier": "Edit supplier",
+  "salesNoSuppliers": "No suppliers yet",
+  "salesUsualCategory": "Usual expense category",
+  "salesNoSupplierCredits": "No supplier credits yet",
+  "salesNoSupplierCreditsBody": "Post a bill first, then record the supplier's credit against it.",
+  "salesNewSupplierCredit": "New supplier credit",
+  "salesSupplierCreditIntro": "Credits your suppliers give you. A credit lowers a posted bill, its cost and the VAT you claimed.",
+  "salesBillLabel": "Bill",
+  "salesExpenseAccount": "Expense account",
+  "salesSupplierCreditDone": "Supplier credit recorded.",
+  "salesSupplierCreditConfirm": "Record this supplier credit?",
+  "salesSupplierCreditConfirmBody": "{amount} comes off this bill. A posted credit cannot be edited.",
+  "@salesSupplierCreditConfirmBody": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "salesNoOpenBills": "No bills have a balance to credit.",
+  "salesSeveralReceipts": "Several receipts",
+  "salesBulkIntro": "Add receipts one at a time. Each is read, then saved as a draft expense for you to check before it goes into the books.",
+  "salesAddReceipt": "Add a receipt",
+  "salesSaveDrafts": "Save {count} as drafts",
+  "@salesSaveDrafts": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "salesReceiptIncomplete": "The supplier, receipt number or amount could not be read. Add this one on its own.",
+  "salesBulkSaved": "{count} saved. Check each one, then record it in the books.",
+  "@salesBulkSaved": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "salesNotSaved": "Not saved",
+  "compRenewed": "I have already renewed",
+  "compPausedNote": "You told us this is renewed. Reminders are paused while our team checks. Upload the new document so the date can be updated.",
+  "compRenewedTitle": "Already renewed?",
+  "compRenewedBody": "Reminders for this date stop while our team checks. Upload the new document so the date can be updated.",
+  "compAskHelp": "Ask our team for help",
+  "remTitle": "Reminders before anything expires.",
+  "remSub": "Dates for the companies you own or follow.",
+  "remNoneTitle": "No reminders yet",
+  "remNoneBody": "Reminders are shown to company owners and the people they choose.",
+  "remOpenDates": "Open dates",
+  "remNoDates": "No open dates are recorded.",
+  "remEmailKinds": "Which reminders to email me",
+  "remSaveChoices": "Save choices",
+  "remKindsNote": "Applies while reminder emails are on in Settings.",
+  "remTeamTitle": "Also email these people about {company}",
+  "@remTeamTitle": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "remSavePeople": "Save people",
+  "remTeamNote": "Each person must also switch on reminder emails in their own settings.",
+  "pplEmployees": "Employees",
+  "pplWindowAll": "All",
+  "pplWindowDays": "{days} days",
+  "@pplWindowDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "pplNoEmployees": "No employees yet",
+  "pplNoEmployeesBody": "Visa, Emirates ID and labour card expiries appear here once employees are added.",
+  "pplNoExpiries": "No expiries in this window",
+  "pplNoExpiriesBody": "Visa, Emirates ID and labour card expiries appear here once they are recorded.",
+  "pplPassport": "Passport",
+  "pplVisa": "Residence visa",
+  "pplEid": "Emirates ID",
+  "pplNotApplicable": "Not applicable",
+  "pplNotProvided": "Not provided",
+  "pplOnFile": "On file",
+  "pplExpires": "Expires {date}",
+  "@pplExpires": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "pplNoConfirmedExpiry": "No confirmed expiry",
+  "pplIdentity": "Identity",
+  "pplNationality": "Nationality",
+  "pplDob": "Date of birth",
+  "pplRoleTitle": "Role in the company",
+  "pplEmployment": "Employment",
+  "pplNotEmployee": "Not an employee",
+  "pplNoRoles": "No roles recorded",
+  "pplCorporate": "Corporate entity",
+  "pplInactive": "Inactive",
+  "pplEnded": "Ended",
+  "pplPassportExpiry": "Passport expiry",
+  "pplVisaExpiry": "Residence visa expiry",
+  "pplEidExpiry": "Emirates ID expiry",
+  "homeOwedToYou": "Who owes you",
+  "homeYouOwe": "You owe",
+  "homeCash": "Cash",
+  "homeProfitYear": "Profit this year",
+  "homeMoneyNote": "{company}, posted books",
+  "@homeMoneyNote": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "homeMoneyEmpty": "Opens when Books has entries",
+  "homeMoneyTitle": "Money",
+  "coRenewSoon": "Renew soon",
+  "coLicenceRenewsIn": "Licence renews in",
+  "coLicenceExpired": "Licence expired",
+  "coDaysCount": "{count, plural, =1{1 day} other{{count} days}}",
+  "@coDaysCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "coDaysAgo": "{count, plural, =1{1 day ago} other{{count} days ago}}",
+  "@coDaysAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "coToday": "Today",
+  "coOpenRequests": "Open requests",
+  "coLicenceStatus": "Licence status",
+  "docThisCompany": "This company",
+  "docAllCompanies": "All companies",
+  "bsetProfile": "Business profile",
+  "bsetProfileNote": "Legal details come from your company record. To change them, update the company profile.",
+  "bsetLegalName": "Legal name",
+  "bsetLicenceNo": "Trading / licence no.",
+  "bsetJurisdiction": "Jurisdiction / form",
+  "bsetIncorporated": "Incorporated",
+  "bsetCurrency": "Currency",
+  "bsetCurrencyValue": "AED · UAE dirham",
+  "bsetContact": "Contact details printed on invoices",
+  "bsetPhone": "Phone",
+  "bsetDefaults": "Defaults for new invoices",
+  "bsetDefaultsNote": "Used when you start a new invoice. You can still change them on each invoice.",
+  "bsetTerms": "Payment terms",
+  "bsetEmirate": "Emirate",
+  "bsetNoEmirate": "Not set",
+  "bsetNotes": "Notes",
+  "bsetNumbering": "Numbering",
+  "bsetNextNumber": "Next invoice number",
+  "bsetNumberNote": "The final number is given when the invoice is saved to the books.",
+  "bsetVat": "Value Added Tax",
+  "bsetVatRegistered": "VAT registered",
+  "bsetTrn": "TRN",
+  "bsetRegisteredSince": "Registered since",
+  "bsetReturnPeriod": "Return period",
+  "bsetSalesRate": "Default sales rate",
+  "bsetStandardRate": "Standard 5%",
+  "bsetCt": "Corporate Tax",
+  "bsetCtRegistered": "Registered for Corporate Tax",
+  "bsetCtTrn": "CT TRN",
+  "bsetNotOnFile": "Not on file",
+  "bsetAccounting": "Accounting",
+  "bsetYearStarts": "Financial year starts",
+  "bsetYearValue": "1 January · locked",
+  "bsetYearNote": "Changing it needs AskVi support",
+  "bsetBaseCurrency": "Base currency",
+  "bsetBaseCurrencyNote": "Cannot change once journals exist",
+  "bsetAppearance": "Appearance",
+  "bsetAppearanceNote": "Design the tax invoice. Posted amounts, VAT and journals do not change.",
+  "bsetTemplate": "Template",
+  "bsetColour": "Colour",
+  "bsetLogo": "Company logo",
+  "bsetNoLogo": "No logo yet. Invoices show your company name.",
+  "bsetSaveDesign": "Save company default",
+  "bsetOwnerOnly": "Only the company owner can change this.",
+  "bsetFields": "Industry and invoice fields",
+  "bsetFieldsNote": "Pick your industry to add the details your customers expect, like chassis numbers, B/L numbers or project names. These never change amounts or VAT.",
+  "bsetIndustry": "Industry",
+  "bsetNoIndustry": "No industry pack",
+  "bsetSuggested": "{name} (suggested)",
+  "@bsetSuggested": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "bsetOnInvoice": "On the invoice",
+  "bsetOnLine": "On each line",
+  "bsetAddField": "Add a field",
+  "bsetFieldLabel": "Field name",
+  "bsetFieldWhere": "Where",
+  "bsetSaveFields": "Save fields",
+  "bsetTooManyFields": "That is the most fields allowed there.",
+  "secIntro": "Off unless you turn it on. When it is on, AskVi asks for a 6-digit code from your authenticator app after your email or Google sign-in, to protect your companies, documents and accounting data.",
+  "secTitle": "Two-step verification",
+  "secOn": "On · Authenticator connected",
+  "secOff": "Off · not set up",
+  "secSetUp": "Set up authenticator",
+  "secAddBackup": "Add backup authenticator",
+  "secEnrollHelp": "In your authenticator app, add an account with this setup key, or open it straight in the authenticator app on this phone.",
+  "secOpenApp": "Open in authenticator app",
+  "secKeyLabel": "Setup key · keep private",
+  "secThenCode": "Then enter a code below to finish. Setup is not active until that code is verified.",
+  "secCode": "Authenticator code",
+  "secEnable": "Enable two-step verification",
+  "secEnabled": "Two-step verification is on. You can add a backup authenticator below.",
+  "secPrimary": "Primary · connected",
+  "secBackup": "Backup · connected",
+  "secRemove": "Remove authenticator",
+  "secRemoveHelp": "Enter a fresh code to confirm removal. Removing your last authenticator turns off two-step verification.",
+  "secConfirmRemove": "Confirm removal",
+  "secRemoved": "Authenticator removed.",
+  "secDiscard": "Discard unfinished setup",
+  "secCodeSix": "Enter the 6-digit code from your authenticator.",
+  "secFooter": "Keep a backup authenticator before changing phones. Lost access? Try another enrolled authenticator; email sign-in alone cannot remove this protection.",
+  "secAuthenticatorN": "Authenticator {n}",
+  "@secAuthenticatorN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "secCopyKey": "Copy setup key",
+  "secCopied": "Copied",
+  "akeyIntro": "Let another system send customers, invoices, expenses and employees into AskVi.",
+  "akeyOwnersOnly": "Only company owners can make keys",
+  "akeyOwnersOnlyBody": "Ask the owner of your company to make a key, or add your own company first.",
+  "akeyMake": "Make a key",
+  "akeyMakeHelp": "A key works for one company only. Whatever it sends is saved as if you entered it yourself, so keep it secret. You can remove a key at any time.",
+  "akeyCompany": "Company",
+  "akeyName": "Key name (which system will use it)",
+  "akeyNameHint": "For example: Shopify store",
+  "akeyMakeButton": "Make API key",
+  "akeyNew": "Your new key for {company}. Copy it now: it will not be shown again.",
+  "@akeyNew": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "akeyCopy": "Copy key",
+  "akeyYours": "Your keys",
+  "akeyNone": "No keys yet.",
+  "akeyLive": "{count} live",
+  "@akeyLive": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "akeyMeta": "made {made} · last used {used}",
+  "@akeyMeta": {
+    "placeholders": {
+      "made": {
+        "type": "String"
+      },
+      "used": {
+        "type": "String"
+      }
+    }
+  },
+  "akeyNever": "Never",
+  "akeyRemove": "Remove",
+  "akeyRemoveTitle": "Remove this key?",
+  "akeyRemoveBody": "{name} stops working at once.",
+  "@akeyRemoveBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "akeyHowTo": "How to use it",
+  "akeyHowToBody": "Send JSON to {base} with the header Authorization: Bearer askvi_… Amounts are AED before VAT. Add an Idempotency-Key header so a retried invoice or expense is saved only once.",
+  "@akeyHowToBody": {
+    "placeholders": {
+      "base": {
+        "type": "String"
+      }
+    }
+  },
+  "akeyNameNeeded": "Give the key a name, such as the system that will use it.",
+  "rptPnlNote": "Income minus expenses",
+  "rptBsNote": "Assets, liabilities and equity",
+  "rptCashFlow": "Cash flow",
+  "rptCfNote": "Cash in and out",
+  "rptTrialBalance": "Trial balance",
+  "rptTbNote": "Debits and credits by account",
+  "rptReceivables": "Receivables",
+  "rptPayables": "Payables",
+  "rptLedgerNote": "Account activity with running balance",
+  "rptChartNote": "Categories behind every number",
+  "rptPeriod": "Period",
+  "rptPeriodYtd": "Year to date",
+  "rptPeriodMonth": "This month",
+  "rptPeriodLastMonth": "Last month",
+  "rptPeriodLastQuarter": "Last quarter",
+  "rptPeriodLastYear": "Last year",
+  "rptPeriodCustom": "Choose dates",
+  "rptAsAt": "As at {date}",
+  "@rptAsAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "rptUnknown": "This report is not available.",
+  "rptFootnote": "From posted journals only. Not a tax filing.",
+  "rptTbNotBalanced": "The trial balance does not balance. Totals are not shown as checked.",
+  "rptTotalIncome": "Total income",
+  "rptOperatingExpenses": "Operating expenses",
+  "rptTotalOperatingExpenses": "Total operating expenses",
+  "rptNetProfit": "Net profit",
+  "rptRevenue": "Revenue",
+  "rptNetMargin": "Net margin",
+  "rptTotalAssets": "Total assets",
+  "rptTotalLiabilities": "Total liabilities",
+  "rptTotalEquity": "Total equity",
+  "rptNetWorth": "Net worth",
+  "rptTotalLiabEquity": "Total liabilities and equity",
+  "rptPriorYearsEarnings": "Profit from earlier years (before {year})",
+  "@rptPriorYearsEarnings": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "rptCurrentYearEarnings": "Current year earnings ({year} to date)",
+  "@rptCurrentYearEarnings": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "rptTotals": "Totals",
+  "rptTotalDebit": "Total debits",
+  "rptTotalCredit": "Total credits",
+  "rptCashIn": "Cash in",
+  "rptCashOut": "Cash out",
+  "rptNetChange": "Net change",
+  "rptCashAtStart": "Cash at start of period",
+  "rptOperating": "Operating activities",
+  "rptInvesting": "Investing activities",
+  "rptFinancing": "Financing activities",
+  "rptCashReceived": "Cash received",
+  "rptCashPaid": "Cash paid",
+  "rptOperatingNet": "Net cash from operating activities",
+  "rptInvestingNet": "Net cash from investing activities",
+  "rptFinancingNet": "Net cash from financing activities",
+  "rptNetChangeInCash": "Net change in cash",
+  "rptCashAtEnd": "Cash at end of period",
+  "rptTotalReceivable": "Total receivable",
+  "rptTotalPayable": "Total payable",
+  "rptPastDue": "Past due",
+  "rptPaidAheadCustomers": "Paid by customers ahead (not yet matched to an invoice)",
+  "rptPaidAheadSuppliers": "Paid to suppliers ahead (not yet matched to a bill)",
+  "rptNetOwedCustomers": "Net owed by customers (balance sheet)",
+  "rptNetOwedSuppliers": "Net owed to suppliers (balance sheet)",
+  "rptOverdueInvoices": "{count, plural, =0{No invoices overdue} =1{1 invoice overdue} other{{count} invoices overdue}}",
+  "@rptOverdueInvoices": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "rptOverdueBills": "{count, plural, =0{No bills overdue} =1{1 bill overdue} other{{count} bills overdue}}",
+  "@rptOverdueBills": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "rptVatThisQuarter": "VAT so far this quarter",
+  "lgrChooseAccount": "Choose an account",
+  "lgrOpening": "Opening balance",
+  "lgrClosing": "Closing balance",
+  "lgrEntries": "{count, plural, =0{No entries} =1{1 entry} other{{count} entries}}",
+  "@lgrEntries": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "lgrNoEntries": "Nothing was posted to this account in the period.",
+  "lgrReversal": "Reversal",
+  "lgrSrcInvoice": "Invoice",
+  "lgrSrcBill": "Bill",
+  "lgrSrcExpense": "Expense",
+  "lgrSrcPayment": "Payment",
+  "lgrSrcCreditNote": "Credit note",
+  "lgrSrcJournal": "Journal",
+  "lgrAddAccount": "Add account",
+  "lgrAddNote": "The account code is given for you. It starts with no entries.",
+  "lgrRenameNote": "The new name is shown for this account. Posted amounts stay as they were.",
+  "lgrAccountName": "Account name",
+  "lgrAccountType": "Account type",
+  "lgrNameNeeded": "Enter an account name, for example ENBD current or Office float.",
+  "lgrAccountSaved": "{name} saved.",
+  "@lgrAccountSaved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "lgrAccountUpdated": "{code} updated.",
+  "@lgrAccountUpdated": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "lgrSwitchOff": "Switch off",
+  "lgrSwitchOn": "Switch on",
+  "lgrSwitchedOff": "Switched off",
+  "lgrSwitchOffTitle": "Switch off {name}?",
+  "@lgrSwitchOffTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "lgrSwitchOffBody": "It is no longer offered for new entries. Posted amounts stay in the books.",
+  "lgrEarningsThisYear": "Earnings this year",
+  "lgrBooksBalance": "Books balance",
+  "lgrOutOfBalance": "Out of balance",
+  "lgrSearch": "Search accounts",
+  "bnkAddAccount": "Add bank account",
+  "bnkAddNote": "The account code is given for you. It starts with no entries.",
+  "bnkNameHint": "e.g. Current account, main",
+  "bnkCannotRename": "This account cannot be renamed yet. Try again later.",
+  "bnkBookBalances": "Cash accounts from your chart of accounts. These are book balances, not bank balances.",
+  "bnkNoFeeds": "Bank feeds are not connected. Import a statement to reconcile.",
+  "bnkReconcileButton": "Reconcile",
+  "bnkIntro": "Match your books to a statement. Import a CSV file from your bank. Matching never changes the books.",
+  "bnkImportCsv": "Import statement (CSV)",
+  "bnkImportTitle": "Import statement",
+  "bnkNoLines": "No statement lines found in that file.",
+  "bnkLinesFound": "{count, plural, =1{1 statement line found} other{{count} statement lines found}}",
+  "@bnkLinesFound": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bnkImportLines": "{count, plural, =1{Import 1 line} other{Import {count} lines}}",
+  "@bnkImportLines": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bnkImportNote": "Importing the same file twice adds nothing.",
+  "bnkAdded": "{count, plural, =1{1 line added.} other{{count} lines added.}}",
+  "@bnkAdded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bnkAddedSkipped": "{added} added, {skipped} already imported and skipped.",
+  "@bnkAddedSkipped": {
+    "placeholders": {
+      "added": {
+        "type": "int"
+      },
+      "skipped": {
+        "type": "int"
+      }
+    }
+  },
+  "bnkNoStatement": "No statement imported for this account",
+  "bnkNoStatementBody": "Download a CSV from your bank with a Date column, a description and either Amount or Debit and Credit columns, then import it.",
+  "bnkNotReconciled": "Not reconciled",
+  "bnkReconciledTo": "Reconciled to {date}",
+  "@bnkReconciledTo": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "bnkBooksBalance": "Books balance",
+  "bnkToMatch": "Lines to match",
+  "bnkStatementLines": "{count, plural, =1{1 statement line} other{{count} statement lines}}",
+  "@bnkStatementLines": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bnkMatched": "Matched: {name}",
+  "@bnkMatched": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "bnkIgnored": "Ignored",
+  "bnkSuggested": "Suggested: {name}",
+  "@bnkSuggested": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "bnkNoMatch": "No match found",
+  "bnkNoMatchNote": "A line with no match is not in the books yet. Record the payment or expense, then come back, or ignore the line if it should stay out.",
+  "bnkMatchTo": "Match to {name}",
+  "@bnkMatchTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "bnkRecordFirst": "Record it first, then match it here",
+  "bnkRecordPayment": "Record a payment received",
+  "bnkIgnore": "Ignore",
+  "bnkIgnoreNote": "Leave this line out, for example a fee you will book later",
+  "bnkUndo": "Undo",
+  "bnkFinish": "Finish",
+  "bnkStatementEnd": "Statement end date",
+  "bnkClosingBalance": "Statement closing balance (AED)",
+  "bnkAmountInvalid": "Enter an amount, for example 12500.00",
+  "bnkBooksOnDate": "Books balance on that date:",
+  "bnkEnterBalance": "Enter the closing balance from your statement to see the difference.",
+  "bnkDifference": "Difference:",
+  "bnkBooksNotOnStatement": "Books entries not on the statement yet: {amount}",
+  "@bnkBooksNotOnStatement": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bnkLinesOpen": "{count, plural, =1{1 statement line is not matched or ignored yet.} other{{count} statement lines are not matched or ignored yet.}}",
+  "@bnkLinesOpen": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bnkNotAgree": "The statement balance does not agree with the books yet.",
+  "bnkFinishButton": "Finish reconciliation",
+  "bsetTermReceipt": "Due on receipt",
+  "bsetTermNet": "Net {days} days",
+  "@bsetTermNet": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "bsetAbuDhabi": "Abu Dhabi",
+  "bsetDubai": "Dubai",
+  "bsetSharjah": "Sharjah",
+  "bsetAjman": "Ajman",
+  "bsetUaq": "Umm Al Quwain",
+  "bsetRak": "Ras Al Khaimah",
+  "bsetFujairah": "Fujairah",
+  "pplType": "Type",
+  "payOvGrossRegular": "Gross regular",
+  "payOvAdditional": "Additional earnings",
+  "payOvAdditionalNote": "Overtime, bonus and extras",
+  "payOvDeductions": "Deductions",
+  "payOvDeductionsNote": "Unpaid leave + authorised",
+  "payOvCost": "Payroll cost",
+  "payOvChartTitle": "Monthly payroll cost",
+  "payOvChartEmpty": "No cost to show yet",
+  "payOvChartEmptyBody": "Run a payroll to see the monthly cost.",
+  "payOvChartNote": "Payroll cost from saved runs: wages earned (basic + allowances + overtime, bonus and extras) less unpaid leave.",
+  "payOvKeyVerified": "Verified",
+  "payOvKeyApproved": "Approved / awaiting payment",
+  "payOvKeyDraft": "Draft (not approved)",
+  "payOvChecks": "AskVi checks",
+  "payOvChecksEmpty": "Nothing to flag yet",
+  "payOvChecksEmptyBody": "Add employees and run a payroll.",
+  "payOvChecksNote": "Rule-based checks on your data · no AI service involved.",
+  "payOvStand": "Where things stand",
+  "payOvActive": "Active employees",
+  "payOvInactive": "{count} inactive",
+  "@payOvInactive": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "payOvBasic": "Total basic salaries",
+  "payOvBasicNote": "Current monthly basic",
+  "payOvMonthlyGross": "Monthly gross payroll",
+  "payOvTotalDeductions": "Total deductions",
+  "payOvNet": "Total net payroll",
+  "payOvAwaitingApproval": "Awaiting approval",
+  "payOvNothingPending": "Nothing pending",
+  "payOvAwaitingPayment": "Awaiting payment confirmation",
+  "payOvBatches": "{count} payroll batch(es)",
+  "@payOvBatches": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "payOvReported": "Reported, awaiting verification",
+  "payOvGratuity": "Estimated gratuity liability",
+  "payOvGratuityNote": "Federal scheme, as of today",
+  "payOvVerified": "Verified payment records",
+  "payOvActivity": "Recent activity",
+  "payOvActivityEmpty": "No activity yet",
+  "payOvActivityEmptyBody": "What your payroll team does is listed here.",
+  "payOvAuditLog": "Audit log",
+  "payOvHistory": "Payroll history",
+  "payOvHistorySub": "Every version, its journals and the audit trail",
+  "payOvDueBanner": "Wages for {month} are due in {days} days.",
+  "@payOvDueBanner": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "payOvDueTodayBanner": "Wages for {month} are due today.",
+  "@payOvDueTodayBanner": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "payOvOverdueBanner": "Wages for {month} are {days} days overdue.",
+  "@payOvOverdueBanner": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "payOvFine": "AskVi calculates payroll and prepares files. Salaries are paid outside AskVi through the employer’s bank, exchange house or WPS agent. “Verified” means an internal review of the employer’s evidence, not confirmation from a bank or MOHRE.",
+  "payStDraft": "Draft",
+  "payStCalculated": "Pending approval",
+  "payStSuperseded": "Superseded",
+  "payStApproved": "Approved",
+  "payStExported": "Awaiting payment confirmation",
+  "payStPartly": "Partially paid",
+  "payStReported": "Pending verification",
+  "payStVerified": "Paid and recorded",
+  "payStRejected": "Payment rejected",
+  "payStCorrection": "Correction required",
+  "payHLede": "Every payroll version, the accounting journals it produced and the full audit trail.",
+  "payHTabRuns": "Payroll runs ({count})",
+  "@payHTabRuns": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "payHTabJournals": "Journal & ledger ({count})",
+  "@payHTabJournals": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "payHTabAudit": "Audit log ({count})",
+  "@payHTabAudit": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "payHVersion": "Version {n}",
+  "@payHVersion": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "payHRevision": "revision",
+  "payHReplacedBy": "replaced by v{n}",
+  "@payHReplacedBy": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "payHApproved": "Approved",
+  "payHViewSnapshot": "View snapshot",
+  "payHContinue": "Continue",
+  "payHNoRuns": "No payroll runs yet",
+  "payHNoRunsBody": "Each month you run is listed here.",
+  "payHLockNote": "Approved payrolls are immutable snapshots. To correct one before payment, create a controlled revision (the original is kept as “Superseded”). After payment, record an adjustment in the next payroll.",
+  "payHJournals": "Payroll journals",
+  "payHJournalsHelp": "Posted to AskVi Books automatically: the accrual on approval, a payment once verified · Prepared = still waiting",
+  "payHNoJournals": "No journals yet",
+  "payHNoJournalsBody": "Approving a payroll prepares its accrual journal.",
+  "payHAccrual": "Accrual on approval",
+  "payHPayment": "Payment",
+  "payHBalanced": "Balanced",
+  "payHNotBalanced": "NOT BALANCED",
+  "payHPosted": "Posted",
+  "payHPrepared": "Prepared",
+  "payHReversed": "Replaced · reversed in Books",
+  "payHWaitingPayment": "Waiting for the payment to be verified before posting.",
+  "payHPost": "Post to Books",
+  "payHPostedToast": "Journal posted to AskVi Books.",
+  "payHDebit": "Debit",
+  "payHCredit": "Credit",
+  "payHTotal": "Total",
+  "payHLedger": "Payroll ledger",
+  "payHLedgerHelp": "Balances from payroll journals posted to Books",
+  "payHLedgerEmpty": "Nothing posted yet.",
+  "payHLedgerNote": "Each journal has a unique key (accrual per payroll version, payment per payment record), so the same event can never be posted twice. Gratuity accruals and pension liabilities are not included.",
+  "payHDr": "{amount} Dr",
+  "@payHDr": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "payHCr": "{amount} Cr",
+  "@payHCr": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "payHExportAudit": "Export audit CSV",
+  "payHExportJournal": "Export journals CSV",
+  "payWApprovedLine": "Wages due {due} · approved {when} by {who}",
+  "@payWApprovedLine": {
+    "placeholders": {
+      "due": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      },
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "payWRecords": "Records in file",
+  "payWValid": "Valid",
+  "payWNotValid": "Not valid",
+  "payWFileTotal": "File total",
+  "payWFileTotalNote": "SCR total {scr} · payroll net {net}",
+  "@payWFileTotalNote": {
+    "placeholders": {
+      "scr": {
+        "type": "String"
+      },
+      "net": {
+        "type": "String"
+      }
+    }
+  },
+  "payWMarkedPaid": "Marked paid",
+  "payWOf": "{a} of {b}",
+  "@payWOf": {
+    "placeholders": {
+      "a": {
+        "type": "int"
+      },
+      "b": {
+        "type": "int"
+      }
+    }
+  },
+  "payWValidation": "WPS file validation",
+  "payWEmployerLine": "Employer {id} · routing {routing}",
+  "@payWEmployerLine": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      },
+      "routing": {
+        "type": "String"
+      }
+    }
+  },
+  "payWNotSet": "not set",
+  "payWAllPassed": "All checks passed: employer ID, routing codes, person IDs, UAE IBAN check digits, positive salaries and matching totals.",
+  "payWFixBefore": "Fix the errors below before downloading.",
+  "payWLastDownloaded": "Last downloaded {when}",
+  "@payWLastDownloaded": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "payWNotDownloaded": "Not downloaded yet",
+  "payWVerification": "Verification",
+  "payWPendingPayments": "Pending employee payments",
+  "payWReview": "Internal documentary review",
+  "payWComplete": "Complete",
+  "payWToReview": "{count} to review",
+  "@payWToReview": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "payWDownloadTemplate": "Download {name}",
+  "@payWDownloadTemplate": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "payWEditTemplates": "Edit templates",
+  "payWCreateTemplate": "Create a template",
+  "payWTemplatesNote": "Your bank file templates are arranged from the approved figures. Not validated as WPS compliant: confirm the layout with your bank or exchange house.",
+  "payWJournals": "Accounting journals",
+  "payWJournalsHelp": "Posted to AskVi Books automatically: the accrual when the payroll is approved, a payment once it is verified. Post to Books retries anything still waiting.",
+  "payWCanPostLater": "Can be posted once the payment is verified",
+  "payWNoJournals": "No journals yet.",
+  "payWAudit": "Audit history",
+  "payWAuditHelp": "Every action on this batch",
+  "payWRecordedBy": "Recorded by {who} · {when}",
+  "@payWRecordedBy": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "payWReviewedBy": "Reviewed by {who} · {when}",
+  "@payWReviewedBy": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "payWNotes": "Notes: {text}",
+  "@payWNotes": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "payTTitle": "Bank file templates",
+  "payTSub": "Your own column layouts for your bank or exchange house",
+  "payTHelp": "Arrange the approved salaries in the columns your bank or exchange house asks for. A template of your own is not automatically WPS compliant: confirm it with them before you rely on it.",
+  "payTAdd": "Add or replace a template",
+  "payTName": "Template name",
+  "payTNameHint": "Using an existing name replaces that template.",
+  "payTSeparator": "Separator",
+  "payTHeader": "First line shows the column headings",
+  "payTWpsOnly": "Only employees paid through WPS",
+  "payTColumn": "Column {n}",
+  "@payTColumn": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "payTNotUsed": "Not used",
+  "payTHeading": "Heading (optional)",
+  "payTAddColumn": "Add a column",
+  "payTSave": "Save template",
+  "payTSaved": "Template saved.",
+  "payTDelete": "Delete {name}",
+  "@payTDelete": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "payTDeleteBody": "The template is removed. Files already downloaded are not changed.",
+  "payTEmpty": "No templates yet",
+  "teamActive": "Active",
+  "teamPending": "Pending",
+  "teamExpired": "Expired",
+  "teamPendingTitle": "Pending invitations",
+  "teamNoActive": "No active teammates for this company yet.",
+  "teamEditRole": "Edit role",
+  "teamResend": "Resend",
+  "teamResent": "Invitation sent again.",
+  "teamPermissions": "Permissions",
+  "teamSaveAccess": "Save access",
+  "teamRoleStaff": "Staff",
+  "teamNoteStaff": "Starts with no modules. Select only the staff permissions needed.",
+  "teamYourInvites": "Invitations for you",
+  "teamInviteTo": "Invitation to {company}",
+  "@teamInviteTo": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "teamAccept": "Accept",
+  "teamDecline": "Decline",
+  "teamAcceptedToast": "Invitation accepted. {company} is now in your companies.",
+  "@teamAcceptedToast": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "teamDeclinedToast": "Invitation declined.",
+  "teamDeclineTitle": "Decline this invitation?",
+  "teamDeclineBody": "You will not join {company}. The owner can invite you again.",
+  "@teamDeclineBody": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "teamAcceptClosed": "Accepting invitations is not open yet.",
+  "teamExpires": "Expires {date}",
+  "@teamExpires": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "payOvWps": "WPS & payments",
+  "salesCurrency": "Currency",
+  "salesBooksAed": "Books (AED)",
+  "salesRateCaption": "1 {currency} = {rate} AED · CBUAE · {date}",
+  "@salesRateCaption": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      },
+      "rate": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "salesRateLastTable": "last published table",
+  "salesRateLoading": "Loading live rate…",
+  "salesRateUnavailable": "Live AED rate is not available yet.",
+  "ledgerPartly": "partly",
+  "ledgerInBooksAed": "In the books (AED)",
+  "ledgerAedInBooks": "{amount} in the books",
+  "@ledgerAedInBooks": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "ledgerPartlyNote": "{amount} of entries have no {currency} amount yet",
+  "@ledgerPartlyNote": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "bnkCurrency": "Currency",
+  "bnkCurrencyNote": "A EUR or USD account shows its balance in that currency, with the AED value the books carry beside it.",
+  "rptCompare": "Compare",
+  "rptCompareNone": "No comparison",
+  "rptCompareYear": "Same period last year",
+  "rptComparePeriod": "Previous period",
+  "rptVs": "vs {amount}",
+  "@rptVs": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "rptExportCsv": "CSV",
+  "rptExportExcel": "Excel",
+  "rptFileSaved": "File saved",
+  "impTitle": "Import data",
+  "impEntryNote": "Move from QuickBooks, Zoho Books or another system",
+  "impIntro": "Bring your chart of accounts, customers, vendors and opening balances into {company}. Nothing in your old system is changed, and you can run this again safely: anything already here is reused.",
+  "@impIntro": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "impWhat": "What this brings in: chart of accounts (bank accounts become AskVi bank accounts), customers and vendors, products and services, and opening balances. Unpaid invoices and bills come in one by one with their original numbers, so they can be paid in AskVi Books. Customer payments and credit notes not yet applied to an invoice go to Customer Deposits.",
+  "impStepSource": "1 · Where are you coming from?",
+  "impSourceQbo": "QuickBooks Online",
+  "impSourceZoho": "Zoho Books",
+  "impSourceOther": "Another system or the AskVi template",
+  "impSourceFilesNote": "Export three reports, upload them here",
+  "impSourceOtherNote": "Sample files you can fill in",
+  "impConnectTitle": "Connect {system} directly",
+  "@impConnectTitle": {
+    "placeholders": {
+      "system": {
+        "type": "String"
+      }
+    }
+  },
+  "impNotSwitchedOn": "Live connection is not switched on for {system} yet. Import from files below, which works today.",
+  "@impNotSwitchedOn": {
+    "placeholders": {
+      "system": {
+        "type": "String"
+      }
+    }
+  },
+  "impConnected": "Connected (read-only)",
+  "impConnectedTo": "Connected to {name} (read-only)",
+  "@impConnectedTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "impLoadFrom": "Load from {system}",
+  "@impLoadFrom": {
+    "placeholders": {
+      "system": {
+        "type": "String"
+      }
+    }
+  },
+  "impDisconnect": "Disconnect",
+  "impConnectButton": "Connect {system}",
+  "@impConnectButton": {
+    "placeholders": {
+      "system": {
+        "type": "String"
+      }
+    }
+  },
+  "impConnectNote": "You approve read-only access on their site. AskVi never changes your data there.",
+  "impConnectOk": "Connected. You can now load your data below.",
+  "impConnectDenied": "Access was not approved, so nothing was connected.",
+  "impConnectFailed": "The connection could not be completed. Please try again.",
+  "impHowTitle": "In {system}",
+  "@impHowTitle": {
+    "placeholders": {
+      "system": {
+        "type": "String"
+      }
+    }
+  },
+  "impHowQbo1": "Reports → Account List → Export to Excel (or CSV).",
+  "impHowQbo2": "Reports → Customer Contact List and Vendor Contact List → Export.",
+  "impHowQbo3": "Reports → Trial Balance, set the date you are moving from → Export.",
+  "impHowZoho1": "Accountant → Chart of Accounts → ⋯ → Export Chart of Accounts.",
+  "impHowZoho2": "Sales → Customers and Purchases → Vendors → ⋯ → Export (or Settings → Data Backup).",
+  "impHowZoho3": "Reports → Accountant → Trial Balance, set the date you are moving from → Export.",
+  "impHowOther1": "Use the sample files below as a guide: one for accounts, one for customers or vendors, one for the trial balance.",
+  "impHowOther2": "Any system that can export a list to CSV or Excel works if it has the same columns.",
+  "impHowNote": "Menu names differ a little between versions. Excel (.xlsx) and CSV files both work.",
+  "impStepFiles": "2 · Upload what you have (all optional)",
+  "impFileAccounts": "Chart of accounts",
+  "impFileAccountsHint": "Columns: Account name and Account type.",
+  "impFileTb": "Trial balance",
+  "impFileTbHint": "Columns: Account, Debit, Credit (or one Balance column).",
+  "impFileCustomers": "Customers",
+  "impFileCustomersHint": "Name, email, phone, address, tax number, terms, currency.",
+  "impFileVendors": "Vendors",
+  "impFileVendorsHint": "Same columns as customers.",
+  "impFileItems": "Products and services",
+  "impFileItemsHint": "Item name, SKU, type, selling price, purchase cost, tax.",
+  "impFileInvoices": "Open invoices (unpaid)",
+  "impFileInvoicesHint": "Invoice number, customer, date, due date, balance. The A/R Aging Detail report works.",
+  "impFileBills": "Open bills (unpaid)",
+  "impFileBillsHint": "Bill number, vendor, date, due date, balance. The A/P Aging Detail report works.",
+  "impFileCredits": "Customer credits (unapplied)",
+  "impFileCreditsHint": "Customer, date, number, unapplied amount. Filled from the A/R Aging Detail report if you upload it as open invoices.",
+  "impChooseFile": "Choose file",
+  "impReplaceFile": "Choose another file",
+  "impRemoveFile": "Remove",
+  "impSample": "Save the sample file",
+  "impRows": "{count} rows",
+  "@impRows": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "impSkippedContacts": "{count} contact(s) will be skipped",
+  "@impSkippedContacts": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "impSkippedItems": "{count} product(s) will be skipped",
+  "@impSkippedItems": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "impStepAccounts": "3 · Check how each account is classified",
+  "impChooseTypes": "Choose a type for the {count} account(s) marked below. AskVi Books needs one for each.",
+  "@impChooseTypes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "impUsesReceivable": "Uses the built-in Accounts receivable account",
+  "impUsesPayable": "Uses the built-in Accounts payable account",
+  "impBecomesBank": "Becomes an AskVi bank account",
+  "impNotInChart": "not in the chart file",
+  "impChooseType": "Choose a type",
+  "impStepOpening": "4 · Opening balances",
+  "impBalancesAsAt": "Balances as at",
+  "impPeriodNote": "The date must fall inside your open period ({start} to {end}).",
+  "@impPeriodNote": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "impNoPeriod": "There is no open accounting period yet, so opening balances cannot be posted.",
+  "impIncludePnl": "Include income and expense balances",
+  "impIncludePnlNote": "Tick this if you are moving part-way through a year and want year-to-date profit carried over; leave it off to start the year fresh and move last year's result into equity.",
+  "impCreditsNote": "Customer credits not yet applied to an invoice ({count} from {customers} customers, {amount}) go to Customer Deposits, one entry per customer.",
+  "@impCreditsNote": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "customers": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "impCreditsNeedInvoices": "Customer credits ({amount}) are only posted together with open invoices. Load the open invoices too.",
+  "@impCreditsNeedInvoices": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "impDocsNote": "Open invoices ({invoices}, {invoiceTotal}) and bills ({bills}, {billTotal}) are posted one by one, so the receivable and payable lines of the trial balance are not posted again. Any difference between them goes to opening equity.",
+  "@impDocsNote": {
+    "placeholders": {
+      "invoices": {
+        "type": "int"
+      },
+      "invoiceTotal": {
+        "type": "String"
+      },
+      "bills": {
+        "type": "int"
+      },
+      "billTotal": {
+        "type": "String"
+      }
+    }
+  },
+  "impTbTotals": "Trial balance in your file: debits {debit} · credits {credit}",
+  "@impTbTotals": {
+    "placeholders": {
+      "debit": {
+        "type": "String"
+      },
+      "credit": {
+        "type": "String"
+      }
+    }
+  },
+  "impBalanced": "balanced",
+  "impDifference": "difference {amount}",
+  "@impDifference": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "impRun": "Import into AskVi Books",
+  "impRunning": "Importing…",
+  "impFailed": "The import stopped unexpectedly. Nothing is lost: run it again and it will skip what is already there.",
+  "impDone": "Import finished",
+  "impResAccounts": "Accounts: {added} added, {reused} already there, {failed} not added.",
+  "@impResAccounts": {
+    "placeholders": {
+      "added": {
+        "type": "int"
+      },
+      "reused": {
+        "type": "int"
+      },
+      "failed": {
+        "type": "int"
+      }
+    }
+  },
+  "impResContacts": "Customers and vendors: {saved} saved, {failed} not saved.",
+  "@impResContacts": {
+    "placeholders": {
+      "saved": {
+        "type": "int"
+      },
+      "failed": {
+        "type": "int"
+      }
+    }
+  },
+  "impResItems": "Products and services: {added} added, {reused} already there, {failed} not added.",
+  "@impResItems": {
+    "placeholders": {
+      "added": {
+        "type": "int"
+      },
+      "reused": {
+        "type": "int"
+      },
+      "failed": {
+        "type": "int"
+      }
+    }
+  },
+  "impResDocs": "Open invoices and bills: {posted} posted ({amount}), {reused} already there, {failed} not posted.",
+  "@impResDocs": {
+    "placeholders": {
+      "posted": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "reused": {
+        "type": "int"
+      },
+      "failed": {
+        "type": "int"
+      }
+    }
+  },
+  "impResCredits": "Customer credits: {posted} customers posted ({amount}), {reused} already there.",
+  "@impResCredits": {
+    "placeholders": {
+      "posted": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "reused": {
+        "type": "int"
+      }
+    }
+  },
+  "impResOpeningPosted": "Opening balances: posted ({lines} lines).",
+  "@impResOpeningPosted": {
+    "placeholders": {
+      "lines": {
+        "type": "int"
+      }
+    }
+  },
+  "impResOpeningAlready": "Opening balances: already posted earlier, so not posted again.",
+  "impResOpeningFailed": "Opening balances: not posted. {message}",
+  "@impResOpeningFailed": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "impResOpeningSkipped": "Opening balances: not included.",
+  "impNotAdded": "What was not added",
+  "impStartOver": "Start again",
+  "impHistTitle": "Full history from QuickBooks",
+  "impHistNote": "Every invoice, payment, bill, expense, transfer and journal from a start date, with balances on that date. Your reports, unpaid invoices and VAT then continue here. Run it again any time before you stop using QuickBooks to bring in what changed.",
+  "impHistStart": "Start date",
+  "impHistCheck": "Check what will come in",
+  "impHistPreview": "{count} entries since {date}. {accounts} accounts will be added.",
+  "@impHistPreview": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      },
+      "accounts": {
+        "type": "int"
+      }
+    }
+  },
+  "impHistFresh": "Books already has {count} entries. Start a fresh book: they are archived (kept, not shown in reports) and the QuickBooks history replaces them. Only the company owner can do this.",
+  "@impHistFresh": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "impHistRun": "Import full history",
+  "impHistReading": "Reading QuickBooks…",
+  "impHistAccounts": "Setting up accounts…",
+  "impHistOpening": "Opening balances…",
+  "impHistMonth": "{month} ({n} of {total})…",
+  "@impHistMonth": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "impHistFx": "Euro, dollar and other currency accounts…",
+  "impHistFxGap": "{name}: {count} entries have no {currency} amount (AED is right)",
+  "@impHistFxGap": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      },
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "impHistFxFailed": "Currency accounts: {message} (AED balances are right)",
+  "@impHistFxFailed": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "impHistComparing": "Comparing with QuickBooks…",
+  "impHistDone": "Done.",
+  "impHistCounts": "{posted} added, {replayed} already here, {changed} to review, {failed} not imported.",
+  "@impHistCounts": {
+    "placeholders": {
+      "posted": {
+        "type": "int"
+      },
+      "replayed": {
+        "type": "int"
+      },
+      "changed": {
+        "type": "int"
+      },
+      "failed": {
+        "type": "int"
+      }
+    }
+  },
+  "impHistMatch": "{date}: all {count} accounts match QuickBooks",
+  "@impHistMatch": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "impHistDiffer": "{date}: {count} of {total} accounts differ from QuickBooks",
+  "@impHistDiffer": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "impHistDiffLine": "{name}: QuickBooks {qbo}, AskVi {askvi}",
+  "@impHistDiffLine": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "qbo": {
+        "type": "String"
+      },
+      "askvi": {
+        "type": "String"
+      }
+    }
+  },
+  "impHistProblems": "{count} entries need a look",
+  "@impHistProblems": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "impHistKept": "What was imported so far is kept; press Import again to carry on.",
+  "impHistNoAnswer": "QuickBooks did not answer. Try again.",
+  "salesCannotEdit": "You can view this invoice but your role cannot change it.",
+  "salesNoLinesToEdit": "This invoice has no lines to change. Delete it and make a new one.",
+  "salesDueCustom": "Choose a date",
+  "salesDueDate": "Due date",
+  "rptUnbalancedDiff": "Difference: {amount}",
+  "@rptUnbalancedDiff": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "rptUnbalancedHelp": "Every entry posts equal debits and credits, so a difference usually comes from opening balances brought in unevenly or an entry on an account missing from the chart. Open the trial balance to see which accounts carry it, open that account's ledger, and correct the entry with a journal.",
+  "vatBox": "Box",
+  "vatBoxStandardIn": "Standard rated supplies, {emirate}",
+  "@vatBoxStandardIn": {
+    "placeholders": {
+      "emirate": {
+        "type": "String"
+      }
+    }
+  },
+  "vatBoxStandardNoEmirate": "Standard rated supplies, emirate not set",
+  "vatBoxTotalOutputs": "Total outputs",
+  "vatBoxExpenses": "Standard rated expenses",
+  "vatBoxTotalInputs": "Total inputs",
+  "vatReturnTitle": "VAT 201 return",
+  "vatUnassignedNote": "{count} invoices have no place of supply, so they sit in the “emirate not set” row. The FTA return needs each sale in an emirate: set the place of supply on those invoices before you file.",
+  "@vatUnassignedNote": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "vatWorkingPaper": "Built from {count} posted documents. Credit notes appear as adjustments. Boxes for reverse charge, imports and tourist refunds are not tracked, so enter those on the FTA portal. This is a working paper, not a filed return.",
+  "@vatWorkingPaper": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "vatReturnsOnRecord": "VAT returns on record",
+  "vatMarkFiled": "Mark as filed",
+  "vatMarkFiledTitle": "Mark {period} as filed?",
+  "@vatMarkFiledTitle": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "vatMarkFiledBody": "Record that this return was filed with the Federal Tax Authority outside AskVi.",
+  "vatMarkedFiled": "Recorded as filed outside AskVi.",
+  "salesFxBalance": "Still owed: {foreign} ({aed} in the books)",
+  "@salesFxBalance": {
+    "placeholders": {
+      "foreign": {
+        "type": "String"
+      },
+      "aed": {
+        "type": "String"
+      }
+    }
+  },
+  "salesFxRate": "Rate (1 {currency} in AED)",
+  "@salesFxRate": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "salesFxAedReceived": "AED received by the bank",
+  "salesFxEnterBoth": "Enter the amount in the invoice currency and the AED received.",
+  "salesFxGain": "Exchange gain {amount}",
+  "@salesFxGain": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "salesFxLoss": "Exchange loss {amount}",
+  "@salesFxLoss": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "salesFxMarksPaid": "Invoice will be marked Paid.",
+  "salesFxStaysOpen": "Invoice stays awaiting payment until the balance in {currency} is cleared.",
+  "@salesFxStaysOpen": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "salesFxKeptInAccount": "This account is kept in {currency}: the amount received in {currency} is recorded on it too.",
+  "@salesFxKeptInAccount": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "salesFxCreditRate": "Credited in {currency} at the invoice's own rate, so it clears the same AED the invoice was booked at.",
+  "@salesFxCreditRate": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "cancelPlanTitle": "Cancel your paid plan?",
+  "cancelPlanBody": "The plan stays on until the end of the period you paid for, then stops. No more card payments are taken. Nothing is bought or charged now.",
+  "cancelPlanAction": "Cancel paid plan",
+  "cancelPlanDone": "Plan cancelled. It will not renew.",
+  "spendWholeQuantity": "Use whole quantities on a bill or expense (no 1.5). Put the price for the whole amount instead.",
+  "spendFileTooLarge": "The file is larger than 8 MB.",
+  "spendFiles": "Files",
+  "spendNoFiles": "No files kept with this one",
+  "spendAddFile": "Add a file",
+  "spendRateKept": "VAT at {rate}%, as saved on this one.",
+  "@spendRateKept": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "spendPostedTitle": "Already in the books",
+  "spendPostedBody": "Only a draft can be changed. To correct this one, reverse its journal in Journals, then record it again.",
+  "spendArchived": "This one is archived. Restore it to change it.",
+  "spendRestore": "Restore",
+  "periodOpenTitle": "Open the books?",
+  "periodOpenBody": "No accounting period is open for this company yet. Opening the books sets up its accounts and an open period, as opening Books on the website does. Nothing is posted.",
+  "periodOpenAction": "Open the books",
+  "periodOpened": "The books are open.",
+  "periodTitle": "Accounting period",
+  "periodOpenLabel": "Open period",
+  "periodNone": "No period is open",
+  "periodOpenBadge": "Open",
+  "estEditTitle": "Change {number}",
+  "@estEditTitle": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "estExpiryRule": "The valid-until date cannot be before the estimate date.",
+  "estDiscountTooBig": "The discount is not valid, or it is more than the estimate total.",
+  "estValidUntil": "Valid until",
+  "estPaymentTerms": "Payment terms",
+  "docSearch": "Search file names",
+  "docNoMatch": "No file name has “{query}”",
+  "@docNoMatch": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "docShowing": "{shown} of {total}",
+  "@docShowing": {
+    "placeholders": {
+      "shown": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "docShowMore": "Show more",
+  "docSeeAll": "See all {total}",
+  "@docSeeAll": {
+    "placeholders": {
+      "total": {
+        "type": "num"
+      }
+    }
+  },
+  "bsetImportTitle": "Import",
+  "bsetImportData": "Import data",
+  "bsetImportBody": "Bring in history from QuickBooks or a spreadsheet",
+  "bsetLogoSaved": "Logo saved. All invoices now show it.",
+  "bsetLogoRemoved": "Logo removed. Invoices now show your company name.",
+  "bsetLogoGallery": "Choose a photo",
+  "bsetLogoFile": "Choose a file",
+  "bsetLogoType": "Use a PNG or JPG image.",
+  "bsetLogoTooBig": "Keep the logo under 280 KB.",
+  "bsetLogoReplace": "Replace",
+  "bsetLogoRule": "PNG or JPG, up to 280 KB. Shown on all your invoices, old and new. With no logo, invoices show your company name.",
+  "helpSearchHint": "Search help, for example \"add an employee\"",
+  "helpTopics": "Topics",
+  "helpPopular": "Popular articles",
+  "helpResults": "Results",
+  "helpNoResults": "Nothing found",
+  "helpNoResultsBody": "Try other words, or ask Vi. Vi answers in your own books.",
+  "helpOfflineShowing": "No connection. Showing what was loaded before.",
+  "helpArticleCount": "{count} articles",
+  "@helpArticleCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "helpStepsTitle": "Steps",
+  "helpTipsTitle": "Tips",
+  "helpRelatedTitle": "Related articles",
+  "helpOpenScreen": "Open this screen",
+  "helpAskViAbout": "Ask Vi about this",
+  "helpStillStuck": "Still stuck? Open a support ticket",
+  "helpArticleMissing": "This article is not available",
+  "helpArticleMissingBody": "It may have been renamed. Go back and search again.",
+  "rcptTitle": "Sales receipts",
+  "rcptNew": "New sales receipt",
+  "rcptSearchHint": "Search by customer or number",
+  "rcptEmpty": "No sales receipts yet",
+  "rcptEmptyBody": "Use a sales receipt when the customer pays at the time of sale.",
+  "rcptNoMatch": "No receipt matches your search",
+  "rcptTotalSum": "Total of the receipts shown",
+  "rcptViewTitle": "Sales receipt",
+  "rcptMethod": "Payment method",
+  "rcptMethodCash": "Cash",
+  "rcptMethodCard": "Card",
+  "rcptMethodBank": "Bank transfer",
+  "rcptMethodCheque": "Cheque",
+  "rcptSave": "Save receipt",
+  "rcptSaveSend": "Save and send receipt",
+  "rcptSaved": "Receipt saved",
+  "rcptNoAccount": "Choose the bank or cash account the money went into.",
+  "rcptNoAccounts": "No bank or cash account found. Add one on the website first.",
+  "rcptCannotPost": "You can read receipts, but your role cannot create them.",
+  "rcptPaidOn": "Paid by {method}",
+  "@rcptPaidOn": {
+    "placeholders": {
+      "method": {
+        "type": "String"
+      }
+    }
+  },
+  "rcptPreview": "Preview",
+  "rcptShare": "Share",
+  "rcptLineTotal": "Total",
+  "lightSalesReceipts": "Sales receipts",
+  "lightSubscription": "Subscription",
+  "lightSubscriptionSub": "Your plan, usage and renewal date",
+  "lightRenewsOn": "Renews on {date}",
+  "@lightRenewsOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "lightEndsOn": "Ends on {date}",
+  "@lightEndsOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "lightFreeMonthNote": "AskVi Business is included until {date}. After that the company moves to the Free plan.",
+  "@lightFreeMonthNote": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "lightFullReports": "Full reports on the website",
+  "lightFullReportsSub": "Balance sheet, cash flow, comparisons and downloads",
+  "lightSave": "Save",
+  "lightSaveSend": "Save & send",
+  "lightSaveSendEstimate": "Save and send",
+  "lightPreview": "Preview",
+  "lightDownload": "Download",
+  "lightShare": "Share",
+  "lightNoPdfViewer": "No app on this phone can open PDFs. Use Download or Share instead.",
+  "lightSavedNotIssued": "Saved, but it could not be issued yet, so it was not sent.",
+  "lightRolesOnWeb": "Detailed permissions can be set on the website.",
+  "lightSettingsProfile": "Your profile",
+  "invProduct": "Product or service",
+  "invProductHint": "Choose a saved item, or type below",
+  "invProductSearch": "Search products and services",
+  "invProductNone": "No saved product matches.",
+  "invProductAdd": "Add a new product",
+  "invProductClear": "Remove the link to the saved item",
+  "invCustomerPick": "Choose a saved customer",
+  "invCustomerSearch": "Search customers",
+  "invCustomerNone": "No saved customer matches.",
+  "invBillTo": "Bill to details",
+  "invBillToNote": "Saved on the customer, so the next invoice has them too.",
+  "invEmail": "Email",
+  "invPhone": "Phone",
+  "invTrn": "TRN (15 digits)",
+  "invAddress": "Address",
+  "invReference": "PO / reference",
+  "invTrnBad": "A TRN has 15 digits.",
+  "invEmailBad": "Check the email address.",
+  "invDetails": "Details",
+  "invLineDetails": "Line details",
+  "invFilled": "{count} filled",
+  "@invFilled": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "invPackHint": "This looks like a {pack} business. Turn on its invoice fields on the website (Books settings).",
+  "@invPackHint": {
+    "placeholders": {
+      "pack": {
+        "type": "String"
+      }
+    }
+  },
+  "invFieldNone": "None",
+  "invFieldDate": "Choose a date",
+  "invFieldBad": "Check {field}.",
+  "@invFieldBad": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      }
+    }
+  },
+  "legalTitle": "Legal & agreements",
+  "legalAgreeTitle": "Please review and agree",
+  "legalAgreeLede": "Tick each box to continue. You can read every document first.",
+  "legalSupport": "Help and support",
+  "legalSecurity": "Security",
+  "legalDpa": "Data processing agreement",
+  "legalServiceTerms": "Professional services terms",
+  "legalHistory": "What you accepted",
+  "legalNoHistory": "Nothing recorded yet.",
+  "aiConsentTitle": "Share data with AI providers?",
+  "aiConsentBody": "To answer in Vi, turn speech into text and read documents, AskVi sends what you type, say or attach, with the company records needed, to Anthropic and OpenAI. They may process it outside your country.",
+  "aiAllow": "Allow",
+  "aiNotAllowed": "Not sent. Vi, voice and document reading need your permission to share data with the AI providers.",
+  "aiSharing": "AI data sharing"
 }

@@ -13,6 +13,8 @@ import 'books_screens.dart';
 import 'forms.dart';
 import 'invoice_screens.dart' show TotalsCard;
 import 'money.dart';
+import 'payroll_history.dart' show PayrollJournalCard, payStateBadge;
+import 'payroll_overview.dart' show stampText;
 import 'payroll_screens.dart' show monthText;
 import 'sales_actions.dart' show fileSaverProvider;
 
@@ -30,6 +32,18 @@ class PaymentsScreen extends ConsumerWidget {
       final file = await ref.read(workspaceProvider).post('/payroll/$companyId/runs/$runId/sif', const {});
       saved = await ref.read(fileSaverProvider)('${file['fileName']}', base64Decode('${file['data']}'));
     });
+    if (ok && saved && context.mounted) toast(context, l.fileSaved);
+  }
+
+  /// A bank file in one of the company's own layouts.
+  Future<void> _template(BuildContext context, WidgetRef ref, String companyId, String templateId) async {
+    final l = context.l10n;
+    var saved = false;
+    final ok = await attempt(context, () async {
+      final file = await ref.read(workspaceProvider).post('/payroll/$companyId/runs/$runId/template', {'templateId': templateId});
+      saved = await ref.read(fileSaverProvider)('${file['fileName']}', base64Decode('${file['data']}'));
+    });
+    ref.invalidate(remoteProvider);
     if (ok && saved && context.mounted) toast(context, l.fileSaved);
   }
 
@@ -68,11 +82,78 @@ class PaymentsScreen extends ConsumerWidget {
         final waiting = employees.where((e) => e['status'] == 'unpaid' || e['status'] == 'failed').toList();
         final issues = rowsOf(data['issues']);
         final payments = rowsOf(data['payments']);
+        final validation = data['validation'] is Map ? (data['validation'] as Map).cast<String, dynamic>() : null;
+        final employer = data['employer'] is Map ? (data['employer'] as Map).cast<String, dynamic>() : const <String, dynamic>{};
+        final templates = rowsOf(data['templates']);
+        final journals = rowsOf(data['journals']);
+        final audit = rowsOf(data['audit']);
+        // The website's four steps: approved, awaiting payment confirmation, pending verification, paid and recorded.
+        final state = data['state'];
+        final rank = switch (state) {
+          'verified' => 3,
+          'reported_paid' || 'partially_paid' => 2,
+          'exported' => 1,
+          _ => 0,
+        };
+        final steps = [l.payStApproved, l.payStExported, state == 'partially_paid' ? l.payStPartly : l.payStReported, l.payStVerified];
         return [
           Text(l.noMoneyMoves, style: _note),
           const SizedBox(height: AP.s3),
+          if (state != null) ...[
+            ApCard(
+              padding: const EdgeInsets.all(AP.s4),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  // The badge drops under the month when both cannot fit.
+                  Wrap(
+                    spacing: AP.s2,
+                    runSpacing: AP.s1,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [Text('${monthText(context, data['period'])} · v${data['version'] ?? 1}', style: const TextStyle(fontWeight: FontWeight.w600)), payStateBadge(l, state)],
+                  ),
+                  const SizedBox(height: 2),
+                  Text(l.payWApprovedLine(dayText(context, data['due']), stampText(context, data['approvedAt']), '${data['approvedBy'] ?? '—'}'), style: _note),
+                  const SizedBox(height: AP.s3),
+                  for (var i = 0; i < steps.length; i++)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 3),
+                      child: Row(
+                        children: [
+                          Icon(i < rank ? TI.checkCircle : TI.hourglass, size: 16, color: i < rank ? AP.pos : i == rank ? AP.mid : AP.t4),
+                          const SizedBox(width: AP.s2),
+                          Expanded(child: Text(steps[i], style: TextStyle(fontSize: 13.5, color: i <= rank ? AP.t1 : AP.t3, fontWeight: i == rank ? FontWeight.w600 : FontWeight.w400))),
+                        ],
+                      ),
+                    ),
+                ],
+              ),
+            ),
+            const SizedBox(height: AP.s3),
+          ],
+          if (validation != null) ...[
+            ApStats([
+              (l.payWRecords, Text('${validation['records']} · ${validation['ok'] == true ? l.payWValid : l.payWNotValid}')),
+              (l.payWFileTotal, Money(validation['fileTotal'], size: 22, weight: FontWeight.w300)),
+              (l.payWMarkedPaid, Text(l.payWOf(data['paidCount'] as int? ?? 0, employees.length))),
+              (l.payWPendingPayments, Text('${data['pending'] ?? 0}')),
+            ]),
+            const SizedBox(height: AP.s2),
+            Text(l.payWFileTotalNote(money(validation['scrTotal']), money(validation['payrollNet'])), style: _note),
+            const SizedBox(height: AP.s3),
+          ],
           TotalsCard([(l.netPay, data['payable']), (l.recordedPaid, data['reported']), (l.checkedPaid, data['verified']), (l.stillToPay, data['unpaid'])]),
-          ApSectionTitle(l.wpsFile),
+          ApSectionTitle(l.payWValidation),
+          Text(l.payWEmployerLine('${employer['id'] ?? ''}'.isEmpty ? l.payWNotSet : '${employer['id']}', '${employer['routing'] ?? ''}'.isEmpty ? l.payWNotSet : '${employer['routing']}'), style: _note),
+          if (validation != null) ...[
+            const SizedBox(height: AP.s2),
+            Text(validation['ok'] == true ? l.payWAllPassed : l.payWFixBefore, style: TextStyle(fontSize: 13, color: validation['ok'] == true ? AP.pos : AP.neg)),
+          ],
+          if (data['canExport'] == true) ...[
+            const SizedBox(height: AP.s2),
+            Text(data['exportedAt'] != null ? l.payWLastDownloaded(stampText(context, data['exportedAt'])) : l.payWNotDownloaded, style: _note),
+          ],
+          const SizedBox(height: AP.s2),
           Text(l.wpsTestOnly, style: _note),
           if (issues.isNotEmpty) ...[
             const SizedBox(height: AP.s2),
@@ -84,6 +165,21 @@ class PaymentsScreen extends ConsumerWidget {
           if (data['canDownload'] == true) ...[
             const SizedBox(height: AP.s3),
             ApButton(l.downloadWps, icon: TI.documents, kind: BtnKind.secondary, onPressed: () => _download(context, ref, companyId)),
+          ],
+          ApSectionTitle(l.payWVerification),
+          CardList([
+            ApRow(title: l.payWPendingPayments, trailing: Text('${data['pending'] ?? 0}')),
+            ApRow(
+              title: l.payWReview,
+              trailing: Text(state == 'verified' ? l.payWComplete : (data['toReview'] as int? ?? 0) > 0 ? l.payWToReview(data['toReview'] as int) : '—'),
+            ),
+          ]),
+          if (data['canExport'] == true) ...[
+            const SizedBox(height: AP.s3),
+            for (final t in templates) ...[
+              ApButton(l.payWDownloadTemplate('${t['name']}'), icon: TI.download, kind: BtnKind.secondary, onPressed: () => _template(context, ref, companyId, '${t['id']}')),
+              const SizedBox(height: AP.s2),
+            ],
           ],
           ApSectionTitle(monthText(context, data['period'])),
           CardList([
@@ -138,6 +234,9 @@ class PaymentsScreen extends ConsumerWidget {
                     ],
                   ),
                   Text(joined([dayText(context, p['date']), p['method'], p['provider'], p['note']]), style: _note),
+                  if (p['recordedBy'] != null) Text(l.payWRecordedBy('${p['recordedBy']}', stampText(context, p['recordedAt'])), style: _note),
+                  if (p['reviewedBy'] != null) Text(l.payWReviewedBy('${p['reviewedBy']}', stampText(context, p['reviewedAt'])), style: _note),
+                  if ('${p['notes'] ?? ''}'.isNotEmpty) Text(l.payWNotes('${p['notes']}'), style: _note),
                   if (p['proof'] != null)
                     Align(
                       alignment: AlignmentDirectional.centerStart,
@@ -174,6 +273,21 @@ class PaymentsScreen extends ConsumerWidget {
               ),
             ),
             const SizedBox(height: AP.s2),
+          ],
+          if (data.containsKey('journals')) ...[
+            ApSectionTitle(l.payWJournals),
+            Text(l.payWJournalsHelp, style: _note),
+            const SizedBox(height: AP.s2),
+            if (journals.isEmpty) Text(l.payWNoJournals, style: _note),
+            for (final j in journals) PayrollJournalCard(j, companyId: companyId),
+          ],
+          if (audit.isNotEmpty) ...[
+            ApSectionTitle(l.payWAudit),
+            Text(l.payWAuditHelp, style: _note),
+            const SizedBox(height: AP.s2),
+            CardList([
+              for (final a in audit) ApRow(title: '${a['action']}', subtitle: joined([a['detail'], a['by'], stampText(context, a['at'])]), icon: TI.requests),
+            ]),
           ],
         ];
       },

@@ -114,7 +114,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get signOut => 'تسجيل الخروج';
 
   @override
-  String get talkToAdvisor => 'تحدّث إلى مستشار';
+  String get talkToAdvisor => 'تواصل مع مختص';
 
   @override
   String get searchOrAsk => 'ابحث أو اسأل Vi';
@@ -237,7 +237,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get navSupport => 'الدعم';
 
   @override
-  String get navHelp => 'المساعدة والمستشار';
+  String get navHelp => 'المساعدة والمختصون';
 
   @override
   String get navTeam => 'الفريق';
@@ -349,7 +349,8 @@ class AppLocalizationsAr extends AppLocalizations {
       'قراءة المستندات غير متاحة الآن. يمكنك إدخال البيانات يدوياً.';
 
   @override
-  String get scanNotStored => 'تعذّر حفظ الملف. يمكنك رفعه لاحقاً من askvi.ae.';
+  String get scanNotStored =>
+      'تعذّر حفظ الملف. يمكنك رفعه لاحقاً من المستندات.';
 
   @override
   String get checkDetails => 'راجع ما تمت قراءته وصحّح أي خطأ.';
@@ -460,7 +461,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get noPeopleBody =>
-      'يظهر هنا الملاك والمديرون والموظفون. أضفهم على askvi.ae.';
+      'يظهر هنا الملاك والمديرون والموظفون. أضفهم عبر «إضافة شخص».';
 
   @override
   String get newRequest => 'طلب جديد';
@@ -469,7 +470,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get noRequests => 'لا توجد طلبات بعد';
 
   @override
-  String get noRequestsBody => 'ابدأ طلباً وسيتولاه أحد المستشارين.';
+  String get noRequestsBody =>
+      'ابدأ طلباً للحصول على مساعدة مهنية. لا يُشارك شيء مع أي مزوّد قبل تفويضك.';
 
   @override
   String get requestKind => 'بماذا تحتاج المساعدة؟';
@@ -955,7 +957,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get equityLabel => 'حقوق الملكية';
 
   @override
-  String get sheetNotBalanced => 'الميزانية غير متوازنة. تحقق منها في الموقع.';
+  String get sheetNotBalanced => 'الميزانية العمومية غير متوازنة.';
 
   @override
   String get vatOnSales => 'ضريبة المبيعات';
@@ -1256,7 +1258,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get helpAskViBody => 'إجابات سريعة عن شركتك';
 
   @override
-  String get helpAdvisorBody => 'اطلب من مختص أن يقوم بالعمل';
+  String get helpAdvisorBody => 'اطلب مساعدة مهنية';
 
   @override
   String get helpTicketBody => 'أبلغ فريق AskVi بمشكلة';
@@ -1518,7 +1520,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get cancelPlanFirst =>
-      'ألغِ خطتك المدفوعة أولاً من الموقع، ضمن الفوترة. حذف الحساب لا يوقف الدفع بالبطاقة.';
+      'خطتك المدفوعة ما زالت تتجدد بالبطاقة. حذف الحساب لا يوقف الدفع بالبطاقة، لذا ألغِ الخطة أولاً. تبقى سارية حتى نهاية الفترة المدفوعة.';
 
   @override
   String get recordPayment => 'تسجيل دفعة';
@@ -1544,7 +1546,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get noOpenPeriod =>
-      'لا توجد فترة محاسبية مفتوحة. افتح الدفاتر في الموقع.';
+      'لا توجد فترة محاسبية مفتوحة. افتح الدفاتر من إعدادات الدفاتر، ثم حاول مرة أخرى.';
 
   @override
   String get savePdfLabel => 'حفظ PDF';
@@ -1689,7 +1691,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get productGoods => 'منتج';
 
   @override
-  String get productIncomplete => 'أدخل الاسم والرمز والوصف والسعر.';
+  String get productIncomplete => 'أدخل الاسم والسعر.';
+
+  @override
+  String get optionalLabel => 'اختياري';
 
   @override
   String get navJournals => 'قيود اليومية';
@@ -2150,7 +2155,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get setupNotifyBody =>
-      'نذكّرك قبل موعد الرخصة أو الإقامة أو ضريبة القيمة المضافة، وعندما يرد مستشارك.';
+      'نذكّرك قبل موعد الرخصة أو الإقامة أو ضريبة القيمة المضافة، وعندما يرد المختص.';
 
   @override
   String get setupCameraTitle => 'الكاميرا والميكروفون';
@@ -2342,8 +2347,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get noticeRequests => 'الطلبات';
 
   @override
-  String get noticeRequestsNote =>
-      'عندما يحتاج مستشارك شيئًا أو ينتهي من العمل';
+  String get noticeRequestsNote => 'عندما يحتاج المختص شيئاً أو ينتهي من العمل';
 
   @override
   String get noticeTickets => 'تذاكر الدعم';
@@ -2565,7 +2569,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get earlier => 'سابقاً';
 
   @override
-  String get yourAdvisor => 'مستشارك';
+  String get yourAdvisor => 'المختص';
 
   @override
   String get callUs => 'اتصل بنا';
@@ -3360,4 +3364,3168 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get viReportThanks => 'شكرًا، سيراجع فريق AskVi هذه الإجابة.';
+
+  @override
+  String get navCreditNotes => 'إشعارات دائنة';
+
+  @override
+  String get navPaymentsIn => 'المدفوعات المستلمة';
+
+  @override
+  String get navPaymentsOut => 'المدفوعات المسددة';
+
+  @override
+  String get navSuppliers => 'الموردون';
+
+  @override
+  String get navVendorCredits => 'أرصدة الموردين الدائنة';
+
+  @override
+  String get navChart => 'دليل الحسابات';
+
+  @override
+  String get navLedger => 'دفتر الأستاذ العام';
+
+  @override
+  String get navReconcile => 'مطابقة';
+
+  @override
+  String get navPayrollReports => 'تقارير الرواتب';
+
+  @override
+  String get navReminders => 'التذكيرات';
+
+  @override
+  String get navBooksSettings => 'إعدادات الدفاتر';
+
+  @override
+  String get navSecurity => 'أمان تسجيل الدخول';
+
+  @override
+  String get navApiKeys => 'مفاتيح API';
+
+  @override
+  String get payDraftTitle => 'المسودة الشهرية';
+
+  @override
+  String get payDraftBody =>
+      'في هذا اليوم من كل شهر يُعدّ AskVi مسودة الرواتب ويرسل بريدًا إلى المالك ومسؤول الرواتب. لا يُعتمد أو يُدفع أي شيء تلقائيًا.';
+
+  @override
+  String get payDraftDay => 'يوم الشهر (من 1 إلى 28)';
+
+  @override
+  String get payDraftOffHelp => 'اتركه فارغًا لإيقافه.';
+
+  @override
+  String get payDraftSave => 'حفظ يوم المسودة';
+
+  @override
+  String get payPaidBy => 'طريقة الدفع';
+
+  @override
+  String get payGrossMonthly => 'الإجمالي الشهري';
+
+  @override
+  String get payViewOnly =>
+      'يمكن لمالك الرواتب أو مسؤول الرواتب فقط تعديل الموظفين.';
+
+  @override
+  String get payEmployeeTitle => 'الموظف';
+
+  @override
+  String get payMissingWps => 'تفاصيل نظام حماية الأجور ناقصة';
+
+  @override
+  String get payMissingWpsNote => 'لا يمكن إدراجهم في ملف حماية الأجور';
+
+  @override
+  String get payBlocked => 'لا يمكن الدفع لهم في المرحلة الأولى';
+
+  @override
+  String get payBlockedNote => 'غير مدعوم بعد';
+
+  @override
+  String get payRepRun => 'الرواتب';
+
+  @override
+  String get payRepCompare => 'المقارنة مع (الفرق)';
+
+  @override
+  String get payRepNone => 'لا شيء';
+
+  @override
+  String payRepDraftRun(String month, int version) {
+    return '$month · الإصدار $version (مسودة)';
+  }
+
+  @override
+  String payRepRunLabel(String month, int version) {
+    return '$month · الإصدار $version';
+  }
+
+  @override
+  String get payRepDraftWarn =>
+      'هذه الرواتب غير معتمدة. التقارير مُعلَّمة كمسودة وقد تتغير.';
+
+  @override
+  String get payRepSummary => 'ملخص الرواتب الشهري';
+
+  @override
+  String get payRepEmployeesPaid => 'الموظفون المدفوع لهم';
+
+  @override
+  String get payRepBasic => 'الرواتب الأساسية';
+
+  @override
+  String get payRepAllowances => 'البدلات الثابتة';
+
+  @override
+  String get payRepGrossRegular => 'إجمالي الراتب الثابت';
+
+  @override
+  String get payRepOvertime => 'العمل الإضافي';
+
+  @override
+  String get payRepBonus => 'المكافآت';
+
+  @override
+  String get payRepExtras => 'مدفوعات إضافية';
+
+  @override
+  String get payRepUnpaidLeave => 'خصومات الإجازة غير المدفوعة';
+
+  @override
+  String get payRepAuthorised => 'الخصومات المصرّح بها';
+
+  @override
+  String get payRepTotalDeductions => 'إجمالي الخصومات';
+
+  @override
+  String get payRepNet => 'صافي الرواتب';
+
+  @override
+  String get payRepDue => 'تاريخ استحقاق الأجور';
+
+  @override
+  String get payRepVariance => 'فرق الرواتب';
+
+  @override
+  String payRepVs(String now, String before) {
+    return '$now مقابل $before';
+  }
+
+  @override
+  String get payRepChange => 'التغيّر';
+
+  @override
+  String get payRepNewPerson => 'جديد';
+
+  @override
+  String get payRepTotal => 'الإجمالي';
+
+  @override
+  String get payRepNoChange => 'لا تغيير';
+
+  @override
+  String get payDrvJoined => 'انضم';
+
+  @override
+  String get payDrvNotInCurrent => 'غير موجود في الحالية';
+
+  @override
+  String get payDrvSalary => 'تغيّر الراتب';
+
+  @override
+  String get payDrvOvertime => 'العمل الإضافي';
+
+  @override
+  String get payDrvUnpaidLeave => 'إجازة غير مدفوعة';
+
+  @override
+  String get payDrvBonus => 'مكافأة';
+
+  @override
+  String get payRepFiles => 'التقارير';
+
+  @override
+  String get payRepFilesNote =>
+      'يُسجَّل كل تصدير في سجل التدقيق. يُنزَّل ملف حماية الأجور نفسه من صفحة الدفعات.';
+
+  @override
+  String get payRepCsv => 'CSV';
+
+  @override
+  String get payRepApproveFirst => 'اعتمد أولًا';
+
+  @override
+  String get payRepNotYet => 'ليس بعد';
+
+  @override
+  String get payRepNoRuns => 'لا توجد دورات رواتب بعد';
+
+  @override
+  String get payRepNoRunsBody => 'تظهر قسائم الرواتب والتقارير بعد تشغيل شهر.';
+
+  @override
+  String get payRepAllPayslips => 'كل قسائم الرواتب';
+
+  @override
+  String get payExpSummary => 'ملخص الرواتب الشهري';
+
+  @override
+  String get payExpSummarySub => 'الإجماليات حسب البند للإدارة';
+
+  @override
+  String get payExpSalary => 'تفصيل رواتب الموظفين';
+
+  @override
+  String get payExpSalarySub =>
+      'الأساسي والبدلات والإضافي والمكافأة والخصومات والصافي';
+
+  @override
+  String get payExpBank => 'ملخص تعليمات التحويل البنكي';
+
+  @override
+  String get payExpBankSub =>
+      'من يُدفع له، رقم الآيبان، رمز التوجيه والمبلغ. يحتوي على تفاصيل بنكية.';
+
+  @override
+  String get payExpWps => 'تقرير التحقق من ملف حماية الأجور';
+
+  @override
+  String get payExpWpsSub => 'فحص المعرّف والآيبان والتوجيه والإجماليات';
+
+  @override
+  String get payExpStatus => 'تقرير حالة الدفع';
+
+  @override
+  String get payExpStatusSub => 'حالة كل موظف: مُبلَّغ، مُتحقَّق، غير مدفوع';
+
+  @override
+  String get payExpUnpaid => 'الموظفون غير المدفوع لهم أو المدفوع لهم جزئيًا';
+
+  @override
+  String get payExpUnpaidSub => 'في جميع الرواتب المعتمدة';
+
+  @override
+  String get payExpVariance => 'تقرير فروق الرواتب';
+
+  @override
+  String get payExpVarianceSub => 'يحتاج إلى دورة رواتب ثانية';
+
+  @override
+  String get payExpGratuity => 'التزام مكافأة نهاية الخدمة';
+
+  @override
+  String get payExpGratuitySub => 'تقدير حتى اليوم، النظام الاتحادي';
+
+  @override
+  String get payExpJournal => 'قيود الرواتب';
+
+  @override
+  String get payExpJournalSub => 'كل سطر قيد';
+
+  @override
+  String get payExpAudit => 'سجل التدقيق';
+
+  @override
+  String get payExpAuditSub => 'كل إجراء، الأحدث أولًا';
+
+  @override
+  String get viDeleteChat => 'حذف المحادثة';
+
+  @override
+  String get viDeleteChatBody =>
+      'سيتم حذف هذه المحادثة ورسائلها من التطبيق والموقع. لا يمكن التراجع عن ذلك.';
+
+  @override
+  String get viChatDeleted => 'تم حذف المحادثة.';
+
+  @override
+  String viWorkedSteps(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'أنجز $count خطوات',
+      one: 'أنجز خطوة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get salesAddDiscount => 'إضافة خصم';
+
+  @override
+  String get salesWholeQuantity =>
+      'يجب أن تكون الكميات أعدادًا صحيحة، كما في الموقع.';
+
+  @override
+  String get salesPreparingPdf => 'جارٍ تجهيز ملف PDF. يستغرق ذلك بضع ثوانٍ.';
+
+  @override
+  String salesQuoteSubject(String number, String company) {
+    return 'عرض سعر $number · $company';
+  }
+
+  @override
+  String get salesQuoteEmailNote =>
+      'هذا عرض سعر فقط. ليس فاتورة ولا يسجل إيرادات أو ذممًا مدينة أو ضريبة.';
+
+  @override
+  String get salesNoCreditNotes => 'لا توجد إشعارات دائنة بعد';
+
+  @override
+  String get salesNoCreditNotesBody =>
+      'لإصدار إشعار، افتح فاتورة صادرة واختر إشعار دائن.';
+
+  @override
+  String get salesIssued => 'صادر';
+
+  @override
+  String salesAgainstInvoice(String number) {
+    return 'مقابل $number';
+  }
+
+  @override
+  String get salesOpenInvoice => 'فتح الفاتورة';
+
+  @override
+  String get salesNoPaymentsIn => 'لم تُستلم أي دفعات بعد';
+
+  @override
+  String get salesNoPaymentsInBody => 'سجّل دفعة على فاتورة صادرة.';
+
+  @override
+  String get salesNoPaymentsOut => 'لم تُدفع أي دفعات بعد';
+
+  @override
+  String get salesNoPaymentsOutBody => 'سجّل دفعة على فاتورة مورد.';
+
+  @override
+  String get salesCustomersOwe => 'ما زال العملاء مدينين بـ';
+
+  @override
+  String get salesYouStillOwe => 'ما زلت مدينًا بـ';
+
+  @override
+  String get salesAppliedTo => 'مطبقة على';
+
+  @override
+  String get salesMethod => 'الطريقة';
+
+  @override
+  String get salesAddSupplier => 'إضافة مورد';
+
+  @override
+  String get salesEditSupplier => 'تعديل المورد';
+
+  @override
+  String get salesNoSuppliers => 'لا يوجد موردون بعد';
+
+  @override
+  String get salesUsualCategory => 'فئة المصروف المعتادة';
+
+  @override
+  String get salesNoSupplierCredits => 'لا توجد أرصدة دائنة من الموردين بعد';
+
+  @override
+  String get salesNoSupplierCreditsBody =>
+      'سجّل فاتورة مورد أولًا، ثم سجّل رصيد المورد الدائن مقابلها.';
+
+  @override
+  String get salesNewSupplierCredit => 'رصيد دائن جديد من مورد';
+
+  @override
+  String get salesSupplierCreditIntro =>
+      'أرصدة يمنحك إياها الموردون. يخفض الرصيد فاتورة المورد المسجلة وتكلفتها والضريبة التي استرددتها.';
+
+  @override
+  String get salesBillLabel => 'فاتورة المورد';
+
+  @override
+  String get salesExpenseAccount => 'حساب المصروف';
+
+  @override
+  String get salesSupplierCreditDone => 'تم تسجيل رصيد المورد الدائن.';
+
+  @override
+  String get salesSupplierCreditConfirm => 'تسجيل هذا الرصيد الدائن من المورد؟';
+
+  @override
+  String salesSupplierCreditConfirmBody(String amount) {
+    return 'يُخصم $amount من هذه الفاتورة. لا يمكن تعديل رصيد مسجل.';
+  }
+
+  @override
+  String get salesNoOpenBills => 'لا توجد فواتير موردين برصيد يمكن تخفيضه.';
+
+  @override
+  String get salesSeveralReceipts => 'عدة إيصالات';
+
+  @override
+  String get salesBulkIntro =>
+      'أضف الإيصالات واحدًا تلو الآخر. يُقرأ كل إيصال ثم يُحفظ كمصروف مسودة لتراجعه قبل تسجيله في الدفاتر.';
+
+  @override
+  String get salesAddReceipt => 'إضافة إيصال';
+
+  @override
+  String salesSaveDrafts(int count) {
+    return 'حفظ $count كمسودات';
+  }
+
+  @override
+  String get salesReceiptIncomplete =>
+      'تعذرت قراءة المورد أو رقم الإيصال أو المبلغ. أضف هذا الإيصال وحده.';
+
+  @override
+  String salesBulkSaved(int count) {
+    return 'تم حفظ $count. راجع كل واحد ثم سجّله في الدفاتر.';
+  }
+
+  @override
+  String get salesNotSaved => 'لم يُحفظ';
+
+  @override
+  String get compRenewed => 'لقد جددت بالفعل';
+
+  @override
+  String get compPausedNote =>
+      'أخبرتنا أن هذا تم تجديده. التذكيرات متوقفة حتى يتحقق فريقنا. ارفع المستند الجديد ليتم تحديث التاريخ.';
+
+  @override
+  String get compRenewedTitle => 'هل جددت بالفعل؟';
+
+  @override
+  String get compRenewedBody =>
+      'تتوقف التذكيرات لهذا التاريخ حتى يتحقق فريقنا. ارفع المستند الجديد ليتم تحديث التاريخ.';
+
+  @override
+  String get compAskHelp => 'اطلب المساعدة من فريقنا';
+
+  @override
+  String get remTitle => 'تذكيرات قبل انتهاء أي شيء.';
+
+  @override
+  String get remSub => 'تواريخ الشركات التي تملكها أو تتابعها.';
+
+  @override
+  String get remNoneTitle => 'لا توجد تذكيرات بعد';
+
+  @override
+  String get remNoneBody =>
+      'تظهر التذكيرات لمالكي الشركات وللأشخاص الذين يختارونهم.';
+
+  @override
+  String get remOpenDates => 'التواريخ المفتوحة';
+
+  @override
+  String get remNoDates => 'لا توجد تواريخ مفتوحة مسجلة.';
+
+  @override
+  String get remEmailKinds => 'التذكيرات التي تصلني بالبريد';
+
+  @override
+  String get remSaveChoices => 'حفظ الاختيارات';
+
+  @override
+  String get remKindsNote => 'يُطبق ما دامت رسائل التذكير مفعلة في الإعدادات.';
+
+  @override
+  String remTeamTitle(String company) {
+    return 'أرسل أيضاً إلى هؤلاء الأشخاص بشأن $company';
+  }
+
+  @override
+  String get remSavePeople => 'حفظ الأشخاص';
+
+  @override
+  String get remTeamNote =>
+      'يجب على كل شخص أيضاً تفعيل رسائل التذكير في إعداداته.';
+
+  @override
+  String get pplEmployees => 'الموظفون';
+
+  @override
+  String get pplWindowAll => 'الكل';
+
+  @override
+  String pplWindowDays(int days) {
+    return '$days يوماً';
+  }
+
+  @override
+  String get pplNoEmployees => 'لا يوجد موظفون بعد';
+
+  @override
+  String get pplNoEmployeesBody =>
+      'تظهر تواريخ انتهاء التأشيرة والهوية الإماراتية وبطاقة العمل هنا بعد إضافة الموظفين.';
+
+  @override
+  String get pplNoExpiries => 'لا توجد تواريخ انتهاء في هذه الفترة';
+
+  @override
+  String get pplNoExpiriesBody =>
+      'تظهر تواريخ انتهاء التأشيرة والهوية الإماراتية وبطاقة العمل هنا بعد تسجيلها.';
+
+  @override
+  String get pplPassport => 'جواز السفر';
+
+  @override
+  String get pplVisa => 'تأشيرة الإقامة';
+
+  @override
+  String get pplEid => 'الهوية الإماراتية';
+
+  @override
+  String get pplNotApplicable => 'لا ينطبق';
+
+  @override
+  String get pplNotProvided => 'غير مقدم';
+
+  @override
+  String get pplOnFile => 'محفوظ';
+
+  @override
+  String pplExpires(String date) {
+    return 'ينتهي في $date';
+  }
+
+  @override
+  String get pplNoConfirmedExpiry => 'لا يوجد تاريخ انتهاء مؤكد';
+
+  @override
+  String get pplIdentity => 'الهوية';
+
+  @override
+  String get pplNationality => 'الجنسية';
+
+  @override
+  String get pplDob => 'تاريخ الميلاد';
+
+  @override
+  String get pplRoleTitle => 'الدور في الشركة';
+
+  @override
+  String get pplEmployment => 'التوظيف';
+
+  @override
+  String get pplNotEmployee => 'ليس موظفاً';
+
+  @override
+  String get pplNoRoles => 'لا توجد أدوار مسجلة';
+
+  @override
+  String get pplCorporate => 'كيان اعتباري';
+
+  @override
+  String get pplInactive => 'غير نشط';
+
+  @override
+  String get pplEnded => 'منتهٍ';
+
+  @override
+  String get pplPassportExpiry => 'انتهاء جواز السفر';
+
+  @override
+  String get pplVisaExpiry => 'انتهاء تأشيرة الإقامة';
+
+  @override
+  String get pplEidExpiry => 'انتهاء الهوية الإماراتية';
+
+  @override
+  String get homeOwedToYou => 'المستحق لك';
+
+  @override
+  String get homeYouOwe => 'المستحق عليك';
+
+  @override
+  String get homeCash => 'النقد';
+
+  @override
+  String get homeProfitYear => 'الربح هذا العام';
+
+  @override
+  String homeMoneyNote(String company) {
+    return '$company، الدفاتر المرحّلة';
+  }
+
+  @override
+  String get homeMoneyEmpty => 'يظهر عند وجود قيود في الدفاتر';
+
+  @override
+  String get homeMoneyTitle => 'المال';
+
+  @override
+  String get coRenewSoon => 'جدد قريباً';
+
+  @override
+  String get coLicenceRenewsIn => 'يتجدد الترخيص خلال';
+
+  @override
+  String get coLicenceExpired => 'انتهى الترخيص';
+
+  @override
+  String coDaysCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count يوماً',
+      one: 'يوم واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String coDaysAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'قبل $count يوماً',
+      one: 'قبل يوم واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get coToday => 'اليوم';
+
+  @override
+  String get coOpenRequests => 'الطلبات المفتوحة';
+
+  @override
+  String get coLicenceStatus => 'حالة الترخيص';
+
+  @override
+  String get docThisCompany => 'هذه الشركة';
+
+  @override
+  String get docAllCompanies => 'كل الشركات';
+
+  @override
+  String get bsetProfile => 'ملف النشاط التجاري';
+
+  @override
+  String get bsetProfileNote =>
+      'تأتي البيانات القانونية من سجل شركتك. لتغييرها، حدّث ملف الشركة.';
+
+  @override
+  String get bsetLegalName => 'الاسم القانوني';
+
+  @override
+  String get bsetLicenceNo => 'رقم الترخيص التجاري';
+
+  @override
+  String get bsetJurisdiction => 'الجهة / الشكل القانوني';
+
+  @override
+  String get bsetIncorporated => 'تاريخ التأسيس';
+
+  @override
+  String get bsetCurrency => 'العملة';
+
+  @override
+  String get bsetCurrencyValue => 'AED · الدرهم الإماراتي';
+
+  @override
+  String get bsetContact => 'بيانات الاتصال المطبوعة على الفواتير';
+
+  @override
+  String get bsetPhone => 'الهاتف';
+
+  @override
+  String get bsetDefaults => 'الإعدادات الافتراضية للفواتير الجديدة';
+
+  @override
+  String get bsetDefaultsNote =>
+      'تُستخدم عند بدء فاتورة جديدة. يمكنك تغييرها في كل فاتورة.';
+
+  @override
+  String get bsetTerms => 'شروط الدفع';
+
+  @override
+  String get bsetEmirate => 'الإمارة';
+
+  @override
+  String get bsetNoEmirate => 'غير محدد';
+
+  @override
+  String get bsetNotes => 'ملاحظات';
+
+  @override
+  String get bsetNumbering => 'الترقيم';
+
+  @override
+  String get bsetNextNumber => 'رقم الفاتورة التالية';
+
+  @override
+  String get bsetNumberNote =>
+      'يُعطى الرقم النهائي عند حفظ الفاتورة في الدفاتر.';
+
+  @override
+  String get bsetVat => 'ضريبة القيمة المضافة';
+
+  @override
+  String get bsetVatRegistered => 'مسجل في ضريبة القيمة المضافة';
+
+  @override
+  String get bsetTrn => 'رقم التسجيل الضريبي';
+
+  @override
+  String get bsetRegisteredSince => 'مسجل منذ';
+
+  @override
+  String get bsetReturnPeriod => 'فترة الإقرار';
+
+  @override
+  String get bsetSalesRate => 'نسبة المبيعات الافتراضية';
+
+  @override
+  String get bsetStandardRate => 'قياسية 5%';
+
+  @override
+  String get bsetCt => 'ضريبة الشركات';
+
+  @override
+  String get bsetCtRegistered => 'مسجل في ضريبة الشركات';
+
+  @override
+  String get bsetCtTrn => 'رقم ضريبة الشركات';
+
+  @override
+  String get bsetNotOnFile => 'غير مسجل';
+
+  @override
+  String get bsetAccounting => 'المحاسبة';
+
+  @override
+  String get bsetYearStarts => 'بداية السنة المالية';
+
+  @override
+  String get bsetYearValue => '1 يناير · مقفل';
+
+  @override
+  String get bsetYearNote => 'تغييره يحتاج دعم AskVi';
+
+  @override
+  String get bsetBaseCurrency => 'العملة الأساسية';
+
+  @override
+  String get bsetBaseCurrencyNote => 'لا يمكن تغييرها بعد وجود قيود';
+
+  @override
+  String get bsetAppearance => 'المظهر';
+
+  @override
+  String get bsetAppearanceNote =>
+      'صمم الفاتورة الضريبية. لا تتغير المبالغ المرحّلة وضريبة القيمة المضافة والقيود.';
+
+  @override
+  String get bsetTemplate => 'القالب';
+
+  @override
+  String get bsetColour => 'اللون';
+
+  @override
+  String get bsetLogo => 'شعار الشركة';
+
+  @override
+  String get bsetNoLogo => 'لا يوجد شعار بعد. تظهر الفواتير باسم شركتك.';
+
+  @override
+  String get bsetSaveDesign => 'حفظ كافتراضي للشركة';
+
+  @override
+  String get bsetOwnerOnly => 'يمكن لمالك الشركة فقط تغيير هذا.';
+
+  @override
+  String get bsetFields => 'النشاط وحقول الفاتورة';
+
+  @override
+  String get bsetFieldsNote =>
+      'اختر نشاطك لإضافة التفاصيل التي يتوقعها عملاؤك مثل أرقام الشاسيه أو بوليصة الشحن أو أسماء المشاريع. لا تغير هذه المبالغ أو الضريبة.';
+
+  @override
+  String get bsetIndustry => 'النشاط';
+
+  @override
+  String get bsetNoIndustry => 'بدون حزمة نشاط';
+
+  @override
+  String bsetSuggested(String name) {
+    return '$name (مقترح)';
+  }
+
+  @override
+  String get bsetOnInvoice => 'على الفاتورة';
+
+  @override
+  String get bsetOnLine => 'على كل بند';
+
+  @override
+  String get bsetAddField => 'إضافة حقل';
+
+  @override
+  String get bsetFieldLabel => 'اسم الحقل';
+
+  @override
+  String get bsetFieldWhere => 'المكان';
+
+  @override
+  String get bsetSaveFields => 'حفظ الحقول';
+
+  @override
+  String get bsetTooManyFields => 'هذا أقصى عدد مسموح من الحقول هناك.';
+
+  @override
+  String get secIntro =>
+      'متوقف إلا إذا فعّلته. عند تفعيله يطلب AskVi رمزاً من 6 أرقام من تطبيق المصادقة بعد تسجيل الدخول بالبريد أو Google لحماية شركاتك ومستنداتك وبياناتك المحاسبية.';
+
+  @override
+  String get secTitle => 'التحقق بخطوتين';
+
+  @override
+  String get secOn => 'مفعل · تطبيق المصادقة متصل';
+
+  @override
+  String get secOff => 'متوقف · غير مُعد';
+
+  @override
+  String get secSetUp => 'إعداد تطبيق المصادقة';
+
+  @override
+  String get secAddBackup => 'إضافة تطبيق مصادقة احتياطي';
+
+  @override
+  String get secEnrollHelp =>
+      'في تطبيق المصادقة، أضف حساباً بمفتاح الإعداد هذا، أو افتحه مباشرة في تطبيق المصادقة على هذا الهاتف.';
+
+  @override
+  String get secOpenApp => 'فتح في تطبيق المصادقة';
+
+  @override
+  String get secKeyLabel => 'مفتاح الإعداد · احتفظ به سراً';
+
+  @override
+  String get secThenCode =>
+      'ثم أدخل رمزاً أدناه للإنهاء. لا يصبح الإعداد فعالاً حتى يتم التحقق من الرمز.';
+
+  @override
+  String get secCode => 'رمز المصادقة';
+
+  @override
+  String get secEnable => 'تفعيل التحقق بخطوتين';
+
+  @override
+  String get secEnabled =>
+      'التحقق بخطوتين مفعل. يمكنك إضافة تطبيق مصادقة احتياطي أدناه.';
+
+  @override
+  String get secPrimary => 'أساسي · متصل';
+
+  @override
+  String get secBackup => 'احتياطي · متصل';
+
+  @override
+  String get secRemove => 'إزالة تطبيق المصادقة';
+
+  @override
+  String get secRemoveHelp =>
+      'أدخل رمزاً جديداً لتأكيد الإزالة. إزالة آخر تطبيق مصادقة يوقف التحقق بخطوتين.';
+
+  @override
+  String get secConfirmRemove => 'تأكيد الإزالة';
+
+  @override
+  String get secRemoved => 'تمت إزالة تطبيق المصادقة.';
+
+  @override
+  String get secDiscard => 'تجاهل الإعداد غير المكتمل';
+
+  @override
+  String get secCodeSix => 'أدخل الرمز المكون من 6 أرقام من تطبيق المصادقة.';
+
+  @override
+  String get secFooter =>
+      'احتفظ بتطبيق مصادقة احتياطي قبل تغيير هاتفك. فقدت الوصول؟ جرب تطبيق مصادقة آخر مسجلاً؛ لا يمكن إزالة هذه الحماية بتسجيل الدخول بالبريد وحده.';
+
+  @override
+  String secAuthenticatorN(int n) {
+    return 'تطبيق المصادقة $n';
+  }
+
+  @override
+  String get secCopyKey => 'نسخ مفتاح الإعداد';
+
+  @override
+  String get secCopied => 'تم النسخ';
+
+  @override
+  String get akeyIntro =>
+      'اسمح لنظام آخر بإرسال العملاء والفواتير والمصروفات والموظفين إلى AskVi.';
+
+  @override
+  String get akeyOwnersOnly => 'يمكن لمالكي الشركات فقط إنشاء المفاتيح';
+
+  @override
+  String get akeyOwnersOnlyBody =>
+      'اطلب من مالك شركتك إنشاء مفتاح، أو أضف شركتك أولاً.';
+
+  @override
+  String get akeyMake => 'إنشاء مفتاح';
+
+  @override
+  String get akeyMakeHelp =>
+      'يعمل المفتاح لشركة واحدة فقط. كل ما يرسله يُحفظ كأنك أدخلته بنفسك، لذا احتفظ به سراً. يمكنك إزالة المفتاح في أي وقت.';
+
+  @override
+  String get akeyCompany => 'الشركة';
+
+  @override
+  String get akeyName => 'اسم المفتاح (النظام الذي سيستخدمه)';
+
+  @override
+  String get akeyNameHint => 'مثال: متجر Shopify';
+
+  @override
+  String get akeyMakeButton => 'إنشاء مفتاح API';
+
+  @override
+  String akeyNew(String company) {
+    return 'مفتاحك الجديد لـ $company. انسخه الآن: لن يظهر مرة أخرى.';
+  }
+
+  @override
+  String get akeyCopy => 'نسخ المفتاح';
+
+  @override
+  String get akeyYours => 'مفاتيحك';
+
+  @override
+  String get akeyNone => 'لا توجد مفاتيح بعد.';
+
+  @override
+  String akeyLive(int count) {
+    return '$count فعال';
+  }
+
+  @override
+  String akeyMeta(String made, String used) {
+    return 'أُنشئ $made · آخر استخدام $used';
+  }
+
+  @override
+  String get akeyNever => 'أبداً';
+
+  @override
+  String get akeyRemove => 'إزالة';
+
+  @override
+  String get akeyRemoveTitle => 'إزالة هذا المفتاح؟';
+
+  @override
+  String akeyRemoveBody(String name) {
+    return 'يتوقف $name عن العمل فوراً.';
+  }
+
+  @override
+  String get akeyHowTo => 'طريقة الاستخدام';
+
+  @override
+  String akeyHowToBody(String base) {
+    return 'أرسل JSON إلى $base مع الترويسة Authorization: Bearer askvi_… المبالغ بالدرهم قبل الضريبة. أضف ترويسة Idempotency-Key لكي تُحفظ الفاتورة أو المصروف المعاد إرسالهما مرة واحدة فقط.';
+  }
+
+  @override
+  String get akeyNameNeeded => 'أعطِ المفتاح اسماً، مثل النظام الذي سيستخدمه.';
+
+  @override
+  String get rptPnlNote => 'الإيرادات ناقص المصروفات';
+
+  @override
+  String get rptBsNote => 'الأصول والالتزامات وحقوق الملكية';
+
+  @override
+  String get rptCashFlow => 'التدفق النقدي';
+
+  @override
+  String get rptCfNote => 'النقد الداخل والخارج';
+
+  @override
+  String get rptTrialBalance => 'ميزان المراجعة';
+
+  @override
+  String get rptTbNote => 'المدين والدائن لكل حساب';
+
+  @override
+  String get rptReceivables => 'الذمم المدينة';
+
+  @override
+  String get rptPayables => 'الذمم الدائنة';
+
+  @override
+  String get rptLedgerNote => 'حركة الحساب مع الرصيد الجاري';
+
+  @override
+  String get rptChartNote => 'الفئات وراء كل رقم';
+
+  @override
+  String get rptPeriod => 'الفترة';
+
+  @override
+  String get rptPeriodYtd => 'منذ بداية السنة';
+
+  @override
+  String get rptPeriodMonth => 'هذا الشهر';
+
+  @override
+  String get rptPeriodLastMonth => 'الشهر الماضي';
+
+  @override
+  String get rptPeriodLastQuarter => 'الربع الماضي';
+
+  @override
+  String get rptPeriodLastYear => 'السنة الماضية';
+
+  @override
+  String get rptPeriodCustom => 'اختر التواريخ';
+
+  @override
+  String rptAsAt(String date) {
+    return 'كما في $date';
+  }
+
+  @override
+  String get rptUnknown => 'هذا التقرير غير متاح.';
+
+  @override
+  String get rptFootnote => 'من القيود المرحّلة فقط. ليس إقرارًا ضريبيًا.';
+
+  @override
+  String get rptTbNotBalanced =>
+      'ميزان المراجعة غير متوازن. لا تُعرض المجاميع على أنها مدققة.';
+
+  @override
+  String get rptTotalIncome => 'إجمالي الإيرادات';
+
+  @override
+  String get rptOperatingExpenses => 'المصروفات التشغيلية';
+
+  @override
+  String get rptTotalOperatingExpenses => 'إجمالي المصروفات التشغيلية';
+
+  @override
+  String get rptNetProfit => 'صافي الربح';
+
+  @override
+  String get rptRevenue => 'الإيرادات';
+
+  @override
+  String get rptNetMargin => 'هامش الربح الصافي';
+
+  @override
+  String get rptTotalAssets => 'إجمالي الأصول';
+
+  @override
+  String get rptTotalLiabilities => 'إجمالي الالتزامات';
+
+  @override
+  String get rptTotalEquity => 'إجمالي حقوق الملكية';
+
+  @override
+  String get rptNetWorth => 'صافي القيمة';
+
+  @override
+  String get rptTotalLiabEquity => 'إجمالي الالتزامات وحقوق الملكية';
+
+  @override
+  String rptPriorYearsEarnings(String year) {
+    return 'أرباح السنوات السابقة (قبل $year)';
+  }
+
+  @override
+  String rptCurrentYearEarnings(String year) {
+    return 'أرباح السنة الحالية ($year حتى اليوم)';
+  }
+
+  @override
+  String get rptTotals => 'المجاميع';
+
+  @override
+  String get rptTotalDebit => 'إجمالي المدين';
+
+  @override
+  String get rptTotalCredit => 'إجمالي الدائن';
+
+  @override
+  String get rptCashIn => 'النقد الداخل';
+
+  @override
+  String get rptCashOut => 'النقد الخارج';
+
+  @override
+  String get rptNetChange => 'صافي التغير';
+
+  @override
+  String get rptCashAtStart => 'النقد في بداية الفترة';
+
+  @override
+  String get rptOperating => 'الأنشطة التشغيلية';
+
+  @override
+  String get rptInvesting => 'الأنشطة الاستثمارية';
+
+  @override
+  String get rptFinancing => 'الأنشطة التمويلية';
+
+  @override
+  String get rptCashReceived => 'النقد المستلم';
+
+  @override
+  String get rptCashPaid => 'النقد المدفوع';
+
+  @override
+  String get rptOperatingNet => 'صافي النقد من الأنشطة التشغيلية';
+
+  @override
+  String get rptInvestingNet => 'صافي النقد من الأنشطة الاستثمارية';
+
+  @override
+  String get rptFinancingNet => 'صافي النقد من الأنشطة التمويلية';
+
+  @override
+  String get rptNetChangeInCash => 'صافي التغير في النقد';
+
+  @override
+  String get rptCashAtEnd => 'النقد في نهاية الفترة';
+
+  @override
+  String get rptTotalReceivable => 'إجمالي المستحق لك';
+
+  @override
+  String get rptTotalPayable => 'إجمالي المستحق عليك';
+
+  @override
+  String get rptPastDue => 'متأخر السداد';
+
+  @override
+  String get rptPaidAheadCustomers =>
+      'مدفوعات مقدمة من العملاء (لم تُربط بفاتورة بعد)';
+
+  @override
+  String get rptPaidAheadSuppliers =>
+      'مدفوعات مقدمة للموردين (لم تُربط بفاتورة مورد بعد)';
+
+  @override
+  String get rptNetOwedCustomers => 'صافي المستحق على العملاء (الميزانية)';
+
+  @override
+  String get rptNetOwedSuppliers => 'صافي المستحق للموردين (الميزانية)';
+
+  @override
+  String rptOverdueInvoices(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count فاتورة متأخرة',
+      many: '$count فاتورة متأخرة',
+      few: '$count فواتير متأخرة',
+      two: 'فاتورتان متأخرتان',
+      one: 'فاتورة واحدة متأخرة',
+      zero: 'لا فواتير متأخرة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rptOverdueBills(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count فواتير موردين متأخرة',
+      one: 'فاتورة مورد واحدة متأخرة',
+      zero: 'لا فواتير موردين متأخرة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rptVatThisQuarter => 'ضريبة القيمة المضافة حتى الآن هذا الربع';
+
+  @override
+  String get lgrChooseAccount => 'اختر حسابًا';
+
+  @override
+  String get lgrOpening => 'الرصيد الافتتاحي';
+
+  @override
+  String get lgrClosing => 'الرصيد الختامي';
+
+  @override
+  String lgrEntries(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count قيود',
+      one: 'قيد واحد',
+      zero: 'لا قيود',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get lgrNoEntries => 'لم يُرحّل شيء إلى هذا الحساب في هذه الفترة.';
+
+  @override
+  String get lgrReversal => 'عكس قيد';
+
+  @override
+  String get lgrSrcInvoice => 'فاتورة';
+
+  @override
+  String get lgrSrcBill => 'فاتورة مورد';
+
+  @override
+  String get lgrSrcExpense => 'مصروف';
+
+  @override
+  String get lgrSrcPayment => 'دفعة';
+
+  @override
+  String get lgrSrcCreditNote => 'إشعار دائن';
+
+  @override
+  String get lgrSrcJournal => 'قيد يومية';
+
+  @override
+  String get lgrAddAccount => 'إضافة حساب';
+
+  @override
+  String get lgrAddNote => 'يُعطى رمز الحساب تلقائيًا. يبدأ بدون قيود.';
+
+  @override
+  String get lgrRenameNote =>
+      'يظهر الاسم الجديد لهذا الحساب. تبقى المبالغ المرحّلة كما هي.';
+
+  @override
+  String get lgrAccountName => 'اسم الحساب';
+
+  @override
+  String get lgrAccountType => 'نوع الحساب';
+
+  @override
+  String get lgrNameNeeded =>
+      'أدخل اسم الحساب، مثل حساب الإمارات دبي الوطني الجاري أو صندوق المكتب.';
+
+  @override
+  String lgrAccountSaved(String name) {
+    return 'تم حفظ $name.';
+  }
+
+  @override
+  String lgrAccountUpdated(String code) {
+    return 'تم تحديث $code.';
+  }
+
+  @override
+  String get lgrSwitchOff => 'إيقاف';
+
+  @override
+  String get lgrSwitchOn => 'تشغيل';
+
+  @override
+  String get lgrSwitchedOff => 'موقوف';
+
+  @override
+  String lgrSwitchOffTitle(String name) {
+    return 'إيقاف $name؟';
+  }
+
+  @override
+  String get lgrSwitchOffBody =>
+      'لن يُعرض للقيود الجديدة. تبقى المبالغ المرحّلة في الدفاتر.';
+
+  @override
+  String get lgrEarningsThisYear => 'أرباح هذه السنة';
+
+  @override
+  String get lgrBooksBalance => 'الدفاتر متوازنة';
+
+  @override
+  String get lgrOutOfBalance => 'غير متوازنة';
+
+  @override
+  String get lgrSearch => 'ابحث في الحسابات';
+
+  @override
+  String get bnkAddAccount => 'إضافة حساب بنكي';
+
+  @override
+  String get bnkAddNote => 'يُعطى رمز الحساب تلقائيًا. يبدأ بدون قيود.';
+
+  @override
+  String get bnkNameHint => 'مثال: الحساب الجاري الرئيسي';
+
+  @override
+  String get bnkCannotRename =>
+      'لا يمكن إعادة تسمية هذا الحساب الآن. حاول لاحقًا.';
+
+  @override
+  String get bnkBookBalances =>
+      'حسابات النقد من دليل حساباتك. هذه أرصدة الدفاتر وليست أرصدة البنك.';
+
+  @override
+  String get bnkNoFeeds =>
+      'الربط المباشر مع البنك غير متصل. استورد كشف حساب لإجراء التسوية.';
+
+  @override
+  String get bnkReconcileButton => 'تسوية';
+
+  @override
+  String get bnkIntro =>
+      'طابق دفاترك مع كشف الحساب. استورد ملف CSV من بنكك. المطابقة لا تغيّر الدفاتر أبدًا.';
+
+  @override
+  String get bnkImportCsv => 'استيراد كشف حساب (CSV)';
+
+  @override
+  String get bnkImportTitle => 'استيراد كشف الحساب';
+
+  @override
+  String get bnkNoLines => 'لم يتم العثور على أسطر في هذا الملف.';
+
+  @override
+  String bnkLinesFound(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تم العثور على $count أسطر',
+      one: 'تم العثور على سطر واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bnkImportLines(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'استيراد $count أسطر',
+      one: 'استيراد سطر واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bnkImportNote => 'استيراد الملف نفسه مرتين لا يضيف شيئًا.';
+
+  @override
+  String bnkAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تمت إضافة $count أسطر.',
+      one: 'تمت إضافة سطر واحد.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bnkAddedSkipped(int added, int skipped) {
+    return 'تمت إضافة $added، وتم تخطي $skipped مستورد سابقًا.';
+  }
+
+  @override
+  String get bnkNoStatement => 'لم يتم استيراد كشف لهذا الحساب';
+
+  @override
+  String get bnkNoStatementBody =>
+      'نزّل ملف CSV من بنكك يحتوي عمود التاريخ والوصف وإما عمود المبلغ أو عمودي المدين والدائن، ثم استورده.';
+
+  @override
+  String get bnkNotReconciled => 'غير مسوّى';
+
+  @override
+  String bnkReconciledTo(String date) {
+    return 'تمت التسوية حتى $date';
+  }
+
+  @override
+  String get bnkBooksBalance => 'رصيد الدفاتر';
+
+  @override
+  String get bnkToMatch => 'أسطر للمطابقة';
+
+  @override
+  String bnkStatementLines(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count أسطر في الكشف',
+      one: 'سطر واحد في الكشف',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bnkMatched(String name) {
+    return 'مطابق: $name';
+  }
+
+  @override
+  String get bnkIgnored => 'متجاهل';
+
+  @override
+  String bnkSuggested(String name) {
+    return 'مقترح: $name';
+  }
+
+  @override
+  String get bnkNoMatch => 'لا توجد مطابقة';
+
+  @override
+  String get bnkNoMatchNote =>
+      'السطر بدون مطابقة غير موجود في الدفاتر بعد. سجّل الدفعة أو المصروف ثم عد، أو تجاهل السطر إن كان يجب استبعاده.';
+
+  @override
+  String bnkMatchTo(String name) {
+    return 'مطابقة مع $name';
+  }
+
+  @override
+  String get bnkRecordFirst => 'سجّله أولًا ثم طابقه هنا';
+
+  @override
+  String get bnkRecordPayment => 'تسجيل دفعة مستلمة';
+
+  @override
+  String get bnkIgnore => 'تجاهل';
+
+  @override
+  String get bnkIgnoreNote => 'استبعد هذا السطر، مثل رسوم ستسجلها لاحقًا';
+
+  @override
+  String get bnkUndo => 'تراجع';
+
+  @override
+  String get bnkFinish => 'إنهاء';
+
+  @override
+  String get bnkStatementEnd => 'تاريخ نهاية الكشف';
+
+  @override
+  String get bnkClosingBalance => 'الرصيد الختامي في الكشف (درهم)';
+
+  @override
+  String get bnkAmountInvalid => 'أدخل مبلغًا، مثل 12500.00';
+
+  @override
+  String get bnkBooksOnDate => 'رصيد الدفاتر في ذلك التاريخ:';
+
+  @override
+  String get bnkEnterBalance => 'أدخل الرصيد الختامي من الكشف لرؤية الفرق.';
+
+  @override
+  String get bnkDifference => 'الفرق:';
+
+  @override
+  String bnkBooksNotOnStatement(String amount) {
+    return 'قيود في الدفاتر ليست في الكشف بعد: $amount';
+  }
+
+  @override
+  String bnkLinesOpen(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count أسطر لم تُطابق أو تُتجاهل بعد.',
+      one: 'سطر واحد لم يُطابق أو يُتجاهل بعد.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bnkNotAgree => 'رصيد الكشف لا يتفق مع الدفاتر بعد.';
+
+  @override
+  String get bnkFinishButton => 'إنهاء التسوية';
+
+  @override
+  String get bsetTermReceipt => 'مستحق عند الاستلام';
+
+  @override
+  String bsetTermNet(int days) {
+    return 'صافي $days يوماً';
+  }
+
+  @override
+  String get bsetAbuDhabi => 'أبوظبي';
+
+  @override
+  String get bsetDubai => 'دبي';
+
+  @override
+  String get bsetSharjah => 'الشارقة';
+
+  @override
+  String get bsetAjman => 'عجمان';
+
+  @override
+  String get bsetUaq => 'أم القيوين';
+
+  @override
+  String get bsetRak => 'رأس الخيمة';
+
+  @override
+  String get bsetFujairah => 'الفجيرة';
+
+  @override
+  String get pplType => 'النوع';
+
+  @override
+  String get payOvGrossRegular => 'الإجمالي العادي';
+
+  @override
+  String get payOvAdditional => 'مكاسب إضافية';
+
+  @override
+  String get payOvAdditionalNote => 'العمل الإضافي والمكافآت والإضافات';
+
+  @override
+  String get payOvDeductions => 'الخصومات';
+
+  @override
+  String get payOvDeductionsNote => 'إجازة غير مدفوعة + خصومات معتمدة';
+
+  @override
+  String get payOvCost => 'تكلفة الرواتب';
+
+  @override
+  String get payOvChartTitle => 'تكلفة الرواتب الشهرية';
+
+  @override
+  String get payOvChartEmpty => 'لا توجد تكلفة لعرضها بعد';
+
+  @override
+  String get payOvChartEmptyBody => 'شغّل مسير رواتب لرؤية التكلفة الشهرية.';
+
+  @override
+  String get payOvChartNote =>
+      'تكلفة الرواتب من المسيرات المحفوظة: الأجور المستحقة (الأساسي + البدلات + العمل الإضافي والمكافآت والإضافات) ناقص الإجازة غير المدفوعة.';
+
+  @override
+  String get payOvKeyVerified => 'تم التحقق';
+
+  @override
+  String get payOvKeyApproved => 'معتمد / بانتظار الدفع';
+
+  @override
+  String get payOvKeyDraft => 'مسودة (غير معتمدة)';
+
+  @override
+  String get payOvChecks => 'فحوصات AskVi';
+
+  @override
+  String get payOvChecksEmpty => 'لا شيء للتنبيه بعد';
+
+  @override
+  String get payOvChecksEmptyBody => 'أضف موظفين وشغّل مسير رواتب.';
+
+  @override
+  String get payOvChecksNote =>
+      'فحوصات قائمة على قواعد لبياناتك · دون أي خدمة ذكاء اصطناعي.';
+
+  @override
+  String get payOvStand => 'الوضع الحالي';
+
+  @override
+  String get payOvActive => 'الموظفون النشطون';
+
+  @override
+  String payOvInactive(int count) {
+    return '$count غير نشط';
+  }
+
+  @override
+  String get payOvBasic => 'إجمالي الرواتب الأساسية';
+
+  @override
+  String get payOvBasicNote => 'الأساسي الشهري الحالي';
+
+  @override
+  String get payOvMonthlyGross => 'إجمالي الرواتب الشهري';
+
+  @override
+  String get payOvTotalDeductions => 'إجمالي الخصومات';
+
+  @override
+  String get payOvNet => 'صافي الرواتب الإجمالي';
+
+  @override
+  String get payOvAwaitingApproval => 'بانتظار الاعتماد';
+
+  @override
+  String get payOvNothingPending => 'لا شيء معلق';
+
+  @override
+  String get payOvAwaitingPayment => 'بانتظار تأكيد الدفع';
+
+  @override
+  String payOvBatches(int count) {
+    return '$count دفعة رواتب';
+  }
+
+  @override
+  String get payOvReported => 'مُبلّغ عنه، بانتظار التحقق';
+
+  @override
+  String get payOvGratuity => 'التزام مكافأة نهاية الخدمة المقدر';
+
+  @override
+  String get payOvGratuityNote => 'النظام الاتحادي، حتى اليوم';
+
+  @override
+  String get payOvVerified => 'سجلات الدفع المتحقق منها';
+
+  @override
+  String get payOvActivity => 'النشاط الأخير';
+
+  @override
+  String get payOvActivityEmpty => 'لا يوجد نشاط بعد';
+
+  @override
+  String get payOvActivityEmptyBody => 'يظهر هنا ما يقوم به فريق الرواتب.';
+
+  @override
+  String get payOvAuditLog => 'سجل التدقيق';
+
+  @override
+  String get payOvHistory => 'سجل الرواتب';
+
+  @override
+  String get payOvHistorySub => 'كل نسخة وقيودها وسجل التدقيق';
+
+  @override
+  String payOvDueBanner(String month, int days) {
+    return 'أجور $month مستحقة خلال $days أيام.';
+  }
+
+  @override
+  String payOvDueTodayBanner(String month) {
+    return 'أجور $month مستحقة اليوم.';
+  }
+
+  @override
+  String payOvOverdueBanner(String month, int days) {
+    return 'أجور $month متأخرة $days أيام.';
+  }
+
+  @override
+  String get payOvFine =>
+      'يحسب AskVi الرواتب ويجهّز الملفات. تُدفع الرواتب خارج AskVi عبر بنك صاحب العمل أو شركة الصرافة أو وكيل نظام حماية الأجور. «تم التحقق» تعني مراجعة داخلية لأدلة صاحب العمل، وليست تأكيدًا من بنك أو من وزارة الموارد البشرية والتوطين.';
+
+  @override
+  String get payStDraft => 'مسودة';
+
+  @override
+  String get payStCalculated => 'بانتظار الاعتماد';
+
+  @override
+  String get payStSuperseded => 'مستبدل';
+
+  @override
+  String get payStApproved => 'معتمد';
+
+  @override
+  String get payStExported => 'بانتظار تأكيد الدفع';
+
+  @override
+  String get payStPartly => 'مدفوع جزئيًا';
+
+  @override
+  String get payStReported => 'بانتظار التحقق';
+
+  @override
+  String get payStVerified => 'مدفوع ومسجل';
+
+  @override
+  String get payStRejected => 'تم رفض الدفعة';
+
+  @override
+  String get payStCorrection => 'يلزم تصحيح';
+
+  @override
+  String get payHLede =>
+      'كل نسخة من الرواتب والقيود المحاسبية الناتجة عنها وسجل التدقيق الكامل.';
+
+  @override
+  String payHTabRuns(int count) {
+    return 'مسيرات الرواتب ($count)';
+  }
+
+  @override
+  String payHTabJournals(int count) {
+    return 'القيود والدفتر ($count)';
+  }
+
+  @override
+  String payHTabAudit(int count) {
+    return 'سجل التدقيق ($count)';
+  }
+
+  @override
+  String payHVersion(int n) {
+    return 'النسخة $n';
+  }
+
+  @override
+  String get payHRevision => 'مراجعة';
+
+  @override
+  String payHReplacedBy(int n) {
+    return 'استُبدلت بالنسخة $n';
+  }
+
+  @override
+  String get payHApproved => 'تاريخ الاعتماد';
+
+  @override
+  String get payHViewSnapshot => 'عرض النسخة المعتمدة';
+
+  @override
+  String get payHContinue => 'متابعة';
+
+  @override
+  String get payHNoRuns => 'لا توجد مسيرات رواتب بعد';
+
+  @override
+  String get payHNoRunsBody => 'يظهر هنا كل شهر تشغّله.';
+
+  @override
+  String get payHLockNote =>
+      'الرواتب المعتمدة نسخ ثابتة لا تتغير. لتصحيح إحداها قبل الدفع، أنشئ مراجعة مضبوطة (تبقى الأصلية «مستبدلة»). بعد الدفع، سجّل تعديلًا في مسير الرواتب التالي.';
+
+  @override
+  String get payHJournals => 'قيود الرواتب';
+
+  @override
+  String get payHJournalsHelp =>
+      'تُرحّل تلقائيًا إلى دفاتر AskVi: الاستحقاق عند الاعتماد، والدفعة بعد التحقق · مُعدّ = ما زال بالانتظار';
+
+  @override
+  String get payHNoJournals => 'لا توجد قيود بعد';
+
+  @override
+  String get payHNoJournalsBody =>
+      'اعتماد مسير الرواتب يُعدّ قيد الاستحقاق الخاص به.';
+
+  @override
+  String get payHAccrual => 'استحقاق عند الاعتماد';
+
+  @override
+  String get payHPayment => 'دفعة';
+
+  @override
+  String get payHBalanced => 'متوازن';
+
+  @override
+  String get payHNotBalanced => 'غير متوازن';
+
+  @override
+  String get payHPosted => 'مُرحّل';
+
+  @override
+  String get payHPrepared => 'مُعدّ';
+
+  @override
+  String get payHReversed => 'مستبدل · معكوس في الدفاتر';
+
+  @override
+  String get payHWaitingPayment => 'بانتظار التحقق من الدفعة قبل الترحيل.';
+
+  @override
+  String get payHPost => 'ترحيل إلى الدفاتر';
+
+  @override
+  String get payHPostedToast => 'تم ترحيل القيد إلى دفاتر AskVi.';
+
+  @override
+  String get payHDebit => 'مدين';
+
+  @override
+  String get payHCredit => 'دائن';
+
+  @override
+  String get payHTotal => 'الإجمالي';
+
+  @override
+  String get payHLedger => 'دفتر الرواتب';
+
+  @override
+  String get payHLedgerHelp => 'أرصدة من قيود الرواتب المرحّلة إلى الدفاتر';
+
+  @override
+  String get payHLedgerEmpty => 'لم يُرحّل شيء بعد.';
+
+  @override
+  String get payHLedgerNote =>
+      'لكل قيد مفتاح فريد (استحقاق لكل نسخة رواتب، ودفعة لكل سجل دفع)، لذا لا يمكن ترحيل الحدث نفسه مرتين. لا تشمل استحقاقات مكافأة نهاية الخدمة والتزامات المعاشات.';
+
+  @override
+  String payHDr(String amount) {
+    return '$amount مدين';
+  }
+
+  @override
+  String payHCr(String amount) {
+    return '$amount دائن';
+  }
+
+  @override
+  String get payHExportAudit => 'تصدير سجل التدقيق CSV';
+
+  @override
+  String get payHExportJournal => 'تصدير القيود CSV';
+
+  @override
+  String payWApprovedLine(String due, String when, String who) {
+    return 'الأجور مستحقة $due · اعتُمدت $when بواسطة $who';
+  }
+
+  @override
+  String get payWRecords => 'السجلات في الملف';
+
+  @override
+  String get payWValid => 'صالح';
+
+  @override
+  String get payWNotValid => 'غير صالح';
+
+  @override
+  String get payWFileTotal => 'إجمالي الملف';
+
+  @override
+  String payWFileTotalNote(String scr, String net) {
+    return 'إجمالي SCR $scr · صافي الرواتب $net';
+  }
+
+  @override
+  String get payWMarkedPaid => 'مُعلَّم كمدفوع';
+
+  @override
+  String payWOf(int a, int b) {
+    return '$a من $b';
+  }
+
+  @override
+  String get payWValidation => 'التحقق من ملف حماية الأجور';
+
+  @override
+  String payWEmployerLine(String id, String routing) {
+    return 'صاحب العمل $id · رمز التوجيه $routing';
+  }
+
+  @override
+  String get payWNotSet => 'غير محدد';
+
+  @override
+  String get payWAllPassed =>
+      'نجحت كل الفحوصات: رقم صاحب العمل، رموز التوجيه، أرقام الأشخاص، أرقام التحقق في الآيبان الإماراتي، رواتب موجبة وإجماليات متطابقة.';
+
+  @override
+  String get payWFixBefore => 'أصلح الأخطاء أدناه قبل التنزيل.';
+
+  @override
+  String payWLastDownloaded(String when) {
+    return 'آخر تنزيل $when';
+  }
+
+  @override
+  String get payWNotDownloaded => 'لم يُنزَّل بعد';
+
+  @override
+  String get payWVerification => 'التحقق';
+
+  @override
+  String get payWPendingPayments => 'دفعات الموظفين المعلقة';
+
+  @override
+  String get payWReview => 'المراجعة المستندية الداخلية';
+
+  @override
+  String get payWComplete => 'مكتملة';
+
+  @override
+  String payWToReview(int count) {
+    return '$count للمراجعة';
+  }
+
+  @override
+  String payWDownloadTemplate(String name) {
+    return 'تنزيل $name';
+  }
+
+  @override
+  String get payWEditTemplates => 'تعديل القوالب';
+
+  @override
+  String get payWCreateTemplate => 'إنشاء قالب';
+
+  @override
+  String get payWTemplatesNote =>
+      'تُرتّب قوالب ملف البنك الخاصة بك من الأرقام المعتمدة. لم يُتحقق من توافقها مع نظام حماية الأجور: أكّد التنسيق مع بنكك أو شركة الصرافة.';
+
+  @override
+  String get payWJournals => 'القيود المحاسبية';
+
+  @override
+  String get payWJournalsHelp =>
+      'تُرحّل تلقائيًا إلى دفاتر AskVi: الاستحقاق عند اعتماد الرواتب، والدفعة بعد التحقق منها. «ترحيل إلى الدفاتر» يعيد المحاولة لما هو بالانتظار.';
+
+  @override
+  String get payWCanPostLater => 'يمكن ترحيله بعد التحقق من الدفعة';
+
+  @override
+  String get payWNoJournals => 'لا توجد قيود بعد.';
+
+  @override
+  String get payWAudit => 'سجل التدقيق';
+
+  @override
+  String get payWAuditHelp => 'كل إجراء على هذه الدفعة';
+
+  @override
+  String payWRecordedBy(String who, String when) {
+    return 'سجّلها $who · $when';
+  }
+
+  @override
+  String payWReviewedBy(String who, String when) {
+    return 'راجعها $who · $when';
+  }
+
+  @override
+  String payWNotes(String text) {
+    return 'ملاحظات: $text';
+  }
+
+  @override
+  String get payTTitle => 'قوالب ملف البنك';
+
+  @override
+  String get payTSub => 'تنسيقات الأعمدة الخاصة بك لبنكك أو شركة الصرافة';
+
+  @override
+  String get payTHelp =>
+      'رتّب الرواتب المعتمدة في الأعمدة التي يطلبها بنكك أو شركة الصرافة. القالب الخاص بك ليس متوافقًا تلقائيًا مع نظام حماية الأجور: أكّده معهم قبل الاعتماد عليه.';
+
+  @override
+  String get payTAdd => 'إضافة قالب أو استبداله';
+
+  @override
+  String get payTName => 'اسم القالب';
+
+  @override
+  String get payTNameHint => 'استخدام اسم موجود يستبدل ذلك القالب.';
+
+  @override
+  String get payTSeparator => 'الفاصل';
+
+  @override
+  String get payTHeader => 'السطر الأول يعرض عناوين الأعمدة';
+
+  @override
+  String get payTWpsOnly => 'فقط الموظفون المدفوع لهم عبر نظام حماية الأجور';
+
+  @override
+  String payTColumn(int n) {
+    return 'العمود $n';
+  }
+
+  @override
+  String get payTNotUsed => 'غير مستخدم';
+
+  @override
+  String get payTHeading => 'العنوان (اختياري)';
+
+  @override
+  String get payTAddColumn => 'إضافة عمود';
+
+  @override
+  String get payTSave => 'حفظ القالب';
+
+  @override
+  String get payTSaved => 'تم حفظ القالب.';
+
+  @override
+  String payTDelete(String name) {
+    return 'حذف $name';
+  }
+
+  @override
+  String get payTDeleteBody =>
+      'سيُحذف القالب. الملفات التي نُزّلت سابقًا لا تتغير.';
+
+  @override
+  String get payTEmpty => 'لا توجد قوالب بعد';
+
+  @override
+  String get teamActive => 'نشط';
+
+  @override
+  String get teamPending => 'معلّق';
+
+  @override
+  String get teamExpired => 'منتهي';
+
+  @override
+  String get teamPendingTitle => 'الدعوات المعلّقة';
+
+  @override
+  String get teamNoActive => 'لا يوجد أعضاء نشطون لهذه الشركة بعد.';
+
+  @override
+  String get teamEditRole => 'تعديل الدور';
+
+  @override
+  String get teamResend => 'إعادة الإرسال';
+
+  @override
+  String get teamResent => 'أُعيد إرسال الدعوة.';
+
+  @override
+  String get teamPermissions => 'الصلاحيات';
+
+  @override
+  String get teamSaveAccess => 'حفظ الصلاحيات';
+
+  @override
+  String get teamRoleStaff => 'موظف';
+
+  @override
+  String get teamNoteStaff =>
+      'يبدأ دون أي وحدات. اختر صلاحيات الموظف اللازمة فقط.';
+
+  @override
+  String get teamYourInvites => 'دعوات لك';
+
+  @override
+  String teamInviteTo(String company) {
+    return 'دعوة إلى $company';
+  }
+
+  @override
+  String get teamAccept => 'قبول';
+
+  @override
+  String get teamDecline => 'رفض';
+
+  @override
+  String teamAcceptedToast(String company) {
+    return 'تم قبول الدعوة. أصبحت $company ضمن شركاتك.';
+  }
+
+  @override
+  String get teamDeclinedToast => 'تم رفض الدعوة.';
+
+  @override
+  String get teamDeclineTitle => 'رفض هذه الدعوة؟';
+
+  @override
+  String teamDeclineBody(String company) {
+    return 'لن تنضم إلى $company. يمكن للمالك دعوتك مرة أخرى.';
+  }
+
+  @override
+  String get teamAcceptClosed => 'قبول الدعوات غير متاح بعد.';
+
+  @override
+  String teamExpires(String date) {
+    return 'تنتهي $date';
+  }
+
+  @override
+  String get payOvWps => 'حماية الأجور والمدفوعات';
+
+  @override
+  String get salesCurrency => 'العملة';
+
+  @override
+  String get salesBooksAed => 'في الدفاتر (درهم)';
+
+  @override
+  String salesRateCaption(String currency, String rate, String date) {
+    return '1 $currency = $rate درهم · مصرف الإمارات المركزي · $date';
+  }
+
+  @override
+  String get salesRateLastTable => 'آخر جدول منشور';
+
+  @override
+  String get salesRateLoading => 'جارٍ تحميل السعر الحالي…';
+
+  @override
+  String get salesRateUnavailable => 'سعر الدرهم الحالي غير متاح بعد.';
+
+  @override
+  String get ledgerPartly => 'جزئياً';
+
+  @override
+  String get ledgerInBooksAed => 'في الدفاتر (درهم)';
+
+  @override
+  String ledgerAedInBooks(String amount) {
+    return '$amount في الدفاتر';
+  }
+
+  @override
+  String ledgerPartlyNote(String amount, String currency) {
+    return '$amount من القيود ليس لها مبلغ بعملة $currency بعد';
+  }
+
+  @override
+  String get bnkCurrency => 'العملة';
+
+  @override
+  String get bnkCurrencyNote =>
+      'الحساب باليورو أو الدولار يعرض رصيده بتلك العملة، وبجانبه قيمته بالدرهم كما في الدفاتر.';
+
+  @override
+  String get rptCompare => 'مقارنة';
+
+  @override
+  String get rptCompareNone => 'بدون مقارنة';
+
+  @override
+  String get rptCompareYear => 'الفترة نفسها من العام الماضي';
+
+  @override
+  String get rptComparePeriod => 'الفترة السابقة';
+
+  @override
+  String rptVs(String amount) {
+    return 'مقابل $amount';
+  }
+
+  @override
+  String get rptExportCsv => 'CSV';
+
+  @override
+  String get rptExportExcel => 'Excel';
+
+  @override
+  String get rptFileSaved => 'تم حفظ الملف';
+
+  @override
+  String get impTitle => 'استيراد البيانات';
+
+  @override
+  String get impEntryNote => 'انتقل من QuickBooks أو Zoho Books أو نظام آخر';
+
+  @override
+  String impIntro(String company) {
+    return 'انقل دليل الحسابات والعملاء والموردين والأرصدة الافتتاحية إلى $company. لا يتغير شيء في نظامك القديم، ويمكنك تكرار ذلك بأمان: يُعاد استخدام كل ما هو موجود هنا.';
+  }
+
+  @override
+  String get impWhat =>
+      'ما يتم استيراده: دليل الحسابات (تصبح الحسابات البنكية حسابات بنكية في AskVi)، والعملاء والموردون، والمنتجات والخدمات، والأرصدة الافتتاحية. تُستورد الفواتير غير المدفوعة واحدة تلو الأخرى بأرقامها الأصلية ليمكن تحصيلها أو دفعها في دفاتر AskVi. وتذهب دفعات العملاء وإشعارات الدائن غير المطبقة على فاتورة إلى ودائع العملاء.';
+
+  @override
+  String get impStepSource => '1 · من أي نظام تنتقل؟';
+
+  @override
+  String get impSourceQbo => 'QuickBooks Online';
+
+  @override
+  String get impSourceZoho => 'Zoho Books';
+
+  @override
+  String get impSourceOther => 'نظام آخر أو نموذج AskVi';
+
+  @override
+  String get impSourceFilesNote => 'صدّر ثلاثة تقارير وارفعها هنا';
+
+  @override
+  String get impSourceOtherNote => 'ملفات نموذجية يمكنك تعبئتها';
+
+  @override
+  String impConnectTitle(String system) {
+    return 'اربط $system مباشرة';
+  }
+
+  @override
+  String impNotSwitchedOn(String system) {
+    return 'الربط المباشر مع $system غير مفعّل بعد. استورد من الملفات أدناه، وهذا يعمل الآن.';
+  }
+
+  @override
+  String get impConnected => 'متصل (قراءة فقط)';
+
+  @override
+  String impConnectedTo(String name) {
+    return 'متصل بـ $name (قراءة فقط)';
+  }
+
+  @override
+  String impLoadFrom(String system) {
+    return 'تحميل من $system';
+  }
+
+  @override
+  String get impDisconnect => 'قطع الاتصال';
+
+  @override
+  String impConnectButton(String system) {
+    return 'ربط $system';
+  }
+
+  @override
+  String get impConnectNote =>
+      'توافق على صلاحية قراءة فقط في موقعهم. لا يغيّر AskVi بياناتك هناك أبداً.';
+
+  @override
+  String get impConnectOk => 'تم الاتصال. يمكنك الآن تحميل بياناتك أدناه.';
+
+  @override
+  String get impConnectDenied =>
+      'لم تتم الموافقة على الوصول، لذا لم يتم ربط أي شيء.';
+
+  @override
+  String get impConnectFailed => 'تعذّر إكمال الاتصال. يرجى المحاولة مرة أخرى.';
+
+  @override
+  String impHowTitle(String system) {
+    return 'في $system';
+  }
+
+  @override
+  String get impHowQbo1 =>
+      'التقارير ← قائمة الحسابات ← تصدير إلى Excel (أو CSV).';
+
+  @override
+  String get impHowQbo2 =>
+      'التقارير ← قائمة جهات اتصال العملاء وقائمة جهات اتصال الموردين ← تصدير.';
+
+  @override
+  String get impHowQbo3 =>
+      'التقارير ← ميزان المراجعة، حدّد تاريخ الانتقال ← تصدير.';
+
+  @override
+  String get impHowZoho1 =>
+      'المحاسب ← دليل الحسابات ← ⋯ ← تصدير دليل الحسابات.';
+
+  @override
+  String get impHowZoho2 =>
+      'المبيعات ← العملاء، والمشتريات ← الموردون ← ⋯ ← تصدير (أو الإعدادات ← نسخ احتياطي للبيانات).';
+
+  @override
+  String get impHowZoho3 =>
+      'التقارير ← المحاسب ← ميزان المراجعة، حدّد تاريخ الانتقال ← تصدير.';
+
+  @override
+  String get impHowOther1 =>
+      'استخدم الملفات النموذجية أدناه دليلاً: ملف للحسابات، وملف للعملاء أو الموردين، وملف لميزان المراجعة.';
+
+  @override
+  String get impHowOther2 =>
+      'أي نظام يمكنه تصدير قائمة إلى CSV أو Excel يصلح إذا كانت فيه الأعمدة نفسها.';
+
+  @override
+  String get impHowNote =>
+      'تختلف أسماء القوائم قليلاً بين الإصدارات. ملفات Excel (.xlsx) وCSV كلاهما يعمل.';
+
+  @override
+  String get impStepFiles => '2 · ارفع ما لديك (كلها اختيارية)';
+
+  @override
+  String get impFileAccounts => 'دليل الحسابات';
+
+  @override
+  String get impFileAccountsHint => 'الأعمدة: اسم الحساب ونوع الحساب.';
+
+  @override
+  String get impFileTb => 'ميزان المراجعة';
+
+  @override
+  String get impFileTbHint =>
+      'الأعمدة: الحساب، مدين، دائن (أو عمود رصيد واحد).';
+
+  @override
+  String get impFileCustomers => 'العملاء';
+
+  @override
+  String get impFileCustomersHint =>
+      'الاسم، البريد، الهاتف، العنوان، الرقم الضريبي، شروط الدفع، العملة.';
+
+  @override
+  String get impFileVendors => 'الموردون';
+
+  @override
+  String get impFileVendorsHint => 'الأعمدة نفسها كما في العملاء.';
+
+  @override
+  String get impFileItems => 'المنتجات والخدمات';
+
+  @override
+  String get impFileItemsHint =>
+      'اسم الصنف، الرمز، النوع، سعر البيع، تكلفة الشراء، الضريبة.';
+
+  @override
+  String get impFileInvoices => 'الفواتير المفتوحة (غير المدفوعة)';
+
+  @override
+  String get impFileInvoicesHint =>
+      'رقم الفاتورة، العميل، التاريخ، تاريخ الاستحقاق، الرصيد. يصلح تقرير تفاصيل أعمار الذمم المدينة.';
+
+  @override
+  String get impFileBills => 'فواتير الموردين المفتوحة (غير المدفوعة)';
+
+  @override
+  String get impFileBillsHint =>
+      'رقم الفاتورة، المورد، التاريخ، تاريخ الاستحقاق، الرصيد. يصلح تقرير تفاصيل أعمار الذمم الدائنة.';
+
+  @override
+  String get impFileCredits => 'أرصدة العملاء الدائنة (غير المطبقة)';
+
+  @override
+  String get impFileCreditsHint =>
+      'العميل، التاريخ، الرقم، المبلغ غير المطبق. تُعبأ من تقرير تفاصيل أعمار الذمم المدينة إذا رفعته كفواتير مفتوحة.';
+
+  @override
+  String get impChooseFile => 'اختر ملفاً';
+
+  @override
+  String get impReplaceFile => 'اختر ملفاً آخر';
+
+  @override
+  String get impRemoveFile => 'إزالة';
+
+  @override
+  String get impSample => 'حفظ الملف النموذجي';
+
+  @override
+  String impRows(int count) {
+    return '$count صف';
+  }
+
+  @override
+  String impSkippedContacts(int count) {
+    return 'سيتم تخطي $count من جهات الاتصال';
+  }
+
+  @override
+  String impSkippedItems(int count) {
+    return 'سيتم تخطي $count من المنتجات';
+  }
+
+  @override
+  String get impStepAccounts => '3 · تحقق من تصنيف كل حساب';
+
+  @override
+  String impChooseTypes(int count) {
+    return 'اختر نوعاً لـ $count من الحسابات المحددة أدناه. تحتاج دفاتر AskVi نوعاً لكل حساب.';
+  }
+
+  @override
+  String get impUsesReceivable => 'يستخدم حساب الذمم المدينة المدمج';
+
+  @override
+  String get impUsesPayable => 'يستخدم حساب الذمم الدائنة المدمج';
+
+  @override
+  String get impBecomesBank => 'يصبح حساباً بنكياً في AskVi';
+
+  @override
+  String get impNotInChart => 'غير موجود في ملف الدليل';
+
+  @override
+  String get impChooseType => 'اختر نوعاً';
+
+  @override
+  String get impStepOpening => '4 · الأرصدة الافتتاحية';
+
+  @override
+  String get impBalancesAsAt => 'الأرصدة كما في';
+
+  @override
+  String impPeriodNote(String start, String end) {
+    return 'يجب أن يقع التاريخ ضمن فترتك المفتوحة ($start إلى $end).';
+  }
+
+  @override
+  String get impNoPeriod =>
+      'لا توجد فترة محاسبية مفتوحة بعد، لذا لا يمكن ترحيل الأرصدة الافتتاحية.';
+
+  @override
+  String get impIncludePnl => 'تضمين أرصدة الإيرادات والمصروفات';
+
+  @override
+  String get impIncludePnlNote =>
+      'اختر هذا إذا كنت تنتقل في منتصف السنة وتريد نقل ربح السنة حتى تاريخه؛ اتركه لبدء السنة من جديد ونقل نتيجة العام الماضي إلى حقوق الملكية.';
+
+  @override
+  String impCreditsNote(int count, int customers, String amount) {
+    return 'أرصدة العملاء غير المطبقة على فاتورة ($count من $customers عميل، $amount) تذهب إلى ودائع العملاء، بقيد واحد لكل عميل.';
+  }
+
+  @override
+  String impCreditsNeedInvoices(String amount) {
+    return 'أرصدة العملاء ($amount) تُرحَّل فقط مع الفواتير المفتوحة. حمّل الفواتير المفتوحة أيضاً.';
+  }
+
+  @override
+  String impDocsNote(
+    int invoices,
+    String invoiceTotal,
+    int bills,
+    String billTotal,
+  ) {
+    return 'تُرحَّل الفواتير المفتوحة ($invoices، $invoiceTotal) وفواتير الموردين ($bills، $billTotal) واحدة تلو الأخرى، لذا لا تُرحَّل بنود الذمم المدينة والدائنة في ميزان المراجعة مرة أخرى. أي فرق بينهما يذهب إلى حقوق الملكية الافتتاحية.';
+  }
+
+  @override
+  String impTbTotals(String debit, String credit) {
+    return 'ميزان المراجعة في ملفك: مدين $debit · دائن $credit';
+  }
+
+  @override
+  String get impBalanced => 'متوازن';
+
+  @override
+  String impDifference(String amount) {
+    return 'الفرق $amount';
+  }
+
+  @override
+  String get impRun => 'استيراد إلى دفاتر AskVi';
+
+  @override
+  String get impRunning => 'جارٍ الاستيراد…';
+
+  @override
+  String get impFailed =>
+      'توقف الاستيراد بشكل غير متوقع. لم يُفقد شيء: شغّله مرة أخرى وسيتخطى ما هو موجود.';
+
+  @override
+  String get impDone => 'اكتمل الاستيراد';
+
+  @override
+  String impResAccounts(int added, int reused, int failed) {
+    return 'الحسابات: أُضيف $added، وكان $reused موجوداً، ولم يُضف $failed.';
+  }
+
+  @override
+  String impResContacts(int saved, int failed) {
+    return 'العملاء والموردون: حُفظ $saved، ولم يُحفظ $failed.';
+  }
+
+  @override
+  String impResItems(int added, int reused, int failed) {
+    return 'المنتجات والخدمات: أُضيف $added، وكان $reused موجوداً، ولم يُضف $failed.';
+  }
+
+  @override
+  String impResDocs(int posted, String amount, int reused, int failed) {
+    return 'الفواتير المفتوحة: رُحّل $posted ($amount)، وكان $reused موجوداً، ولم يُرحّل $failed.';
+  }
+
+  @override
+  String impResCredits(int posted, String amount, int reused) {
+    return 'أرصدة العملاء: رُحّل $posted عميل ($amount)، وكان $reused موجوداً.';
+  }
+
+  @override
+  String impResOpeningPosted(int lines) {
+    return 'الأرصدة الافتتاحية: رُحّلت ($lines بند).';
+  }
+
+  @override
+  String get impResOpeningAlready =>
+      'الأرصدة الافتتاحية: رُحّلت سابقاً، لذا لم تُرحّل مرة أخرى.';
+
+  @override
+  String impResOpeningFailed(String message) {
+    return 'الأرصدة الافتتاحية: لم تُرحّل. $message';
+  }
+
+  @override
+  String get impResOpeningSkipped => 'الأرصدة الافتتاحية: غير مضمنة.';
+
+  @override
+  String get impNotAdded => 'ما لم تتم إضافته';
+
+  @override
+  String get impStartOver => 'البدء من جديد';
+
+  @override
+  String get impHistTitle => 'السجل الكامل من QuickBooks';
+
+  @override
+  String get impHistNote =>
+      'كل فاتورة ودفعة وفاتورة مورد ومصروف وتحويل وقيد من تاريخ بداية، مع الأرصدة في ذلك التاريخ. بعدها تستمر تقاريرك وفواتيرك غير المدفوعة وضريبة القيمة المضافة هنا. شغّله مرة أخرى في أي وقت قبل التوقف عن استخدام QuickBooks لجلب ما تغيّر.';
+
+  @override
+  String get impHistStart => 'تاريخ البداية';
+
+  @override
+  String get impHistCheck => 'تحقق مما سيتم استيراده';
+
+  @override
+  String impHistPreview(int count, String date, int accounts) {
+    return '$count قيد منذ $date. ستتم إضافة $accounts حساب.';
+  }
+
+  @override
+  String impHistFresh(int count) {
+    return 'تحتوي الدفاتر على $count قيد. ابدأ دفتراً جديداً: تُؤرشف (تُحفظ ولا تظهر في التقارير) ويحل محلها سجل QuickBooks. يمكن لمالك الشركة فقط فعل ذلك.';
+  }
+
+  @override
+  String get impHistRun => 'استيراد السجل الكامل';
+
+  @override
+  String get impHistReading => 'جارٍ قراءة QuickBooks…';
+
+  @override
+  String get impHistAccounts => 'جارٍ إعداد الحسابات…';
+
+  @override
+  String get impHistOpening => 'الأرصدة الافتتاحية…';
+
+  @override
+  String impHistMonth(String month, int n, int total) {
+    return '$month ($n من $total)…';
+  }
+
+  @override
+  String get impHistFx => 'حسابات اليورو والدولار والعملات الأخرى…';
+
+  @override
+  String impHistFxGap(String name, int count, String currency) {
+    return '$name: $count قيد بلا مبلغ بعملة $currency (مبلغ الدرهم صحيح)';
+  }
+
+  @override
+  String impHistFxFailed(String message) {
+    return 'حسابات العملات: $message (أرصدة الدرهم صحيحة)';
+  }
+
+  @override
+  String get impHistComparing => 'جارٍ المقارنة مع QuickBooks…';
+
+  @override
+  String get impHistDone => 'تم.';
+
+  @override
+  String impHistCounts(int posted, int replayed, int changed, int failed) {
+    return 'أُضيف $posted، وكان $replayed موجوداً، و$changed للمراجعة، ولم يُستورد $failed.';
+  }
+
+  @override
+  String impHistMatch(String date, int count) {
+    return '$date: كل الحسابات ($count) تطابق QuickBooks';
+  }
+
+  @override
+  String impHistDiffer(String date, int count, int total) {
+    return '$date: $count من $total حساب تختلف عن QuickBooks';
+  }
+
+  @override
+  String impHistDiffLine(String name, String qbo, String askvi) {
+    return '$name: QuickBooks $qbo، AskVi $askvi';
+  }
+
+  @override
+  String impHistProblems(int count) {
+    return '$count قيد يحتاج مراجعة';
+  }
+
+  @override
+  String get impHistKept =>
+      'ما تم استيراده حتى الآن محفوظ؛ اضغط استيراد مرة أخرى للمتابعة.';
+
+  @override
+  String get impHistNoAnswer => 'لم يستجب QuickBooks. حاول مرة أخرى.';
+
+  @override
+  String get salesCannotEdit =>
+      'يمكنك عرض هذه الفاتورة لكن دورك لا يسمح بتعديلها.';
+
+  @override
+  String get salesNoLinesToEdit =>
+      'هذه الفاتورة بلا بنود لتعديلها. احذفها وأنشئ فاتورة جديدة.';
+
+  @override
+  String get salesDueCustom => 'اختر تاريخاً';
+
+  @override
+  String get salesDueDate => 'تاريخ الاستحقاق';
+
+  @override
+  String rptUnbalancedDiff(String amount) {
+    return 'الفرق: $amount';
+  }
+
+  @override
+  String get rptUnbalancedHelp =>
+      'كل قيد يرحّل مديناً ودائناً متساويين، لذا يأتي الفرق عادة من أرصدة افتتاحية أُدخلت بشكل غير متوازن أو من قيد على حساب غير موجود في الدليل. افتح ميزان المراجعة لترى الحسابات التي تحمله، ثم افتح دفتر ذلك الحساب وصحّح القيد بقيد يومية.';
+
+  @override
+  String get vatBox => 'الخانة';
+
+  @override
+  String vatBoxStandardIn(String emirate) {
+    return 'توريدات بالنسبة الأساسية، $emirate';
+  }
+
+  @override
+  String get vatBoxStandardNoEmirate =>
+      'توريدات بالنسبة الأساسية، الإمارة غير محددة';
+
+  @override
+  String get vatBoxTotalOutputs => 'إجمالي المخرجات';
+
+  @override
+  String get vatBoxExpenses => 'مصروفات بالنسبة الأساسية';
+
+  @override
+  String get vatBoxTotalInputs => 'إجمالي المدخلات';
+
+  @override
+  String get vatReturnTitle => 'إقرار ضريبة القيمة المضافة 201';
+
+  @override
+  String vatUnassignedNote(int count) {
+    return '$count فاتورة بلا مكان توريد، لذا تظهر في صف «الإمارة غير محددة». يتطلب إقرار الهيئة كل بيع في إمارة: حدّد مكان التوريد في تلك الفواتير قبل التقديم.';
+  }
+
+  @override
+  String vatWorkingPaper(int count) {
+    return 'مبني على $count مستند مرحّل. تظهر إشعارات الدائن كتعديلات. خانات الاحتساب العكسي والاستيراد واسترداد السياح غير متتبعة، لذا أدخلها في بوابة الهيئة. هذه ورقة عمل وليست إقراراً مقدماً.';
+  }
+
+  @override
+  String get vatReturnsOnRecord => 'إقرارات الضريبة المسجلة';
+
+  @override
+  String get vatMarkFiled => 'تحديد كمقدَّم';
+
+  @override
+  String vatMarkFiledTitle(String period) {
+    return 'تحديد $period كمقدَّم؟';
+  }
+
+  @override
+  String get vatMarkFiledBody =>
+      'سجّل أن هذا الإقرار قُدّم إلى الهيئة الاتحادية للضرائب خارج AskVi.';
+
+  @override
+  String get vatMarkedFiled => 'سُجّل كمقدَّم خارج AskVi.';
+
+  @override
+  String salesFxBalance(String foreign, String aed) {
+    return 'المتبقي: $foreign ($aed في الدفاتر)';
+  }
+
+  @override
+  String salesFxRate(String currency) {
+    return 'السعر (1 $currency بالدرهم)';
+  }
+
+  @override
+  String get salesFxAedReceived => 'الدرهم المستلم في البنك';
+
+  @override
+  String get salesFxEnterBoth => 'أدخل المبلغ بعملة الفاتورة والدرهم المستلم.';
+
+  @override
+  String salesFxGain(String amount) {
+    return 'ربح صرف $amount';
+  }
+
+  @override
+  String salesFxLoss(String amount) {
+    return 'خسارة صرف $amount';
+  }
+
+  @override
+  String get salesFxMarksPaid => 'سيتم تحديد الفاتورة كمدفوعة.';
+
+  @override
+  String salesFxStaysOpen(String currency) {
+    return 'تبقى الفاتورة بانتظار الدفع حتى يُسدَّد الرصيد بعملة $currency.';
+  }
+
+  @override
+  String salesFxKeptInAccount(String currency) {
+    return 'هذا الحساب بعملة $currency: يُسجَّل عليه المبلغ المستلم بعملة $currency أيضاً.';
+  }
+
+  @override
+  String salesFxCreditRate(String currency) {
+    return 'يُقيَّد بعملة $currency بسعر الفاتورة نفسه، فيُسدِّد مبلغ الدرهم نفسه الذي قُيّدت به الفاتورة.';
+  }
+
+  @override
+  String get cancelPlanTitle => 'إلغاء خطتك المدفوعة؟';
+
+  @override
+  String get cancelPlanBody =>
+      'تبقى الخطة سارية حتى نهاية الفترة المدفوعة ثم تتوقف. لن تُخصم أي دفعات أخرى من البطاقة. لا يتم شراء أو خصم أي شيء الآن.';
+
+  @override
+  String get cancelPlanAction => 'إلغاء الخطة المدفوعة';
+
+  @override
+  String get cancelPlanDone => 'تم إلغاء الخطة. لن تتجدد.';
+
+  @override
+  String get spendWholeQuantity =>
+      'استخدم كميات صحيحة في الفاتورة أو المصروف (بدون 1.5). أدخل سعر الكمية كاملة بدلاً من ذلك.';
+
+  @override
+  String get spendFileTooLarge => 'حجم الملف أكبر من 8 ميغابايت.';
+
+  @override
+  String get spendFiles => 'الملفات';
+
+  @override
+  String get spendNoFiles => 'لا توجد ملفات محفوظة معه';
+
+  @override
+  String get spendAddFile => 'إضافة ملف';
+
+  @override
+  String spendRateKept(String rate) {
+    return 'ضريبة القيمة المضافة بنسبة $rate٪ كما حُفظت عليه.';
+  }
+
+  @override
+  String get spendPostedTitle => 'مسجّل في الدفاتر';
+
+  @override
+  String get spendPostedBody =>
+      'يمكن تعديل المسودة فقط. لتصحيح هذا، اعكس قيده من القيود اليومية ثم سجّله مرة أخرى.';
+
+  @override
+  String get spendArchived => 'هذا مؤرشف. استعده لتعديله.';
+
+  @override
+  String get spendRestore => 'استعادة';
+
+  @override
+  String get periodOpenTitle => 'فتح الدفاتر؟';
+
+  @override
+  String get periodOpenBody =>
+      'لا توجد فترة محاسبية مفتوحة لهذه الشركة بعد. فتح الدفاتر يُعدّ حساباتها وفترة مفتوحة، كما يحدث عند فتح الدفاتر في الموقع. لا يتم ترحيل أي شيء.';
+
+  @override
+  String get periodOpenAction => 'فتح الدفاتر';
+
+  @override
+  String get periodOpened => 'الدفاتر مفتوحة.';
+
+  @override
+  String get periodTitle => 'الفترة المحاسبية';
+
+  @override
+  String get periodOpenLabel => 'الفترة المفتوحة';
+
+  @override
+  String get periodNone => 'لا توجد فترة مفتوحة';
+
+  @override
+  String get periodOpenBadge => 'مفتوحة';
+
+  @override
+  String estEditTitle(String number) {
+    return 'تعديل $number';
+  }
+
+  @override
+  String get estExpiryRule => 'لا يمكن أن يسبق تاريخ الصلاحية تاريخ عرض السعر.';
+
+  @override
+  String get estDiscountTooBig => 'الخصم غير صالح أو أكبر من إجمالي عرض السعر.';
+
+  @override
+  String get estValidUntil => 'صالح حتى';
+
+  @override
+  String get estPaymentTerms => 'شروط الدفع';
+
+  @override
+  String get docSearch => 'البحث في أسماء الملفات';
+
+  @override
+  String docNoMatch(String query) {
+    return 'لا يوجد اسم ملف يحتوي على «$query»';
+  }
+
+  @override
+  String docShowing(int shown, int total) {
+    return '$shown من $total';
+  }
+
+  @override
+  String get docShowMore => 'عرض المزيد';
+
+  @override
+  String docSeeAll(num total) {
+    return 'عرض الكل ($total)';
+  }
+
+  @override
+  String get bsetImportTitle => 'الاستيراد';
+
+  @override
+  String get bsetImportData => 'استيراد البيانات';
+
+  @override
+  String get bsetImportBody => 'استورد السجل من QuickBooks أو من جدول بيانات';
+
+  @override
+  String get bsetLogoSaved => 'تم حفظ الشعار. تظهره كل الفواتير الآن.';
+
+  @override
+  String get bsetLogoRemoved =>
+      'تمت إزالة الشعار. تظهر الفواتير الآن اسم شركتك.';
+
+  @override
+  String get bsetLogoGallery => 'اختيار صورة';
+
+  @override
+  String get bsetLogoFile => 'اختيار ملف';
+
+  @override
+  String get bsetLogoType => 'استخدم صورة PNG أو JPG.';
+
+  @override
+  String get bsetLogoTooBig => 'اجعل حجم الشعار أقل من 280 كيلوبايت.';
+
+  @override
+  String get bsetLogoReplace => 'استبدال';
+
+  @override
+  String get bsetLogoRule =>
+      'PNG أو JPG حتى 280 كيلوبايت. يظهر على كل فواتيرك القديمة والجديدة. بدون شعار تظهر الفواتير باسم شركتك.';
+
+  @override
+  String get helpSearchHint => 'ابحث في المساعدة، مثلاً «إضافة موظف»';
+
+  @override
+  String get helpTopics => 'المواضيع';
+
+  @override
+  String get helpPopular => 'مقالات شائعة';
+
+  @override
+  String get helpResults => 'النتائج';
+
+  @override
+  String get helpNoResults => 'لم يتم العثور على نتائج';
+
+  @override
+  String get helpNoResultsBody =>
+      'جرّب كلمات أخرى أو اسأل Vi. يجيب Vi من واقع دفاترك.';
+
+  @override
+  String get helpOfflineShowing => 'لا يوجد اتصال. نعرض ما تم تحميله سابقاً.';
+
+  @override
+  String helpArticleCount(int count) {
+    return '$count مقالات';
+  }
+
+  @override
+  String get helpStepsTitle => 'الخطوات';
+
+  @override
+  String get helpTipsTitle => 'نصائح';
+
+  @override
+  String get helpRelatedTitle => 'مقالات ذات صلة';
+
+  @override
+  String get helpOpenScreen => 'افتح هذه الشاشة';
+
+  @override
+  String get helpAskViAbout => 'اسأل Vi عن هذا';
+
+  @override
+  String get helpStillStuck => 'ما زلت عالقاً؟ افتح تذكرة دعم';
+
+  @override
+  String get helpArticleMissing => 'هذا المقال غير متاح';
+
+  @override
+  String get helpArticleMissingBody => 'ربما تغيّر اسمه. ارجع وابحث من جديد.';
+
+  @override
+  String get rcptTitle => 'إيصالات البيع';
+
+  @override
+  String get rcptNew => 'إيصال بيع جديد';
+
+  @override
+  String get rcptSearchHint => 'ابحث باسم العميل أو الرقم';
+
+  @override
+  String get rcptEmpty => 'لا توجد إيصالات بيع بعد';
+
+  @override
+  String get rcptEmptyBody => 'استخدم إيصال البيع عندما يدفع العميل وقت البيع.';
+
+  @override
+  String get rcptNoMatch => 'لا يوجد إيصال يطابق بحثك';
+
+  @override
+  String get rcptTotalSum => 'مجموع الإيصالات المعروضة';
+
+  @override
+  String get rcptViewTitle => 'إيصال بيع';
+
+  @override
+  String get rcptMethod => 'طريقة الدفع';
+
+  @override
+  String get rcptMethodCash => 'نقداً';
+
+  @override
+  String get rcptMethodCard => 'بطاقة';
+
+  @override
+  String get rcptMethodBank => 'تحويل بنكي';
+
+  @override
+  String get rcptMethodCheque => 'شيك';
+
+  @override
+  String get rcptSave => 'حفظ الإيصال';
+
+  @override
+  String get rcptSaveSend => 'حفظ وإرسال الإيصال';
+
+  @override
+  String get rcptSaved => 'تم حفظ الإيصال';
+
+  @override
+  String get rcptNoAccount =>
+      'اختر الحساب البنكي أو النقدي الذي دخل إليه المبلغ.';
+
+  @override
+  String get rcptNoAccounts =>
+      'لم يتم العثور على حساب بنكي أو نقدي. أضف حساباً من الموقع أولاً.';
+
+  @override
+  String get rcptCannotPost =>
+      'يمكنك قراءة الإيصالات لكن صلاحيتك لا تسمح بإنشائها.';
+
+  @override
+  String rcptPaidOn(String method) {
+    return 'مدفوع عبر $method';
+  }
+
+  @override
+  String get rcptPreview => 'معاينة';
+
+  @override
+  String get rcptShare => 'مشاركة';
+
+  @override
+  String get rcptLineTotal => 'الإجمالي';
+
+  @override
+  String get lightSalesReceipts => 'إيصالات المبيعات';
+
+  @override
+  String get lightSubscription => 'الاشتراك';
+
+  @override
+  String get lightSubscriptionSub => 'خطتك واستخدامك وتاريخ التجديد';
+
+  @override
+  String lightRenewsOn(String date) {
+    return 'تتجدد في $date';
+  }
+
+  @override
+  String lightEndsOn(String date) {
+    return 'تنتهي في $date';
+  }
+
+  @override
+  String lightFreeMonthNote(String date) {
+    return 'خطة AskVi للأعمال مشمولة حتى $date. بعد ذلك تنتقل الشركة إلى الخطة المجانية.';
+  }
+
+  @override
+  String get lightFullReports => 'التقارير الكاملة على الموقع';
+
+  @override
+  String get lightFullReportsSub =>
+      'الميزانية والتدفق النقدي والمقارنات والتنزيلات';
+
+  @override
+  String get lightSave => 'حفظ';
+
+  @override
+  String get lightSaveSend => 'حفظ وإرسال';
+
+  @override
+  String get lightSaveSendEstimate => 'حفظ وإرسال';
+
+  @override
+  String get lightPreview => 'معاينة';
+
+  @override
+  String get lightDownload => 'تنزيل';
+
+  @override
+  String get lightShare => 'مشاركة';
+
+  @override
+  String get lightNoPdfViewer =>
+      'لا يوجد تطبيق على هذا الهاتف يفتح ملفات PDF. استخدم تنزيل أو مشاركة بدلاً من ذلك.';
+
+  @override
+  String get lightSavedNotIssued =>
+      'تم الحفظ لكن تعذر إصداره بعد، لذلك لم يُرسل.';
+
+  @override
+  String get lightRolesOnWeb => 'يمكن ضبط الصلاحيات التفصيلية على الموقع.';
+
+  @override
+  String get lightSettingsProfile => 'ملفك الشخصي';
+
+  @override
+  String get invProduct => 'المنتج أو الخدمة';
+
+  @override
+  String get invProductHint => 'اختر عنصرًا محفوظًا أو اكتب أدناه';
+
+  @override
+  String get invProductSearch => 'ابحث في المنتجات والخدمات';
+
+  @override
+  String get invProductNone => 'لا يوجد منتج محفوظ مطابق.';
+
+  @override
+  String get invProductAdd => 'إضافة منتج جديد';
+
+  @override
+  String get invProductClear => 'إزالة الربط بالعنصر المحفوظ';
+
+  @override
+  String get invCustomerPick => 'اختر عميلًا محفوظًا';
+
+  @override
+  String get invCustomerSearch => 'ابحث في العملاء';
+
+  @override
+  String get invCustomerNone => 'لا يوجد عميل محفوظ مطابق.';
+
+  @override
+  String get invBillTo => 'تفاصيل الفوترة';
+
+  @override
+  String get invBillToNote =>
+      'تُحفظ لدى العميل لتظهر في الفاتورة التالية أيضًا.';
+
+  @override
+  String get invEmail => 'البريد الإلكتروني';
+
+  @override
+  String get invPhone => 'الهاتف';
+
+  @override
+  String get invTrn => 'الرقم الضريبي (15 رقمًا)';
+
+  @override
+  String get invAddress => 'العنوان';
+
+  @override
+  String get invReference => 'أمر الشراء / المرجع';
+
+  @override
+  String get invTrnBad => 'الرقم الضريبي مكون من 15 رقمًا.';
+
+  @override
+  String get invEmailBad => 'تحقق من البريد الإلكتروني.';
+
+  @override
+  String get invDetails => 'التفاصيل';
+
+  @override
+  String get invLineDetails => 'تفاصيل البند';
+
+  @override
+  String invFilled(int count) {
+    return '$count معبأ';
+  }
+
+  @override
+  String invPackHint(String pack) {
+    return 'يبدو أن نشاطك من نوع $pack. فعّل حقول فواتيره من الموقع (إعدادات الدفاتر).';
+  }
+
+  @override
+  String get invFieldNone => 'بلا';
+
+  @override
+  String get invFieldDate => 'اختر تاريخًا';
+
+  @override
+  String invFieldBad(String field) {
+    return 'تحقق من $field.';
+  }
+
+  @override
+  String get legalTitle => 'الشؤون القانونية والاتفاقيات';
+
+  @override
+  String get legalAgreeTitle => 'يرجى المراجعة والموافقة';
+
+  @override
+  String get legalAgreeLede =>
+      'ضع علامة في كل خانة للمتابعة. يمكنك قراءة كل مستند أولاً.';
+
+  @override
+  String get legalSupport => 'المساعدة والدعم';
+
+  @override
+  String get legalSecurity => 'الأمان';
+
+  @override
+  String get legalDpa => 'اتفاقية معالجة البيانات';
+
+  @override
+  String get legalServiceTerms => 'شروط الخدمات المهنية';
+
+  @override
+  String get legalHistory => 'ما وافقت عليه';
+
+  @override
+  String get legalNoHistory => 'لا يوجد شيء مسجل بعد.';
+
+  @override
+  String get aiConsentTitle => 'هل تشارك البيانات مع مزودي الذكاء الاصطناعي؟';
+
+  @override
+  String get aiConsentBody =>
+      'للإجابة عبر Vi وتحويل الكلام إلى نص وقراءة المستندات، يرسل AskVi ما تكتبه أو تقوله أو ترفقه، مع سجلات الشركة اللازمة، إلى Anthropic وOpenAI. وقد تتم معالجتها خارج بلدك.';
+
+  @override
+  String get aiAllow => 'السماح';
+
+  @override
+  String get aiNotAllowed =>
+      'لم يتم الإرسال. يحتاج Vi والصوت وقراءة المستندات إلى إذنك لمشاركة البيانات مع مزودي الذكاء الاصطناعي.';
+
+  @override
+  String get aiSharing => 'مشاركة البيانات مع الذكاء الاصطناعي';
 }

@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../support/in_app_page.dart';
 import 'package:share_plus/share_plus.dart';
 import '../../core/api_client.dart';
 import '../../design/adaptive/page.dart';
@@ -142,8 +143,7 @@ class _Rule extends ConsumerWidget {
             padding: const EdgeInsetsDirectional.only(start: AP.s2, bottom: AP.s1),
             child: TextButton(
               onPressed: () async {
-                final l = context.l10n;
-                if (!await ref.read(linkOpenerProvider)(Uri.parse(referralTermsUrl)) && context.mounted) toast(context, l.cannotOpen);
+                await openAskViPage(context, ref, referralTermsUrl);
               },
               child: Text(context.l10n.referReadTerms),
             ),

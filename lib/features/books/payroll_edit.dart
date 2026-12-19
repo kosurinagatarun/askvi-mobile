@@ -25,10 +25,51 @@ class EmployeeFormScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.l10n;
     return CompanyPage(
-      title: id == null ? l.addEmployee : l.editEmployee,
+      title: id == null ? l.addEmployee : l.payEmployeeTitle,
       body: (company) => id == null
           ? _EmployeeForm(companyId: company.id, data: const {})
-          : Remote('/payroll/${company.id}/employees/$id', builder: (data, _) => _EmployeeForm(companyId: company.id, id: id, data: data)),
+          : Remote(
+              '/payroll/${company.id}/employees/$id',
+              // A finance reviewer sees the person as the website's Employees list shows them, without the form.
+              builder: (data, _) => data['canEdit'] == false
+                  ? _EmployeeView((data['view'] as Map?)?.cast<String, dynamic>() ?? const {})
+                  : _EmployeeForm(companyId: company.id, id: id, data: data),
+            ),
+    );
+  }
+}
+
+/// One employee, read only: name, number, nationality, job, how they are paid (masked), gross monthly and status.
+class _EmployeeView extends StatelessWidget {
+  const _EmployeeView(this.e);
+  final Json e;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final status = switch (e['status']) {
+      'active' => ApBadge(l.activeLabel, kind: BadgeKind.pos),
+      'on_notice' => ApBadge(l.onNotice, kind: BadgeKind.warn),
+      _ => ApBadge(l.inactive),
+    };
+    return ApScroll(
+      maxWidth: 640,
+      children: [
+        ApRecord(
+          title: '${e['name'] ?? ''}',
+          badge: status,
+          fields: [
+            (l.recNumber, Text('${e['number'] ?? ''}')),
+            if ('${e['nationality'] ?? ''}'.isNotEmpty) (l.nationality, Text('${e['nationality']}')),
+            (l.jobTitle, Text('${e['jobTitle'] ?? ''}')),
+            (l.joinedOn, Text(dayText(context, e['joined']))),
+            (l.payPaidBy, Text(joined([e['paidBy'], e['account']]))),
+            (l.payGrossMonthly, Money(e['gross'] ?? 0, bold: true)),
+            if (e['blocked'] != null) (l.statusLabel, Text('${e['blocked']}', style: const TextStyle(color: AP.warn))),
+          ],
+        ),
+        Text(l.payViewOnly, style: _note),
+      ],
     );
   }
 }

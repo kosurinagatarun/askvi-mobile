@@ -1,3 +1,4 @@
+import 'package:askvi_app/features/support/help_billing_screens.dart';
 import 'package:askvi_app/design/widgets.dart';
 import 'package:askvi_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -60,11 +61,15 @@ void main() {
     expect(fake.posts, isEmpty);
   });
 
-  testWidgets('billing shows the card and invoices the server reports', (t) async {
+  testWidgets('the subscription is view only: plan, status and usage, no card, invoices or prices', (t) async {
     await ws.start(t, '/more/billing');
-    expect(find.text(l.paymentMethodTitle), findsOneWidget);
-    expect(find.textContaining('4417'), findsOneWidget);
-    expect(find.text('AV-2026-0112'), findsOneWidget);
+    expect(find.text('AskVi ${BillingScreen.planName(l, 'business')}'), findsWidgets);
+    expect(find.text(l.planActive), findsOneWidget);
+    expect(find.text(l.usageAiRequests), findsWidgets);
+    expect(find.text(l.paymentMethodTitle), findsNothing);
+    expect(find.textContaining('4417'), findsNothing);
+    expect(find.text('AV-2026-0112'), findsNothing);
+    expect(find.textContaining('AED'), findsNothing);
   });
 }
 

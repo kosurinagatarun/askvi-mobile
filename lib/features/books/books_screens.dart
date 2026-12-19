@@ -1,3 +1,6 @@
+import 'sales_actions.dart' show fileSaverProvider, fileSharerProvider;
+import '../../design/adaptive/date_sheet.dart';
+import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -15,7 +18,9 @@ import '../company/companies.dart';
 import '../shell/nav.dart';
 import '../workspace/parts.dart';
 import '../workspace/workspace.dart';
+import 'bank_reconcile.dart';
 import 'invoice_screens.dart';
+import 'report_detail.dart';
 import 'forms.dart';
 import 'money.dart';
 
@@ -150,11 +155,41 @@ class BooksOverviewScreen extends StatelessWidget {
               (l.youOwe, (data['payable'] as Map?)?['total'] ?? 0),
               if (profit != null) (l.profitThisYear, profit['net']),
             ]),
+          _OverviewExtras(companyId),
           if (ScreenSize.of(context) == ScreenSize.phone) _QuickBooks(companyId),
           if (ScreenSize.of(context) == ScreenSize.tablet)
             const AreaMenu('/books'),
         ];
       },
+    );
+  }
+}
+
+/// What the website overview also shows: overdue invoices and bills, and VAT so far this quarter.
+class _OverviewExtras extends ConsumerWidget {
+  const _OverviewExtras(this.companyId);
+  final String companyId;
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
+    final data = ref.watch(remoteProvider('/books/$companyId/reports/overview')).value;
+    if (data == null) return const SizedBox.shrink();
+    final figures = {for (final h in rowsOf(data['headline'])) '${h['key']}': h};
+    final invoices = figures['overdueInvoices'];
+    final bills = figures['overdueBills'];
+    final vat = figures['vatThisQuarter'];
+    final phone = ScreenSize.of(context) == ScreenSize.phone;
+    final rows = <(String, Object?)>[
+      if (invoices != null) (l.rptOverdueInvoices(invoices['count'] as int? ?? 0), invoices['minor']),
+      if (bills != null) (l.rptOverdueBills(bills['count'] as int? ?? 0), bills['minor']),
+      if (vat?['minor'] != null) (l.rptVatThisQuarter, vat!['minor']),
+    ];
+    if (rows.isEmpty) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(top: AP.s3),
+      child: phone
+          ? ApStats([for (final (label, value) in rows) (label, Money(value, size: 24, weight: FontWeight.w300))])
+          : TotalsCard(rows),
     );
   }
 }
@@ -168,14 +203,28 @@ class BankScreen extends StatelessWidget {
     return BooksPage(
       title: l.navBank,
       path: (id) => '/books/$id',
-      build_: (context, data, _) {
+      build_: (context, data, companyId) {
         final accounts = rowsOf(data['bank']);
-        if (accounts.isEmpty)
-          return [ApMessage(title: l.noAccounts, icon: TI.bank)];
+        final canEdit = data['canDraft'] == true || data['canPost'] == true;
+        final add = Consumer(
+          builder: (context, ref, _) => ApButton(
+            l.bnkAddAccount,
+            icon: TI.plus,
+            kind: BtnKind.secondary,
+            onPressed: () async {
+              if (await addBankAccount(context, companyId)) ref.invalidate(remoteProvider);
+            },
+          ),
+        );
+        if (accounts.isEmpty) {
+          return [ApMessage(title: l.noAccounts, icon: TI.bank), if (canEdit) add];
+        }
         final phone = ScreenSize.of(context) == ScreenSize.phone;
         return [
           if (phone) ...[
             ApHero(script: l.handBank, title: l.navBank),
+            const SizedBox(height: AP.s3),
+            Text(l.bnkBookBalances, style: const TextStyle(color: AP.t2)),
             const SizedBox(height: AP.s3),
             Column(children: [
               for (final a in accounts)
@@ -183,7 +232,7 @@ class BankScreen extends StatelessWidget {
                   title: '${a['name']}',
                   fields: [
                     (l.recAccount, Text('${a['code']}')),
-                    (l.recBalance, Money(a['balance'], bold: true)),
+                    (l.recBalance, AccountMoney(a, partlyLabel: l.ledgerPartly)),
                   ],
                   onTap: () => context.go('/books/bank/${a['code']}'),
                 ),
@@ -193,16 +242,26 @@ class BankScreen extends StatelessWidget {
               for (final a in accounts)
                 ApRow(
                   title: '${a['name']}',
-                  subtitle: '${a['code']}',
+                  subtitle: joined([a['code'], if ('${a['currency'] ?? 'AED'}' != 'AED') a['currency']]),
                   icon: TI.bank,
-                  trailing: Money(a['balance'], bold: true),
+                  trailing: AccountMoney(a, partlyLabel: l.ledgerPartly),
                   onTap: () => context.go('/books/bank/${a['code']}'),
                 ),
             ]),
+          const SizedBox(height: AP.s3),
+          Text(l.bnkNoFeeds, style: const TextStyle(color: AP.t3, fontSize: 13)),
+          if (canEdit) ...[const SizedBox(height: AP.s3), add],
         ];
       },
     );
   }
+}
+
+/// "AED 18,388.69 in the books", and how much of it has no EUR amount yet (older entries), as the website says it.
+String _aedInBooks(AppLocalizations l, Json data) {
+  final foreign = data['foreign'] as Map;
+  final base = l.ledgerAedInBooks(money(data['balance']));
+  return foreign['partly'] == true ? '$base · ${l.ledgerPartlyNote(money(foreign['unknownAed']), '${data['currency']}')}' : base;
 }
 
 class StatementScreen extends StatelessWidget {
@@ -215,14 +274,40 @@ class StatementScreen extends StatelessWidget {
     return BooksPage(
       title: l.statementTitle,
       path: (id) => '/books/$id/bank/${Uri.encodeComponent(code)}',
-      build_: (context, data, _) {
+      build_: (context, data, companyId) {
         final entries = rowsOf(data['entries']);
+        final actions = Consumer(
+          builder: (context, ref, _) => Padding(
+            padding: const EdgeInsets.only(top: AP.s3),
+            child: Row(
+              children: [
+                Expanded(child: ApButton(l.bnkReconcileButton, icon: TI.checkCircle, onPressed: () => context.go('/books/bank/${Uri.encodeComponent(code)}/reconcile'))),
+                const SizedBox(width: AP.s3),
+                Expanded(
+                  child: ApButton(
+                    l.renameLabel,
+                    icon: TI.pencil,
+                    kind: BtnKind.secondary,
+                    onPressed: () async {
+                      if (await renameBankAccount(context, ref, companyId, code)) ref.invalidate(remoteProvider);
+                    },
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
         return [
           if (ScreenSize.of(context) == ScreenSize.phone)
             Padding(
               padding: const EdgeInsets.only(top: AP.s2),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Money(data['balance'], size: 40, weight: FontWeight.w300),
+                if (data['foreign'] is Map) ...[
+                  // A EUR or USD account: its own currency first, the AED the books carry under it.
+                  Text('${(data['foreign'] as Map)['text']}', style: const TextStyle(fontSize: 40, fontWeight: FontWeight.w300)),
+                  Text(_aedInBooks(l, data), style: const TextStyle(fontSize: 13, color: AP.t3)),
+                ] else
+                  Money(data['balance'], size: 40, weight: FontWeight.w300),
                 const SizedBox(height: 4),
                 Consumer(
                   builder: (context, ref, _) {
@@ -236,7 +321,13 @@ class StatementScreen extends StatelessWidget {
               ]),
             )
           else
-            TotalsCard([(l.balanceLabel, data['balance'])]),
+            TotalsCard([
+              if (data['foreign'] is Map) (l.balanceLabel, Text('${(data['foreign'] as Map)['text']}', style: const TextStyle(fontWeight: FontWeight.w700))),
+              (data['foreign'] is Map ? l.ledgerInBooksAed : l.balanceLabel, data['balance']),
+            ]),
+          if (data['foreign'] is Map && (data['foreign'] as Map)['partly'] == true)
+            Padding(padding: const EdgeInsets.only(top: AP.s2), child: Text(_aedInBooks(l, data), style: const TextStyle(fontSize: 13, color: AP.t3))),
+          actions,
           const SizedBox(height: AP.s3),
           if (entries.isEmpty)
             ApMessage(title: l.noEntries, icon: TI.bank)
@@ -335,28 +426,14 @@ class ReportsScreen extends StatelessWidget {
                   ),
               ]),
           ],
-          if (phone) ...[
-            ApSectionTitle(l.openAReport),
-            CardList([
-              for (final (title, note, icon, rows) in [
-                (l.profitAndLoss, l.profitAndLossNote, TI.reports, profit == null ? null : [(l.incomeLabel, profit['income']), (l.expensesLabel, profit['expense']), (l.profitLabel, profit['net'])]),
-                (l.balanceSheet, l.balanceSheetNote, TI.books, sheet == null ? null : [(l.assetsLabel, sheet['assets']), (l.liabilitiesLabel, sheet['liabilities']), (l.equityLabel, sheet['equity'])]),
-                (l.owedToYou, l.receivablesNote, TI.invoices, _ages(l, data['receivable'])),
-                (l.youOwe, l.payablesNote, TI.bills, _ages(l, data['payable'])),
-              ])
-                ApRow(
-                  title: title,
-                  subtitle: note,
-                  icon: icon,
-                  trailing: const Icon(TI.chevronForward, size: 18, color: AP.t3),
-                  onTap: () => showApSheet<void>(
-                    context,
-                    title: title,
-                    builder: (_) => rows == null ? Text(l.nothingPosted, style: const TextStyle(color: AP.t2)) : TotalsCard(rows),
-                  ),
-                ),
-            ]),
-          ] else ...[
+          ApSectionTitle(l.openAReport),
+          CardList([
+            for (final (kind, title, note, icon) in reportKinds(l))
+              ApRow(title: title, subtitle: note, icon: icon, onTap: () => context.go('/books/reports/$kind')),
+            ApRow(title: l.navLedger, subtitle: l.rptLedgerNote, icon: TI.books, onTap: () => context.go('/books/ledger')),
+            ApRow(title: l.navChart, subtitle: l.rptChartNote, icon: TI.overview, onTap: () => context.go('/books/chart')),
+          ]),
+          if (!phone) ...[
             ApSectionTitle(
               joined([
                 l.profitAndLoss,
@@ -378,14 +455,18 @@ class ReportsScreen extends StatelessWidget {
               (l.liabilitiesLabel, sheet['liabilities']),
               (l.equityLabel, sheet['equity']),
             ]),
-            if (sheet['balances'] == false)
-              Text(l.sheetNotBalanced, style: const TextStyle(color: AP.neg)),
+            if (sheet['balances'] == false) ...[
+              const SizedBox(height: AP.s2),
+              UnbalancedHelp(difference: ((sheet['assets'] as num? ?? 0) - (sheet['liabilities'] as num? ?? 0) - (sheet['equity'] as num? ?? 0)).toInt()),
+            ],
           ],
           ...ageing(l.owedToYou, data['receivable']),
           ...ageing(l.youOwe, data['payable']),
           ],
-          if (sheet?['balances'] == false && phone)
-            Text(l.sheetNotBalanced, style: const TextStyle(color: AP.neg)),
+          if (sheet?['balances'] == false && phone) ...[
+            const SizedBox(height: AP.s2),
+            UnbalancedHelp(difference: ((sheet!['assets'] as num? ?? 0) - (sheet['liabilities'] as num? ?? 0) - (sheet['equity'] as num? ?? 0)).toInt()),
+          ],
         ];
       },
     );
@@ -405,11 +486,6 @@ List<(String, String)> recentQuarters(DateTime today) => [
     }(),
 ];
 
-List<(String, Object?)>? _ages(AppLocalizations l, Object? value) {
-  final a = value as Map?;
-  if (a == null) return null;
-  return [(l.notYetDue, a['current']), (l.late30, a['days30']), (l.late60, a['days60']), (l.late90, a['days90']), (l.lateOlder, a['older']), (l.totalAmount, a['total'])];
-}
 
 class VatScreen extends ConsumerStatefulWidget {
   const VatScreen({super.key});
@@ -420,103 +496,175 @@ class VatScreen extends ConsumerStatefulWidget {
 class _VatScreenState extends ConsumerState<VatScreen> {
   final _quarters = recentQuarters(DateTime.now());
   int _chosen = 0;
+  /// A period of the person's own choosing (the website's Custom range).
+  (String, String)? _custom;
+  bool _busy = false;
+
+  (String, String) get _period => _custom ?? _quarters[_chosen];
+
+  String _path(String companyId) => '/books/$companyId/vat?start=${_period.$1}&end=${_period.$2}';
+
+  Future<void> _pickCustom() async {
+    final now = DateTime.now();
+    final from = await showApDatePicker(context: context, initialDate: DateTime(now.year, now.month - 2), firstDate: DateTime(now.year - 6), lastDate: now);
+    if (from == null || !mounted) return;
+    final to = await showApDatePicker(context: context, initialDate: now.isBefore(from) ? from : now, firstDate: from, lastDate: DateTime(now.year + 1, 12, 31));
+    if (to == null) return;
+    setState(() => _custom = (isoDay(from), isoDay(to)));
+  }
+
+  Future<void> _file(String companyId, String format, {bool share = false}) async {
+    if (_busy) return;
+    setState(() => _busy = true);
+    var saved = false;
+    final ok = await attempt(context, () async {
+      final answer = await ref.read(workspaceProvider).get('${_path(companyId)}&format=$format');
+      final file = answer['file'] as Map?;
+      if (file == null) return;
+      saved = await ref.read(share ? fileSharerProvider : fileSaverProvider)('${file['fileName']}', base64Decode('${file['data']}'));
+    });
+    if (!mounted) return;
+    setState(() => _busy = false);
+    if (ok && saved && !share) toast(context, format == 'pdf' ? context.l10n.pdfSaved : context.l10n.rptFileSaved);
+  }
+
+  Future<void> _markFiled(String companyId, Json filing, String period) async {
+    final l = context.l10n;
+    final yes = await confirmFirst(context, title: l.vatMarkFiledTitle(period), body: l.vatMarkFiledBody, action: l.vatMarkFiled, icon: TI.checkCircle);
+    if (!yes || !mounted) return;
+    setState(() => _busy = true);
+    final ok = await attempt(context, () => ref.read(workspaceProvider).post('/books/$companyId/vat', {'filingId': filing['id']}));
+    if (!mounted) return;
+    setState(() => _busy = false);
+    if (ok) {
+      toast(context, l.vatMarkedFiled);
+      ref.invalidate(remoteProvider);
+    }
+  }
+
+  Widget _chips(BuildContext context) {
+    final l = context.l10n;
+    return Wrap(
+      spacing: AP.s2,
+      runSpacing: AP.s2,
+      children: [
+        for (var i = 0; i < _quarters.length; i++)
+          ChoiceChip(
+            label: Text('${dayText(context, _quarters[i].$1)} – ${dayText(context, _quarters[i].$2)}'),
+            selected: _custom == null && i == _chosen,
+            onSelected: (_) => setState(() {
+              _custom = null;
+              _chosen = i;
+            }),
+          ),
+        ChoiceChip(
+          label: Text(_custom == null ? l.rptPeriodCustom : '${dayText(context, _custom!.$1)} – ${dayText(context, _custom!.$2)}'),
+          selected: _custom != null,
+          onSelected: (_) => _pickCustom(),
+        ),
+      ],
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    final (start, end) = _quarters[_chosen];
+    final (start, end) = _period;
     return BooksPage(
       title: l.navVat,
-      path: (id) => sharedBooks(id, 'vat201?start=$start&end=$end'),
+      path: _path,
       build_: (context, data, companyId) {
         final report = (data['report'] as Map?) ?? const {};
-        Object? row(String box, String field) =>
-            (report[box] as Map?)?[field] ?? 0;
+        Object? row(String box, String field) => (report[box] as Map?)?[field] ?? 0;
+        final phone = ScreenSize.of(context) == ScreenSize.phone;
+        // Every box of the VAT 201 return, as the website worksheet: amount, VAT and adjustments.
+        Widget box(String number, String label, Object? value, {Object? vat, bool strong = false}) => ApRow(
+          title: label,
+          subtitle: vat == null ? '${l.vatBox} $number' : '${l.vatBox} $number · ${l.vatLabel} ${money(vat)}',
+          trailing: Money(value, bold: strong),
+        );
+        final boxes = <Widget>[
+          for (final b in rowsOf(report['box1']))
+            box('${b['box']}', l.vatBoxStandardIn('${b['emirate']}'), (b['row'] as Map?)?['amountMinor'], vat: (b['row'] as Map?)?['vatMinor']),
+          if ((report['unassignedCount'] as num? ?? 0) > 0)
+            box('1', l.vatBoxStandardNoEmirate, row('box1Unassigned', 'amountMinor'), vat: row('box1Unassigned', 'vatMinor')),
+          box('4', l.vatZero, row('box3ZeroRated', 'amountMinor')),
+          box('5', l.vatExempt, row('box4Exempt', 'amountMinor')),
+          box('8', l.vatBoxTotalOutputs, row('box8Total', 'amountMinor'), vat: row('box8Total', 'vatMinor'), strong: true),
+          box('9', l.vatBoxExpenses, row('box9Expenses', 'amountMinor'), vat: row('box9Expenses', 'vatMinor')),
+          box('11', l.vatBoxTotalInputs, row('box11Total', 'amountMinor'), vat: row('box11Total', 'vatMinor'), strong: true),
+          box('12', l.vatOnSales, report['box12DueMinor'] ?? 0),
+          box('13', l.vatToRecover, report['box13RecoverableMinor'] ?? 0),
+          box('14', l.vatPayable, report['box14PayableMinor'] ?? 0, strong: true),
+        ];
+        final filings = rowsOf(data['filings']);
+        final month = DateFormat.MMM(Localizations.localeOf(context).languageCode);
+        String period(Json r) {
+          final a = DateTime.tryParse('${r['periodStart']}'), b = DateTime.tryParse('${r['periodEnd']}');
+          return a == null || b == null ? '' : l.periodRange(month.format(a), '${month.format(b)} ${b.year}');
+        }
         return [
           const SizedBox(height: AP.s3),
-          if (ScreenSize.of(context) == ScreenSize.phone) ...[
-            ApHero(
-              script: l.handVat,
-              title: l.navVat,
-              sub:
-                  '${dayText(context, _quarters[_chosen].$1)} – ${dayText(context, _quarters[_chosen].$2)}',
-            ),
+          if (phone) ...[
+            ApHero(script: l.handVat, title: l.navVat, sub: '${dayText(context, start)} – ${dayText(context, end)}'),
             _VatRegistration(companyId: companyId, past: false),
             const SizedBox(height: AP.s3),
-            Wrap(
-              spacing: AP.s2,
-              runSpacing: AP.s2,
-              children: [
-                for (var i = 0; i < _quarters.length; i++)
-                  ChoiceChip(
-                    label: Text(
-                      '${dayText(context, _quarters[i].$1)} – ${dayText(context, _quarters[i].$2)}',
-                    ),
-                    selected: i == _chosen,
-                    onSelected: (_) => setState(() => _chosen = i),
-                  ),
-              ],
-            ),
-            const SizedBox(height: AP.s3),
+          ],
+          _chips(context),
+          const SizedBox(height: AP.s3),
+          if (phone)
             ApStats([
-              (
-                l.vatOnSales,
-                Money(
-                  report['box12DueMinor'] ?? 0,
-                  size: 22,
-                  weight: FontWeight.w300,
-                ),
-              ),
-              (
-                l.vatToRecover,
-                Money(
-                  report['box13RecoverableMinor'] ?? 0,
-                  size: 22,
-                  weight: FontWeight.w300,
-                ),
-              ),
-              (
-                l.vatPayable,
-                Money(
-                  report['box14PayableMinor'] ?? 0,
-                  size: 22,
-                  weight: FontWeight.w300,
-                ),
-              ),
-            ]),
-          ] else ...[
-            Wrap(
-              spacing: AP.s2,
-              runSpacing: AP.s2,
-              children: [
-                for (var i = 0; i < _quarters.length; i++)
-                  ChoiceChip(
-                    label: Text('${dayText(context, _quarters[i].$1)} – ${dayText(context, _quarters[i].$2)}'),
-                    selected: i == _chosen,
-                    onSelected: (_) => setState(() => _chosen = i),
-                  ),
-              ],
-            ),
-            const SizedBox(height: AP.s3),
+              (l.vatOnSales, Money(report['box12DueMinor'] ?? 0, size: 22, weight: FontWeight.w300)),
+              (l.vatToRecover, Money(report['box13RecoverableMinor'] ?? 0, size: 22, weight: FontWeight.w300)),
+              (l.vatPayable, Money(report['box14PayableMinor'] ?? 0, size: 22, weight: FontWeight.w300)),
+            ])
+          else
             TotalsCard([
               (l.vatOnSales, report['box12DueMinor'] ?? 0),
               (l.vatToRecover, report['box13RecoverableMinor'] ?? 0),
               (l.vatPayable, report['box14PayableMinor'] ?? 0),
             ]),
-          ],
-          _VatRegistration(companyId: companyId, past: true),
-          ApSectionTitle(l.vatSupplies),
-          TotalsCard([
-            (l.totalSupplies, row('box8Total', 'amountMinor')),
-            (l.vatZero, row('box3ZeroRated', 'amountMinor')),
-            (l.vatExempt, row('box4Exempt', 'amountMinor')),
-            (l.totalPurchases, row('box11Total', 'amountMinor')),
-          ]),
+          ApSectionTitle(l.vatReturnTitle),
+          CardList(boxes),
+          if ((report['unassignedCount'] as num? ?? 0) > 0)
+            Padding(
+              padding: const EdgeInsets.only(top: AP.s2),
+              child: Text(l.vatUnassignedNote((report['unassignedCount'] as num).toInt()), style: const TextStyle(color: AP.neg, fontSize: 12.5)),
+            ),
+          const SizedBox(height: AP.s2),
+          Text(l.vatWorkingPaper((report['documentCount'] as num? ?? 0).toInt()), style: const TextStyle(color: AP.t3, fontSize: 12.5)),
           const SizedBox(height: AP.s3),
-          Text(
-            l.vatFileOnWebsite,
-            style: const TextStyle(color: AP.t2, fontSize: 13),
-          ),
+          Row(children: [
+            Expanded(child: ApButton(l.savePdfLabel, icon: TI.download, kind: BtnKind.secondary, loading: _busy, onPressed: () => _file(companyId, 'pdf'))),
+            const SizedBox(width: AP.s3),
+            Expanded(child: ApButton(l.shareLabel, icon: TI.share, kind: BtnKind.secondary, onPressed: _busy ? null : () => _file(companyId, 'pdf', share: true))),
+          ]),
+          const SizedBox(height: AP.s2),
+          Row(children: [
+            Expanded(child: ApButton(l.rptExportCsv, icon: TI.download, kind: BtnKind.ghost, onPressed: _busy ? null : () => _file(companyId, 'csv'))),
+            const SizedBox(width: AP.s3),
+            Expanded(child: ApButton(l.rptExportExcel, icon: TI.download, kind: BtnKind.ghost, onPressed: _busy ? null : () => _file(companyId, 'xlsx'))),
+          ]),
+          // The returns on record: filed ones, and Mark as filed for the open ones (owner, as on the website).
+          if (filings.isNotEmpty) ...[
+            ApSectionTitle(l.vatReturnsOnRecord),
+            CardList([
+              for (final f in filings)
+                ApRow(
+                  title: period(f),
+                  subtitle: f['status'] == 'filed'
+                      ? (f['filedOn'] == null ? l.filedLabel : '${l.filedOn} ${dayText(context, f['filedOn'])}')
+                      : (f['dueDate'] == null ? null : '${l.dueOn} ${dayText(context, f['dueDate'])}'),
+                  icon: TI.vat,
+                  trailing: f['status'] == 'filed'
+                      ? ApBadge(l.filedLabel, kind: BadgeKind.pos)
+                      : (data['canMarkFiled'] == true && f['status'] != 'cancelled' && f['status'] != 'not_required')
+                      ? TextButton(onPressed: _busy ? null : () => _markFiled(companyId, f, period(f)), child: Text(l.vatMarkFiled))
+                      : null,
+                ),
+            ]),
+          ],
+          if (!phone) _VatRegistration(companyId: companyId, past: false),
         ];
       },
     );

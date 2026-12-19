@@ -48,6 +48,7 @@ class AskViApp extends ConsumerWidget {
         locale: prefs.language == null ? null : Locale(prefs.language!),
         debugShowCheckedModeBanner: false,
         theme: buildTheme(),
+        scrollBehavior: const FixedScrollBehavior(),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         routerConfig: router,
@@ -56,4 +57,14 @@ class AskViApp extends ConsumerWidget {
       ),
     );
   }
+}
+
+/// Screens stay put (owner, 2026-12-17): no stretch or bounce past the top or bottom.
+/// Long pages still scroll and pull-to-refresh still works.
+class FixedScrollBehavior extends MaterialScrollBehavior {
+  const FixedScrollBehavior();
+  @override
+  Widget buildOverscrollIndicator(BuildContext context, Widget child, ScrollableDetails details) => child;
+  @override
+  ScrollPhysics getScrollPhysics(BuildContext context) => const ClampingScrollPhysics();
 }

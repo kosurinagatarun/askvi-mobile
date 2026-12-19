@@ -18,6 +18,7 @@ import 'books_screens.dart';
 import 'invoice_screens.dart' show TotalsCard;
 import 'money.dart';
 import 'payroll_edit.dart';
+import 'payroll_overview.dart';
 
 String monthText(BuildContext context, Object? period) {
   final month = DateTime.tryParse('$period-01');
@@ -108,10 +109,18 @@ class PayrollScreen extends ConsumerWidget {
                   onTap: () => context.go('/books/payroll/runs/${r['id']}'),
                 ),
             ]),
-          const SizedBox(height: AP.s3),
-          CardList([
-            ApRow(title: l.payrollSettings, subtitle: l.payrollSettingsBody, icon: TI.settings, trailing: const Icon(TI.chevronForward, size: 18, color: AP.t3), onTap: () => context.go('/books/payroll/settings')),
-          ]),
+          if (data['canPayments'] == true && runs.any((r) => r['status'] != 'draft' && r['status'] != 'calculated')) ...[
+            const SizedBox(height: AP.s3),
+            CardList([
+              ApRow(
+                title: l.payOvWps,
+                icon: TI.bank,
+                // The website opens the latest approved payroll that is not yet fully paid.
+                onTap: () => context.go('/books/payroll/runs/${runs.firstWhere((r) => r['status'] != 'draft' && r['status'] != 'calculated')['id']}/payments'),
+              ),
+            ]),
+          ],
+          ...payrollOverview(context, data, companyId),
         ];
       },
     );
@@ -272,6 +281,14 @@ class EmployeesScreen extends StatelessWidget {
             ApButton(l.addEmployee, icon: TI.plus, onPressed: () => context.go('/books/payroll/employees/new')),
             const SizedBox(height: AP.s4),
           ],
+          if (rows.isNotEmpty && data['missingWps'] != null) ...[
+            // The website's figures above its Employees list.
+            ApStats([
+              (l.payMissingWps, Text('${data['missingWps']}')),
+              (l.payBlocked, Text('${data['blocked'] ?? 0}')),
+            ]),
+            const SizedBox(height: AP.s3),
+          ],
           if (rows.isEmpty) ApMessage(title: l.noEmployees, icon: TI.customers) else Column(children: [
             for (final e in rows)
               ApRecord(
@@ -279,7 +296,9 @@ class EmployeesScreen extends StatelessWidget {
                 fields: [
                   (l.jobTitle, Text(joined([e['jobTitle'], if (e['status'] == 'inactive') l.inactive]))),
                   (l.joinedOn, Text(dayText(context, e['joined']))),
+                  if (e['paidBy'] != null) (l.payPaidBy, Text(joined([e['paidBy'], e['account']]))),
                   (l.monthlyPay, Money((e['salary'] as Map?)?['total'] ?? 0, bold: true)),
+                  if (e['blocked'] != null) (l.statusLabel, Text('${e['blocked']}', style: const TextStyle(color: AP.warn))),
                 ],
                 onTap: () => showApSheet<void>(
                   context,

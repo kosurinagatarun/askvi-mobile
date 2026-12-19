@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../support/in_app_page.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import '../../core/prefs.dart';
 import '../../design/adaptive/page.dart';
@@ -8,7 +9,6 @@ import '../../design/tokens.dart';
 import '../../design/widgets.dart';
 import '../../l10n/l10n.dart';
 import '../workspace/parts.dart';
-import '../workspace/workspace.dart';
 
 class LanguageScreen extends ConsumerWidget {
   const LanguageScreen({super.key});
@@ -46,10 +46,9 @@ class AboutScreen extends ConsumerWidget {
     final l = context.l10n;
     ApRow link(String title, String page) => ApRow(
       title: title,
-      icon: TI.externalLink,
-      onTap: () async {
-        if (!await ref.read(linkOpenerProvider)(Uri.parse('https://askvi.ae/$page')) && context.mounted) toast(context, l.cannotOpen);
-      },
+      icon: TI.documents,
+      // Read inside the app, not on the website.
+      onTap: () => openAskViPage(context, ref, 'https://askvi.ae/$page'),
     );
     return ApPage(
       title: l.navAbout,

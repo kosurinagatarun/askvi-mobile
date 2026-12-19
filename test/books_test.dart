@@ -25,7 +25,7 @@ void main() {
 
   testWidgets('a new invoice is checked, totalled and sent once with its key', (t) async {
     final fake = await ws.start(t, '/books/invoices/new');
-    await ws.tap(t, find.text(l.saveInvoice));
+    await ws.tap(t, find.text(l.lightSave));
     expect(find.text(l.invoiceIncomplete), findsOneWidget);
     expect(fake.posts, isEmpty);
 
@@ -37,7 +37,7 @@ void main() {
     await t.pumpAndSettle();
     expect(find.text('AED 2,100.00'), findsOneWidget);
 
-    await ws.tap(t, find.text(l.saveInvoice));
+    await ws.tap(t, find.text(l.lightSave));
     final (path, body) = fake.posts.single;
     expect(path, endsWith('/invoices'));
     expect(body['key'], startsWith('app-'));

@@ -17,19 +17,22 @@ import '../company/companies.dart';
 import '../company/intake.dart';
 import '../workspace/parts.dart' show CardList;
 import '../workspace/workspace.dart';
+import '../legal/ai_consent.dart';
 import 'vi_chat.dart';
 import 'vi_cards.dart';
 import 'vi_links.dart';
 import 'voice.dart';
 import 'vi_documents_picker.dart';
+import '../books/forms.dart' show confirmFirst;
+import '../help/help_data.dart' show viPrefillProvider;
 import 'package:image_picker/image_picker.dart';
 
-/// The kinds of file a chat message accepts.
+/// The kinds of file a chat message accepts (as on the website: Excel and CSV sheets too, for bulk imports).
 final viFilePickerProvider = Provider<Future<PickedDocument?> Function()>(
   (ref) => () async {
     final f = await FilePicker.pickFile(
       type: FileType.custom,
-      allowedExtensions: ['pdf', 'docx', 'jpg', 'jpeg', 'png'],
+      allowedExtensions: ['pdf', 'docx', 'jpg', 'jpeg', 'png', 'xlsx', 'csv'],
     );
     return f == null ? null : PickedDocument(f.name, await f.readAsBytes());
   },
@@ -112,6 +115,19 @@ class _ViScreenState extends ConsumerState<ViScreen> {
       if (_showing && (away == null || away == AppLifecycleState.resumed))
         _chat.checkTeam();
     });
+    WidgetsBinding.instance.addPostFrameCallback((_) => _takePrefill());
+  }
+
+  /// A question handed over from the Help screens ("Ask Vi about this"): put it in the box, ready to send.
+  void _takePrefill() {
+    if (!mounted) return;
+    final text = ref.read(viPrefillProvider);
+    if (text == null || text.isEmpty) return;
+    ref.read(viPrefillProvider.notifier).set(null);
+    setState(() {
+      _chosen = true;
+      _words.value = TextEditingValue(text: text, selection: TextSelection.collapsed(offset: text.length));
+    });
   }
 
   @override
@@ -121,6 +137,11 @@ class _ViScreenState extends ConsumerState<ViScreen> {
     _chat.dispose();
     _words.dispose();
     super.dispose();
+  }
+
+  /// The chat on screen was deleted from the history: a fresh one takes its place.
+  void _closeDeleted(String id) {
+    if (mounted && _chat.conversationId == id) _start(_chat.scope, _chat.companyId);
   }
 
   void _start(ViScope scope, [String? company]) {
@@ -136,6 +157,7 @@ class _ViScreenState extends ConsumerState<ViScreen> {
     if (_voice == _Voice.hearing) return;
     if (_voice == _Voice.idle) {
       if (problem is String) return toast(context, problem);
+      if (!await aiAllowed(context, ref) || !mounted) return;
       var started = false;
       try {
         started = await recorder.start();
@@ -170,6 +192,12 @@ class _ViScreenState extends ConsumerState<ViScreen> {
   Future<void> _send([String? suggestion]) async {
     final text = suggestion ?? _words.text;
     if (text.trim().isEmpty || _chat.busy || _chat.attaching) return;
+    if (!await aiAllowed(context, ref)) {
+      // A tapped suggestion or a question from Search stays in the box.
+      if (mounted && suggestion != null) _words.text = suggestion;
+      return;
+    }
+    if (!mounted || _chat.busy) return;
     _chosen = true;
     if (suggestion == null) _words.clear();
     await _chat.send(text);
@@ -178,6 +206,7 @@ class _ViScreenState extends ConsumerState<ViScreen> {
   /// One attach option from the menu above the paperclip.
   Future<void> _attachFrom(Future<PickedDocument?> Function() pick) async {
     final l = context.l10n;
+    if (!await aiAllowed(context, ref) || !mounted) return;
     final document = await pick();
     if (document == null || !mounted) return;
     if (document.bytes.length > scanMaxBytes)
@@ -190,6 +219,7 @@ class _ViScreenState extends ConsumerState<ViScreen> {
   Future<void> _attachSaved() async {
     final company = _chat.companyId;
     if (company == null) return;
+    if (!await aiAllowed(context, ref) || !mounted) return;
     final picked = await showViDocumentPicker(context, company);
     if (picked == null || !mounted) return;
     _chosen = true;
@@ -246,6 +276,9 @@ class _ViScreenState extends ConsumerState<ViScreen> {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
+    ref.listen<String?>(viPrefillProvider, (_, next) {
+      if (next != null) _takePrefill();
+    });
     final loaded = ref.watch(companiesProvider);
     final companies = loaded.value ?? const <Company>[];
     final current = ref.watch(currentCompanyProvider);
@@ -348,6 +381,7 @@ class _ViScreenState extends ConsumerState<ViScreen> {
                       Navigator.pop(c);
                       _openPast(row);
                     },
+                    onDeleted: _closeDeleted,
                   ),
                 ),
               ),
@@ -372,6 +406,7 @@ class _ViScreenState extends ConsumerState<ViScreen> {
                             _History(
                               companies: companies,
                               onOpen: _openPast,
+                              onDeleted: _closeDeleted,
                               selected: _chat.conversationId,
                             ),
                           ],
@@ -511,7 +546,12 @@ class _ViScreenState extends ConsumerState<ViScreen> {
                 ),
               ),
               if (_chat.canRetry)
-                TextButton(onPressed: _chat.retry, child: Text(l.retry)),
+                TextButton(
+                  onPressed: () async {
+                    if (await aiAllowed(context, ref)) await _chat.retry();
+                  },
+                  child: Text(l.retry),
+                ),
             ],
           ),
         ),
@@ -897,6 +937,15 @@ class _Bubble extends ConsumerWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              // How many steps Vi ran for this answer, as the website shows above it.
+              if (message.steps > 0) ...[
+                Row(children: [
+                  const Icon(TI.checkCircle, size: 15, color: AP.t3),
+                  const SizedBox(width: AP.s2),
+                  Flexible(child: Text(context.l10n.viWorkedSteps(message.steps), style: const TextStyle(color: AP.t3, fontSize: 12.5))),
+                ]),
+                const SizedBox(height: AP.s2),
+              ],
               if (split.figures.isNotEmpty) ...[
                 ViFigures(split.figures),
                 const SizedBox(height: AP.s3),
@@ -966,6 +1015,7 @@ class _Bubble extends ConsumerWidget {
         ?report,
         for (final card in message.cards)
           ViApproveCard(
+            key: ValueKey('${card['token']}'),
             card: card,
             companyId: companyId!,
             conversationId: conversationId,
@@ -1006,11 +1056,29 @@ class _History extends ConsumerWidget {
   const _History({
     required this.companies,
     required this.onOpen,
+    required this.onDeleted,
     this.selected,
   });
   final List<Company> companies;
   final ValueChanged<Json> onOpen;
+
+  /// A chat was deleted (its id), so an open copy of it can be closed.
+  final ValueChanged<String> onDeleted;
   final String? selected;
+
+  /// Deletes one past chat, after asking. Same rows the website lists, so it goes from both.
+  Future<void> _delete(BuildContext context, WidgetRef ref, Json row) async {
+    final l = context.l10n;
+    final yes = await confirmFirst(context, title: l.viDeleteChat, body: l.viDeleteChatBody, action: l.delete, danger: true, icon: TI.trash);
+    if (!yes || !context.mounted) return;
+    final id = row['id'] as String? ?? '';
+    final kind = row['kind'] as String? ?? 'general';
+    final done = await attempt(context, () => ref.read(workspaceProvider).delete('/chats?kind=${Uri.encodeQueryComponent(kind)}&id=${Uri.encodeQueryComponent(id)}'));
+    if (!done) return;
+    ref.invalidate(remoteProvider('/chats'));
+    onDeleted(id);
+    if (context.mounted) toast(context, l.viChatDeleted);
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -1068,6 +1136,13 @@ class _History extends ConsumerWidget {
                 overflow: TextOverflow.ellipsis,
               ),
               onTap: () => onOpen(row),
+              onLongPress: () => _delete(context, ref, row),
+              trailing: IconButton(
+                tooltip: l.viDeleteChat,
+                visualDensity: VisualDensity.compact,
+                icon: const Icon(TI.trash, size: 18, color: AP.t3),
+                onPressed: () => _delete(context, ref, row),
+              ),
             );
             Widget group(String title, List<Json> part) => part.isEmpty
                 ? const SizedBox.shrink()

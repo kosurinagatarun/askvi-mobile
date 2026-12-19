@@ -9,9 +9,12 @@ import '../workspace/workspace.dart';
 enum ViScope { company, all, general }
 
 class ViMessage {
-  const ViMessage(this.text, {required this.mine, this.team = false, this.cards = const []});
+  const ViMessage(this.text, {required this.mine, this.team = false, this.cards = const [], this.steps = 0});
   final String text;
   final bool mine;
+
+  /// How many steps (tools) Vi worked through for this answer; 0 when not known.
+  final int steps;
 
   /// Changes Vi prepared, each waiting for Approve (same cards as the website).
   final List<Map<String, dynamic>> cards;
@@ -124,7 +127,11 @@ class ViChat extends ChangeNotifier {
       );
       if (chat != _chat) return;
       conversationId = id;
-      messages.addAll([for (final m in rowsOf(data['messages'])) ViMessage(m['text'] as String? ?? '', mine: m['role'] == 'user')]);
+      // Approve cards that are still waiting come back under the answer that brought them, as when it was sent.
+      messages.addAll([
+        for (final m in rowsOf(data['messages']))
+          ViMessage(m['text'] as String? ?? '', mine: m['role'] == 'user', cards: m['role'] == 'user' ? const [] : rowsOf(m['cards'])),
+      ]);
     } catch (e) {
       if (chat != _chat) return;
       failure = e;
@@ -183,7 +190,7 @@ class ViChat extends ChangeNotifier {
     try {
       final reply = await _ask(job);
       if (chat != _chat) return;
-      messages.add(ViMessage(reply['answer'] as String? ?? '', mine: false, cards: rowsOf(reply['cards'])));
+      messages.add(ViMessage(reply['answer'] as String? ?? '', mine: false, cards: rowsOf(reply['cards']), steps: (reply['steps'] as num?)?.toInt() ?? 0));
       conversationId = reply['conversationId'] as String? ?? conversationId;
       choices = rowsOf(reply['choices']);
       _routing = reply['routingContextToken'] as String?;

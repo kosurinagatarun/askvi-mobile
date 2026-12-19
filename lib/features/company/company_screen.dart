@@ -62,12 +62,22 @@ class CompanyScreen extends ConsumerWidget {
                 Consumer(
                   builder: (context, ref, _) {
                     final documents = ref.watch(remoteProvider('/companies/${company.id}/documents')).value;
+                    final requests = ref.watch(remoteProvider('/requests')).value;
                     final people = data['parties'] is List ? rowsOf(data['parties']) : rowsOf(data['people']);
+                    final left = daysFromToday(c['licenceExpiry']);
+                    final open = requests == null
+                        ? null
+                        : rowsOf(requests['requests']).where((r) => r['companyId'] == company.id && r['status'] != 'completed' && r['status'] != 'cancelled').length;
+                    // As the website overview: how long the licence has, people, documents, open requests.
                     return ApStats([
-                      (l.fieldExpiry, Text(c['licenceExpiry'] == null ? l.notRecorded : dayText(context, c['licenceExpiry']))),
+                      (
+                        left != null && left < 0 ? l.coLicenceExpired : l.coLicenceRenewsIn,
+                        Text(left == null ? l.notRecorded : left < 0 ? l.coDaysAgo(-left) : left == 0 ? l.coToday : l.coDaysCount(left)),
+                      ),
                       (l.fieldEstablishmentExpiry, Text(c['establishmentCardExpiry'] == null ? l.notRecorded : dayText(context, c['establishmentCardExpiry']))),
                       (l.navPeople, Text('${people.length}')),
                       if (documents != null) (l.navDocuments, Text('${rowsOf(documents['documents']).length}${documents['hasMore'] == true ? '+' : ''}')),
+                      if (open != null) (l.coOpenRequests, Text('$open')),
                     ]);
                   },
                 ),
@@ -83,6 +93,17 @@ class CompanyScreen extends ConsumerWidget {
                       icon: TI.calendarEvent,
                       trailing: d['days'] is int ? licenceBadge(l, d['days'] as int) : null,
                     ),
+                ]),
+              ],
+              if (licenceStatusBadge(l, daysFromToday(c['licenceExpiry'])) case final badge?) ...[
+                ApSectionTitle(l.coLicenceStatus),
+                CardList([
+                  ApRow(
+                    title: l.fieldExpiry,
+                    subtitle: dayText(context, c['licenceExpiry']),
+                    icon: TI.calendarEvent,
+                    trailing: badge,
+                  ),
                 ]),
               ],
               ApSectionTitle(l.details),

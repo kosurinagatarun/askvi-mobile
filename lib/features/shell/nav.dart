@@ -23,7 +23,7 @@ class NavArea {
   final List<NavPage> pages;
 }
 
-/// The whole menu, once. Tabs, rail, side panel and routes are all built from it.
+/// The menu people see (Light app: only daily actions). Tabs, rail and side panel are built from it.
 final navAreas = <NavArea>[
   NavArea('/home', (l) => l.navHome, TI.home, TI.homeFilled, [
     NavPage('/home/search', (l) => l.navSearch, TI.search),
@@ -40,30 +40,61 @@ final navAreas = <NavArea>[
   NavArea('/books', (l) => l.navBooks, TI.books, TI.booksFilled, [
     NavPage('/books/invoices', (l) => l.navInvoices, TI.invoices),
     NavPage('/books/estimates', (l) => l.navEstimates, TI.documents),
-    NavPage('/books/bills', (l) => l.navBills, TI.bills),
+    NavPage('/books/receipts', (l) => l.lightSalesReceipts, TI.download),
     NavPage('/books/expenses', (l) => l.navExpenses, TI.expenses),
+    NavPage('/books/bills', (l) => l.navBills, TI.bills),
+    NavPage('/books/customers', (l) => l.navCustomers, TI.customers),
+    NavPage('/books/suppliers', (l) => l.navSuppliers, TI.customers),
+    NavPage('/books/products', (l) => l.navProducts, TI.overview),
+    NavPage('/books/profit-loss', (l) => l.profitAndLoss, TI.reports),
+  ]),
+  NavArea('/more', (l) => l.navMore, TI.more, TI.more, [
+    NavPage('/more/documents', (l) => l.navDocuments, TI.documents),
+    NavPage('/more/settings', (l) => l.navSettings, TI.settings),
+    NavPage('/more/billing', (l) => l.lightSubscription, TI.billing),
+    NavPage('/more/about', (l) => l.navAbout, TI.about),
+    NavPage('/more/team', (l) => l.navTeam, TI.team),
+    NavPage('/more/help', (l) => l.navHelp, TI.help),
+    NavPage('/more/refer', (l) => l.navRefer, TI.gift),
+    NavPage('/more/inbox', (l) => l.inboxTitle, TI.mail),
+    NavPage('/more/notifications', (l) => l.navNotifications, TI.bell),
+    NavPage('/more/language', (l) => l.navLanguage, TI.language),
+    NavPage('/more/support', (l) => l.navSupport, TI.tickets),
+  ]),
+];
+
+/// Screens that still exist (and keep their routes so nothing breaks) but are not in any menu:
+/// the website is where they are used. Nothing in the app links to them.
+final hiddenPages = <String, List<NavPage>>{
+  '/books': [
     NavPage('/books/bank', (l) => l.navBank, TI.bank),
     NavPage('/books/reports', (l) => l.navReports, TI.reports),
     NavPage('/books/vat', (l) => l.navVat, TI.vat),
-    NavPage('/books/customers', (l) => l.navCustomers, TI.customers),
-    NavPage('/books/products', (l) => l.navProducts, TI.overview),
     NavPage('/books/journals', (l) => l.navJournals, TI.history),
+    NavPage('/books/credit-notes', (l) => l.navCreditNotes, TI.invoices),
+    NavPage('/books/payments-received', (l) => l.navPaymentsIn, TI.download),
+    NavPage('/books/payments-made', (l) => l.navPaymentsOut, TI.send),
+    NavPage('/books/vendor-credits', (l) => l.navVendorCredits, TI.bills),
+    NavPage('/books/chart', (l) => l.navChart, TI.overview),
+    NavPage('/books/ledger', (l) => l.navLedger, TI.reports),
     NavPage('/books/payroll', (l) => l.navPayroll, TI.payroll),
     NavPage('/books/gratuity', (l) => l.navGratuity, TI.gratuity),
-  ]),
-  NavArea('/more', (l) => l.navMore, TI.more, TI.more, [
-    NavPage('/more/support', (l) => l.navSupport, TI.tickets),
-    NavPage('/more/help', (l) => l.navHelp, TI.help),
-    NavPage('/more/team', (l) => l.navTeam, TI.team),
+  ],
+  '/more': [
     NavPage('/more/profile', (l) => l.navProfile, TI.people),
     NavPage('/more/alerts', (l) => l.navNotifications, TI.bell),
-    NavPage('/more/settings', (l) => l.navSettings, TI.settings),
-    NavPage('/more/billing', (l) => l.navBilling, TI.billing),
-    NavPage('/more/refer', (l) => l.navRefer, TI.gift),
-    NavPage('/more/language', (l) => l.navLanguage, TI.language),
-    NavPage('/more/about', (l) => l.navAbout, TI.about),
-  ]),
-];
+    NavPage('/more/reminders', (l) => l.navReminders, TI.bell),
+    NavPage('/more/books-settings', (l) => l.navBooksSettings, TI.books),
+    NavPage('/more/security', (l) => l.navSecurity, TI.lock),
+    NavPage('/more/api-keys', (l) => l.navApiKeys, TI.link),
+  ],
+};
+
+/// The visible pages of an area plus the hidden ones: what the router builds routes for.
+List<NavPage> routedPages(NavArea area) => [...area.pages, ...?hiddenPages[area.path]];
+
+/// A page by path, visible or hidden.
+NavPage pageAt(String path) => [for (final a in navAreas) ...routedPages(a)].firstWhere((p) => p.path == path);
 
 /// A bottom tab. Home also covers the company pages, and Payroll the payroll pages
 /// that live under Books in the address.
@@ -108,14 +139,13 @@ final _booksTabs = <SubTab>[
   SubTab('/books', (l) => l.navOverview),
   SubTab('/books/invoices', (l) => l.navInvoices),
   SubTab('/books/estimates', (l) => l.navEstimates),
-  SubTab('/books/bills', (l) => l.navBills),
+  SubTab('/books/receipts', (l) => l.lightSalesReceipts),
   SubTab('/books/expenses', (l) => l.navExpenses),
-  SubTab('/books/bank', (l) => l.navBank),
-  SubTab('/books/reports', (l) => l.navReports),
-  SubTab('/books/vat', (l) => l.navVat),
+  SubTab('/books/bills', (l) => l.navBills),
   SubTab('/books/customers', (l) => l.navCustomers),
+  SubTab('/books/suppliers', (l) => l.navSuppliers),
   SubTab('/books/products', (l) => l.navProducts),
-  SubTab('/books/journals', (l) => l.navJournals),
+  SubTab('/books/profit-loss', (l) => l.profitAndLoss),
 ];
 final _payrollTabs = <SubTab>[
   SubTab('/books/payroll', (l) => l.navOverview),

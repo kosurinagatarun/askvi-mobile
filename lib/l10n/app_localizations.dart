@@ -299,7 +299,7 @@ abstract class AppLocalizations {
   /// No description provided for @talkToAdvisor.
   ///
   /// In en, this message translates to:
-  /// **'Talk to an advisor'**
+  /// **'Connect with a specialist'**
   String get talkToAdvisor;
 
   /// No description provided for @searchOrAsk.
@@ -545,7 +545,7 @@ abstract class AppLocalizations {
   /// No description provided for @navHelp.
   ///
   /// In en, this message translates to:
-  /// **'Help and advisor'**
+  /// **'Help and specialists'**
   String get navHelp;
 
   /// No description provided for @navTeam.
@@ -743,7 +743,7 @@ abstract class AppLocalizations {
   /// No description provided for @scanNotStored.
   ///
   /// In en, this message translates to:
-  /// **'The file itself could not be saved. Upload it later on askvi.ae.'**
+  /// **'The file itself could not be saved. Upload it later in Documents.'**
   String get scanNotStored;
 
   /// No description provided for @checkDetails.
@@ -959,7 +959,7 @@ abstract class AppLocalizations {
   /// No description provided for @noPeopleBody.
   ///
   /// In en, this message translates to:
-  /// **'Owners, managers and employees appear here. Add them on askvi.ae.'**
+  /// **'Owners, managers and employees appear here. Add them with Add person.'**
   String get noPeopleBody;
 
   /// No description provided for @newRequest.
@@ -977,7 +977,7 @@ abstract class AppLocalizations {
   /// No description provided for @noRequestsBody.
   ///
   /// In en, this message translates to:
-  /// **'Start a request and an advisor will pick it up.'**
+  /// **'Start a request for professional assistance. Nothing is shared with a provider until you authorise it.'**
   String get noRequestsBody;
 
   /// No description provided for @requestKind.
@@ -1931,7 +1931,7 @@ abstract class AppLocalizations {
   /// No description provided for @sheetNotBalanced.
   ///
   /// In en, this message translates to:
-  /// **'The balance sheet does not balance. Check it on the website.'**
+  /// **'The balance sheet does not balance.'**
   String get sheetNotBalanced;
 
   /// No description provided for @vatOnSales.
@@ -2501,7 +2501,7 @@ abstract class AppLocalizations {
   /// No description provided for @helpAdvisorBody.
   ///
   /// In en, this message translates to:
-  /// **'Ask for a person to do the work'**
+  /// **'Request professional assistance'**
   String get helpAdvisorBody;
 
   /// No description provided for @helpTicketBody.
@@ -2981,7 +2981,7 @@ abstract class AppLocalizations {
   /// No description provided for @cancelPlanFirst.
   ///
   /// In en, this message translates to:
-  /// **'First cancel your paid plan on the website, under Billing. Deleting the account would not stop the card payments.'**
+  /// **'Your paid plan is still renewing by card. Deleting the account would not stop the card payments, so cancel the plan first. It runs to the end of the period you paid for.'**
   String get cancelPlanFirst;
 
   /// No description provided for @recordPayment.
@@ -3029,7 +3029,7 @@ abstract class AppLocalizations {
   /// No description provided for @noOpenPeriod.
   ///
   /// In en, this message translates to:
-  /// **'No accounting period is open. Open Books on the website.'**
+  /// **'No accounting period is open. Open the books in Books settings, then try again.'**
   String get noOpenPeriod;
 
   /// No description provided for @savePdfLabel.
@@ -3317,8 +3317,14 @@ abstract class AppLocalizations {
   /// No description provided for @productIncomplete.
   ///
   /// In en, this message translates to:
-  /// **'Enter a name, a code, a description and a price.'**
+  /// **'Enter a name and a price.'**
   String get productIncomplete;
+
+  /// No description provided for @optionalLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'optional'**
+  String get optionalLabel;
 
   /// No description provided for @navJournals.
   ///
@@ -4169,7 +4175,7 @@ abstract class AppLocalizations {
   /// No description provided for @setupNotifyBody.
   ///
   /// In en, this message translates to:
-  /// **'We remind you before a licence, visa or VAT date, and when your advisor replies.'**
+  /// **'We remind you before a licence, visa or VAT date, and when your specialist replies.'**
   String get setupNotifyBody;
 
   /// No description provided for @setupCameraTitle.
@@ -4535,7 +4541,7 @@ abstract class AppLocalizations {
   /// No description provided for @noticeRequestsNote.
   ///
   /// In en, this message translates to:
-  /// **'When your advisor needs something or finishes'**
+  /// **'When your specialist needs something or finishes'**
   String get noticeRequestsNote;
 
   /// No description provided for @noticeTickets.
@@ -4961,7 +4967,7 @@ abstract class AppLocalizations {
   /// No description provided for @yourAdvisor.
   ///
   /// In en, this message translates to:
-  /// **'Your advisor'**
+  /// **'Your specialist'**
   String get yourAdvisor;
 
   /// No description provided for @callUs.
@@ -6379,6 +6385,5435 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Thanks, the AskVi team will look at this answer.'**
   String get viReportThanks;
+
+  /// No description provided for @navCreditNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Credit notes'**
+  String get navCreditNotes;
+
+  /// No description provided for @navPaymentsIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments received'**
+  String get navPaymentsIn;
+
+  /// No description provided for @navPaymentsOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments made'**
+  String get navPaymentsOut;
+
+  /// No description provided for @navSuppliers.
+  ///
+  /// In en, this message translates to:
+  /// **'Suppliers'**
+  String get navSuppliers;
+
+  /// No description provided for @navVendorCredits.
+  ///
+  /// In en, this message translates to:
+  /// **'Supplier credits'**
+  String get navVendorCredits;
+
+  /// No description provided for @navChart.
+  ///
+  /// In en, this message translates to:
+  /// **'Chart of accounts'**
+  String get navChart;
+
+  /// No description provided for @navLedger.
+  ///
+  /// In en, this message translates to:
+  /// **'General ledger'**
+  String get navLedger;
+
+  /// No description provided for @navReconcile.
+  ///
+  /// In en, this message translates to:
+  /// **'Reconcile'**
+  String get navReconcile;
+
+  /// No description provided for @navPayrollReports.
+  ///
+  /// In en, this message translates to:
+  /// **'Payroll reports'**
+  String get navPayrollReports;
+
+  /// No description provided for @navReminders.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders'**
+  String get navReminders;
+
+  /// No description provided for @navBooksSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Books settings'**
+  String get navBooksSettings;
+
+  /// No description provided for @navSecurity.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-in security'**
+  String get navSecurity;
+
+  /// No description provided for @navApiKeys.
+  ///
+  /// In en, this message translates to:
+  /// **'API keys'**
+  String get navApiKeys;
+
+  /// No description provided for @payDraftTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly draft'**
+  String get payDraftTitle;
+
+  /// No description provided for @payDraftBody.
+  ///
+  /// In en, this message translates to:
+  /// **'On this day each month AskVi prepares the payroll draft and emails the owner and payroll admin. Nothing is approved or paid automatically.'**
+  String get payDraftBody;
+
+  /// No description provided for @payDraftDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Day of the month (1 to 28)'**
+  String get payDraftDay;
+
+  /// No description provided for @payDraftOffHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave empty to turn it off.'**
+  String get payDraftOffHelp;
+
+  /// No description provided for @payDraftSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save draft day'**
+  String get payDraftSave;
+
+  /// No description provided for @payPaidBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid by'**
+  String get payPaidBy;
+
+  /// No description provided for @payGrossMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Gross monthly'**
+  String get payGrossMonthly;
+
+  /// No description provided for @payViewOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the payroll owner or payroll admin can change employees.'**
+  String get payViewOnly;
+
+  /// No description provided for @payEmployeeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Employee'**
+  String get payEmployeeTitle;
+
+  /// No description provided for @payMissingWps.
+  ///
+  /// In en, this message translates to:
+  /// **'Missing WPS details'**
+  String get payMissingWps;
+
+  /// No description provided for @payMissingWpsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Cannot go into the WPS file'**
+  String get payMissingWpsNote;
+
+  /// No description provided for @payBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Cannot be paid in Stage 1'**
+  String get payBlocked;
+
+  /// No description provided for @payBlockedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Not yet supported'**
+  String get payBlockedNote;
+
+  /// No description provided for @payRepRun.
+  ///
+  /// In en, this message translates to:
+  /// **'Payroll'**
+  String get payRepRun;
+
+  /// No description provided for @payRepCompare.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare with (variance)'**
+  String get payRepCompare;
+
+  /// No description provided for @payRepNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get payRepNone;
+
+  /// No description provided for @payRepDraftRun.
+  ///
+  /// In en, this message translates to:
+  /// **'{month} · v{version} (draft)'**
+  String payRepDraftRun(String month, int version);
+
+  /// No description provided for @payRepRunLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{month} · v{version}'**
+  String payRepRunLabel(String month, int version);
+
+  /// No description provided for @payRepDraftWarn.
+  ///
+  /// In en, this message translates to:
+  /// **'This payroll is not approved. Reports are marked DRAFT and may change.'**
+  String get payRepDraftWarn;
+
+  /// No description provided for @payRepSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly payroll summary'**
+  String get payRepSummary;
+
+  /// No description provided for @payRepEmployeesPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Employees paid'**
+  String get payRepEmployeesPaid;
+
+  /// No description provided for @payRepBasic.
+  ///
+  /// In en, this message translates to:
+  /// **'Basic salaries'**
+  String get payRepBasic;
+
+  /// No description provided for @payRepAllowances.
+  ///
+  /// In en, this message translates to:
+  /// **'Recurring allowances'**
+  String get payRepAllowances;
+
+  /// No description provided for @payRepGrossRegular.
+  ///
+  /// In en, this message translates to:
+  /// **'Gross regular salary'**
+  String get payRepGrossRegular;
+
+  /// No description provided for @payRepOvertime.
+  ///
+  /// In en, this message translates to:
+  /// **'Overtime'**
+  String get payRepOvertime;
+
+  /// No description provided for @payRepBonus.
+  ///
+  /// In en, this message translates to:
+  /// **'Bonuses'**
+  String get payRepBonus;
+
+  /// No description provided for @payRepExtras.
+  ///
+  /// In en, this message translates to:
+  /// **'Additional payments'**
+  String get payRepExtras;
+
+  /// No description provided for @payRepUnpaidLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Unpaid leave deductions'**
+  String get payRepUnpaidLeave;
+
+  /// No description provided for @payRepAuthorised.
+  ///
+  /// In en, this message translates to:
+  /// **'Authorised deductions'**
+  String get payRepAuthorised;
+
+  /// No description provided for @payRepTotalDeductions.
+  ///
+  /// In en, this message translates to:
+  /// **'Total deductions'**
+  String get payRepTotalDeductions;
+
+  /// No description provided for @payRepNet.
+  ///
+  /// In en, this message translates to:
+  /// **'Net payroll'**
+  String get payRepNet;
+
+  /// No description provided for @payRepDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Wages due date'**
+  String get payRepDue;
+
+  /// No description provided for @payRepVariance.
+  ///
+  /// In en, this message translates to:
+  /// **'Salary variance'**
+  String get payRepVariance;
+
+  /// No description provided for @payRepVs.
+  ///
+  /// In en, this message translates to:
+  /// **'{now} vs {before}'**
+  String payRepVs(String now, String before);
+
+  /// No description provided for @payRepChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get payRepChange;
+
+  /// No description provided for @payRepNewPerson.
+  ///
+  /// In en, this message translates to:
+  /// **'new'**
+  String get payRepNewPerson;
+
+  /// No description provided for @payRepTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get payRepTotal;
+
+  /// No description provided for @payRepNoChange.
+  ///
+  /// In en, this message translates to:
+  /// **'No change'**
+  String get payRepNoChange;
+
+  /// No description provided for @payDrvJoined.
+  ///
+  /// In en, this message translates to:
+  /// **'Joined'**
+  String get payDrvJoined;
+
+  /// No description provided for @payDrvNotInCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'Not in current'**
+  String get payDrvNotInCurrent;
+
+  /// No description provided for @payDrvSalary.
+  ///
+  /// In en, this message translates to:
+  /// **'Salary change'**
+  String get payDrvSalary;
+
+  /// No description provided for @payDrvOvertime.
+  ///
+  /// In en, this message translates to:
+  /// **'Overtime'**
+  String get payDrvOvertime;
+
+  /// No description provided for @payDrvUnpaidLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Unpaid leave'**
+  String get payDrvUnpaidLeave;
+
+  /// No description provided for @payDrvBonus.
+  ///
+  /// In en, this message translates to:
+  /// **'Bonus'**
+  String get payDrvBonus;
+
+  /// No description provided for @payRepFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Reports'**
+  String get payRepFiles;
+
+  /// No description provided for @payRepFilesNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Every export is recorded in the audit log. The WPS file itself is downloaded from WPS & payments.'**
+  String get payRepFilesNote;
+
+  /// No description provided for @payRepCsv.
+  ///
+  /// In en, this message translates to:
+  /// **'CSV'**
+  String get payRepCsv;
+
+  /// No description provided for @payRepApproveFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve first'**
+  String get payRepApproveFirst;
+
+  /// No description provided for @payRepNotYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not yet'**
+  String get payRepNotYet;
+
+  /// No description provided for @payRepNoRuns.
+  ///
+  /// In en, this message translates to:
+  /// **'No payroll runs yet'**
+  String get payRepNoRuns;
+
+  /// No description provided for @payRepNoRunsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Payslips and reports appear once a month has been run.'**
+  String get payRepNoRunsBody;
+
+  /// No description provided for @payRepAllPayslips.
+  ///
+  /// In en, this message translates to:
+  /// **'All payslips'**
+  String get payRepAllPayslips;
+
+  /// No description provided for @payExpSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly payroll summary'**
+  String get payExpSummary;
+
+  /// No description provided for @payExpSummarySub.
+  ///
+  /// In en, this message translates to:
+  /// **'Totals by component for management'**
+  String get payExpSummarySub;
+
+  /// No description provided for @payExpSalary.
+  ///
+  /// In en, this message translates to:
+  /// **'Employee salary breakdown'**
+  String get payExpSalary;
+
+  /// No description provided for @payExpSalarySub.
+  ///
+  /// In en, this message translates to:
+  /// **'Basic, allowances, overtime, bonus, deductions and net'**
+  String get payExpSalarySub;
+
+  /// No description provided for @payExpBank.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank transfer instruction summary'**
+  String get payExpBank;
+
+  /// No description provided for @payExpBankSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Who to pay, IBAN, routing code and amount. Contains bank details.'**
+  String get payExpBankSub;
+
+  /// No description provided for @payExpWps.
+  ///
+  /// In en, this message translates to:
+  /// **'WPS file validation report'**
+  String get payExpWps;
+
+  /// No description provided for @payExpWpsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Identifier, IBAN, routing and total checks'**
+  String get payExpWpsSub;
+
+  /// No description provided for @payExpStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment status report'**
+  String get payExpStatus;
+
+  /// No description provided for @payExpStatusSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Per-employee reported, verified and unpaid status'**
+  String get payExpStatusSub;
+
+  /// No description provided for @payExpUnpaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Unpaid and partially paid employees'**
+  String get payExpUnpaid;
+
+  /// No description provided for @payExpUnpaidSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Across all approved payrolls'**
+  String get payExpUnpaidSub;
+
+  /// No description provided for @payExpVariance.
+  ///
+  /// In en, this message translates to:
+  /// **'Salary variance report'**
+  String get payExpVariance;
+
+  /// No description provided for @payExpVarianceSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs a second payroll'**
+  String get payExpVarianceSub;
+
+  /// No description provided for @payExpGratuity.
+  ///
+  /// In en, this message translates to:
+  /// **'Gratuity liability'**
+  String get payExpGratuity;
+
+  /// No description provided for @payExpGratuitySub.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated as of today, federal scheme'**
+  String get payExpGratuitySub;
+
+  /// No description provided for @payExpJournal.
+  ///
+  /// In en, this message translates to:
+  /// **'Payroll journals'**
+  String get payExpJournal;
+
+  /// No description provided for @payExpJournalSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Every journal line'**
+  String get payExpJournalSub;
+
+  /// No description provided for @payExpAudit.
+  ///
+  /// In en, this message translates to:
+  /// **'Audit trail'**
+  String get payExpAudit;
+
+  /// No description provided for @payExpAuditSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Every action, newest first'**
+  String get payExpAuditSub;
+
+  /// No description provided for @viDeleteChat.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete chat'**
+  String get viDeleteChat;
+
+  /// No description provided for @viDeleteChatBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This chat and its messages will be deleted from the app and the website. This cannot be undone.'**
+  String get viDeleteChatBody;
+
+  /// No description provided for @viChatDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat deleted.'**
+  String get viChatDeleted;
+
+  /// No description provided for @viWorkedSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Worked through 1 step} other{Worked through {count} steps}}'**
+  String viWorkedSteps(int count);
+
+  /// No description provided for @salesAddDiscount.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a discount'**
+  String get salesAddDiscount;
+
+  /// No description provided for @salesWholeQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantities must be whole numbers, as on the website.'**
+  String get salesWholeQuantity;
+
+  /// No description provided for @salesPreparingPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing your PDF. This takes a few seconds.'**
+  String get salesPreparingPdf;
+
+  /// No description provided for @salesQuoteSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'Quotation {number} · {company}'**
+  String salesQuoteSubject(String number, String company);
+
+  /// No description provided for @salesQuoteEmailNote.
+  ///
+  /// In en, this message translates to:
+  /// **'This is a quote only. It is not an invoice and does not post revenue, receivables or VAT.'**
+  String get salesQuoteEmailNote;
+
+  /// No description provided for @salesNoCreditNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'No credit notes yet'**
+  String get salesNoCreditNotes;
+
+  /// No description provided for @salesNoCreditNotesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'To issue one, open an issued invoice and choose Credit note.'**
+  String get salesNoCreditNotesBody;
+
+  /// No description provided for @salesIssued.
+  ///
+  /// In en, this message translates to:
+  /// **'Issued'**
+  String get salesIssued;
+
+  /// No description provided for @salesAgainstInvoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Against {number}'**
+  String salesAgainstInvoice(String number);
+
+  /// No description provided for @salesOpenInvoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the invoice'**
+  String get salesOpenInvoice;
+
+  /// No description provided for @salesNoPaymentsIn.
+  ///
+  /// In en, this message translates to:
+  /// **'No payments received yet'**
+  String get salesNoPaymentsIn;
+
+  /// No description provided for @salesNoPaymentsInBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Record a payment on an issued invoice.'**
+  String get salesNoPaymentsInBody;
+
+  /// No description provided for @salesNoPaymentsOut.
+  ///
+  /// In en, this message translates to:
+  /// **'No payments made yet'**
+  String get salesNoPaymentsOut;
+
+  /// No description provided for @salesNoPaymentsOutBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Record a payment on a bill.'**
+  String get salesNoPaymentsOutBody;
+
+  /// No description provided for @salesCustomersOwe.
+  ///
+  /// In en, this message translates to:
+  /// **'Customers still owe'**
+  String get salesCustomersOwe;
+
+  /// No description provided for @salesYouStillOwe.
+  ///
+  /// In en, this message translates to:
+  /// **'You still owe'**
+  String get salesYouStillOwe;
+
+  /// No description provided for @salesAppliedTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Applied to'**
+  String get salesAppliedTo;
+
+  /// No description provided for @salesMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'Method'**
+  String get salesMethod;
+
+  /// No description provided for @salesAddSupplier.
+  ///
+  /// In en, this message translates to:
+  /// **'Add supplier'**
+  String get salesAddSupplier;
+
+  /// No description provided for @salesEditSupplier.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit supplier'**
+  String get salesEditSupplier;
+
+  /// No description provided for @salesNoSuppliers.
+  ///
+  /// In en, this message translates to:
+  /// **'No suppliers yet'**
+  String get salesNoSuppliers;
+
+  /// No description provided for @salesUsualCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Usual expense category'**
+  String get salesUsualCategory;
+
+  /// No description provided for @salesNoSupplierCredits.
+  ///
+  /// In en, this message translates to:
+  /// **'No supplier credits yet'**
+  String get salesNoSupplierCredits;
+
+  /// No description provided for @salesNoSupplierCreditsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Post a bill first, then record the supplier\'s credit against it.'**
+  String get salesNoSupplierCreditsBody;
+
+  /// No description provided for @salesNewSupplierCredit.
+  ///
+  /// In en, this message translates to:
+  /// **'New supplier credit'**
+  String get salesNewSupplierCredit;
+
+  /// No description provided for @salesSupplierCreditIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Credits your suppliers give you. A credit lowers a posted bill, its cost and the VAT you claimed.'**
+  String get salesSupplierCreditIntro;
+
+  /// No description provided for @salesBillLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Bill'**
+  String get salesBillLabel;
+
+  /// No description provided for @salesExpenseAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense account'**
+  String get salesExpenseAccount;
+
+  /// No description provided for @salesSupplierCreditDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Supplier credit recorded.'**
+  String get salesSupplierCreditDone;
+
+  /// No description provided for @salesSupplierCreditConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Record this supplier credit?'**
+  String get salesSupplierCreditConfirm;
+
+  /// No description provided for @salesSupplierCreditConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} comes off this bill. A posted credit cannot be edited.'**
+  String salesSupplierCreditConfirmBody(String amount);
+
+  /// No description provided for @salesNoOpenBills.
+  ///
+  /// In en, this message translates to:
+  /// **'No bills have a balance to credit.'**
+  String get salesNoOpenBills;
+
+  /// No description provided for @salesSeveralReceipts.
+  ///
+  /// In en, this message translates to:
+  /// **'Several receipts'**
+  String get salesSeveralReceipts;
+
+  /// No description provided for @salesBulkIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Add receipts one at a time. Each is read, then saved as a draft expense for you to check before it goes into the books.'**
+  String get salesBulkIntro;
+
+  /// No description provided for @salesAddReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a receipt'**
+  String get salesAddReceipt;
+
+  /// No description provided for @salesSaveDrafts.
+  ///
+  /// In en, this message translates to:
+  /// **'Save {count} as drafts'**
+  String salesSaveDrafts(int count);
+
+  /// No description provided for @salesReceiptIncomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'The supplier, receipt number or amount could not be read. Add this one on its own.'**
+  String get salesReceiptIncomplete;
+
+  /// No description provided for @salesBulkSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} saved. Check each one, then record it in the books.'**
+  String salesBulkSaved(int count);
+
+  /// No description provided for @salesNotSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Not saved'**
+  String get salesNotSaved;
+
+  /// No description provided for @compRenewed.
+  ///
+  /// In en, this message translates to:
+  /// **'I have already renewed'**
+  String get compRenewed;
+
+  /// No description provided for @compPausedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'You told us this is renewed. Reminders are paused while our team checks. Upload the new document so the date can be updated.'**
+  String get compPausedNote;
+
+  /// No description provided for @compRenewedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Already renewed?'**
+  String get compRenewedTitle;
+
+  /// No description provided for @compRenewedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders for this date stop while our team checks. Upload the new document so the date can be updated.'**
+  String get compRenewedBody;
+
+  /// No description provided for @compAskHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask our team for help'**
+  String get compAskHelp;
+
+  /// No description provided for @remTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders before anything expires.'**
+  String get remTitle;
+
+  /// No description provided for @remSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Dates for the companies you own or follow.'**
+  String get remSub;
+
+  /// No description provided for @remNoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No reminders yet'**
+  String get remNoneTitle;
+
+  /// No description provided for @remNoneBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders are shown to company owners and the people they choose.'**
+  String get remNoneBody;
+
+  /// No description provided for @remOpenDates.
+  ///
+  /// In en, this message translates to:
+  /// **'Open dates'**
+  String get remOpenDates;
+
+  /// No description provided for @remNoDates.
+  ///
+  /// In en, this message translates to:
+  /// **'No open dates are recorded.'**
+  String get remNoDates;
+
+  /// No description provided for @remEmailKinds.
+  ///
+  /// In en, this message translates to:
+  /// **'Which reminders to email me'**
+  String get remEmailKinds;
+
+  /// No description provided for @remSaveChoices.
+  ///
+  /// In en, this message translates to:
+  /// **'Save choices'**
+  String get remSaveChoices;
+
+  /// No description provided for @remKindsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Applies while reminder emails are on in Settings.'**
+  String get remKindsNote;
+
+  /// No description provided for @remTeamTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Also email these people about {company}'**
+  String remTeamTitle(String company);
+
+  /// No description provided for @remSavePeople.
+  ///
+  /// In en, this message translates to:
+  /// **'Save people'**
+  String get remSavePeople;
+
+  /// No description provided for @remTeamNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Each person must also switch on reminder emails in their own settings.'**
+  String get remTeamNote;
+
+  /// No description provided for @pplEmployees.
+  ///
+  /// In en, this message translates to:
+  /// **'Employees'**
+  String get pplEmployees;
+
+  /// No description provided for @pplWindowAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get pplWindowAll;
+
+  /// No description provided for @pplWindowDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days} days'**
+  String pplWindowDays(int days);
+
+  /// No description provided for @pplNoEmployees.
+  ///
+  /// In en, this message translates to:
+  /// **'No employees yet'**
+  String get pplNoEmployees;
+
+  /// No description provided for @pplNoEmployeesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Visa, Emirates ID and labour card expiries appear here once employees are added.'**
+  String get pplNoEmployeesBody;
+
+  /// No description provided for @pplNoExpiries.
+  ///
+  /// In en, this message translates to:
+  /// **'No expiries in this window'**
+  String get pplNoExpiries;
+
+  /// No description provided for @pplNoExpiriesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Visa, Emirates ID and labour card expiries appear here once they are recorded.'**
+  String get pplNoExpiriesBody;
+
+  /// No description provided for @pplPassport.
+  ///
+  /// In en, this message translates to:
+  /// **'Passport'**
+  String get pplPassport;
+
+  /// No description provided for @pplVisa.
+  ///
+  /// In en, this message translates to:
+  /// **'Residence visa'**
+  String get pplVisa;
+
+  /// No description provided for @pplEid.
+  ///
+  /// In en, this message translates to:
+  /// **'Emirates ID'**
+  String get pplEid;
+
+  /// No description provided for @pplNotApplicable.
+  ///
+  /// In en, this message translates to:
+  /// **'Not applicable'**
+  String get pplNotApplicable;
+
+  /// No description provided for @pplNotProvided.
+  ///
+  /// In en, this message translates to:
+  /// **'Not provided'**
+  String get pplNotProvided;
+
+  /// No description provided for @pplOnFile.
+  ///
+  /// In en, this message translates to:
+  /// **'On file'**
+  String get pplOnFile;
+
+  /// No description provided for @pplExpires.
+  ///
+  /// In en, this message translates to:
+  /// **'Expires {date}'**
+  String pplExpires(String date);
+
+  /// No description provided for @pplNoConfirmedExpiry.
+  ///
+  /// In en, this message translates to:
+  /// **'No confirmed expiry'**
+  String get pplNoConfirmedExpiry;
+
+  /// No description provided for @pplIdentity.
+  ///
+  /// In en, this message translates to:
+  /// **'Identity'**
+  String get pplIdentity;
+
+  /// No description provided for @pplNationality.
+  ///
+  /// In en, this message translates to:
+  /// **'Nationality'**
+  String get pplNationality;
+
+  /// No description provided for @pplDob.
+  ///
+  /// In en, this message translates to:
+  /// **'Date of birth'**
+  String get pplDob;
+
+  /// No description provided for @pplRoleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Role in the company'**
+  String get pplRoleTitle;
+
+  /// No description provided for @pplEmployment.
+  ///
+  /// In en, this message translates to:
+  /// **'Employment'**
+  String get pplEmployment;
+
+  /// No description provided for @pplNotEmployee.
+  ///
+  /// In en, this message translates to:
+  /// **'Not an employee'**
+  String get pplNotEmployee;
+
+  /// No description provided for @pplNoRoles.
+  ///
+  /// In en, this message translates to:
+  /// **'No roles recorded'**
+  String get pplNoRoles;
+
+  /// No description provided for @pplCorporate.
+  ///
+  /// In en, this message translates to:
+  /// **'Corporate entity'**
+  String get pplCorporate;
+
+  /// No description provided for @pplInactive.
+  ///
+  /// In en, this message translates to:
+  /// **'Inactive'**
+  String get pplInactive;
+
+  /// No description provided for @pplEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'Ended'**
+  String get pplEnded;
+
+  /// No description provided for @pplPassportExpiry.
+  ///
+  /// In en, this message translates to:
+  /// **'Passport expiry'**
+  String get pplPassportExpiry;
+
+  /// No description provided for @pplVisaExpiry.
+  ///
+  /// In en, this message translates to:
+  /// **'Residence visa expiry'**
+  String get pplVisaExpiry;
+
+  /// No description provided for @pplEidExpiry.
+  ///
+  /// In en, this message translates to:
+  /// **'Emirates ID expiry'**
+  String get pplEidExpiry;
+
+  /// No description provided for @homeOwedToYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Who owes you'**
+  String get homeOwedToYou;
+
+  /// No description provided for @homeYouOwe.
+  ///
+  /// In en, this message translates to:
+  /// **'You owe'**
+  String get homeYouOwe;
+
+  /// No description provided for @homeCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash'**
+  String get homeCash;
+
+  /// No description provided for @homeProfitYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Profit this year'**
+  String get homeProfitYear;
+
+  /// No description provided for @homeMoneyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'{company}, posted books'**
+  String homeMoneyNote(String company);
+
+  /// No description provided for @homeMoneyEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens when Books has entries'**
+  String get homeMoneyEmpty;
+
+  /// No description provided for @homeMoneyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Money'**
+  String get homeMoneyTitle;
+
+  /// No description provided for @coRenewSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Renew soon'**
+  String get coRenewSoon;
+
+  /// No description provided for @coLicenceRenewsIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Licence renews in'**
+  String get coLicenceRenewsIn;
+
+  /// No description provided for @coLicenceExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Licence expired'**
+  String get coLicenceExpired;
+
+  /// No description provided for @coDaysCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day} other{{count} days}}'**
+  String coDaysCount(int count);
+
+  /// No description provided for @coDaysAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day ago} other{{count} days ago}}'**
+  String coDaysAgo(int count);
+
+  /// No description provided for @coToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get coToday;
+
+  /// No description provided for @coOpenRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Open requests'**
+  String get coOpenRequests;
+
+  /// No description provided for @coLicenceStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Licence status'**
+  String get coLicenceStatus;
+
+  /// No description provided for @docThisCompany.
+  ///
+  /// In en, this message translates to:
+  /// **'This company'**
+  String get docThisCompany;
+
+  /// No description provided for @docAllCompanies.
+  ///
+  /// In en, this message translates to:
+  /// **'All companies'**
+  String get docAllCompanies;
+
+  /// No description provided for @bsetProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Business profile'**
+  String get bsetProfile;
+
+  /// No description provided for @bsetProfileNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Legal details come from your company record. To change them, update the company profile.'**
+  String get bsetProfileNote;
+
+  /// No description provided for @bsetLegalName.
+  ///
+  /// In en, this message translates to:
+  /// **'Legal name'**
+  String get bsetLegalName;
+
+  /// No description provided for @bsetLicenceNo.
+  ///
+  /// In en, this message translates to:
+  /// **'Trading / licence no.'**
+  String get bsetLicenceNo;
+
+  /// No description provided for @bsetJurisdiction.
+  ///
+  /// In en, this message translates to:
+  /// **'Jurisdiction / form'**
+  String get bsetJurisdiction;
+
+  /// No description provided for @bsetIncorporated.
+  ///
+  /// In en, this message translates to:
+  /// **'Incorporated'**
+  String get bsetIncorporated;
+
+  /// No description provided for @bsetCurrency.
+  ///
+  /// In en, this message translates to:
+  /// **'Currency'**
+  String get bsetCurrency;
+
+  /// No description provided for @bsetCurrencyValue.
+  ///
+  /// In en, this message translates to:
+  /// **'AED · UAE dirham'**
+  String get bsetCurrencyValue;
+
+  /// No description provided for @bsetContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact details printed on invoices'**
+  String get bsetContact;
+
+  /// No description provided for @bsetPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get bsetPhone;
+
+  /// No description provided for @bsetDefaults.
+  ///
+  /// In en, this message translates to:
+  /// **'Defaults for new invoices'**
+  String get bsetDefaults;
+
+  /// No description provided for @bsetDefaultsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Used when you start a new invoice. You can still change them on each invoice.'**
+  String get bsetDefaultsNote;
+
+  /// No description provided for @bsetTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment terms'**
+  String get bsetTerms;
+
+  /// No description provided for @bsetEmirate.
+  ///
+  /// In en, this message translates to:
+  /// **'Emirate'**
+  String get bsetEmirate;
+
+  /// No description provided for @bsetNoEmirate.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get bsetNoEmirate;
+
+  /// No description provided for @bsetNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get bsetNotes;
+
+  /// No description provided for @bsetNumbering.
+  ///
+  /// In en, this message translates to:
+  /// **'Numbering'**
+  String get bsetNumbering;
+
+  /// No description provided for @bsetNextNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Next invoice number'**
+  String get bsetNextNumber;
+
+  /// No description provided for @bsetNumberNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The final number is given when the invoice is saved to the books.'**
+  String get bsetNumberNote;
+
+  /// No description provided for @bsetVat.
+  ///
+  /// In en, this message translates to:
+  /// **'Value Added Tax'**
+  String get bsetVat;
+
+  /// No description provided for @bsetVatRegistered.
+  ///
+  /// In en, this message translates to:
+  /// **'VAT registered'**
+  String get bsetVatRegistered;
+
+  /// No description provided for @bsetTrn.
+  ///
+  /// In en, this message translates to:
+  /// **'TRN'**
+  String get bsetTrn;
+
+  /// No description provided for @bsetRegisteredSince.
+  ///
+  /// In en, this message translates to:
+  /// **'Registered since'**
+  String get bsetRegisteredSince;
+
+  /// No description provided for @bsetReturnPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Return period'**
+  String get bsetReturnPeriod;
+
+  /// No description provided for @bsetSalesRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Default sales rate'**
+  String get bsetSalesRate;
+
+  /// No description provided for @bsetStandardRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard 5%'**
+  String get bsetStandardRate;
+
+  /// No description provided for @bsetCt.
+  ///
+  /// In en, this message translates to:
+  /// **'Corporate Tax'**
+  String get bsetCt;
+
+  /// No description provided for @bsetCtRegistered.
+  ///
+  /// In en, this message translates to:
+  /// **'Registered for Corporate Tax'**
+  String get bsetCtRegistered;
+
+  /// No description provided for @bsetCtTrn.
+  ///
+  /// In en, this message translates to:
+  /// **'CT TRN'**
+  String get bsetCtTrn;
+
+  /// No description provided for @bsetNotOnFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Not on file'**
+  String get bsetNotOnFile;
+
+  /// No description provided for @bsetAccounting.
+  ///
+  /// In en, this message translates to:
+  /// **'Accounting'**
+  String get bsetAccounting;
+
+  /// No description provided for @bsetYearStarts.
+  ///
+  /// In en, this message translates to:
+  /// **'Financial year starts'**
+  String get bsetYearStarts;
+
+  /// No description provided for @bsetYearValue.
+  ///
+  /// In en, this message translates to:
+  /// **'1 January · locked'**
+  String get bsetYearValue;
+
+  /// No description provided for @bsetYearNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Changing it needs AskVi support'**
+  String get bsetYearNote;
+
+  /// No description provided for @bsetBaseCurrency.
+  ///
+  /// In en, this message translates to:
+  /// **'Base currency'**
+  String get bsetBaseCurrency;
+
+  /// No description provided for @bsetBaseCurrencyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Cannot change once journals exist'**
+  String get bsetBaseCurrencyNote;
+
+  /// No description provided for @bsetAppearance.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get bsetAppearance;
+
+  /// No description provided for @bsetAppearanceNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Design the tax invoice. Posted amounts, VAT and journals do not change.'**
+  String get bsetAppearanceNote;
+
+  /// No description provided for @bsetTemplate.
+  ///
+  /// In en, this message translates to:
+  /// **'Template'**
+  String get bsetTemplate;
+
+  /// No description provided for @bsetColour.
+  ///
+  /// In en, this message translates to:
+  /// **'Colour'**
+  String get bsetColour;
+
+  /// No description provided for @bsetLogo.
+  ///
+  /// In en, this message translates to:
+  /// **'Company logo'**
+  String get bsetLogo;
+
+  /// No description provided for @bsetNoLogo.
+  ///
+  /// In en, this message translates to:
+  /// **'No logo yet. Invoices show your company name.'**
+  String get bsetNoLogo;
+
+  /// No description provided for @bsetSaveDesign.
+  ///
+  /// In en, this message translates to:
+  /// **'Save company default'**
+  String get bsetSaveDesign;
+
+  /// No description provided for @bsetOwnerOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the company owner can change this.'**
+  String get bsetOwnerOnly;
+
+  /// No description provided for @bsetFields.
+  ///
+  /// In en, this message translates to:
+  /// **'Industry and invoice fields'**
+  String get bsetFields;
+
+  /// No description provided for @bsetFieldsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick your industry to add the details your customers expect, like chassis numbers, B/L numbers or project names. These never change amounts or VAT.'**
+  String get bsetFieldsNote;
+
+  /// No description provided for @bsetIndustry.
+  ///
+  /// In en, this message translates to:
+  /// **'Industry'**
+  String get bsetIndustry;
+
+  /// No description provided for @bsetNoIndustry.
+  ///
+  /// In en, this message translates to:
+  /// **'No industry pack'**
+  String get bsetNoIndustry;
+
+  /// No description provided for @bsetSuggested.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (suggested)'**
+  String bsetSuggested(String name);
+
+  /// No description provided for @bsetOnInvoice.
+  ///
+  /// In en, this message translates to:
+  /// **'On the invoice'**
+  String get bsetOnInvoice;
+
+  /// No description provided for @bsetOnLine.
+  ///
+  /// In en, this message translates to:
+  /// **'On each line'**
+  String get bsetOnLine;
+
+  /// No description provided for @bsetAddField.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a field'**
+  String get bsetAddField;
+
+  /// No description provided for @bsetFieldLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Field name'**
+  String get bsetFieldLabel;
+
+  /// No description provided for @bsetFieldWhere.
+  ///
+  /// In en, this message translates to:
+  /// **'Where'**
+  String get bsetFieldWhere;
+
+  /// No description provided for @bsetSaveFields.
+  ///
+  /// In en, this message translates to:
+  /// **'Save fields'**
+  String get bsetSaveFields;
+
+  /// No description provided for @bsetTooManyFields.
+  ///
+  /// In en, this message translates to:
+  /// **'That is the most fields allowed there.'**
+  String get bsetTooManyFields;
+
+  /// No description provided for @secIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Off unless you turn it on. When it is on, AskVi asks for a 6-digit code from your authenticator app after your email or Google sign-in, to protect your companies, documents and accounting data.'**
+  String get secIntro;
+
+  /// No description provided for @secTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Two-step verification'**
+  String get secTitle;
+
+  /// No description provided for @secOn.
+  ///
+  /// In en, this message translates to:
+  /// **'On · Authenticator connected'**
+  String get secOn;
+
+  /// No description provided for @secOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off · not set up'**
+  String get secOff;
+
+  /// No description provided for @secSetUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up authenticator'**
+  String get secSetUp;
+
+  /// No description provided for @secAddBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Add backup authenticator'**
+  String get secAddBackup;
+
+  /// No description provided for @secEnrollHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'In your authenticator app, add an account with this setup key, or open it straight in the authenticator app on this phone.'**
+  String get secEnrollHelp;
+
+  /// No description provided for @secOpenApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Open in authenticator app'**
+  String get secOpenApp;
+
+  /// No description provided for @secKeyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Setup key · keep private'**
+  String get secKeyLabel;
+
+  /// No description provided for @secThenCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Then enter a code below to finish. Setup is not active until that code is verified.'**
+  String get secThenCode;
+
+  /// No description provided for @secCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Authenticator code'**
+  String get secCode;
+
+  /// No description provided for @secEnable.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable two-step verification'**
+  String get secEnable;
+
+  /// No description provided for @secEnabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Two-step verification is on. You can add a backup authenticator below.'**
+  String get secEnabled;
+
+  /// No description provided for @secPrimary.
+  ///
+  /// In en, this message translates to:
+  /// **'Primary · connected'**
+  String get secPrimary;
+
+  /// No description provided for @secBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup · connected'**
+  String get secBackup;
+
+  /// No description provided for @secRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove authenticator'**
+  String get secRemove;
+
+  /// No description provided for @secRemoveHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a fresh code to confirm removal. Removing your last authenticator turns off two-step verification.'**
+  String get secRemoveHelp;
+
+  /// No description provided for @secConfirmRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm removal'**
+  String get secConfirmRemove;
+
+  /// No description provided for @secRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Authenticator removed.'**
+  String get secRemoved;
+
+  /// No description provided for @secDiscard.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard unfinished setup'**
+  String get secDiscard;
+
+  /// No description provided for @secCodeSix.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the 6-digit code from your authenticator.'**
+  String get secCodeSix;
+
+  /// No description provided for @secFooter.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep a backup authenticator before changing phones. Lost access? Try another enrolled authenticator; email sign-in alone cannot remove this protection.'**
+  String get secFooter;
+
+  /// No description provided for @secAuthenticatorN.
+  ///
+  /// In en, this message translates to:
+  /// **'Authenticator {n}'**
+  String secAuthenticatorN(int n);
+
+  /// No description provided for @secCopyKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy setup key'**
+  String get secCopyKey;
+
+  /// No description provided for @secCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied'**
+  String get secCopied;
+
+  /// No description provided for @akeyIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Let another system send customers, invoices, expenses and employees into AskVi.'**
+  String get akeyIntro;
+
+  /// No description provided for @akeyOwnersOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Only company owners can make keys'**
+  String get akeyOwnersOnly;
+
+  /// No description provided for @akeyOwnersOnlyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the owner of your company to make a key, or add your own company first.'**
+  String get akeyOwnersOnlyBody;
+
+  /// No description provided for @akeyMake.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a key'**
+  String get akeyMake;
+
+  /// No description provided for @akeyMakeHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'A key works for one company only. Whatever it sends is saved as if you entered it yourself, so keep it secret. You can remove a key at any time.'**
+  String get akeyMakeHelp;
+
+  /// No description provided for @akeyCompany.
+  ///
+  /// In en, this message translates to:
+  /// **'Company'**
+  String get akeyCompany;
+
+  /// No description provided for @akeyName.
+  ///
+  /// In en, this message translates to:
+  /// **'Key name (which system will use it)'**
+  String get akeyName;
+
+  /// No description provided for @akeyNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For example: Shopify store'**
+  String get akeyNameHint;
+
+  /// No description provided for @akeyMakeButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Make API key'**
+  String get akeyMakeButton;
+
+  /// No description provided for @akeyNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Your new key for {company}. Copy it now: it will not be shown again.'**
+  String akeyNew(String company);
+
+  /// No description provided for @akeyCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy key'**
+  String get akeyCopy;
+
+  /// No description provided for @akeyYours.
+  ///
+  /// In en, this message translates to:
+  /// **'Your keys'**
+  String get akeyYours;
+
+  /// No description provided for @akeyNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No keys yet.'**
+  String get akeyNone;
+
+  /// No description provided for @akeyLive.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} live'**
+  String akeyLive(int count);
+
+  /// No description provided for @akeyMeta.
+  ///
+  /// In en, this message translates to:
+  /// **'made {made} · last used {used}'**
+  String akeyMeta(String made, String used);
+
+  /// No description provided for @akeyNever.
+  ///
+  /// In en, this message translates to:
+  /// **'Never'**
+  String get akeyNever;
+
+  /// No description provided for @akeyRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get akeyRemove;
+
+  /// No description provided for @akeyRemoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this key?'**
+  String get akeyRemoveTitle;
+
+  /// No description provided for @akeyRemoveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} stops working at once.'**
+  String akeyRemoveBody(String name);
+
+  /// No description provided for @akeyHowTo.
+  ///
+  /// In en, this message translates to:
+  /// **'How to use it'**
+  String get akeyHowTo;
+
+  /// No description provided for @akeyHowToBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Send JSON to {base} with the header Authorization: Bearer askvi_… Amounts are AED before VAT. Add an Idempotency-Key header so a retried invoice or expense is saved only once.'**
+  String akeyHowToBody(String base);
+
+  /// No description provided for @akeyNameNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Give the key a name, such as the system that will use it.'**
+  String get akeyNameNeeded;
+
+  /// No description provided for @rptPnlNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Income minus expenses'**
+  String get rptPnlNote;
+
+  /// No description provided for @rptBsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Assets, liabilities and equity'**
+  String get rptBsNote;
+
+  /// No description provided for @rptCashFlow.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash flow'**
+  String get rptCashFlow;
+
+  /// No description provided for @rptCfNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash in and out'**
+  String get rptCfNote;
+
+  /// No description provided for @rptTrialBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Trial balance'**
+  String get rptTrialBalance;
+
+  /// No description provided for @rptTbNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Debits and credits by account'**
+  String get rptTbNote;
+
+  /// No description provided for @rptReceivables.
+  ///
+  /// In en, this message translates to:
+  /// **'Receivables'**
+  String get rptReceivables;
+
+  /// No description provided for @rptPayables.
+  ///
+  /// In en, this message translates to:
+  /// **'Payables'**
+  String get rptPayables;
+
+  /// No description provided for @rptLedgerNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Account activity with running balance'**
+  String get rptLedgerNote;
+
+  /// No description provided for @rptChartNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Categories behind every number'**
+  String get rptChartNote;
+
+  /// No description provided for @rptPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Period'**
+  String get rptPeriod;
+
+  /// No description provided for @rptPeriodYtd.
+  ///
+  /// In en, this message translates to:
+  /// **'Year to date'**
+  String get rptPeriodYtd;
+
+  /// No description provided for @rptPeriodMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'This month'**
+  String get rptPeriodMonth;
+
+  /// No description provided for @rptPeriodLastMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Last month'**
+  String get rptPeriodLastMonth;
+
+  /// No description provided for @rptPeriodLastQuarter.
+  ///
+  /// In en, this message translates to:
+  /// **'Last quarter'**
+  String get rptPeriodLastQuarter;
+
+  /// No description provided for @rptPeriodLastYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Last year'**
+  String get rptPeriodLastYear;
+
+  /// No description provided for @rptPeriodCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose dates'**
+  String get rptPeriodCustom;
+
+  /// No description provided for @rptAsAt.
+  ///
+  /// In en, this message translates to:
+  /// **'As at {date}'**
+  String rptAsAt(String date);
+
+  /// No description provided for @rptUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'This report is not available.'**
+  String get rptUnknown;
+
+  /// No description provided for @rptFootnote.
+  ///
+  /// In en, this message translates to:
+  /// **'From posted journals only. Not a tax filing.'**
+  String get rptFootnote;
+
+  /// No description provided for @rptTbNotBalanced.
+  ///
+  /// In en, this message translates to:
+  /// **'The trial balance does not balance. Totals are not shown as checked.'**
+  String get rptTbNotBalanced;
+
+  /// No description provided for @rptTotalIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'Total income'**
+  String get rptTotalIncome;
+
+  /// No description provided for @rptOperatingExpenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Operating expenses'**
+  String get rptOperatingExpenses;
+
+  /// No description provided for @rptTotalOperatingExpenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Total operating expenses'**
+  String get rptTotalOperatingExpenses;
+
+  /// No description provided for @rptNetProfit.
+  ///
+  /// In en, this message translates to:
+  /// **'Net profit'**
+  String get rptNetProfit;
+
+  /// No description provided for @rptRevenue.
+  ///
+  /// In en, this message translates to:
+  /// **'Revenue'**
+  String get rptRevenue;
+
+  /// No description provided for @rptNetMargin.
+  ///
+  /// In en, this message translates to:
+  /// **'Net margin'**
+  String get rptNetMargin;
+
+  /// No description provided for @rptTotalAssets.
+  ///
+  /// In en, this message translates to:
+  /// **'Total assets'**
+  String get rptTotalAssets;
+
+  /// No description provided for @rptTotalLiabilities.
+  ///
+  /// In en, this message translates to:
+  /// **'Total liabilities'**
+  String get rptTotalLiabilities;
+
+  /// No description provided for @rptTotalEquity.
+  ///
+  /// In en, this message translates to:
+  /// **'Total equity'**
+  String get rptTotalEquity;
+
+  /// No description provided for @rptNetWorth.
+  ///
+  /// In en, this message translates to:
+  /// **'Net worth'**
+  String get rptNetWorth;
+
+  /// No description provided for @rptTotalLiabEquity.
+  ///
+  /// In en, this message translates to:
+  /// **'Total liabilities and equity'**
+  String get rptTotalLiabEquity;
+
+  /// No description provided for @rptPriorYearsEarnings.
+  ///
+  /// In en, this message translates to:
+  /// **'Profit from earlier years (before {year})'**
+  String rptPriorYearsEarnings(String year);
+
+  /// No description provided for @rptCurrentYearEarnings.
+  ///
+  /// In en, this message translates to:
+  /// **'Current year earnings ({year} to date)'**
+  String rptCurrentYearEarnings(String year);
+
+  /// No description provided for @rptTotals.
+  ///
+  /// In en, this message translates to:
+  /// **'Totals'**
+  String get rptTotals;
+
+  /// No description provided for @rptTotalDebit.
+  ///
+  /// In en, this message translates to:
+  /// **'Total debits'**
+  String get rptTotalDebit;
+
+  /// No description provided for @rptTotalCredit.
+  ///
+  /// In en, this message translates to:
+  /// **'Total credits'**
+  String get rptTotalCredit;
+
+  /// No description provided for @rptCashIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash in'**
+  String get rptCashIn;
+
+  /// No description provided for @rptCashOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash out'**
+  String get rptCashOut;
+
+  /// No description provided for @rptNetChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Net change'**
+  String get rptNetChange;
+
+  /// No description provided for @rptCashAtStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash at start of period'**
+  String get rptCashAtStart;
+
+  /// No description provided for @rptOperating.
+  ///
+  /// In en, this message translates to:
+  /// **'Operating activities'**
+  String get rptOperating;
+
+  /// No description provided for @rptInvesting.
+  ///
+  /// In en, this message translates to:
+  /// **'Investing activities'**
+  String get rptInvesting;
+
+  /// No description provided for @rptFinancing.
+  ///
+  /// In en, this message translates to:
+  /// **'Financing activities'**
+  String get rptFinancing;
+
+  /// No description provided for @rptCashReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash received'**
+  String get rptCashReceived;
+
+  /// No description provided for @rptCashPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash paid'**
+  String get rptCashPaid;
+
+  /// No description provided for @rptOperatingNet.
+  ///
+  /// In en, this message translates to:
+  /// **'Net cash from operating activities'**
+  String get rptOperatingNet;
+
+  /// No description provided for @rptInvestingNet.
+  ///
+  /// In en, this message translates to:
+  /// **'Net cash from investing activities'**
+  String get rptInvestingNet;
+
+  /// No description provided for @rptFinancingNet.
+  ///
+  /// In en, this message translates to:
+  /// **'Net cash from financing activities'**
+  String get rptFinancingNet;
+
+  /// No description provided for @rptNetChangeInCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Net change in cash'**
+  String get rptNetChangeInCash;
+
+  /// No description provided for @rptCashAtEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash at end of period'**
+  String get rptCashAtEnd;
+
+  /// No description provided for @rptTotalReceivable.
+  ///
+  /// In en, this message translates to:
+  /// **'Total receivable'**
+  String get rptTotalReceivable;
+
+  /// No description provided for @rptTotalPayable.
+  ///
+  /// In en, this message translates to:
+  /// **'Total payable'**
+  String get rptTotalPayable;
+
+  /// No description provided for @rptPastDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Past due'**
+  String get rptPastDue;
+
+  /// No description provided for @rptPaidAheadCustomers.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid by customers ahead (not yet matched to an invoice)'**
+  String get rptPaidAheadCustomers;
+
+  /// No description provided for @rptPaidAheadSuppliers.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid to suppliers ahead (not yet matched to a bill)'**
+  String get rptPaidAheadSuppliers;
+
+  /// No description provided for @rptNetOwedCustomers.
+  ///
+  /// In en, this message translates to:
+  /// **'Net owed by customers (balance sheet)'**
+  String get rptNetOwedCustomers;
+
+  /// No description provided for @rptNetOwedSuppliers.
+  ///
+  /// In en, this message translates to:
+  /// **'Net owed to suppliers (balance sheet)'**
+  String get rptNetOwedSuppliers;
+
+  /// No description provided for @rptOverdueInvoices.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No invoices overdue} =1{1 invoice overdue} other{{count} invoices overdue}}'**
+  String rptOverdueInvoices(int count);
+
+  /// No description provided for @rptOverdueBills.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No bills overdue} =1{1 bill overdue} other{{count} bills overdue}}'**
+  String rptOverdueBills(int count);
+
+  /// No description provided for @rptVatThisQuarter.
+  ///
+  /// In en, this message translates to:
+  /// **'VAT so far this quarter'**
+  String get rptVatThisQuarter;
+
+  /// No description provided for @lgrChooseAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an account'**
+  String get lgrChooseAccount;
+
+  /// No description provided for @lgrOpening.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening balance'**
+  String get lgrOpening;
+
+  /// No description provided for @lgrClosing.
+  ///
+  /// In en, this message translates to:
+  /// **'Closing balance'**
+  String get lgrClosing;
+
+  /// No description provided for @lgrEntries.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No entries} =1{1 entry} other{{count} entries}}'**
+  String lgrEntries(int count);
+
+  /// No description provided for @lgrNoEntries.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was posted to this account in the period.'**
+  String get lgrNoEntries;
+
+  /// No description provided for @lgrReversal.
+  ///
+  /// In en, this message translates to:
+  /// **'Reversal'**
+  String get lgrReversal;
+
+  /// No description provided for @lgrSrcInvoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice'**
+  String get lgrSrcInvoice;
+
+  /// No description provided for @lgrSrcBill.
+  ///
+  /// In en, this message translates to:
+  /// **'Bill'**
+  String get lgrSrcBill;
+
+  /// No description provided for @lgrSrcExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense'**
+  String get lgrSrcExpense;
+
+  /// No description provided for @lgrSrcPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment'**
+  String get lgrSrcPayment;
+
+  /// No description provided for @lgrSrcCreditNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Credit note'**
+  String get lgrSrcCreditNote;
+
+  /// No description provided for @lgrSrcJournal.
+  ///
+  /// In en, this message translates to:
+  /// **'Journal'**
+  String get lgrSrcJournal;
+
+  /// No description provided for @lgrAddAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Add account'**
+  String get lgrAddAccount;
+
+  /// No description provided for @lgrAddNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The account code is given for you. It starts with no entries.'**
+  String get lgrAddNote;
+
+  /// No description provided for @lgrRenameNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The new name is shown for this account. Posted amounts stay as they were.'**
+  String get lgrRenameNote;
+
+  /// No description provided for @lgrAccountName.
+  ///
+  /// In en, this message translates to:
+  /// **'Account name'**
+  String get lgrAccountName;
+
+  /// No description provided for @lgrAccountType.
+  ///
+  /// In en, this message translates to:
+  /// **'Account type'**
+  String get lgrAccountType;
+
+  /// No description provided for @lgrNameNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an account name, for example ENBD current or Office float.'**
+  String get lgrNameNeeded;
+
+  /// No description provided for @lgrAccountSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} saved.'**
+  String lgrAccountSaved(String name);
+
+  /// No description provided for @lgrAccountUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'{code} updated.'**
+  String lgrAccountUpdated(String code);
+
+  /// No description provided for @lgrSwitchOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch off'**
+  String get lgrSwitchOff;
+
+  /// No description provided for @lgrSwitchOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch on'**
+  String get lgrSwitchOn;
+
+  /// No description provided for @lgrSwitchedOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Switched off'**
+  String get lgrSwitchedOff;
+
+  /// No description provided for @lgrSwitchOffTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch off {name}?'**
+  String lgrSwitchOffTitle(String name);
+
+  /// No description provided for @lgrSwitchOffBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It is no longer offered for new entries. Posted amounts stay in the books.'**
+  String get lgrSwitchOffBody;
+
+  /// No description provided for @lgrEarningsThisYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Earnings this year'**
+  String get lgrEarningsThisYear;
+
+  /// No description provided for @lgrBooksBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Books balance'**
+  String get lgrBooksBalance;
+
+  /// No description provided for @lgrOutOfBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Out of balance'**
+  String get lgrOutOfBalance;
+
+  /// No description provided for @lgrSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search accounts'**
+  String get lgrSearch;
+
+  /// No description provided for @bnkAddAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Add bank account'**
+  String get bnkAddAccount;
+
+  /// No description provided for @bnkAddNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The account code is given for you. It starts with no entries.'**
+  String get bnkAddNote;
+
+  /// No description provided for @bnkNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Current account, main'**
+  String get bnkNameHint;
+
+  /// No description provided for @bnkCannotRename.
+  ///
+  /// In en, this message translates to:
+  /// **'This account cannot be renamed yet. Try again later.'**
+  String get bnkCannotRename;
+
+  /// No description provided for @bnkBookBalances.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash accounts from your chart of accounts. These are book balances, not bank balances.'**
+  String get bnkBookBalances;
+
+  /// No description provided for @bnkNoFeeds.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank feeds are not connected. Import a statement to reconcile.'**
+  String get bnkNoFeeds;
+
+  /// No description provided for @bnkReconcileButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Reconcile'**
+  String get bnkReconcileButton;
+
+  /// No description provided for @bnkIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Match your books to a statement. Import a CSV file from your bank. Matching never changes the books.'**
+  String get bnkIntro;
+
+  /// No description provided for @bnkImportCsv.
+  ///
+  /// In en, this message translates to:
+  /// **'Import statement (CSV)'**
+  String get bnkImportCsv;
+
+  /// No description provided for @bnkImportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Import statement'**
+  String get bnkImportTitle;
+
+  /// No description provided for @bnkNoLines.
+  ///
+  /// In en, this message translates to:
+  /// **'No statement lines found in that file.'**
+  String get bnkNoLines;
+
+  /// No description provided for @bnkLinesFound.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 statement line found} other{{count} statement lines found}}'**
+  String bnkLinesFound(int count);
+
+  /// No description provided for @bnkImportLines.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Import 1 line} other{Import {count} lines}}'**
+  String bnkImportLines(int count);
+
+  /// No description provided for @bnkImportNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Importing the same file twice adds nothing.'**
+  String get bnkImportNote;
+
+  /// No description provided for @bnkAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 line added.} other{{count} lines added.}}'**
+  String bnkAdded(int count);
+
+  /// No description provided for @bnkAddedSkipped.
+  ///
+  /// In en, this message translates to:
+  /// **'{added} added, {skipped} already imported and skipped.'**
+  String bnkAddedSkipped(int added, int skipped);
+
+  /// No description provided for @bnkNoStatement.
+  ///
+  /// In en, this message translates to:
+  /// **'No statement imported for this account'**
+  String get bnkNoStatement;
+
+  /// No description provided for @bnkNoStatementBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Download a CSV from your bank with a Date column, a description and either Amount or Debit and Credit columns, then import it.'**
+  String get bnkNoStatementBody;
+
+  /// No description provided for @bnkNotReconciled.
+  ///
+  /// In en, this message translates to:
+  /// **'Not reconciled'**
+  String get bnkNotReconciled;
+
+  /// No description provided for @bnkReconciledTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Reconciled to {date}'**
+  String bnkReconciledTo(String date);
+
+  /// No description provided for @bnkBooksBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Books balance'**
+  String get bnkBooksBalance;
+
+  /// No description provided for @bnkToMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Lines to match'**
+  String get bnkToMatch;
+
+  /// No description provided for @bnkStatementLines.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 statement line} other{{count} statement lines}}'**
+  String bnkStatementLines(int count);
+
+  /// No description provided for @bnkMatched.
+  ///
+  /// In en, this message translates to:
+  /// **'Matched: {name}'**
+  String bnkMatched(String name);
+
+  /// No description provided for @bnkIgnored.
+  ///
+  /// In en, this message translates to:
+  /// **'Ignored'**
+  String get bnkIgnored;
+
+  /// No description provided for @bnkSuggested.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested: {name}'**
+  String bnkSuggested(String name);
+
+  /// No description provided for @bnkNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No match found'**
+  String get bnkNoMatch;
+
+  /// No description provided for @bnkNoMatchNote.
+  ///
+  /// In en, this message translates to:
+  /// **'A line with no match is not in the books yet. Record the payment or expense, then come back, or ignore the line if it should stay out.'**
+  String get bnkNoMatchNote;
+
+  /// No description provided for @bnkMatchTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Match to {name}'**
+  String bnkMatchTo(String name);
+
+  /// No description provided for @bnkRecordFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Record it first, then match it here'**
+  String get bnkRecordFirst;
+
+  /// No description provided for @bnkRecordPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Record a payment received'**
+  String get bnkRecordPayment;
+
+  /// No description provided for @bnkIgnore.
+  ///
+  /// In en, this message translates to:
+  /// **'Ignore'**
+  String get bnkIgnore;
+
+  /// No description provided for @bnkIgnoreNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave this line out, for example a fee you will book later'**
+  String get bnkIgnoreNote;
+
+  /// No description provided for @bnkUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get bnkUndo;
+
+  /// No description provided for @bnkFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish'**
+  String get bnkFinish;
+
+  /// No description provided for @bnkStatementEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'Statement end date'**
+  String get bnkStatementEnd;
+
+  /// No description provided for @bnkClosingBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Statement closing balance (AED)'**
+  String get bnkClosingBalance;
+
+  /// No description provided for @bnkAmountInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an amount, for example 12500.00'**
+  String get bnkAmountInvalid;
+
+  /// No description provided for @bnkBooksOnDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Books balance on that date:'**
+  String get bnkBooksOnDate;
+
+  /// No description provided for @bnkEnterBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the closing balance from your statement to see the difference.'**
+  String get bnkEnterBalance;
+
+  /// No description provided for @bnkDifference.
+  ///
+  /// In en, this message translates to:
+  /// **'Difference:'**
+  String get bnkDifference;
+
+  /// No description provided for @bnkBooksNotOnStatement.
+  ///
+  /// In en, this message translates to:
+  /// **'Books entries not on the statement yet: {amount}'**
+  String bnkBooksNotOnStatement(String amount);
+
+  /// No description provided for @bnkLinesOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 statement line is not matched or ignored yet.} other{{count} statement lines are not matched or ignored yet.}}'**
+  String bnkLinesOpen(int count);
+
+  /// No description provided for @bnkNotAgree.
+  ///
+  /// In en, this message translates to:
+  /// **'The statement balance does not agree with the books yet.'**
+  String get bnkNotAgree;
+
+  /// No description provided for @bnkFinishButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish reconciliation'**
+  String get bnkFinishButton;
+
+  /// No description provided for @bsetTermReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Due on receipt'**
+  String get bsetTermReceipt;
+
+  /// No description provided for @bsetTermNet.
+  ///
+  /// In en, this message translates to:
+  /// **'Net {days} days'**
+  String bsetTermNet(int days);
+
+  /// No description provided for @bsetAbuDhabi.
+  ///
+  /// In en, this message translates to:
+  /// **'Abu Dhabi'**
+  String get bsetAbuDhabi;
+
+  /// No description provided for @bsetDubai.
+  ///
+  /// In en, this message translates to:
+  /// **'Dubai'**
+  String get bsetDubai;
+
+  /// No description provided for @bsetSharjah.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharjah'**
+  String get bsetSharjah;
+
+  /// No description provided for @bsetAjman.
+  ///
+  /// In en, this message translates to:
+  /// **'Ajman'**
+  String get bsetAjman;
+
+  /// No description provided for @bsetUaq.
+  ///
+  /// In en, this message translates to:
+  /// **'Umm Al Quwain'**
+  String get bsetUaq;
+
+  /// No description provided for @bsetRak.
+  ///
+  /// In en, this message translates to:
+  /// **'Ras Al Khaimah'**
+  String get bsetRak;
+
+  /// No description provided for @bsetFujairah.
+  ///
+  /// In en, this message translates to:
+  /// **'Fujairah'**
+  String get bsetFujairah;
+
+  /// No description provided for @pplType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get pplType;
+
+  /// No description provided for @payOvGrossRegular.
+  ///
+  /// In en, this message translates to:
+  /// **'Gross regular'**
+  String get payOvGrossRegular;
+
+  /// No description provided for @payOvAdditional.
+  ///
+  /// In en, this message translates to:
+  /// **'Additional earnings'**
+  String get payOvAdditional;
+
+  /// No description provided for @payOvAdditionalNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Overtime, bonus and extras'**
+  String get payOvAdditionalNote;
+
+  /// No description provided for @payOvDeductions.
+  ///
+  /// In en, this message translates to:
+  /// **'Deductions'**
+  String get payOvDeductions;
+
+  /// No description provided for @payOvDeductionsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Unpaid leave + authorised'**
+  String get payOvDeductionsNote;
+
+  /// No description provided for @payOvCost.
+  ///
+  /// In en, this message translates to:
+  /// **'Payroll cost'**
+  String get payOvCost;
+
+  /// No description provided for @payOvChartTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly payroll cost'**
+  String get payOvChartTitle;
+
+  /// No description provided for @payOvChartEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No cost to show yet'**
+  String get payOvChartEmpty;
+
+  /// No description provided for @payOvChartEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Run a payroll to see the monthly cost.'**
+  String get payOvChartEmptyBody;
+
+  /// No description provided for @payOvChartNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Payroll cost from saved runs: wages earned (basic + allowances + overtime, bonus and extras) less unpaid leave.'**
+  String get payOvChartNote;
+
+  /// No description provided for @payOvKeyVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified'**
+  String get payOvKeyVerified;
+
+  /// No description provided for @payOvKeyApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved / awaiting payment'**
+  String get payOvKeyApproved;
+
+  /// No description provided for @payOvKeyDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft (not approved)'**
+  String get payOvKeyDraft;
+
+  /// No description provided for @payOvChecks.
+  ///
+  /// In en, this message translates to:
+  /// **'AskVi checks'**
+  String get payOvChecks;
+
+  /// No description provided for @payOvChecksEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to flag yet'**
+  String get payOvChecksEmpty;
+
+  /// No description provided for @payOvChecksEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add employees and run a payroll.'**
+  String get payOvChecksEmptyBody;
+
+  /// No description provided for @payOvChecksNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Rule-based checks on your data · no AI service involved.'**
+  String get payOvChecksNote;
+
+  /// No description provided for @payOvStand.
+  ///
+  /// In en, this message translates to:
+  /// **'Where things stand'**
+  String get payOvStand;
+
+  /// No description provided for @payOvActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active employees'**
+  String get payOvActive;
+
+  /// No description provided for @payOvInactive.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} inactive'**
+  String payOvInactive(int count);
+
+  /// No description provided for @payOvBasic.
+  ///
+  /// In en, this message translates to:
+  /// **'Total basic salaries'**
+  String get payOvBasic;
+
+  /// No description provided for @payOvBasicNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Current monthly basic'**
+  String get payOvBasicNote;
+
+  /// No description provided for @payOvMonthlyGross.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly gross payroll'**
+  String get payOvMonthlyGross;
+
+  /// No description provided for @payOvTotalDeductions.
+  ///
+  /// In en, this message translates to:
+  /// **'Total deductions'**
+  String get payOvTotalDeductions;
+
+  /// No description provided for @payOvNet.
+  ///
+  /// In en, this message translates to:
+  /// **'Total net payroll'**
+  String get payOvNet;
+
+  /// No description provided for @payOvAwaitingApproval.
+  ///
+  /// In en, this message translates to:
+  /// **'Awaiting approval'**
+  String get payOvAwaitingApproval;
+
+  /// No description provided for @payOvNothingPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing pending'**
+  String get payOvNothingPending;
+
+  /// No description provided for @payOvAwaitingPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Awaiting payment confirmation'**
+  String get payOvAwaitingPayment;
+
+  /// No description provided for @payOvBatches.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} payroll batch(es)'**
+  String payOvBatches(int count);
+
+  /// No description provided for @payOvReported.
+  ///
+  /// In en, this message translates to:
+  /// **'Reported, awaiting verification'**
+  String get payOvReported;
+
+  /// No description provided for @payOvGratuity.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated gratuity liability'**
+  String get payOvGratuity;
+
+  /// No description provided for @payOvGratuityNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Federal scheme, as of today'**
+  String get payOvGratuityNote;
+
+  /// No description provided for @payOvVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified payment records'**
+  String get payOvVerified;
+
+  /// No description provided for @payOvActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent activity'**
+  String get payOvActivity;
+
+  /// No description provided for @payOvActivityEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No activity yet'**
+  String get payOvActivityEmpty;
+
+  /// No description provided for @payOvActivityEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'What your payroll team does is listed here.'**
+  String get payOvActivityEmptyBody;
+
+  /// No description provided for @payOvAuditLog.
+  ///
+  /// In en, this message translates to:
+  /// **'Audit log'**
+  String get payOvAuditLog;
+
+  /// No description provided for @payOvHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Payroll history'**
+  String get payOvHistory;
+
+  /// No description provided for @payOvHistorySub.
+  ///
+  /// In en, this message translates to:
+  /// **'Every version, its journals and the audit trail'**
+  String get payOvHistorySub;
+
+  /// No description provided for @payOvDueBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Wages for {month} are due in {days} days.'**
+  String payOvDueBanner(String month, int days);
+
+  /// No description provided for @payOvDueTodayBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Wages for {month} are due today.'**
+  String payOvDueTodayBanner(String month);
+
+  /// No description provided for @payOvOverdueBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Wages for {month} are {days} days overdue.'**
+  String payOvOverdueBanner(String month, int days);
+
+  /// No description provided for @payOvFine.
+  ///
+  /// In en, this message translates to:
+  /// **'AskVi calculates payroll and prepares files. Salaries are paid outside AskVi through the employer’s bank, exchange house or WPS agent. “Verified” means an internal review of the employer’s evidence, not confirmation from a bank or MOHRE.'**
+  String get payOvFine;
+
+  /// No description provided for @payStDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft'**
+  String get payStDraft;
+
+  /// No description provided for @payStCalculated.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending approval'**
+  String get payStCalculated;
+
+  /// No description provided for @payStSuperseded.
+  ///
+  /// In en, this message translates to:
+  /// **'Superseded'**
+  String get payStSuperseded;
+
+  /// No description provided for @payStApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get payStApproved;
+
+  /// No description provided for @payStExported.
+  ///
+  /// In en, this message translates to:
+  /// **'Awaiting payment confirmation'**
+  String get payStExported;
+
+  /// No description provided for @payStPartly.
+  ///
+  /// In en, this message translates to:
+  /// **'Partially paid'**
+  String get payStPartly;
+
+  /// No description provided for @payStReported.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending verification'**
+  String get payStReported;
+
+  /// No description provided for @payStVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid and recorded'**
+  String get payStVerified;
+
+  /// No description provided for @payStRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment rejected'**
+  String get payStRejected;
+
+  /// No description provided for @payStCorrection.
+  ///
+  /// In en, this message translates to:
+  /// **'Correction required'**
+  String get payStCorrection;
+
+  /// No description provided for @payHLede.
+  ///
+  /// In en, this message translates to:
+  /// **'Every payroll version, the accounting journals it produced and the full audit trail.'**
+  String get payHLede;
+
+  /// No description provided for @payHTabRuns.
+  ///
+  /// In en, this message translates to:
+  /// **'Payroll runs ({count})'**
+  String payHTabRuns(int count);
+
+  /// No description provided for @payHTabJournals.
+  ///
+  /// In en, this message translates to:
+  /// **'Journal & ledger ({count})'**
+  String payHTabJournals(int count);
+
+  /// No description provided for @payHTabAudit.
+  ///
+  /// In en, this message translates to:
+  /// **'Audit log ({count})'**
+  String payHTabAudit(int count);
+
+  /// No description provided for @payHVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {n}'**
+  String payHVersion(int n);
+
+  /// No description provided for @payHRevision.
+  ///
+  /// In en, this message translates to:
+  /// **'revision'**
+  String get payHRevision;
+
+  /// No description provided for @payHReplacedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'replaced by v{n}'**
+  String payHReplacedBy(int n);
+
+  /// No description provided for @payHApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get payHApproved;
+
+  /// No description provided for @payHViewSnapshot.
+  ///
+  /// In en, this message translates to:
+  /// **'View snapshot'**
+  String get payHViewSnapshot;
+
+  /// No description provided for @payHContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get payHContinue;
+
+  /// No description provided for @payHNoRuns.
+  ///
+  /// In en, this message translates to:
+  /// **'No payroll runs yet'**
+  String get payHNoRuns;
+
+  /// No description provided for @payHNoRunsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Each month you run is listed here.'**
+  String get payHNoRunsBody;
+
+  /// No description provided for @payHLockNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved payrolls are immutable snapshots. To correct one before payment, create a controlled revision (the original is kept as “Superseded”). After payment, record an adjustment in the next payroll.'**
+  String get payHLockNote;
+
+  /// No description provided for @payHJournals.
+  ///
+  /// In en, this message translates to:
+  /// **'Payroll journals'**
+  String get payHJournals;
+
+  /// No description provided for @payHJournalsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Posted to AskVi Books automatically: the accrual on approval, a payment once verified · Prepared = still waiting'**
+  String get payHJournalsHelp;
+
+  /// No description provided for @payHNoJournals.
+  ///
+  /// In en, this message translates to:
+  /// **'No journals yet'**
+  String get payHNoJournals;
+
+  /// No description provided for @payHNoJournalsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Approving a payroll prepares its accrual journal.'**
+  String get payHNoJournalsBody;
+
+  /// No description provided for @payHAccrual.
+  ///
+  /// In en, this message translates to:
+  /// **'Accrual on approval'**
+  String get payHAccrual;
+
+  /// No description provided for @payHPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment'**
+  String get payHPayment;
+
+  /// No description provided for @payHBalanced.
+  ///
+  /// In en, this message translates to:
+  /// **'Balanced'**
+  String get payHBalanced;
+
+  /// No description provided for @payHNotBalanced.
+  ///
+  /// In en, this message translates to:
+  /// **'NOT BALANCED'**
+  String get payHNotBalanced;
+
+  /// No description provided for @payHPosted.
+  ///
+  /// In en, this message translates to:
+  /// **'Posted'**
+  String get payHPosted;
+
+  /// No description provided for @payHPrepared.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepared'**
+  String get payHPrepared;
+
+  /// No description provided for @payHReversed.
+  ///
+  /// In en, this message translates to:
+  /// **'Replaced · reversed in Books'**
+  String get payHReversed;
+
+  /// No description provided for @payHWaitingPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the payment to be verified before posting.'**
+  String get payHWaitingPayment;
+
+  /// No description provided for @payHPost.
+  ///
+  /// In en, this message translates to:
+  /// **'Post to Books'**
+  String get payHPost;
+
+  /// No description provided for @payHPostedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Journal posted to AskVi Books.'**
+  String get payHPostedToast;
+
+  /// No description provided for @payHDebit.
+  ///
+  /// In en, this message translates to:
+  /// **'Debit'**
+  String get payHDebit;
+
+  /// No description provided for @payHCredit.
+  ///
+  /// In en, this message translates to:
+  /// **'Credit'**
+  String get payHCredit;
+
+  /// No description provided for @payHTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get payHTotal;
+
+  /// No description provided for @payHLedger.
+  ///
+  /// In en, this message translates to:
+  /// **'Payroll ledger'**
+  String get payHLedger;
+
+  /// No description provided for @payHLedgerHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Balances from payroll journals posted to Books'**
+  String get payHLedgerHelp;
+
+  /// No description provided for @payHLedgerEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing posted yet.'**
+  String get payHLedgerEmpty;
+
+  /// No description provided for @payHLedgerNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Each journal has a unique key (accrual per payroll version, payment per payment record), so the same event can never be posted twice. Gratuity accruals and pension liabilities are not included.'**
+  String get payHLedgerNote;
+
+  /// No description provided for @payHDr.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} Dr'**
+  String payHDr(String amount);
+
+  /// No description provided for @payHCr.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} Cr'**
+  String payHCr(String amount);
+
+  /// No description provided for @payHExportAudit.
+  ///
+  /// In en, this message translates to:
+  /// **'Export audit CSV'**
+  String get payHExportAudit;
+
+  /// No description provided for @payHExportJournal.
+  ///
+  /// In en, this message translates to:
+  /// **'Export journals CSV'**
+  String get payHExportJournal;
+
+  /// No description provided for @payWApprovedLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Wages due {due} · approved {when} by {who}'**
+  String payWApprovedLine(String due, String when, String who);
+
+  /// No description provided for @payWRecords.
+  ///
+  /// In en, this message translates to:
+  /// **'Records in file'**
+  String get payWRecords;
+
+  /// No description provided for @payWValid.
+  ///
+  /// In en, this message translates to:
+  /// **'Valid'**
+  String get payWValid;
+
+  /// No description provided for @payWNotValid.
+  ///
+  /// In en, this message translates to:
+  /// **'Not valid'**
+  String get payWNotValid;
+
+  /// No description provided for @payWFileTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'File total'**
+  String get payWFileTotal;
+
+  /// No description provided for @payWFileTotalNote.
+  ///
+  /// In en, this message translates to:
+  /// **'SCR total {scr} · payroll net {net}'**
+  String payWFileTotalNote(String scr, String net);
+
+  /// No description provided for @payWMarkedPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Marked paid'**
+  String get payWMarkedPaid;
+
+  /// No description provided for @payWOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{a} of {b}'**
+  String payWOf(int a, int b);
+
+  /// No description provided for @payWValidation.
+  ///
+  /// In en, this message translates to:
+  /// **'WPS file validation'**
+  String get payWValidation;
+
+  /// No description provided for @payWEmployerLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Employer {id} · routing {routing}'**
+  String payWEmployerLine(String id, String routing);
+
+  /// No description provided for @payWNotSet.
+  ///
+  /// In en, this message translates to:
+  /// **'not set'**
+  String get payWNotSet;
+
+  /// No description provided for @payWAllPassed.
+  ///
+  /// In en, this message translates to:
+  /// **'All checks passed: employer ID, routing codes, person IDs, UAE IBAN check digits, positive salaries and matching totals.'**
+  String get payWAllPassed;
+
+  /// No description provided for @payWFixBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'Fix the errors below before downloading.'**
+  String get payWFixBefore;
+
+  /// No description provided for @payWLastDownloaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Last downloaded {when}'**
+  String payWLastDownloaded(String when);
+
+  /// No description provided for @payWNotDownloaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Not downloaded yet'**
+  String get payWNotDownloaded;
+
+  /// No description provided for @payWVerification.
+  ///
+  /// In en, this message translates to:
+  /// **'Verification'**
+  String get payWVerification;
+
+  /// No description provided for @payWPendingPayments.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending employee payments'**
+  String get payWPendingPayments;
+
+  /// No description provided for @payWReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Internal documentary review'**
+  String get payWReview;
+
+  /// No description provided for @payWComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete'**
+  String get payWComplete;
+
+  /// No description provided for @payWToReview.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} to review'**
+  String payWToReview(int count);
+
+  /// No description provided for @payWDownloadTemplate.
+  ///
+  /// In en, this message translates to:
+  /// **'Download {name}'**
+  String payWDownloadTemplate(String name);
+
+  /// No description provided for @payWEditTemplates.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit templates'**
+  String get payWEditTemplates;
+
+  /// No description provided for @payWCreateTemplate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a template'**
+  String get payWCreateTemplate;
+
+  /// No description provided for @payWTemplatesNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Your bank file templates are arranged from the approved figures. Not validated as WPS compliant: confirm the layout with your bank or exchange house.'**
+  String get payWTemplatesNote;
+
+  /// No description provided for @payWJournals.
+  ///
+  /// In en, this message translates to:
+  /// **'Accounting journals'**
+  String get payWJournals;
+
+  /// No description provided for @payWJournalsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Posted to AskVi Books automatically: the accrual when the payroll is approved, a payment once it is verified. Post to Books retries anything still waiting.'**
+  String get payWJournalsHelp;
+
+  /// No description provided for @payWCanPostLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Can be posted once the payment is verified'**
+  String get payWCanPostLater;
+
+  /// No description provided for @payWNoJournals.
+  ///
+  /// In en, this message translates to:
+  /// **'No journals yet.'**
+  String get payWNoJournals;
+
+  /// No description provided for @payWAudit.
+  ///
+  /// In en, this message translates to:
+  /// **'Audit history'**
+  String get payWAudit;
+
+  /// No description provided for @payWAuditHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Every action on this batch'**
+  String get payWAuditHelp;
+
+  /// No description provided for @payWRecordedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded by {who} · {when}'**
+  String payWRecordedBy(String who, String when);
+
+  /// No description provided for @payWReviewedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviewed by {who} · {when}'**
+  String payWReviewedBy(String who, String when);
+
+  /// No description provided for @payWNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes: {text}'**
+  String payWNotes(String text);
+
+  /// No description provided for @payTTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank file templates'**
+  String get payTTitle;
+
+  /// No description provided for @payTSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Your own column layouts for your bank or exchange house'**
+  String get payTSub;
+
+  /// No description provided for @payTHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrange the approved salaries in the columns your bank or exchange house asks for. A template of your own is not automatically WPS compliant: confirm it with them before you rely on it.'**
+  String get payTHelp;
+
+  /// No description provided for @payTAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add or replace a template'**
+  String get payTAdd;
+
+  /// No description provided for @payTName.
+  ///
+  /// In en, this message translates to:
+  /// **'Template name'**
+  String get payTName;
+
+  /// No description provided for @payTNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Using an existing name replaces that template.'**
+  String get payTNameHint;
+
+  /// No description provided for @payTSeparator.
+  ///
+  /// In en, this message translates to:
+  /// **'Separator'**
+  String get payTSeparator;
+
+  /// No description provided for @payTHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'First line shows the column headings'**
+  String get payTHeader;
+
+  /// No description provided for @payTWpsOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Only employees paid through WPS'**
+  String get payTWpsOnly;
+
+  /// No description provided for @payTColumn.
+  ///
+  /// In en, this message translates to:
+  /// **'Column {n}'**
+  String payTColumn(int n);
+
+  /// No description provided for @payTNotUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not used'**
+  String get payTNotUsed;
+
+  /// No description provided for @payTHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Heading (optional)'**
+  String get payTHeading;
+
+  /// No description provided for @payTAddColumn.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a column'**
+  String get payTAddColumn;
+
+  /// No description provided for @payTSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save template'**
+  String get payTSave;
+
+  /// No description provided for @payTSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Template saved.'**
+  String get payTSaved;
+
+  /// No description provided for @payTDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {name}'**
+  String payTDelete(String name);
+
+  /// No description provided for @payTDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The template is removed. Files already downloaded are not changed.'**
+  String get payTDeleteBody;
+
+  /// No description provided for @payTEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No templates yet'**
+  String get payTEmpty;
+
+  /// No description provided for @teamActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get teamActive;
+
+  /// No description provided for @teamPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get teamPending;
+
+  /// No description provided for @teamExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get teamExpired;
+
+  /// No description provided for @teamPendingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending invitations'**
+  String get teamPendingTitle;
+
+  /// No description provided for @teamNoActive.
+  ///
+  /// In en, this message translates to:
+  /// **'No active teammates for this company yet.'**
+  String get teamNoActive;
+
+  /// No description provided for @teamEditRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit role'**
+  String get teamEditRole;
+
+  /// No description provided for @teamResend.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend'**
+  String get teamResend;
+
+  /// No description provided for @teamResent.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation sent again.'**
+  String get teamResent;
+
+  /// No description provided for @teamPermissions.
+  ///
+  /// In en, this message translates to:
+  /// **'Permissions'**
+  String get teamPermissions;
+
+  /// No description provided for @teamSaveAccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Save access'**
+  String get teamSaveAccess;
+
+  /// No description provided for @teamRoleStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff'**
+  String get teamRoleStaff;
+
+  /// No description provided for @teamNoteStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts with no modules. Select only the staff permissions needed.'**
+  String get teamNoteStaff;
+
+  /// No description provided for @teamYourInvites.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitations for you'**
+  String get teamYourInvites;
+
+  /// No description provided for @teamInviteTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation to {company}'**
+  String teamInviteTo(String company);
+
+  /// No description provided for @teamAccept.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get teamAccept;
+
+  /// No description provided for @teamDecline.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline'**
+  String get teamDecline;
+
+  /// No description provided for @teamAcceptedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation accepted. {company} is now in your companies.'**
+  String teamAcceptedToast(String company);
+
+  /// No description provided for @teamDeclinedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation declined.'**
+  String get teamDeclinedToast;
+
+  /// No description provided for @teamDeclineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline this invitation?'**
+  String get teamDeclineTitle;
+
+  /// No description provided for @teamDeclineBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You will not join {company}. The owner can invite you again.'**
+  String teamDeclineBody(String company);
+
+  /// No description provided for @teamAcceptClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Accepting invitations is not open yet.'**
+  String get teamAcceptClosed;
+
+  /// No description provided for @teamExpires.
+  ///
+  /// In en, this message translates to:
+  /// **'Expires {date}'**
+  String teamExpires(String date);
+
+  /// No description provided for @payOvWps.
+  ///
+  /// In en, this message translates to:
+  /// **'WPS & payments'**
+  String get payOvWps;
+
+  /// No description provided for @salesCurrency.
+  ///
+  /// In en, this message translates to:
+  /// **'Currency'**
+  String get salesCurrency;
+
+  /// No description provided for @salesBooksAed.
+  ///
+  /// In en, this message translates to:
+  /// **'Books (AED)'**
+  String get salesBooksAed;
+
+  /// No description provided for @salesRateCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'1 {currency} = {rate} AED · CBUAE · {date}'**
+  String salesRateCaption(String currency, String rate, String date);
+
+  /// No description provided for @salesRateLastTable.
+  ///
+  /// In en, this message translates to:
+  /// **'last published table'**
+  String get salesRateLastTable;
+
+  /// No description provided for @salesRateLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading live rate…'**
+  String get salesRateLoading;
+
+  /// No description provided for @salesRateUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Live AED rate is not available yet.'**
+  String get salesRateUnavailable;
+
+  /// No description provided for @ledgerPartly.
+  ///
+  /// In en, this message translates to:
+  /// **'partly'**
+  String get ledgerPartly;
+
+  /// No description provided for @ledgerInBooksAed.
+  ///
+  /// In en, this message translates to:
+  /// **'In the books (AED)'**
+  String get ledgerInBooksAed;
+
+  /// No description provided for @ledgerAedInBooks.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} in the books'**
+  String ledgerAedInBooks(String amount);
+
+  /// No description provided for @ledgerPartlyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} of entries have no {currency} amount yet'**
+  String ledgerPartlyNote(String amount, String currency);
+
+  /// No description provided for @bnkCurrency.
+  ///
+  /// In en, this message translates to:
+  /// **'Currency'**
+  String get bnkCurrency;
+
+  /// No description provided for @bnkCurrencyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'A EUR or USD account shows its balance in that currency, with the AED value the books carry beside it.'**
+  String get bnkCurrencyNote;
+
+  /// No description provided for @rptCompare.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare'**
+  String get rptCompare;
+
+  /// No description provided for @rptCompareNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No comparison'**
+  String get rptCompareNone;
+
+  /// No description provided for @rptCompareYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Same period last year'**
+  String get rptCompareYear;
+
+  /// No description provided for @rptComparePeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous period'**
+  String get rptComparePeriod;
+
+  /// No description provided for @rptVs.
+  ///
+  /// In en, this message translates to:
+  /// **'vs {amount}'**
+  String rptVs(String amount);
+
+  /// No description provided for @rptExportCsv.
+  ///
+  /// In en, this message translates to:
+  /// **'CSV'**
+  String get rptExportCsv;
+
+  /// No description provided for @rptExportExcel.
+  ///
+  /// In en, this message translates to:
+  /// **'Excel'**
+  String get rptExportExcel;
+
+  /// No description provided for @rptFileSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'File saved'**
+  String get rptFileSaved;
+
+  /// No description provided for @impTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Import data'**
+  String get impTitle;
+
+  /// No description provided for @impEntryNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Move from QuickBooks, Zoho Books or another system'**
+  String get impEntryNote;
+
+  /// No description provided for @impIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Bring your chart of accounts, customers, vendors and opening balances into {company}. Nothing in your old system is changed, and you can run this again safely: anything already here is reused.'**
+  String impIntro(String company);
+
+  /// No description provided for @impWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'What this brings in: chart of accounts (bank accounts become AskVi bank accounts), customers and vendors, products and services, and opening balances. Unpaid invoices and bills come in one by one with their original numbers, so they can be paid in AskVi Books. Customer payments and credit notes not yet applied to an invoice go to Customer Deposits.'**
+  String get impWhat;
+
+  /// No description provided for @impStepSource.
+  ///
+  /// In en, this message translates to:
+  /// **'1 · Where are you coming from?'**
+  String get impStepSource;
+
+  /// No description provided for @impSourceQbo.
+  ///
+  /// In en, this message translates to:
+  /// **'QuickBooks Online'**
+  String get impSourceQbo;
+
+  /// No description provided for @impSourceZoho.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoho Books'**
+  String get impSourceZoho;
+
+  /// No description provided for @impSourceOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Another system or the AskVi template'**
+  String get impSourceOther;
+
+  /// No description provided for @impSourceFilesNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Export three reports, upload them here'**
+  String get impSourceFilesNote;
+
+  /// No description provided for @impSourceOtherNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample files you can fill in'**
+  String get impSourceOtherNote;
+
+  /// No description provided for @impConnectTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect {system} directly'**
+  String impConnectTitle(String system);
+
+  /// No description provided for @impNotSwitchedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Live connection is not switched on for {system} yet. Import from files below, which works today.'**
+  String impNotSwitchedOn(String system);
+
+  /// No description provided for @impConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected (read-only)'**
+  String get impConnected;
+
+  /// No description provided for @impConnectedTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected to {name} (read-only)'**
+  String impConnectedTo(String name);
+
+  /// No description provided for @impLoadFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Load from {system}'**
+  String impLoadFrom(String system);
+
+  /// No description provided for @impDisconnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Disconnect'**
+  String get impDisconnect;
+
+  /// No description provided for @impConnectButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect {system}'**
+  String impConnectButton(String system);
+
+  /// No description provided for @impConnectNote.
+  ///
+  /// In en, this message translates to:
+  /// **'You approve read-only access on their site. AskVi never changes your data there.'**
+  String get impConnectNote;
+
+  /// No description provided for @impConnectOk.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected. You can now load your data below.'**
+  String get impConnectOk;
+
+  /// No description provided for @impConnectDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Access was not approved, so nothing was connected.'**
+  String get impConnectDenied;
+
+  /// No description provided for @impConnectFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The connection could not be completed. Please try again.'**
+  String get impConnectFailed;
+
+  /// No description provided for @impHowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'In {system}'**
+  String impHowTitle(String system);
+
+  /// No description provided for @impHowQbo1.
+  ///
+  /// In en, this message translates to:
+  /// **'Reports → Account List → Export to Excel (or CSV).'**
+  String get impHowQbo1;
+
+  /// No description provided for @impHowQbo2.
+  ///
+  /// In en, this message translates to:
+  /// **'Reports → Customer Contact List and Vendor Contact List → Export.'**
+  String get impHowQbo2;
+
+  /// No description provided for @impHowQbo3.
+  ///
+  /// In en, this message translates to:
+  /// **'Reports → Trial Balance, set the date you are moving from → Export.'**
+  String get impHowQbo3;
+
+  /// No description provided for @impHowZoho1.
+  ///
+  /// In en, this message translates to:
+  /// **'Accountant → Chart of Accounts → ⋯ → Export Chart of Accounts.'**
+  String get impHowZoho1;
+
+  /// No description provided for @impHowZoho2.
+  ///
+  /// In en, this message translates to:
+  /// **'Sales → Customers and Purchases → Vendors → ⋯ → Export (or Settings → Data Backup).'**
+  String get impHowZoho2;
+
+  /// No description provided for @impHowZoho3.
+  ///
+  /// In en, this message translates to:
+  /// **'Reports → Accountant → Trial Balance, set the date you are moving from → Export.'**
+  String get impHowZoho3;
+
+  /// No description provided for @impHowOther1.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the sample files below as a guide: one for accounts, one for customers or vendors, one for the trial balance.'**
+  String get impHowOther1;
+
+  /// No description provided for @impHowOther2.
+  ///
+  /// In en, this message translates to:
+  /// **'Any system that can export a list to CSV or Excel works if it has the same columns.'**
+  String get impHowOther2;
+
+  /// No description provided for @impHowNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Menu names differ a little between versions. Excel (.xlsx) and CSV files both work.'**
+  String get impHowNote;
+
+  /// No description provided for @impStepFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'2 · Upload what you have (all optional)'**
+  String get impStepFiles;
+
+  /// No description provided for @impFileAccounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Chart of accounts'**
+  String get impFileAccounts;
+
+  /// No description provided for @impFileAccountsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Columns: Account name and Account type.'**
+  String get impFileAccountsHint;
+
+  /// No description provided for @impFileTb.
+  ///
+  /// In en, this message translates to:
+  /// **'Trial balance'**
+  String get impFileTb;
+
+  /// No description provided for @impFileTbHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Columns: Account, Debit, Credit (or one Balance column).'**
+  String get impFileTbHint;
+
+  /// No description provided for @impFileCustomers.
+  ///
+  /// In en, this message translates to:
+  /// **'Customers'**
+  String get impFileCustomers;
+
+  /// No description provided for @impFileCustomersHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Name, email, phone, address, tax number, terms, currency.'**
+  String get impFileCustomersHint;
+
+  /// No description provided for @impFileVendors.
+  ///
+  /// In en, this message translates to:
+  /// **'Vendors'**
+  String get impFileVendors;
+
+  /// No description provided for @impFileVendorsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Same columns as customers.'**
+  String get impFileVendorsHint;
+
+  /// No description provided for @impFileItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Products and services'**
+  String get impFileItems;
+
+  /// No description provided for @impFileItemsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Item name, SKU, type, selling price, purchase cost, tax.'**
+  String get impFileItemsHint;
+
+  /// No description provided for @impFileInvoices.
+  ///
+  /// In en, this message translates to:
+  /// **'Open invoices (unpaid)'**
+  String get impFileInvoices;
+
+  /// No description provided for @impFileInvoicesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice number, customer, date, due date, balance. The A/R Aging Detail report works.'**
+  String get impFileInvoicesHint;
+
+  /// No description provided for @impFileBills.
+  ///
+  /// In en, this message translates to:
+  /// **'Open bills (unpaid)'**
+  String get impFileBills;
+
+  /// No description provided for @impFileBillsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Bill number, vendor, date, due date, balance. The A/P Aging Detail report works.'**
+  String get impFileBillsHint;
+
+  /// No description provided for @impFileCredits.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer credits (unapplied)'**
+  String get impFileCredits;
+
+  /// No description provided for @impFileCreditsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer, date, number, unapplied amount. Filled from the A/R Aging Detail report if you upload it as open invoices.'**
+  String get impFileCreditsHint;
+
+  /// No description provided for @impChooseFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose file'**
+  String get impChooseFile;
+
+  /// No description provided for @impReplaceFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose another file'**
+  String get impReplaceFile;
+
+  /// No description provided for @impRemoveFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get impRemoveFile;
+
+  /// No description provided for @impSample.
+  ///
+  /// In en, this message translates to:
+  /// **'Save the sample file'**
+  String get impSample;
+
+  /// No description provided for @impRows.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} rows'**
+  String impRows(int count);
+
+  /// No description provided for @impSkippedContacts.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} contact(s) will be skipped'**
+  String impSkippedContacts(int count);
+
+  /// No description provided for @impSkippedItems.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} product(s) will be skipped'**
+  String impSkippedItems(int count);
+
+  /// No description provided for @impStepAccounts.
+  ///
+  /// In en, this message translates to:
+  /// **'3 · Check how each account is classified'**
+  String get impStepAccounts;
+
+  /// No description provided for @impChooseTypes.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a type for the {count} account(s) marked below. AskVi Books needs one for each.'**
+  String impChooseTypes(int count);
+
+  /// No description provided for @impUsesReceivable.
+  ///
+  /// In en, this message translates to:
+  /// **'Uses the built-in Accounts receivable account'**
+  String get impUsesReceivable;
+
+  /// No description provided for @impUsesPayable.
+  ///
+  /// In en, this message translates to:
+  /// **'Uses the built-in Accounts payable account'**
+  String get impUsesPayable;
+
+  /// No description provided for @impBecomesBank.
+  ///
+  /// In en, this message translates to:
+  /// **'Becomes an AskVi bank account'**
+  String get impBecomesBank;
+
+  /// No description provided for @impNotInChart.
+  ///
+  /// In en, this message translates to:
+  /// **'not in the chart file'**
+  String get impNotInChart;
+
+  /// No description provided for @impChooseType.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a type'**
+  String get impChooseType;
+
+  /// No description provided for @impStepOpening.
+  ///
+  /// In en, this message translates to:
+  /// **'4 · Opening balances'**
+  String get impStepOpening;
+
+  /// No description provided for @impBalancesAsAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Balances as at'**
+  String get impBalancesAsAt;
+
+  /// No description provided for @impPeriodNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The date must fall inside your open period ({start} to {end}).'**
+  String impPeriodNote(String start, String end);
+
+  /// No description provided for @impNoPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no open accounting period yet, so opening balances cannot be posted.'**
+  String get impNoPeriod;
+
+  /// No description provided for @impIncludePnl.
+  ///
+  /// In en, this message translates to:
+  /// **'Include income and expense balances'**
+  String get impIncludePnl;
+
+  /// No description provided for @impIncludePnlNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Tick this if you are moving part-way through a year and want year-to-date profit carried over; leave it off to start the year fresh and move last year\'s result into equity.'**
+  String get impIncludePnlNote;
+
+  /// No description provided for @impCreditsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer credits not yet applied to an invoice ({count} from {customers} customers, {amount}) go to Customer Deposits, one entry per customer.'**
+  String impCreditsNote(int count, int customers, String amount);
+
+  /// No description provided for @impCreditsNeedInvoices.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer credits ({amount}) are only posted together with open invoices. Load the open invoices too.'**
+  String impCreditsNeedInvoices(String amount);
+
+  /// No description provided for @impDocsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Open invoices ({invoices}, {invoiceTotal}) and bills ({bills}, {billTotal}) are posted one by one, so the receivable and payable lines of the trial balance are not posted again. Any difference between them goes to opening equity.'**
+  String impDocsNote(
+    int invoices,
+    String invoiceTotal,
+    int bills,
+    String billTotal,
+  );
+
+  /// No description provided for @impTbTotals.
+  ///
+  /// In en, this message translates to:
+  /// **'Trial balance in your file: debits {debit} · credits {credit}'**
+  String impTbTotals(String debit, String credit);
+
+  /// No description provided for @impBalanced.
+  ///
+  /// In en, this message translates to:
+  /// **'balanced'**
+  String get impBalanced;
+
+  /// No description provided for @impDifference.
+  ///
+  /// In en, this message translates to:
+  /// **'difference {amount}'**
+  String impDifference(String amount);
+
+  /// No description provided for @impRun.
+  ///
+  /// In en, this message translates to:
+  /// **'Import into AskVi Books'**
+  String get impRun;
+
+  /// No description provided for @impRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Importing…'**
+  String get impRunning;
+
+  /// No description provided for @impFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The import stopped unexpectedly. Nothing is lost: run it again and it will skip what is already there.'**
+  String get impFailed;
+
+  /// No description provided for @impDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Import finished'**
+  String get impDone;
+
+  /// No description provided for @impResAccounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Accounts: {added} added, {reused} already there, {failed} not added.'**
+  String impResAccounts(int added, int reused, int failed);
+
+  /// No description provided for @impResContacts.
+  ///
+  /// In en, this message translates to:
+  /// **'Customers and vendors: {saved} saved, {failed} not saved.'**
+  String impResContacts(int saved, int failed);
+
+  /// No description provided for @impResItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Products and services: {added} added, {reused} already there, {failed} not added.'**
+  String impResItems(int added, int reused, int failed);
+
+  /// No description provided for @impResDocs.
+  ///
+  /// In en, this message translates to:
+  /// **'Open invoices and bills: {posted} posted ({amount}), {reused} already there, {failed} not posted.'**
+  String impResDocs(int posted, String amount, int reused, int failed);
+
+  /// No description provided for @impResCredits.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer credits: {posted} customers posted ({amount}), {reused} already there.'**
+  String impResCredits(int posted, String amount, int reused);
+
+  /// No description provided for @impResOpeningPosted.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening balances: posted ({lines} lines).'**
+  String impResOpeningPosted(int lines);
+
+  /// No description provided for @impResOpeningAlready.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening balances: already posted earlier, so not posted again.'**
+  String get impResOpeningAlready;
+
+  /// No description provided for @impResOpeningFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening balances: not posted. {message}'**
+  String impResOpeningFailed(String message);
+
+  /// No description provided for @impResOpeningSkipped.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening balances: not included.'**
+  String get impResOpeningSkipped;
+
+  /// No description provided for @impNotAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'What was not added'**
+  String get impNotAdded;
+
+  /// No description provided for @impStartOver.
+  ///
+  /// In en, this message translates to:
+  /// **'Start again'**
+  String get impStartOver;
+
+  /// No description provided for @impHistTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Full history from QuickBooks'**
+  String get impHistTitle;
+
+  /// No description provided for @impHistNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Every invoice, payment, bill, expense, transfer and journal from a start date, with balances on that date. Your reports, unpaid invoices and VAT then continue here. Run it again any time before you stop using QuickBooks to bring in what changed.'**
+  String get impHistNote;
+
+  /// No description provided for @impHistStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start date'**
+  String get impHistStart;
+
+  /// No description provided for @impHistCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Check what will come in'**
+  String get impHistCheck;
+
+  /// No description provided for @impHistPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} entries since {date}. {accounts} accounts will be added.'**
+  String impHistPreview(int count, String date, int accounts);
+
+  /// No description provided for @impHistFresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Books already has {count} entries. Start a fresh book: they are archived (kept, not shown in reports) and the QuickBooks history replaces them. Only the company owner can do this.'**
+  String impHistFresh(int count);
+
+  /// No description provided for @impHistRun.
+  ///
+  /// In en, this message translates to:
+  /// **'Import full history'**
+  String get impHistRun;
+
+  /// No description provided for @impHistReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading QuickBooks…'**
+  String get impHistReading;
+
+  /// No description provided for @impHistAccounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Setting up accounts…'**
+  String get impHistAccounts;
+
+  /// No description provided for @impHistOpening.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening balances…'**
+  String get impHistOpening;
+
+  /// No description provided for @impHistMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'{month} ({n} of {total})…'**
+  String impHistMonth(String month, int n, int total);
+
+  /// No description provided for @impHistFx.
+  ///
+  /// In en, this message translates to:
+  /// **'Euro, dollar and other currency accounts…'**
+  String get impHistFx;
+
+  /// No description provided for @impHistFxGap.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {count} entries have no {currency} amount (AED is right)'**
+  String impHistFxGap(String name, int count, String currency);
+
+  /// No description provided for @impHistFxFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Currency accounts: {message} (AED balances are right)'**
+  String impHistFxFailed(String message);
+
+  /// No description provided for @impHistComparing.
+  ///
+  /// In en, this message translates to:
+  /// **'Comparing with QuickBooks…'**
+  String get impHistComparing;
+
+  /// No description provided for @impHistDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done.'**
+  String get impHistDone;
+
+  /// No description provided for @impHistCounts.
+  ///
+  /// In en, this message translates to:
+  /// **'{posted} added, {replayed} already here, {changed} to review, {failed} not imported.'**
+  String impHistCounts(int posted, int replayed, int changed, int failed);
+
+  /// No description provided for @impHistMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}: all {count} accounts match QuickBooks'**
+  String impHistMatch(String date, int count);
+
+  /// No description provided for @impHistDiffer.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}: {count} of {total} accounts differ from QuickBooks'**
+  String impHistDiffer(String date, int count, int total);
+
+  /// No description provided for @impHistDiffLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: QuickBooks {qbo}, AskVi {askvi}'**
+  String impHistDiffLine(String name, String qbo, String askvi);
+
+  /// No description provided for @impHistProblems.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} entries need a look'**
+  String impHistProblems(int count);
+
+  /// No description provided for @impHistKept.
+  ///
+  /// In en, this message translates to:
+  /// **'What was imported so far is kept; press Import again to carry on.'**
+  String get impHistKept;
+
+  /// No description provided for @impHistNoAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'QuickBooks did not answer. Try again.'**
+  String get impHistNoAnswer;
+
+  /// No description provided for @salesCannotEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'You can view this invoice but your role cannot change it.'**
+  String get salesCannotEdit;
+
+  /// No description provided for @salesNoLinesToEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'This invoice has no lines to change. Delete it and make a new one.'**
+  String get salesNoLinesToEdit;
+
+  /// No description provided for @salesDueCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a date'**
+  String get salesDueCustom;
+
+  /// No description provided for @salesDueDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Due date'**
+  String get salesDueDate;
+
+  /// No description provided for @rptUnbalancedDiff.
+  ///
+  /// In en, this message translates to:
+  /// **'Difference: {amount}'**
+  String rptUnbalancedDiff(String amount);
+
+  /// No description provided for @rptUnbalancedHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Every entry posts equal debits and credits, so a difference usually comes from opening balances brought in unevenly or an entry on an account missing from the chart. Open the trial balance to see which accounts carry it, open that account\'s ledger, and correct the entry with a journal.'**
+  String get rptUnbalancedHelp;
+
+  /// No description provided for @vatBox.
+  ///
+  /// In en, this message translates to:
+  /// **'Box'**
+  String get vatBox;
+
+  /// No description provided for @vatBoxStandardIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard rated supplies, {emirate}'**
+  String vatBoxStandardIn(String emirate);
+
+  /// No description provided for @vatBoxStandardNoEmirate.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard rated supplies, emirate not set'**
+  String get vatBoxStandardNoEmirate;
+
+  /// No description provided for @vatBoxTotalOutputs.
+  ///
+  /// In en, this message translates to:
+  /// **'Total outputs'**
+  String get vatBoxTotalOutputs;
+
+  /// No description provided for @vatBoxExpenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard rated expenses'**
+  String get vatBoxExpenses;
+
+  /// No description provided for @vatBoxTotalInputs.
+  ///
+  /// In en, this message translates to:
+  /// **'Total inputs'**
+  String get vatBoxTotalInputs;
+
+  /// No description provided for @vatReturnTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'VAT 201 return'**
+  String get vatReturnTitle;
+
+  /// No description provided for @vatUnassignedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} invoices have no place of supply, so they sit in the “emirate not set” row. The FTA return needs each sale in an emirate: set the place of supply on those invoices before you file.'**
+  String vatUnassignedNote(int count);
+
+  /// No description provided for @vatWorkingPaper.
+  ///
+  /// In en, this message translates to:
+  /// **'Built from {count} posted documents. Credit notes appear as adjustments. Boxes for reverse charge, imports and tourist refunds are not tracked, so enter those on the FTA portal. This is a working paper, not a filed return.'**
+  String vatWorkingPaper(int count);
+
+  /// No description provided for @vatReturnsOnRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'VAT returns on record'**
+  String get vatReturnsOnRecord;
+
+  /// No description provided for @vatMarkFiled.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as filed'**
+  String get vatMarkFiled;
+
+  /// No description provided for @vatMarkFiledTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark {period} as filed?'**
+  String vatMarkFiledTitle(String period);
+
+  /// No description provided for @vatMarkFiledBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Record that this return was filed with the Federal Tax Authority outside AskVi.'**
+  String get vatMarkFiledBody;
+
+  /// No description provided for @vatMarkedFiled.
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded as filed outside AskVi.'**
+  String get vatMarkedFiled;
+
+  /// No description provided for @salesFxBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Still owed: {foreign} ({aed} in the books)'**
+  String salesFxBalance(String foreign, String aed);
+
+  /// No description provided for @salesFxRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate (1 {currency} in AED)'**
+  String salesFxRate(String currency);
+
+  /// No description provided for @salesFxAedReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'AED received by the bank'**
+  String get salesFxAedReceived;
+
+  /// No description provided for @salesFxEnterBoth.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the amount in the invoice currency and the AED received.'**
+  String get salesFxEnterBoth;
+
+  /// No description provided for @salesFxGain.
+  ///
+  /// In en, this message translates to:
+  /// **'Exchange gain {amount}'**
+  String salesFxGain(String amount);
+
+  /// No description provided for @salesFxLoss.
+  ///
+  /// In en, this message translates to:
+  /// **'Exchange loss {amount}'**
+  String salesFxLoss(String amount);
+
+  /// No description provided for @salesFxMarksPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice will be marked Paid.'**
+  String get salesFxMarksPaid;
+
+  /// No description provided for @salesFxStaysOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice stays awaiting payment until the balance in {currency} is cleared.'**
+  String salesFxStaysOpen(String currency);
+
+  /// No description provided for @salesFxKeptInAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'This account is kept in {currency}: the amount received in {currency} is recorded on it too.'**
+  String salesFxKeptInAccount(String currency);
+
+  /// No description provided for @salesFxCreditRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Credited in {currency} at the invoice\'s own rate, so it clears the same AED the invoice was booked at.'**
+  String salesFxCreditRate(String currency);
+
+  /// No description provided for @cancelPlanTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel your paid plan?'**
+  String get cancelPlanTitle;
+
+  /// No description provided for @cancelPlanBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The plan stays on until the end of the period you paid for, then stops. No more card payments are taken. Nothing is bought or charged now.'**
+  String get cancelPlanBody;
+
+  /// No description provided for @cancelPlanAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel paid plan'**
+  String get cancelPlanAction;
+
+  /// No description provided for @cancelPlanDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan cancelled. It will not renew.'**
+  String get cancelPlanDone;
+
+  /// No description provided for @spendWholeQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Use whole quantities on a bill or expense (no 1.5). Put the price for the whole amount instead.'**
+  String get spendWholeQuantity;
+
+  /// No description provided for @spendFileTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'The file is larger than 8 MB.'**
+  String get spendFileTooLarge;
+
+  /// No description provided for @spendFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Files'**
+  String get spendFiles;
+
+  /// No description provided for @spendNoFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'No files kept with this one'**
+  String get spendNoFiles;
+
+  /// No description provided for @spendAddFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a file'**
+  String get spendAddFile;
+
+  /// No description provided for @spendRateKept.
+  ///
+  /// In en, this message translates to:
+  /// **'VAT at {rate}%, as saved on this one.'**
+  String spendRateKept(String rate);
+
+  /// No description provided for @spendPostedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Already in the books'**
+  String get spendPostedTitle;
+
+  /// No description provided for @spendPostedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Only a draft can be changed. To correct this one, reverse its journal in Journals, then record it again.'**
+  String get spendPostedBody;
+
+  /// No description provided for @spendArchived.
+  ///
+  /// In en, this message translates to:
+  /// **'This one is archived. Restore it to change it.'**
+  String get spendArchived;
+
+  /// No description provided for @spendRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get spendRestore;
+
+  /// No description provided for @periodOpenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the books?'**
+  String get periodOpenTitle;
+
+  /// No description provided for @periodOpenBody.
+  ///
+  /// In en, this message translates to:
+  /// **'No accounting period is open for this company yet. Opening the books sets up its accounts and an open period, as opening Books on the website does. Nothing is posted.'**
+  String get periodOpenBody;
+
+  /// No description provided for @periodOpenAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the books'**
+  String get periodOpenAction;
+
+  /// No description provided for @periodOpened.
+  ///
+  /// In en, this message translates to:
+  /// **'The books are open.'**
+  String get periodOpened;
+
+  /// No description provided for @periodTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Accounting period'**
+  String get periodTitle;
+
+  /// No description provided for @periodOpenLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Open period'**
+  String get periodOpenLabel;
+
+  /// No description provided for @periodNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No period is open'**
+  String get periodNone;
+
+  /// No description provided for @periodOpenBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get periodOpenBadge;
+
+  /// No description provided for @estEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Change {number}'**
+  String estEditTitle(String number);
+
+  /// No description provided for @estExpiryRule.
+  ///
+  /// In en, this message translates to:
+  /// **'The valid-until date cannot be before the estimate date.'**
+  String get estExpiryRule;
+
+  /// No description provided for @estDiscountTooBig.
+  ///
+  /// In en, this message translates to:
+  /// **'The discount is not valid, or it is more than the estimate total.'**
+  String get estDiscountTooBig;
+
+  /// No description provided for @estValidUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Valid until'**
+  String get estValidUntil;
+
+  /// No description provided for @estPaymentTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment terms'**
+  String get estPaymentTerms;
+
+  /// No description provided for @docSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search file names'**
+  String get docSearch;
+
+  /// No description provided for @docNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No file name has “{query}”'**
+  String docNoMatch(String query);
+
+  /// No description provided for @docShowing.
+  ///
+  /// In en, this message translates to:
+  /// **'{shown} of {total}'**
+  String docShowing(int shown, int total);
+
+  /// No description provided for @docShowMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Show more'**
+  String get docShowMore;
+
+  /// No description provided for @docSeeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'See all {total}'**
+  String docSeeAll(num total);
+
+  /// No description provided for @bsetImportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Import'**
+  String get bsetImportTitle;
+
+  /// No description provided for @bsetImportData.
+  ///
+  /// In en, this message translates to:
+  /// **'Import data'**
+  String get bsetImportData;
+
+  /// No description provided for @bsetImportBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Bring in history from QuickBooks or a spreadsheet'**
+  String get bsetImportBody;
+
+  /// No description provided for @bsetLogoSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Logo saved. All invoices now show it.'**
+  String get bsetLogoSaved;
+
+  /// No description provided for @bsetLogoRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Logo removed. Invoices now show your company name.'**
+  String get bsetLogoRemoved;
+
+  /// No description provided for @bsetLogoGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a photo'**
+  String get bsetLogoGallery;
+
+  /// No description provided for @bsetLogoFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a file'**
+  String get bsetLogoFile;
+
+  /// No description provided for @bsetLogoType.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a PNG or JPG image.'**
+  String get bsetLogoType;
+
+  /// No description provided for @bsetLogoTooBig.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the logo under 280 KB.'**
+  String get bsetLogoTooBig;
+
+  /// No description provided for @bsetLogoReplace.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace'**
+  String get bsetLogoReplace;
+
+  /// No description provided for @bsetLogoRule.
+  ///
+  /// In en, this message translates to:
+  /// **'PNG or JPG, up to 280 KB. Shown on all your invoices, old and new. With no logo, invoices show your company name.'**
+  String get bsetLogoRule;
+
+  /// No description provided for @helpSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search help, for example \"add an employee\"'**
+  String get helpSearchHint;
+
+  /// No description provided for @helpTopics.
+  ///
+  /// In en, this message translates to:
+  /// **'Topics'**
+  String get helpTopics;
+
+  /// No description provided for @helpPopular.
+  ///
+  /// In en, this message translates to:
+  /// **'Popular articles'**
+  String get helpPopular;
+
+  /// No description provided for @helpResults.
+  ///
+  /// In en, this message translates to:
+  /// **'Results'**
+  String get helpResults;
+
+  /// No description provided for @helpNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing found'**
+  String get helpNoResults;
+
+  /// No description provided for @helpNoResultsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Try other words, or ask Vi. Vi answers in your own books.'**
+  String get helpNoResultsBody;
+
+  /// No description provided for @helpOfflineShowing.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection. Showing what was loaded before.'**
+  String get helpOfflineShowing;
+
+  /// No description provided for @helpArticleCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} articles'**
+  String helpArticleCount(int count);
+
+  /// No description provided for @helpStepsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Steps'**
+  String get helpStepsTitle;
+
+  /// No description provided for @helpTipsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tips'**
+  String get helpTipsTitle;
+
+  /// No description provided for @helpRelatedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Related articles'**
+  String get helpRelatedTitle;
+
+  /// No description provided for @helpOpenScreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open this screen'**
+  String get helpOpenScreen;
+
+  /// No description provided for @helpAskViAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask Vi about this'**
+  String get helpAskViAbout;
+
+  /// No description provided for @helpStillStuck.
+  ///
+  /// In en, this message translates to:
+  /// **'Still stuck? Open a support ticket'**
+  String get helpStillStuck;
+
+  /// No description provided for @helpArticleMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'This article is not available'**
+  String get helpArticleMissing;
+
+  /// No description provided for @helpArticleMissingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It may have been renamed. Go back and search again.'**
+  String get helpArticleMissingBody;
+
+  /// No description provided for @rcptTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sales receipts'**
+  String get rcptTitle;
+
+  /// No description provided for @rcptNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New sales receipt'**
+  String get rcptNew;
+
+  /// No description provided for @rcptSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by customer or number'**
+  String get rcptSearchHint;
+
+  /// No description provided for @rcptEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No sales receipts yet'**
+  String get rcptEmpty;
+
+  /// No description provided for @rcptEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a sales receipt when the customer pays at the time of sale.'**
+  String get rcptEmptyBody;
+
+  /// No description provided for @rcptNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No receipt matches your search'**
+  String get rcptNoMatch;
+
+  /// No description provided for @rcptTotalSum.
+  ///
+  /// In en, this message translates to:
+  /// **'Total of the receipts shown'**
+  String get rcptTotalSum;
+
+  /// No description provided for @rcptViewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sales receipt'**
+  String get rcptViewTitle;
+
+  /// No description provided for @rcptMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment method'**
+  String get rcptMethod;
+
+  /// No description provided for @rcptMethodCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash'**
+  String get rcptMethodCash;
+
+  /// No description provided for @rcptMethodCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Card'**
+  String get rcptMethodCard;
+
+  /// No description provided for @rcptMethodBank.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank transfer'**
+  String get rcptMethodBank;
+
+  /// No description provided for @rcptMethodCheque.
+  ///
+  /// In en, this message translates to:
+  /// **'Cheque'**
+  String get rcptMethodCheque;
+
+  /// No description provided for @rcptSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save receipt'**
+  String get rcptSave;
+
+  /// No description provided for @rcptSaveSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Save and send receipt'**
+  String get rcptSaveSend;
+
+  /// No description provided for @rcptSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt saved'**
+  String get rcptSaved;
+
+  /// No description provided for @rcptNoAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the bank or cash account the money went into.'**
+  String get rcptNoAccount;
+
+  /// No description provided for @rcptNoAccounts.
+  ///
+  /// In en, this message translates to:
+  /// **'No bank or cash account found. Add one on the website first.'**
+  String get rcptNoAccounts;
+
+  /// No description provided for @rcptCannotPost.
+  ///
+  /// In en, this message translates to:
+  /// **'You can read receipts, but your role cannot create them.'**
+  String get rcptCannotPost;
+
+  /// No description provided for @rcptPaidOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid by {method}'**
+  String rcptPaidOn(String method);
+
+  /// No description provided for @rcptPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview'**
+  String get rcptPreview;
+
+  /// No description provided for @rcptShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get rcptShare;
+
+  /// No description provided for @rcptLineTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get rcptLineTotal;
+
+  /// No description provided for @lightSalesReceipts.
+  ///
+  /// In en, this message translates to:
+  /// **'Sales receipts'**
+  String get lightSalesReceipts;
+
+  /// No description provided for @lightSubscription.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription'**
+  String get lightSubscription;
+
+  /// No description provided for @lightSubscriptionSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan, usage and renewal date'**
+  String get lightSubscriptionSub;
+
+  /// No description provided for @lightRenewsOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Renews on {date}'**
+  String lightRenewsOn(String date);
+
+  /// No description provided for @lightEndsOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends on {date}'**
+  String lightEndsOn(String date);
+
+  /// No description provided for @lightFreeMonthNote.
+  ///
+  /// In en, this message translates to:
+  /// **'AskVi Business is included until {date}. After that the company moves to the Free plan.'**
+  String lightFreeMonthNote(String date);
+
+  /// No description provided for @lightFullReports.
+  ///
+  /// In en, this message translates to:
+  /// **'Full reports on the website'**
+  String get lightFullReports;
+
+  /// No description provided for @lightFullReportsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance sheet, cash flow, comparisons and downloads'**
+  String get lightFullReportsSub;
+
+  /// No description provided for @lightSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get lightSave;
+
+  /// No description provided for @lightSaveSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Save & send'**
+  String get lightSaveSend;
+
+  /// No description provided for @lightSaveSendEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'Save and send'**
+  String get lightSaveSendEstimate;
+
+  /// No description provided for @lightPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview'**
+  String get lightPreview;
+
+  /// No description provided for @lightDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Download'**
+  String get lightDownload;
+
+  /// No description provided for @lightShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get lightShare;
+
+  /// No description provided for @lightNoPdfViewer.
+  ///
+  /// In en, this message translates to:
+  /// **'No app on this phone can open PDFs. Use Download or Share instead.'**
+  String get lightNoPdfViewer;
+
+  /// No description provided for @lightSavedNotIssued.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved, but it could not be issued yet, so it was not sent.'**
+  String get lightSavedNotIssued;
+
+  /// No description provided for @lightRolesOnWeb.
+  ///
+  /// In en, this message translates to:
+  /// **'Detailed permissions can be set on the website.'**
+  String get lightRolesOnWeb;
+
+  /// No description provided for @lightSettingsProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Your profile'**
+  String get lightSettingsProfile;
+
+  /// No description provided for @invProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Product or service'**
+  String get invProduct;
+
+  /// No description provided for @invProductHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a saved item, or type below'**
+  String get invProductHint;
+
+  /// No description provided for @invProductSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search products and services'**
+  String get invProductSearch;
+
+  /// No description provided for @invProductNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No saved product matches.'**
+  String get invProductNone;
+
+  /// No description provided for @invProductAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a new product'**
+  String get invProductAdd;
+
+  /// No description provided for @invProductClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the link to the saved item'**
+  String get invProductClear;
+
+  /// No description provided for @invCustomerPick.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a saved customer'**
+  String get invCustomerPick;
+
+  /// No description provided for @invCustomerSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search customers'**
+  String get invCustomerSearch;
+
+  /// No description provided for @invCustomerNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No saved customer matches.'**
+  String get invCustomerNone;
+
+  /// No description provided for @invBillTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Bill to details'**
+  String get invBillTo;
+
+  /// No description provided for @invBillToNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved on the customer, so the next invoice has them too.'**
+  String get invBillToNote;
+
+  /// No description provided for @invEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get invEmail;
+
+  /// No description provided for @invPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get invPhone;
+
+  /// No description provided for @invTrn.
+  ///
+  /// In en, this message translates to:
+  /// **'TRN (15 digits)'**
+  String get invTrn;
+
+  /// No description provided for @invAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get invAddress;
+
+  /// No description provided for @invReference.
+  ///
+  /// In en, this message translates to:
+  /// **'PO / reference'**
+  String get invReference;
+
+  /// No description provided for @invTrnBad.
+  ///
+  /// In en, this message translates to:
+  /// **'A TRN has 15 digits.'**
+  String get invTrnBad;
+
+  /// No description provided for @invEmailBad.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the email address.'**
+  String get invEmailBad;
+
+  /// No description provided for @invDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get invDetails;
+
+  /// No description provided for @invLineDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Line details'**
+  String get invLineDetails;
+
+  /// No description provided for @invFilled.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} filled'**
+  String invFilled(int count);
+
+  /// No description provided for @invPackHint.
+  ///
+  /// In en, this message translates to:
+  /// **'This looks like a {pack} business. Turn on its invoice fields on the website (Books settings).'**
+  String invPackHint(String pack);
+
+  /// No description provided for @invFieldNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get invFieldNone;
+
+  /// No description provided for @invFieldDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a date'**
+  String get invFieldDate;
+
+  /// No description provided for @invFieldBad.
+  ///
+  /// In en, this message translates to:
+  /// **'Check {field}.'**
+  String invFieldBad(String field);
+
+  /// No description provided for @legalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Legal & agreements'**
+  String get legalTitle;
+
+  /// No description provided for @legalAgreeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Please review and agree'**
+  String get legalAgreeTitle;
+
+  /// No description provided for @legalAgreeLede.
+  ///
+  /// In en, this message translates to:
+  /// **'Tick each box to continue. You can read every document first.'**
+  String get legalAgreeLede;
+
+  /// No description provided for @legalSupport.
+  ///
+  /// In en, this message translates to:
+  /// **'Help and support'**
+  String get legalSupport;
+
+  /// No description provided for @legalSecurity.
+  ///
+  /// In en, this message translates to:
+  /// **'Security'**
+  String get legalSecurity;
+
+  /// No description provided for @legalDpa.
+  ///
+  /// In en, this message translates to:
+  /// **'Data processing agreement'**
+  String get legalDpa;
+
+  /// No description provided for @legalServiceTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Professional services terms'**
+  String get legalServiceTerms;
+
+  /// No description provided for @legalHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'What you accepted'**
+  String get legalHistory;
+
+  /// No description provided for @legalNoHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing recorded yet.'**
+  String get legalNoHistory;
+
+  /// No description provided for @aiConsentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Share data with AI providers?'**
+  String get aiConsentTitle;
+
+  /// No description provided for @aiConsentBody.
+  ///
+  /// In en, this message translates to:
+  /// **'To answer in Vi, turn speech into text and read documents, AskVi sends what you type, say or attach, with the company records needed, to Anthropic and OpenAI. They may process it outside your country.'**
+  String get aiConsentBody;
+
+  /// No description provided for @aiAllow.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow'**
+  String get aiAllow;
+
+  /// No description provided for @aiNotAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not sent. Vi, voice and document reading need your permission to share data with the AI providers.'**
+  String get aiNotAllowed;
+
+  /// No description provided for @aiSharing.
+  ///
+  /// In en, this message translates to:
+  /// **'AI data sharing'**
+  String get aiSharing;
 }
 
 class _AppLocalizationsDelegate

@@ -10,6 +10,7 @@ import '../../l10n/l10n.dart';
 import '../workspace/parts.dart';
 import '../workspace/workspace.dart';
 import 'forms.dart';
+import 'payroll_templates.dart';
 
 const _note = TextStyle(color: AP.t2, fontSize: 13);
 
@@ -50,6 +51,10 @@ class _SettingsState extends ConsumerState<_Settings> {
   Map<String, String> _errors = const {};
   String? _error;
   bool _busy = false;
+  // The website's "Monthly draft" day, blank when off.
+  late final _draftDay = TextEditingController(text: widget.data['autoDraftDay'] == null ? '' : '${widget.data['autoDraftDay']}');
+  String? _draftError;
+  bool _draftBusy = false;
 
   bool get _canEdit => widget.data['canEdit'] == true;
 
@@ -58,6 +63,7 @@ class _SettingsState extends ConsumerState<_Settings> {
     for (final c in _text.values) {
       c.dispose();
     }
+    _draftDay.dispose();
     super.dispose();
   }
 
@@ -87,6 +93,30 @@ class _SettingsState extends ConsumerState<_Settings> {
     });
     if (!mounted) return;
     setState(() => _busy = false);
+    if (!done) return;
+    ref.invalidate(remoteProvider);
+    toast(context, l.settingsSaved);
+  }
+
+  Future<void> _saveDraftDay() async {
+    if (_draftBusy) return;
+    final l = context.l10n;
+    setState(() {
+      _draftBusy = true;
+      _draftError = null;
+    });
+    var done = false;
+    await attempt(context, () async {
+      try {
+        await ref.read(workspaceProvider).post('/payroll/${widget.companyId}/settings', {'action': 'draftDay', 'day': _draftDay.text.trim()});
+        done = true;
+      } on ApiException catch (e) {
+        if (e.fields.isEmpty) rethrow;
+        if (mounted) setState(() => _draftError = e.fields.values.first);
+      }
+    });
+    if (!mounted) return;
+    setState(() => _draftBusy = false);
     if (!done) return;
     ref.invalidate(remoteProvider);
     toast(context, l.settingsSaved);
@@ -129,6 +159,29 @@ class _SettingsState extends ConsumerState<_Settings> {
         ]),
         const SizedBox(height: AP.s2),
         Text(l.teamRules, style: _note),
+        const SizedBox(height: AP.s3),
+        SheetForm(
+          children: [
+            ApSectionTitle(l.payDraftTitle),
+            Text(l.payDraftBody, style: _note),
+            ApTextField(
+              controller: _draftDay,
+              enabled: _canEdit,
+              keyboardType: TextInputType.number,
+              decoration: InputDecoration(labelText: l.payDraftDay, helperText: l.payDraftOffHelp, errorText: _draftError, errorMaxLines: 2),
+            ),
+            if (_canEdit) ApButton(l.payDraftSave, kind: BtnKind.secondary, loading: _draftBusy, onPressed: _saveDraftDay),
+          ],
+        ),
+        const SizedBox(height: AP.s3),
+        CardList([
+          ApRow(
+            title: l.payTTitle,
+            subtitle: l.payTSub,
+            icon: TI.documents,
+            onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const PayrollTemplatesScreen())),
+          ),
+        ]),
         const SizedBox(height: AP.s3),
         SheetForm(
           children: [

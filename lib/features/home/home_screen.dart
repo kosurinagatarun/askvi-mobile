@@ -8,12 +8,21 @@ import '../../design/chrome.dart';
 import '../../design/tokens.dart';
 import '../../design/widgets.dart';
 import '../../l10n/l10n.dart';
+import '../books/money.dart';
 import '../company/companies.dart';
+import '../company/company_widgets.dart';
 import '../workspace/labels.dart';
 import '../workspace/parts.dart';
 import '../workspace/workspace.dart';
+import 'invitation_banner.dart';
 import 'new_client.dart';
 import '../../design/icons.dart';
+
+/// Home's server read: deadlines everywhere, plus the chosen company's money figures.
+String homePath(WidgetRef ref) {
+  final id = ref.watch(currentCompanyProvider)?.id;
+  return id == null ? '/home' : '/home?companyId=$id';
+}
 
 /// Home: a greeting with the ask box, dates that need attention, your companies.
 class HomeScreen extends ConsumerWidget {
@@ -24,7 +33,8 @@ class HomeScreen extends ConsumerWidget {
     final l = context.l10n;
     final content = RefreshIndicator(
       onRefresh: () async {
-        ref.invalidate(remoteProvider('/home'));
+        ref.invalidate(remoteProvider(homePath(ref)));
+        ref.invalidate(remoteProvider('/team/invitations'));
         ref.invalidate(companiesProvider);
         await ref.read(companiesProvider.future);
       },
@@ -34,7 +44,7 @@ class HomeScreen extends ConsumerWidget {
           Center(
             child: SizedBox(
               width: 1320,
-              child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [_Hero(), _Body(), FreeMonthCelebration()]),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [_Hero(), IncomingInvitations(padded: true), _Body(), FreeMonthCelebration()]),
             ),
           ),
         ],
@@ -107,7 +117,7 @@ class _Attention extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
-    final home = ref.watch(remoteProvider('/home'));
+    final home = ref.watch(remoteProvider(homePath(ref)));
     final data = home.value;
     final Widget body;
     if (data == null) {
@@ -117,7 +127,7 @@ class _Attention extends ConsumerWidget {
                 title: describeError(l, home.error!).$1,
                 subtitle: l.retry,
                 icon: TI.refresh,
-                onTap: () => ref.invalidate(remoteProvider('/home')),
+                onTap: () => ref.invalidate(remoteProvider(homePath(ref))),
               ),
             )
           : const ApLoading();
@@ -263,6 +273,7 @@ class _Body extends ConsumerWidget {
               title: c.name,
               subtitle: c.jurisdiction,
               icon: TI.company,
+              trailing: licenceStatusBadge(l, c.licenceDaysLeft(DateTime.now().toUtc().add(const Duration(hours: 4)))),
               onTap: () {
                 ref.read(selectedCompanyIdProvider.notifier).select(c.id);
                 context.go('/company');
@@ -302,8 +313,43 @@ class _Body extends ConsumerWidget {
                 : Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [attention, yours]),
           ),
         ),
+        Padding(
+          padding: EdgeInsets.symmetric(horizontal: ScreenSize.of(context) == ScreenSize.phone ? AP.s4 : 0),
+          child: const _Money(),
+        ),
         const SizedBox(height: AP.s6),
       ],
     );
   }
 }
+
+/// The website dashboard's money strip for the chosen company: posted books only, nothing made up.
+class _Money extends ConsumerWidget {
+  const _Money();
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
+    final company = ref.watch(currentCompanyProvider);
+    final data = ref.watch(remoteProvider(homePath(ref))).value;
+    if (company == null || data == null) return const SizedBox.shrink();
+    final figures = data['money'] is Map ? data['money'] as Json : null;
+    Widget figure(Object? fils) => Text(fils is num ? money(fils) : '–', textDirection: TextDirection.ltr);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        ApSectionTitle(l.homeMoneyTitle),
+        ApStats([
+          (l.homeOwedToYou, figure(figures?['owedToYou'])),
+          (l.homeYouOwe, figure(figures?['youOwe'])),
+          (l.homeCash, figure(figures?['cash'])),
+          (l.homeProfitYear, figure(figures?['profitThisYear'])),
+        ]),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(AP.s1, AP.s2, AP.s1, 0),
+          child: Text(figures == null ? l.homeMoneyEmpty : l.homeMoneyNote(company.name), style: const TextStyle(fontSize: 12.5, color: AP.t3)),
+        ),
+      ],
+    );
+  }
+}
+

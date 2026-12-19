@@ -65,7 +65,9 @@ void main() {
     expect(path, matches(r'^/companies/[^/]+/people$'));
     expect(body, {'name': 'Omar Haddad', 'kind': 'individual', 'roles': ['shareholder'], 'ownership': 40.0, 'jobTitle': null});
 
+    // A person with identity details opens on them first; Edit leads to the form.
     await ws.tap(t, find.text('Sample Owner'));
+    await ws.tap(t, find.text(l.editPerson));
     await ws.tap(t, find.text(l.save));
     expect(fake.posts.last.$2['id'], 'p-1');
     expect(fake.posts.last.$2['roles'], ['shareholder', 'manager']);
@@ -87,15 +89,23 @@ void main() {
     expect((body['assignments'] as List).single['role'], 'accountant');
     expect(body['idempotencyKey'], isNotEmpty);
 
-    await ws.tap(t, find.byTooltip(l.removeAccess));
+    // Removing someone is in the row's menu, and asks first.
+    Finder menuOf(String email) => find.descendant(of: find.ancestor(of: find.text(email), matching: find.byType(ApRow)).first, matching: find.byType(PopupMenuButton<int>));
+    await ws.tap(t, menuOf('accounts@example.com'));
+    await ws.tap(t, find.text(l.removeAccess).last);
     await ws.tap(t, find.text(l.cancel));
     expect(fake.posts, hasLength(1));
-    await ws.tap(t, find.byTooltip(l.removeAccess));
+    await ws.tap(t, menuOf('accounts@example.com'));
+    await ws.tap(t, find.text(l.removeAccess).last);
     await ws.tap(t, find.widgetWithText(ApButton, l.removeAccess));
     expect(fake.posts.last.$2, containsPair('action', 'remove'));
     expect(fake.posts.last.$2, containsPair('userId', 'u-2'));
 
-    await ws.tap(t, find.byTooltip(l.cancelInvite));
+    // The "Invitation sent." notice lies over the bottom of the screen until it goes.
+    await t.pump(const Duration(seconds: 6));
+    await t.pumpAndSettle();
+    await ws.tap(t, menuOf('pro@example.com'));
+    await ws.tap(t, find.text(l.cancelInvite).last);
     await ws.tap(t, find.widgetWithText(ApButton, l.cancelInvite));
     expect(fake.posts.last.$2, containsPair('action', 'revoke'));
     expect(fake.posts.last.$2, containsPair('id', 'i-1'));
@@ -118,9 +128,9 @@ void main() {
 
   testWidgets('search finds a page, and anything else is asked to Vi', (t) async {
     final fake = await ws.start(t, '/home/search');
-    await t.enterText(find.byType(TextField), 'gratu');
+    await t.enterText(find.byType(TextField), 'sales rece');
     await t.pumpAndSettle();
-    expect(find.widgetWithText(InkWell, l.navGratuity), findsWidgets);
+    expect(find.widgetWithText(InkWell, l.lightSalesReceipts), findsWidgets);
 
     await t.enterText(find.byType(TextField), 'When is VAT due?');
     await t.pumpAndSettle();

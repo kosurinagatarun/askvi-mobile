@@ -1,4 +1,3 @@
-import 'package:askvi_app/design/icons.dart';
 import 'package:askvi_app/design/widgets.dart';
 import 'package:askvi_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';

@@ -12,6 +12,8 @@ import '../../l10n/l10n.dart';
 import 'companies.dart';
 import 'company_widgets.dart';
 import 'intake.dart';
+import '../legal/ai_consent.dart';
+import '../../core/legal_signal.dart';
 import '../../design/icons.dart';
 
 /// Scan the licence (or type it in), check what was read, confirm.
@@ -66,6 +68,7 @@ class _AddCompanyState extends ConsumerState<AddCompanyScreen> {
   Future<void> _scan(Future<PickedDocument?> Function() pick) async {
     final l = context.l10n;
     setState(() => _error = null);
+    if (!await aiAllowed(context, ref) || !mounted) return;
     try {
       final document = await pick();
       if (document == null || !mounted) return;
@@ -74,7 +77,18 @@ class _AddCompanyState extends ConsumerState<AddCompanyScreen> {
         return;
       }
       setState(() => _busy = true);
-      final draft = await ref.read(companyIntakeProvider).scan(document);
+      final intake = ref.read(companyIntakeProvider);
+      var draft = await intake.scan(document);
+      if (draft.agreementRequired && mounted) {
+        // Nothing is stored before the owner accepts: ask, then send the same file again.
+        await context.push('/agreements');
+        if (!mounted) return;
+        try {
+          draft = await intake.scan(document, companyId: draft.companyId);
+        } catch (_) {
+          // Keep what was read (it says the file was not saved): a second scan would make a second draft.
+        }
+      }
       if (mounted) _review(draft);
     } catch (e) {
       if (mounted) setState(() => _error = _explain(l, e));
@@ -106,6 +120,8 @@ class _AddCompanyState extends ConsumerState<AddCompanyScreen> {
       if (!mounted) return;
       ref.read(selectedCompanyIdProvider.notifier).select(id);
       context.go('/company');
+      // A new company has its own agreement: ask now, not at the next app start.
+      legalRequired.value++;
     } catch (e) {
       if (!mounted) return;
       setState(() {

@@ -5,6 +5,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
+import '../books/pdf_cache.dart';
 import '../../core/api_client.dart';
 import '../../core/env.dart';
 import '../../design/adaptive/states.dart';
@@ -42,13 +43,22 @@ class ApiWorkspace implements Workspace {
   Future<Json> get(String path) => _api.send(path);
 
   @override
-  Future<Json> post(String path, Json body, {Duration? wait}) => _api.send(path, method: 'POST', data: body, receiveTimeout: wait);
+  Future<Json> post(String path, Json body, {Duration? wait}) {
+    if (!path.endsWith('/pdf')) PdfCache.changed();
+    return _api.send(path, method: 'POST', data: body, receiveTimeout: wait);
+  }
 
   @override
-  Future<Json> put(String path, Json body) => _api.send(path, method: 'PUT', data: body);
+  Future<Json> put(String path, Json body) {
+    PdfCache.changed();
+    return _api.send(path, method: 'PUT', data: body);
+  }
 
   @override
-  Future<Json> patch(String path, Json body) => _api.send(path, method: 'PATCH', data: body);
+  Future<Json> patch(String path, Json body) {
+    PdfCache.changed();
+    return _api.send(path, method: 'PATCH', data: body);
+  }
 
   @override
   Future<Json> file(String path, PickedDocument document) => _api.send(
@@ -91,6 +101,7 @@ class ApiWorkspace implements Workspace {
 
   @override
   Future<void> delete(String path) async {
+    PdfCache.changed();
     await _api.send(path, method: 'DELETE');
   }
 

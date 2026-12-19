@@ -45,8 +45,9 @@ Future<void> shot(WidgetTester t, String name) async {
 
 void main() {
   final extra = [
-    '/company/add', '/company/requests/req-1', '/books/invoices/new', '/books/invoices/inv-1', '/books/bills/b-2',
-    '/books/payroll/runs/run-1', '/books/payroll/employees/emp-1', '/more/support/new', '/more/support/tkt-1',
+    '/company/add', '/company/requests/req-1', '/books/invoices/new', '/books/invoices/inv-1', '/books/invoices/inv-eur', '/books/bills/b-2',
+    '/books/receipts/new', '/books/receipts/rcpt-1', '/more/help/create-invoice', '/books/payroll/employees', '/books/payroll/employees/emp-1',
+    '/books/payroll/runs/run-1', '/more/support/new', '/more/support/tkt-1',
   ];
   for (final (tag, size) in [('p', const Size(390, 844)), ('t', const Size(834, 1194)), ('l', const Size(1194, 834))]) {
     testWidgets('shots $tag', (t) async {

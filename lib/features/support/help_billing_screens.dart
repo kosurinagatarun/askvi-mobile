@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import '../../design/chrome.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -10,8 +9,8 @@ import '../../design/tokens.dart';
 import '../../design/widgets.dart';
 import '../../l10n/l10n.dart';
 import '../workspace/parts.dart';
-import '../books/money.dart' show Money;
 import '../workspace/workspace.dart';
+import 'in_app_page.dart';
 
 Future<void> _web(BuildContext context, WidgetRef ref, String url) async {
   final l = context.l10n;
@@ -27,7 +26,7 @@ class HelpScreen extends ConsumerWidget {
     ApRow go(String title, String subtitle, IconData icon, String path) =>
         ApRow(title: title, subtitle: subtitle, icon: icon, onTap: () => context.go(path));
     ApRow link(String title, String page) =>
-        ApRow(title: title, icon: TI.externalLink, onTap: () => _web(context, ref, 'https://askvi.ae/$page'));
+        ApRow(title: title, icon: TI.documents, onTap: () => openAskViPage(context, ref, 'https://askvi.ae/$page'));
     return ApPage(
       title: l.navHelp,
       child: ApScroll(
@@ -67,13 +66,12 @@ class HelpScreen extends ConsumerWidget {
 class BillingScreen extends ConsumerWidget {
   const BillingScreen({super.key});
 
+  /// View only (Google Play billing rules): plan, status, usage and renewal. No prices, no buying, no links to pay.
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
-    // The app stores' own builds sell nothing and never point to paying on the web.
-    final fromStore = const {TargetPlatform.iOS, TargetPlatform.macOS, TargetPlatform.android}.contains(defaultTargetPlatform);
     return ApPage(
-      title: l.navBilling,
+      title: l.lightSubscription,
       child: Remote(
         '/billing',
         builder: (data, refresh) {
@@ -82,73 +80,16 @@ class BillingScreen extends ConsumerWidget {
             maxWidth: 640,
             onRefresh: refresh,
             children: [
-              ApHero(script: l.handPlan, title: l.navBilling),
+              ApHero(script: l.handPlan, title: l.lightSubscription),
               const SizedBox(height: AP.s3),
               if (companies.isEmpty) ApMessage(title: l.noCompanyTitle, icon: TI.billing),
-              for (final c in companies) ...[
-                Padding(padding: const EdgeInsets.only(bottom: AP.s3), child: _plan(context, c)),
-                ..._cardAndInvoices(context, c),
-              ],
-              if (companies.isNotEmpty && !fromStore)
-                ApButton(l.billingOnWebsite, icon: TI.externalLink, kind: BtnKind.secondary, onPressed: () => _web(context, ref, 'https://console.askvi.ae/app/billing')),
+              for (final c in companies) Padding(padding: const EdgeInsets.only(bottom: AP.s3), child: _plan(context, c)),
             ],
           );
         },
       ),
     );
   }
-
-  /// The card and invoices exactly as the payment provider reports them; nothing when it reports none.
-  List<Widget> _cardAndInvoices(BuildContext context, Json company) {
-    final l = context.l10n;
-    final card = company['card'] as Map?;
-    final invoices = rowsOf(company['invoices']);
-    String two(Object? n) => '$n'.padLeft(2, '0');
-    return [
-      if (card != null) ...[
-        ApSectionTitle(l.paymentMethodTitle),
-        CardList([
-          ApRow(
-            title: l.cardEnding(_brand('${card['brand']}'), '${card['last4']}'),
-            subtitle: l.cardExpires(two(card['expMonth']), two((card['expYear'] as num).toInt() % 100)),
-            icon: TI.billing,
-          ),
-        ]),
-      ],
-      if (invoices.isNotEmpty) ...[
-        ApSectionTitle(l.invoicesFromAskVi),
-        CardList([
-          for (final i in invoices)
-            ApRow(
-              title: '${i['number'] ?? dayText(context, i['date'])}',
-              subtitle: i['number'] == null ? null : dayText(context, i['date']),
-              icon: TI.documents,
-              trailing: Column(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  i['currency'] == 'AED' ? Money(i['amountMinor'], bold: true) : Text('${i['currency']} ${((i['amountMinor'] as num) / 100).toStringAsFixed(2)}', style: const TextStyle(fontWeight: FontWeight.w600)),
-                  const SizedBox(height: 2),
-                  switch (i['status']) {
-                    'paid' => ApBadge(l.statusPaid, kind: BadgeKind.pos),
-                    'open' => ApBadge(l.statusUnpaid, kind: BadgeKind.warn),
-                    _ => ApBadge('${i['status']}'),
-                  },
-                ],
-              ),
-            ),
-        ]),
-      ],
-      if (card != null || invoices.isNotEmpty) const SizedBox(height: AP.s3),
-    ];
-  }
-
-  static String _brand(String b) => switch (b) {
-    'visa' => 'Visa',
-    'mastercard' => 'Mastercard',
-    'amex' => 'American Express',
-    _ => b.isEmpty ? b : b[0].toUpperCase() + b.substring(1),
-  };
 
   /// Plan name the website uses (Free, Starter, Business, Premium).
   static String planName(AppLocalizations l, Object? tier) => switch (tier) {
@@ -207,19 +148,13 @@ class BillingScreen extends ConsumerWidget {
             ),
             if (onTrial && trialEnd != null) ...[
               const SizedBox(height: AP.s2),
-              Text(l.freeMonthNote(dayText(context, trialEnd)), style: const TextStyle(color: AP.t2, fontSize: 13, height: 1.45)),
-            ] else if (plan != null) ...[
+              Text(l.lightFreeMonthNote(dayText(context, trialEnd)), style: const TextStyle(color: AP.t2, fontSize: 13, height: 1.45)),
+            ] else if (plan != null && end != null) ...[
               const SizedBox(height: AP.s2),
               Text(
-                joined([
-                  name,
-                  if (plan['cycle'] == 'yearly') l.billedYearly,
-                  if (plan['cycle'] == 'monthly') l.billedMonthly,
-                  if (end != null) '${l.paidUntil} ${dayText(context, end)}',
-                ]),
+                plan['state'] == 'canceled' || plan['state'] == 'lapsed' || plan['state'] == 'ending' ? l.lightEndsOn(dayText(context, end)) : l.lightRenewsOn(dayText(context, end)),
                 style: const TextStyle(color: AP.t2, fontSize: 13),
               ),
-              if (plan['paymentFailed'] == true) Text(l.updateCard, style: const TextStyle(color: AP.neg, fontSize: 13)),
             ],
             if (usage != null && usage['meterOn'] == true) ...[
               const SizedBox(height: AP.s4),

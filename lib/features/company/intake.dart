@@ -54,7 +54,8 @@ class PluginLicencePicker implements LicencePicker {
 final licencePickerProvider = Provider<LicencePicker>((ref) => PluginLicencePicker());
 
 class CompanyDraft {
-  const CompanyDraft({this.companyId, this.values = const {}, this.activities = const [], this.stored = true});
+  const CompanyDraft(
+      {this.companyId, this.values = const {}, this.activities = const [], this.stored = true, this.agreementRequired = false});
 
   /// Null until the server has made the draft (typed by hand).
   final String? companyId;
@@ -63,10 +64,14 @@ class CompanyDraft {
 
   /// False if the scanned file itself could not be saved.
   final bool stored;
+
+  /// The new company's agreement must be accepted before the file can be saved.
+  final bool agreementRequired;
 }
 
 abstract class CompanyIntake {
-  Future<CompanyDraft> scan(PickedDocument document);
+  /// [companyId] sends the file again for the draft an earlier call made.
+  Future<CompanyDraft> scan(PickedDocument document, {String? companyId});
   Future<String> create(Map<String, String> values);
   Future<void> confirm(String companyId, Map<String, String> values, List<String> rejectedActivities);
 }
@@ -76,11 +81,15 @@ class ApiCompanyIntake implements CompanyIntake {
   final ApiClient _api;
 
   @override
-  Future<CompanyDraft> scan(PickedDocument document) async {
+  Future<CompanyDraft> scan(PickedDocument document, {String? companyId}) async {
     final j = await _api.send(
       '/companies/scan',
       method: 'POST',
-      data: FormData.fromMap({'file': MultipartFile.fromBytes(document.bytes, filename: document.name)}),
+      data: FormData.fromMap({
+        'file': MultipartFile.fromBytes(document.bytes, filename: document.name),
+        'agreementFirst': '1',
+        'companyId': ?companyId,
+      }),
       receiveTimeout: const Duration(seconds: 100), // the reading takes a while
     );
     final values = j['company'] as Map<String, dynamic>;
@@ -89,6 +98,7 @@ class ApiCompanyIntake implements CompanyIntake {
       values: {for (final k in companyFields) k: values[k] as String? ?? ''},
       activities: [for (final a in j['activities'] as List) ((a as Map)['id'] as String, a['name'] as String)],
       stored: j['stored'] != false,
+      agreementRequired: j['agreementRequired'] == true,
     );
   }
 
@@ -105,7 +115,7 @@ class ApiCompanyIntake implements CompanyIntake {
 /// Demo mode: reads nothing, adds to the sample list.
 class DemoCompanyIntake implements CompanyIntake {
   @override
-  Future<CompanyDraft> scan(PickedDocument document) async => const CompanyDraft(
+  Future<CompanyDraft> scan(PickedDocument document, {String? companyId}) async => const CompanyDraft(
         companyId: 'demo-new',
         values: {'legalName': 'Sample Scanned LLC', 'jurisdiction': 'Dubai', 'licenceExpiry': '2027-11-30'},
         activities: [('a1', 'General trading')],

@@ -139,32 +139,27 @@ void main() {
     expect(fake.posts.map((p) => p.$2['message']), contains('When is VAT due?'));
   });
 
-  testWidgets('speaking fills the box and sends nothing by itself', (t) async {
+  testWidgets('dictation starts inside the chat box, can be cancelled, and sends nothing', (t) async {
     t.view.physicalSize = const Size(390, 900);
     t.view.devicePixelRatio = 1;
     addTearDown(t.view.reset);
     final fake = ws.Fake();
-    final mic = Mic()..allowed = false;
-    await t.pumpWidget(
-      ProviderScope(
-        overrides: [workspaceProvider.overrideWithValue(fake), recorderProvider.overrideWithValue(mic)],
-        child: const AskViApp(),
-      ),
-    );
+    await t.pumpWidget(ProviderScope(overrides: [workspaceProvider.overrideWithValue(fake)], child: const AskViApp()));
     await t.pumpAndSettle();
     await signInDemo(t);
     GoRouter.of(t.element(find.byType(Scaffold).first)).go('/vi');
     await t.pumpAndSettle();
 
-    await ws.tap(t, find.byTooltip(l.viSpeak));
-    expect(find.text(l.viNoMicrophone), findsOneWidget);
-    await t.pump(const Duration(seconds: 5)); // the message leaves the button
+    await ws.tap(t, find.byTooltip(l.dictOpen));
+    // The recording bar sits inside the chat box, not in a separate window.
+    expect(find.byType(BottomSheet), findsNothing);
+    expect(find.byType(Dialog), findsNothing);
+    // A test device has no microphone to answer, so the bar waits for it and can still be cancelled.
+    expect(find.text(l.dictAllow), findsOneWidget);
+    await ws.tap(t, find.text(l.dictCancel));
     await t.pumpAndSettle();
-    mic.allowed = true;
-    await ws.tap(t, find.byTooltip(l.viSpeak));
-    expect(find.text(l.viListening), findsOneWidget);
-    await ws.tap(t, find.byTooltip(l.viStopSpeaking));
-    expect(t.widget<TextField>(find.byType(TextField)).controller!.text, 'When does my trade licence expire?');
+    expect(find.text(l.dictAllow), findsNothing);
+    expect(t.widget<TextField>(find.byType(TextField)).controller!.text, '');
     expect(fake.posts, isEmpty);
   });
 }

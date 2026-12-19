@@ -21,6 +21,7 @@ import '../legal/ai_consent.dart';
 import 'vi_chat.dart';
 import 'vi_cards.dart';
 import 'vi_links.dart';
+import 'vi_table.dart';
 import 'dictation.dart';
 import 'vi_documents_picker.dart';
 import '../books/forms.dart' show confirmFirst;
@@ -1010,44 +1011,48 @@ class _Bubble extends ConsumerWidget {
                 ViFigures(split.figures),
                 const SizedBox(height: AP.s3),
               ],
-              MarkdownBody(
-                data: split.rest,
-                onTapLink: (_, href, _) => openViLink(context, ref, href),
-                // Pictures in an answer are never fetched.
-                imageBuilder: (_, _, alt) => Text(alt ?? '', style: body),
-                styleSheet: MarkdownStyleSheet.fromTheme(Theme.of(context))
-                    .copyWith(
-                      p: body,
-                      h1: head,
-                      h2: head,
-                      h3: head,
-                      h4: head,
-                      strong: const TextStyle(fontWeight: FontWeight.w700),
-                      a: const TextStyle(
-                        color: AP.mid,
-                        decoration: TextDecoration.underline,
-                        decorationColor: AP.mid,
-                        fontWeight: FontWeight.w600,
+              _AnswerBody(
+                text: split.rest,
+                onOpen: (href) => openViLink(context, ref, href),
+                markdown: (data) => MarkdownBody(
+                  data: data,
+                  onTapLink: (_, href, _) => openViLink(context, ref, href),
+                  // Pictures in an answer are never fetched.
+                  imageBuilder: (_, _, alt) => Text(alt ?? '', style: body),
+                  styleSheet: MarkdownStyleSheet.fromTheme(Theme.of(context))
+                      .copyWith(
+                        p: body,
+                        h1: head,
+                        h2: head,
+                        h3: head,
+                        h4: head,
+                        strong: const TextStyle(fontWeight: FontWeight.w700),
+                        a: const TextStyle(
+                          color: AP.mid,
+                          decoration: TextDecoration.underline,
+                          decorationColor: AP.mid,
+                          fontWeight: FontWeight.w600,
+                        ),
+                        listBullet: body,
+                        tableHead: body.copyWith(fontWeight: FontWeight.w700),
+                        tableBody: body,
+                        tableBorder: TableBorder.all(color: AP.midSoft),
+                        tableColumnWidth: const IntrinsicColumnWidth(),
+                        blockquote: body,
+                        blockquoteDecoration: BoxDecoration(
+                          color: AP.mid3,
+                          borderRadius: BorderRadius.circular(AP.rSm),
+                        ),
+                        code: body.copyWith(backgroundColor: AP.mid3),
+                        codeblockDecoration: BoxDecoration(
+                          color: AP.mid3,
+                          borderRadius: BorderRadius.circular(AP.rSm),
+                        ),
+                        horizontalRuleDecoration: const BoxDecoration(
+                          border: Border(top: BorderSide(color: AP.midSoft)),
+                        ),
                       ),
-                      listBullet: body,
-                      tableHead: body.copyWith(fontWeight: FontWeight.w700),
-                      tableBody: body,
-                      tableBorder: TableBorder.all(color: AP.midSoft),
-                      tableColumnWidth: const IntrinsicColumnWidth(),
-                      blockquote: body,
-                      blockquoteDecoration: BoxDecoration(
-                        color: AP.mid3,
-                        borderRadius: BorderRadius.circular(AP.rSm),
-                      ),
-                      code: body.copyWith(backgroundColor: AP.mid3),
-                      codeblockDecoration: BoxDecoration(
-                        color: AP.mid3,
-                        borderRadius: BorderRadius.circular(AP.rSm),
-                      ),
-                      horizontalRuleDecoration: const BoxDecoration(
-                        border: Border(top: BorderSide(color: AP.midSoft)),
-                      ),
-                    ),
+                ),
               ),
             ],
           ),
@@ -1329,4 +1334,33 @@ Future<void> showViReport(
   );
   note.dispose();
   if (sent == true && context.mounted) toast(context, l.viReportThanks);
+}
+
+/// An answer: prose as markdown, and the tables in it as cards or compact
+/// tables chosen from what the table holds (see vi_table.dart).
+class _AnswerBody extends StatelessWidget {
+  const _AnswerBody({
+    required this.text,
+    required this.markdown,
+    required this.onOpen,
+  });
+  final String text;
+  final Widget Function(String data) markdown;
+  final void Function(String href) onOpen;
+
+  @override
+  Widget build(BuildContext context) {
+    final blocks = splitViBlocks(text);
+    if (blocks.every((b) => b.table == null)) return markdown(text);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (final b in blocks)
+          if (b.table case final table?)
+            ViTableView(data: table, onOpen: onOpen)
+          else
+            markdown(b.text!),
+      ],
+    );
+  }
 }

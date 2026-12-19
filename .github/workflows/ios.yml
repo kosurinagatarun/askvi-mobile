@@ -55,7 +55,7 @@ jobs:
             t.resources_build_phase.add_file_reference(p.main_group["Runner"].new_reference("GoogleService-Info.plist"))
             p.save'
       - run: flutter pub get
-      - run: flutter build ios --release --config-only --build-number=${{ github.run_number }} --dart-define=API_BASE="$API_BASE"
+      - run: flutter build ios --release --config-only --no-codesign --build-number=${{ github.run_number }} --dart-define=API_BASE="$API_BASE"
       - name: Sign and upload
         env:
           KEY_ID: ${{ secrets.ASC_KEY_ID }}

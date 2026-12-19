@@ -307,6 +307,7 @@ class _ViScreenState extends ConsumerState<ViScreen> {
             Expanded(
               child: GestureDetector(
                 behavior: HitTestBehavior.translucent,
+                excludeFromSemantics: true,
                 onTap: _focus.unfocus,
                 child: _messages(context),
               ),

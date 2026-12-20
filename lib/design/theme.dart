@@ -30,7 +30,16 @@ ThemeData buildTheme() {
       outline: AP.line,
     ),
     scaffoldBackgroundColor: AP.canvasApp,
-    pageTransitionsTheme: const PageTransitionsTheme(builders: {TargetPlatform.iOS: _OpaqueCupertino(), TargetPlatform.macOS: _OpaqueCupertino()}),
+    pageTransitionsTheme: const PageTransitionsTheme(builders: {
+      TargetPlatform.iOS: _OpaqueCupertino(),
+      TargetPlatform.macOS: _OpaqueCupertino(),
+      // Android had the fading zoom, which shows the old screen through the new one ("double screen",
+      // owner 2026-12-19). iPhone's opaque slide is fine, so every platform now uses it.
+      TargetPlatform.android: _OpaqueCupertino(),
+      TargetPlatform.fuchsia: _OpaqueCupertino(),
+      TargetPlatform.linux: _OpaqueCupertino(),
+      TargetPlatform.windows: _OpaqueCupertino(),
+    }),
     splashColor: const Color(0x142B5BE0),
     highlightColor: const Color(0x0F2B5BE0),
     dividerColor: AP.line,

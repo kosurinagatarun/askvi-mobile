@@ -27,6 +27,7 @@ import 'vi_documents_picker.dart';
 import '../books/forms.dart' show confirmFirst;
 import '../help/help_data.dart' show viPrefillProvider;
 import 'package:image_picker/image_picker.dart';
+import 'vi_agents.dart';
 
 /// The kinds of file a chat message accepts (as on the website: Excel and CSV sheets too, for bulk imports).
 final viFilePickerProvider = Provider<Future<PickedDocument?> Function()>(
@@ -510,6 +511,9 @@ class _ViScreenState extends ConsumerState<ViScreen> {
           ],
         ),
       if (_chat.busy)
+        if (_chat.workingAgent case final agent?)
+          _AgentWorking(agent)
+        else
         Semantics(
           liveRegion: true,
           child: Column(
@@ -988,6 +992,7 @@ class _Bubble extends ConsumerWidget {
         textDirection: viDirection(message.text),
         child: _Labelled(
           label: message.team ? context.l10n.viTeam : null,
+          agent: message.agent,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -1110,28 +1115,83 @@ class _Bubble extends ConsumerWidget {
 
 /// A small name above a reply that is not from Vi.
 class _Labelled extends StatelessWidget {
-  const _Labelled({required this.label, required this.child});
+  const _Labelled({required this.label, required this.child, this.agent});
   final String? label;
+  final ViAgent? agent;
   final Widget child;
 
   @override
-  Widget build(BuildContext context) => label == null
-      ? child
-      : Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              label!,
-              style: const TextStyle(
-                color: AP.t3,
-                fontSize: 12,
-                fontWeight: FontWeight.w700,
+  Widget build(BuildContext context) {
+    if (agent case final a?) {
+      // Same small label as before, with the teammate's round photo and name.
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              ViAgentFace(a, size: 20),
+              const SizedBox(width: AP.s2),
+              Flexible(
+                child: Text(
+                  a.fullName,
+                  style: TextStyle(color: a.colour, fontSize: 12, fontWeight: FontWeight.w700),
+                ),
               ),
-            ),
-            const SizedBox(height: AP.s1),
-            child,
-          ],
-        );
+            ],
+          ),
+          const SizedBox(height: AP.s1),
+          child,
+        ],
+      );
+    }
+    return label == null
+        ? child
+        : Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                label!,
+                style: const TextStyle(color: AP.t3, fontSize: 12, fontWeight: FontWeight.w700),
+              ),
+              const SizedBox(height: AP.s1),
+              child,
+            ],
+          );
+  }
+}
+
+/// The dark line shown while a teammate works: round photo, name and what they are doing.
+class _AgentWorking extends StatelessWidget {
+  const _AgentWorking(this.agent);
+  final ViAgent agent;
+
+  @override
+  Widget build(BuildContext context) {
+    final arabic = Localizations.localeOf(context).languageCode == 'ar';
+    return Semantics(
+      liveRegion: true,
+      child: Align(
+        alignment: AlignmentDirectional.centerStart,
+        child: Container(
+          padding: const EdgeInsetsDirectional.fromSTEB(4, 4, 14, 4),
+          decoration: BoxDecoration(color: AP.ink, borderRadius: BorderRadius.circular(999)),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              ViAgentFace(agent, size: 26),
+              const SizedBox(width: AP.s2),
+              Flexible(
+                child: Text(
+                  '${agent.fullName} · ${agent.working(arabic)}…',
+                  style: const TextStyle(color: Color(0xFFF7F7F5), fontSize: 13, fontWeight: FontWeight.w600),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 /// Past chats from this account, on the app and the website.

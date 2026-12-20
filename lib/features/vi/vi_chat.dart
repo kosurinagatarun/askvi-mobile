@@ -3,13 +3,14 @@ import 'package:flutter/foundation.dart';
 import '../../core/api_client.dart';
 import '../company/intake.dart';
 import '../workspace/workspace.dart';
+import 'vi_agents.dart';
 
 /// What a chat is about. "company" reads that company's records, "all" answers
 /// across every company, "general" uses no company records.
 enum ViScope { company, all, general }
 
 class ViMessage {
-  const ViMessage(this.text, {required this.mine, this.team = false, this.cards = const [], this.steps = 0});
+  const ViMessage(this.text, {required this.mine, this.team = false, this.cards = const [], this.steps = 0, this.agent});
   final String text;
   final bool mine;
 
@@ -21,6 +22,9 @@ class ViMessage {
 
   /// Written by a person at AskVi, not by Vi.
   final bool team;
+
+  /// The AI teammate whose topic the question was (name + photo only); null = plain Vi.
+  final ViAgent? agent;
 }
 
 /// The most files one message can carry (the server's rule).
@@ -71,6 +75,9 @@ class ViChat extends ChangeNotifier {
   int _teamAfter = 0;
   bool _checking = false;
   bool _gone = false;
+
+  /// Who is working on the question being asked now.
+  ViAgent? get workingAgent => busy ? pickViAgent(_unsent?.text ?? '') : null;
 
   bool get canRetry => !busy && (_unsent != null || _unopened != null);
   bool get canAttach => scope != ViScope.all && files.length < viMaxFiles && !attaching;
@@ -129,8 +136,14 @@ class ViChat extends ChangeNotifier {
       conversationId = id;
       // Approve cards that are still waiting come back under the answer that brought them, as when it was sent.
       messages.addAll([
-        for (final m in rowsOf(data['messages']))
-          ViMessage(m['text'] as String? ?? '', mine: m['role'] == 'user', cards: m['role'] == 'user' ? const [] : rowsOf(m['cards'])),
+        for (final (i, m) in rowsOf(data['messages']).indexed)
+          ViMessage(
+            m['text'] as String? ?? '',
+            mine: m['role'] == 'user',
+            cards: m['role'] == 'user' ? const [] : rowsOf(m['cards']),
+            // A saved reply gets the teammate of the question just above it.
+            agent: m['role'] == 'user' || i == 0 ? null : pickViAgent(rowsOf(data['messages'])[i - 1]['text'] as String? ?? ''),
+          ),
       ]);
     } catch (e) {
       if (chat != _chat) return;
@@ -190,7 +203,7 @@ class ViChat extends ChangeNotifier {
     try {
       final reply = await _ask(job);
       if (chat != _chat) return;
-      messages.add(ViMessage(reply['answer'] as String? ?? '', mine: false, cards: rowsOf(reply['cards']), steps: (reply['steps'] as num?)?.toInt() ?? 0));
+      messages.add(ViMessage(reply['answer'] as String? ?? '', mine: false, cards: rowsOf(reply['cards']), steps: (reply['steps'] as num?)?.toInt() ?? 0, agent: pickViAgent(job.text)));
       conversationId = reply['conversationId'] as String? ?? conversationId;
       choices = rowsOf(reply['choices']);
       _routing = reply['routingContextToken'] as String?;

@@ -87,7 +87,7 @@ class _SignInState extends ConsumerState<SignInScreen> {
       title: _codeStep ? l.checkEmail : l.signIn,
       hero: _codeStep ? const ApRingIcon(TI.mail) : null,
       lede: _codeStep ? '${l.codeSentTo(_email.text.trim())} ${l.codeTenMinutes}' : l.emailYouCode,
-      onBack: () => _codeStep ? setState(() => _codeStep = false) : context.go('/welcome'),
+      onBack: () => _codeStep ? setState(() => _codeStep = false) : (context.canPop() ? context.pop() : context.go('/welcome')),
       children: [
         if (!_codeStep)
           ApField(

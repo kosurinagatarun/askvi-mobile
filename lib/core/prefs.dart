@@ -57,6 +57,7 @@ class AppPrefs extends ChangeNotifier {
 
   void introDone() => _change(() => intro = false);
   void setupDone() => _change(() => setup = false);
+  void setupAgain() => _change(() => setup = true);
   void referrerDone() => _change(() => referrer = false);
   void useLanguage(String? code) => _change(() => language = code);
   void freeMonthShown(String companyId) => _change(() => freeMonthSeen.add(companyId));

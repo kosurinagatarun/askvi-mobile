@@ -114,7 +114,9 @@ Widget _page(NavPage page) => switch (page.path) {
 /// so the screen under it never shows through.
 Page<void> _risePage(GoRouterState state, Widget child) => CustomTransitionPage<void>(
   key: state.pageKey,
-  child: child,
+  opaque: false,
+  barrierColor: const Color(0x66000000),
+  child: _Sheet(child),
   transitionDuration: const Duration(milliseconds: 380),
   reverseTransitionDuration: const Duration(milliseconds: 300),
   transitionsBuilder: (context, animation, _, page) => SlideTransition(
@@ -122,6 +124,24 @@ Page<void> _risePage(GoRouterState state, Widget child) => CustomTransitionPage<
     child: page,
   ),
 );
+
+/// The form sits in a rounded sheet over the welcome screen, so the bubbles keep moving above it.
+class _Sheet extends StatelessWidget {
+  const _Sheet(this.child);
+  final Widget child;
+  @override
+  Widget build(BuildContext context) => Column(
+    children: [
+      SizedBox(height: MediaQuery.sizeOf(context).height >= 740 && MediaQuery.sizeOf(context).width < 700 ? 90 : 0),
+      Expanded(
+        child: ClipRRect(
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
+          child: MediaQuery.removePadding(context: context, removeTop: true, child: child),
+        ),
+      ),
+    ],
+  );
+}
 
 final routerProvider = Provider<GoRouter>((ref) {
   final repo = ref.watch(authRepositoryProvider);

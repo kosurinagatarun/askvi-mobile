@@ -1,5 +1,6 @@
 // Pictures of Round 1 (welcome, bar, quick actions, hold menu). SHOTS=1 SHOT_DIR=... flutter test test/shots_round1_test.dart
 import 'dart:io';
+import 'package:askvi_app/design/widgets.dart';
 import 'dart:ui' as ui;
 import 'package:askvi_app/design/icons.dart';
 import 'package:askvi_app/main.dart';
@@ -37,6 +38,11 @@ void main() {
     await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 600)));
     await t.pump();
     await _shot(t, 'welcome');
+    await t.tap(find.byType(ApButton).first);
+    await t.pumpAndSettle();
+    await _shot(t, 'sheet');
+    GoRouter.of(t.element(find.byType(Scaffold).first)).pop();
+    await t.pumpAndSettle();
     await signInDemo(t);
     await _shot(t, 'home');
     GoRouter.of(t.element(find.byType(Scaffold).first)).go('/books');

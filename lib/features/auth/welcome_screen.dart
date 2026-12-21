@@ -38,6 +38,32 @@ class WelcomeScreen extends ConsumerWidget {
                 decoration: BoxDecoration(gradient: RadialGradient(colors: [Color(0x66F5A30F), Color(0x00F5A30F)], radius: .5)),
               ),
             ),
+            Positioned.fill(
+              child: SafeArea(
+                bottom: false,
+                child: Padding(
+                  padding: const EdgeInsets.only(top: 56, bottom: 270),
+                  child: FloatingBubbles(labels: [l.navInvoices, l.navVat, l.navPayroll, l.navCompliance, l.navDocuments, l.navBooks], team: const ['Akash · Books', 'Raya · Payroll', 'Sarah · Compliance', 'Vi · Ask anything']),
+                ),
+              ),
+            ),
+            // Keeps the words and buttons easy to read where bubbles drift behind them.
+            const Positioned(
+              left: 0,
+              right: 0,
+              bottom: 0,
+              height: 320,
+              child: IgnorePointer(child: DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0x000B1B4D), Color(0xB30B1B4D)])))),
+            ),
+            SafeArea(
+              child: Align(
+                alignment: AlignmentDirectional.topStart,
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(24, 14, 24, 0),
+                  child: Image.asset('assets/brand/logo-white.png', height: 30, semanticLabel: 'AskVi'),
+                ),
+              ),
+            ),
             SafeArea(
               child: Center(
                 child: ConstrainedBox(
@@ -46,21 +72,14 @@ class WelcomeScreen extends ConsumerWidget {
                     builder: (context, c) {
                       // The bubbles take the space the words and buttons leave; with huge text the page scrolls.
                       final scale = MediaQuery.textScalerOf(context).scale(1);
-                      final bubbles = (c.maxHeight - 56 - 400 * scale).clamp(150.0, 900.0);
                       return SingleChildScrollView(
                         child: ConstrainedBox(
                           constraints: BoxConstraints(minHeight: c.maxHeight),
                           child: Column(
+                            mainAxisAlignment: MainAxisAlignment.end,
                             crossAxisAlignment: CrossAxisAlignment.stretch,
                             children: [
-                              Padding(
-                                padding: const EdgeInsets.fromLTRB(24, 14, 24, 0),
-                                child: Align(
-                                  alignment: AlignmentDirectional.centerStart,
-                                  child: Image.asset('assets/brand/logo-white.png', height: 30, semanticLabel: 'AskVi'),
-                                ),
-                              ),
-                              SizedBox(height: bubbles, child: const FloatingBubbles()),
+                              SizedBox(height: (c.maxHeight - 56 - 330 * scale).clamp(60.0, 900.0)),
                               Padding(
                                 padding: const EdgeInsets.symmetric(horizontal: 24),
                                 child: Column(
@@ -83,7 +102,7 @@ class WelcomeScreen extends ConsumerWidget {
                                       kind: BtnKind.glassLight,
                                       onPressed: () {
                                         HapticFeedback.lightImpact();
-                                        context.go('/sign-in');
+                                        context.push('/sign-in');
                                       },
                                     ),
                                     const SizedBox(height: 12),
@@ -92,7 +111,7 @@ class WelcomeScreen extends ConsumerWidget {
                                       kind: BtnKind.glassDark,
                                       onPressed: () {
                                         HapticFeedback.lightImpact();
-                                        context.go('/create-account');
+                                        context.push('/create-account');
                                       },
                                     ),
                                   ],

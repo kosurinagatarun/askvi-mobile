@@ -20,10 +20,43 @@ import '../../design/icons.dart';
 
 /// Phone: bottom tabs with the amber Vi button. Tablet and desktop: a dark
 /// header over a light sheet, with a slim menu (tablet) or a full one (desktop).
-class AppShell extends StatelessWidget {
+class AppShell extends StatefulWidget {
   const AppShell({super.key, required this.shell, required this.location});
   final StatefulNavigationShell shell;
   final String location;
+
+  @override
+  State<AppShell> createState() => _AppShellState();
+}
+
+class _AppShellState extends State<AppShell> {
+  StatefulNavigationShell get shell => widget.shell;
+  String get location => widget.location;
+
+  /// The bottom bar gets small while you scroll down and comes back when you scroll up.
+  bool _compact = false;
+
+  @override
+  void didUpdateWidget(AppShell old) {
+    super.didUpdateWidget(old);
+    if (old.location != widget.location && _compact) _compact = false;
+  }
+
+  bool _onScroll(ScrollNotification n) {
+    if (n.depth != 0 || n.metrics.axis != Axis.vertical) return false;
+    if (n is ScrollUpdateNotification) {
+      final delta = n.scrollDelta ?? 0;
+      final next = n.metrics.pixels <= 24
+          ? false
+          : delta > 3
+          ? true
+          : delta < -3
+          ? false
+          : _compact;
+      if (next != _compact) setState(() => _compact = next);
+    }
+    return false;
+  }
 
   @override
   Widget build(BuildContext context) => LegalWatcher(child: _frame(context));
@@ -35,8 +68,28 @@ class AppShell extends StatelessWidget {
       return AppBackdrop(
         child: Scaffold(
           backgroundColor: Colors.transparent,
-          body: shell,
-          bottomNavigationBar: _TabBar(current: tab, onTap: (i) => context.go(appTabs[i].path)),
+          // A quick swipe sideways from anywhere on the page goes back (lists that scroll sideways keep their own swipe).
+          body: GestureDetector(
+            behavior: HitTestBehavior.translucent,
+            onHorizontalDragEnd: (d) {
+              final v = d.primaryVelocity ?? 0;
+              final back = Directionality.of(context) == TextDirection.rtl ? v < -700 : v > 700;
+              final router = GoRouter.of(context);
+              if (back && router.canPop()) {
+                HapticFeedback.selectionClick();
+                router.pop();
+              }
+            },
+            child: NotificationListener<ScrollNotification>(onNotification: _onScroll, child: shell),
+          ),
+          bottomNavigationBar: _TabBar(
+            current: tab,
+            compact: _compact,
+            onTap: (i) {
+              HapticFeedback.selectionClick();
+              context.go(appTabs[i].path);
+            },
+          ),
         ),
       );
     }
@@ -71,19 +124,26 @@ class AppShell extends StatelessWidget {
 }
 
 class _TabBar extends StatelessWidget {
-  const _TabBar({required this.current, required this.onTap});
+  const _TabBar({required this.current, required this.onTap, this.compact = false});
   final int current;
+  final bool compact;
   final ValueChanged<int> onTap;
   @override
   Widget build(BuildContext context) {
     final bottom = math.max(MediaQuery.paddingOf(context).bottom, 10.0);
-    return Padding(
-      padding: EdgeInsets.only(bottom: bottom, top: 6),
+    final still = MediaQuery.disableAnimationsOf(context);
+    final small = compact && !still;
+    return AnimatedPadding(
+      duration: const Duration(milliseconds: 220),
+      curve: Curves.easeOutCubic,
+      padding: EdgeInsets.only(bottom: small ? math.max(bottom - 6, 8) : bottom, top: 6),
       child: Align(
         alignment: Alignment.bottomCenter,
         heightFactor: 1,
-        child: Container(
-          padding: const EdgeInsets.all(6),
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 220),
+          curve: Curves.easeOutCubic,
+          padding: EdgeInsets.all(small ? 4 : 6),
           decoration: BoxDecoration(
             color: const Color(0xD1DEDEDA),
             borderRadius: BorderRadius.circular(999),
@@ -93,8 +153,10 @@ class _TabBar extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               for (var i = 0; i < appTabs.length; i++) ...[
-                if (i > 0) const SizedBox(width: 4),
-                appTabs[i].path == '/vi' ? _Orb(onTap: () => onTap(i)) : _Tab(tab: appTabs[i], selected: current == i, onTap: () => onTap(i)),
+                if (i > 0) SizedBox(width: small ? 2 : 4),
+                appTabs[i].path == '/vi'
+                    ? _Orb(onViScreen: current == i, small: small, onAsk: () => onTap(i))
+                    : _Tab(tab: appTabs[i], index: i, selected: current == i, small: small, onTap: () => onTap(i)),
               ],
             ],
           ),
@@ -105,9 +167,11 @@ class _TabBar extends StatelessWidget {
 }
 
 class _Tab extends StatelessWidget {
-  const _Tab({required this.tab, required this.selected, required this.onTap});
+  const _Tab({required this.tab, required this.index, required this.selected, required this.onTap, this.small = false});
   final AppTab tab;
+  final int index;
   final bool selected;
+  final bool small;
   final VoidCallback onTap;
   @override
   Widget build(BuildContext context) {
@@ -119,12 +183,16 @@ class _Tab extends StatelessWidget {
       label: label,
       excludeSemantics: true,
       onTap: onTap,
+      onLongPress: () => _holdMenu(context, tab, index),
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
-        child: Container(
-          width: 58,
-          height: 52,
+        onLongPress: () => _holdMenu(context, tab, index),
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 220),
+          curve: Curves.easeOutCubic,
+          width: small ? 46 : 58,
+          height: small ? 40 : 52,
           decoration: BoxDecoration(
             color: selected ? Colors.white : Colors.transparent,
             borderRadius: BorderRadius.circular(26),
@@ -133,15 +201,25 @@ class _Tab extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(selected ? tab.selectedIcon : tab.icon, color: color, size: 20),
-              const SizedBox(height: 3),
-              Text(
-                label,
-                maxLines: 1,
-                overflow: TextOverflow.clip,
-                textScaler: MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.1),
-                style: TextStyle(fontSize: 10.5, height: 1.1, fontWeight: selected ? FontWeight.w600 : FontWeight.w500, color: color),
+              // The icon pops a little when it is picked.
+              TweenAnimationBuilder<double>(
+                key: ValueKey(selected),
+                tween: Tween(begin: selected ? .82 : 1, end: 1),
+                duration: const Duration(milliseconds: 320),
+                curve: Curves.elasticOut,
+                builder: (_, v, child) => Transform.scale(scale: v, child: child),
+                child: Icon(selected ? tab.selectedIcon : tab.icon, color: color, size: 20),
               ),
+              if (!small) ...[
+                const SizedBox(height: 3),
+                Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.clip,
+                  textScaler: MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.1),
+                  style: TextStyle(fontSize: 10.5, height: 1.1, fontWeight: selected ? FontWeight.w600 : FontWeight.w500, color: color),
+                ),
+              ],
             ],
           ),
         ),
@@ -150,26 +228,202 @@ class _Tab extends StatelessWidget {
   }
 }
 
+/// The Ask Vi tab: filled amber, the same height as the other tabs and inside the same bar, so it reads as
+/// one of the tabs. A tap opens the chat; holding it shows the quick actions. When the bar is small it keeps
+/// just the chat bubble with Vi's star.
 class _Orb extends StatelessWidget {
-  const _Orb({required this.onTap});
-  final VoidCallback onTap;
+  const _Orb({required this.onViScreen, required this.onAsk, this.small = false});
+  final bool onViScreen;
+  final bool small;
+  final VoidCallback onAsk;
   @override
-  Widget build(BuildContext context) => Semantics(
-    button: true,
-    label: context.l10n.navVi,
-    excludeSemantics: true,
-    onTap: onTap,
-    child: GestureDetector(
-      onTap: onTap,
-      child: Container(
-        width: 52,
-        height: 52,
-        decoration: const BoxDecoration(
-          color: AP.amber,
-          shape: BoxShape.circle,
-          boxShadow: [BoxShadow(color: Color(0x66F5A30F), blurRadius: 12, offset: Offset(0, 4))],
+  Widget build(BuildContext context) {
+    void open() {
+      HapticFeedback.lightImpact();
+      onAsk();
+    }
+
+    void hold() {
+      HapticFeedback.mediumImpact();
+      _quickActions(context);
+    }
+
+    final label = context.l10n.navVi;
+    return Semantics(
+      button: true,
+      selected: onViScreen,
+      label: label,
+      excludeSemantics: true,
+      onTap: open,
+      onLongPress: hold,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: open,
+        onLongPress: hold,
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 220),
+          curve: Curves.easeOutCubic,
+          width: small ? 46 : 84,
+          height: small ? 40 : 52,
+          decoration: BoxDecoration(
+            color: AP.amber,
+            borderRadius: BorderRadius.circular(26),
+            border: onViScreen ? Border.all(color: Colors.white, width: 2) : null,
+            boxShadow: const [BoxShadow(color: Color(0x44F5A30F), blurRadius: 10, offset: Offset(0, 3))],
+          ),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              TweenAnimationBuilder<double>(
+                key: ValueKey(onViScreen),
+                tween: Tween(begin: onViScreen ? .82 : 1, end: 1),
+                duration: const Duration(milliseconds: 320),
+                curve: Curves.elasticOut,
+                builder: (_, v, child) => Transform.scale(scale: v, child: child),
+                child: const SizedBox(width: 24, height: 24, child: CustomPaint(painter: _ChatStar(AP.onAmber, AP.amber))),
+              ),
+              if (!small) ...[
+                const SizedBox(height: 2),
+                Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.clip,
+                  textScaler: MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.1),
+                  style: const TextStyle(fontSize: 10.5, height: 1.1, fontWeight: FontWeight.w700, color: AP.onAmber),
+                ),
+              ],
+            ],
+          ),
         ),
-        child: const Icon(TI.starFilled, size: 22, color: AP.onAmber),
+      ),
+    );
+  }
+}
+
+/// A speech bubble with Vi's four-point star inside it.
+class _ChatStar extends CustomPainter {
+  const _ChatStar(this.bubble, this.star);
+  final Color bubble;
+  final Color star;
+  @override
+  void paint(Canvas canvas, Size size) {
+    final k = size.width / 48;
+    canvas.save();
+    canvas.scale(k);
+    final b = Path()
+      ..moveTo(8, 10)
+      ..lineTo(40, 10)
+      ..arcToPoint(const Offset(44, 14), radius: const Radius.circular(4))
+      ..lineTo(44, 30)
+      ..arcToPoint(const Offset(40, 34), radius: const Radius.circular(4))
+      ..lineTo(22, 34)
+      ..lineTo(13, 42)
+      ..lineTo(13, 34)
+      ..lineTo(8, 34)
+      ..arcToPoint(const Offset(4, 30), radius: const Radius.circular(4))
+      ..lineTo(4, 14)
+      ..arcToPoint(const Offset(8, 10), radius: const Radius.circular(4))
+      ..close();
+    canvas.drawPath(b, Paint()..color = bubble);
+    final c = const Offset(24, 22);
+    const r = 9.0;
+    final sp = Path()
+      ..moveTo(c.dx, c.dy - r)
+      ..quadraticBezierTo(c.dx + 1.2, c.dy - 1.2, c.dx + r, c.dy)
+      ..quadraticBezierTo(c.dx + 1.2, c.dy + 1.2, c.dx, c.dy + r)
+      ..quadraticBezierTo(c.dx - 1.2, c.dy + 1.2, c.dx - r, c.dy)
+      ..quadraticBezierTo(c.dx - 1.2, c.dy - 1.2, c.dx, c.dy - r)
+      ..close();
+    canvas.drawPath(sp, Paint()..color = star);
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(_ChatStar old) => old.bubble != bubble || old.star != star;
+}
+
+class _Shortcut {
+  const _Shortcut(this.label, this.icon, this.path);
+  final String label;
+  final IconData icon;
+  final String path;
+}
+
+/// Holding the Ask Vi tab: the four things people do most, one tap away.
+void _quickActions(BuildContext context) {
+  final l = context.l10n;
+  final items = [
+    _Shortcut(l.navVi, TI.starFilled, '/vi'),
+    _Shortcut(l.newInvoice, TI.invoices, '/books/invoices/new'),
+    _Shortcut(l.addExpense, TI.expenses, '/books/expenses/new'),
+    _Shortcut(l.uploadDocument, TI.documents, '/company/documents'),
+  ];
+  _shortcutSheet(context, items);
+}
+
+/// Holding a tab shows the places inside it.
+void _holdMenu(BuildContext context, AppTab tab, int index) {
+  final l = context.l10n;
+  List<NavPage> pages(String area, [List<String>? only]) {
+    final a = navAreas.firstWhere((x) => x.path == area);
+    final all = routedPages(a);
+    return only == null ? a.pages : [for (final p in only) all.firstWhere((x) => x.path == p)];
+  }
+
+  final list = switch (tab.path) {
+    '/home' => pages('/home'),
+    '/books' => pages('/books').take(5).toList(),
+    '/books/payroll' => pages('/books', ['/books/payroll', '/books/gratuity']),
+    '/more' => pages('/more', ['/more/settings', '/more/help', '/more/refer', '/more/language']),
+    _ => const <NavPage>[],
+  };
+  if (list.isEmpty) return;
+  HapticFeedback.mediumImpact();
+  _shortcutSheet(context, [for (final p in list) _Shortcut(p.label(l), p.icon, p.path)]);
+}
+
+void _shortcutSheet(BuildContext context, List<_Shortcut> items) {
+  showModalBottomSheet<void>(
+    context: context,
+    backgroundColor: Colors.transparent,
+    barrierColor: const Color(0x33000000),
+    builder: (sheet) => SafeArea(
+      child: Container(
+        margin: const EdgeInsets.fromLTRB(12, 0, 12, 12),
+        padding: const EdgeInsets.symmetric(vertical: 8),
+        decoration: BoxDecoration(color: AP.canvasApp, borderRadius: BorderRadius.circular(28), boxShadow: const [BoxShadow(color: Color(0x33000000), blurRadius: 40, offset: Offset(0, 12))]),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            for (final item in items)
+              InkWell(
+                borderRadius: BorderRadius.circular(20),
+                onTap: () {
+                  HapticFeedback.selectionClick();
+                  Navigator.of(sheet).pop();
+                  context.go(item.path);
+                },
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(minHeight: 56),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 20),
+                    child: Row(
+                      children: [
+                        Container(
+                          width: 38,
+                          height: 38,
+                          decoration: BoxDecoration(color: item.path == '/vi' ? AP.amber : AP.surf, shape: BoxShape.circle),
+                          child: Icon(item.icon, size: 19, color: item.path == '/vi' ? AP.onAmber : AP.t1),
+                        ),
+                        const SizedBox(width: 14),
+                        Expanded(child: Text(item.label, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500))),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+          ],
+        ),
       ),
     ),
   );

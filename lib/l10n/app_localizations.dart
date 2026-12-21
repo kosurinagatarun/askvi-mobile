@@ -12030,6 +12030,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Check before you send: {items}'**
   String dictCheckBeforeSend(String items);
+
+  /// No description provided for @setupProtectTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay protected'**
+  String get setupProtectTitle;
+
+  /// No description provided for @setupProtectBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on what you want. You can change it later in Settings.'**
+  String get setupProtectBody;
+
+  /// No description provided for @protectNotifyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get protectNotifyTitle;
+
+  /// No description provided for @protectNotifySub.
+  ///
+  /// In en, this message translates to:
+  /// **'Licence, VAT and salary reminders'**
+  String get protectNotifySub;
+
+  /// No description provided for @protectLockTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Face or fingerprint lock'**
+  String get protectLockTitle;
+
+  /// No description provided for @protectLockSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Open AskVi with your face or fingerprint'**
+  String get protectLockSub;
+
+  /// No description provided for @handSetupProtect.
+  ///
+  /// In en, this message translates to:
+  /// **'two quick things'**
+  String get handSetupProtect;
+
+  /// No description provided for @problemInvoices.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoices piling up?'**
+  String get problemInvoices;
+
+  /// No description provided for @problemReceipts.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipts lost?'**
+  String get problemReceipts;
+
+  /// No description provided for @problemPayroll.
+  ///
+  /// In en, this message translates to:
+  /// **'Payroll file?'**
+  String get problemPayroll;
+
+  /// No description provided for @problemLicence.
+  ///
+  /// In en, this message translates to:
+  /// **'Licence expiring?'**
+  String get problemLicence;
+
+  /// No description provided for @problemTax.
+  ///
+  /// In en, this message translates to:
+  /// **'VAT and CT due?'**
+  String get problemTax;
+
+  /// No description provided for @doneInvoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice created'**
+  String get doneInvoice;
+
+  /// No description provided for @doneExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense captured'**
+  String get doneExpense;
+
+  /// No description provided for @donePayroll.
+  ///
+  /// In en, this message translates to:
+  /// **'Payroll file ready'**
+  String get donePayroll;
+
+  /// No description provided for @doneReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Expiry reminder set'**
+  String get doneReminder;
+
+  /// No description provided for @doneVat.
+  ///
+  /// In en, this message translates to:
+  /// **'VAT filing ready'**
+  String get doneVat;
+
+  /// No description provided for @doneCt.
+  ///
+  /// In en, this message translates to:
+  /// **'Corporate tax ready'**
+  String get doneCt;
+
+  /// No description provided for @codeVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified'**
+  String get codeVerified;
 }
 
 class _AppLocalizationsDelegate

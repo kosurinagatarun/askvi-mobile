@@ -25,7 +25,7 @@ class _CreateAccountState extends ConsumerState<CreateAccountScreen> {
   final _email = TextEditingController();
   final _mobile = TextEditingController();
   final _code = TextEditingController();
-  bool _codeStep = false, _busy = false;
+  bool _codeStep = false, _busy = false, _verified = false;
   String? _error, _nameError, _emailError, _mobileError;
 
   @override
@@ -63,7 +63,21 @@ class _CreateAccountState extends ConsumerState<CreateAccountScreen> {
       } else {
         // A new account always walks through notifications, camera and the screen lock first.
         ref.read(appPrefsProvider).setupAgain();
-        await repo.verifyCode(_email.text.trim(), _code.text.trim(), name: _name.text.trim(), mobile: _mobile.text.trim());
+        authHold.value = true; // stay here while "Verified" plays
+        try {
+          await repo.verifyCode(_email.text.trim(), _code.text.trim(), name: _name.text.trim(), mobile: _mobile.text.trim());
+        } catch (_) {
+          authHold.value = false;
+          rethrow;
+        }
+        if (!mounted) {
+          authHold.value = false;
+          return;
+        }
+        setState(() => _verified = true);
+        await Future<void>.delayed(verifiedPause(context));
+        authHold.value = false;
+        if (mounted) context.go('/home');
       }
     } catch (e) {
       if (!mounted) return;
@@ -134,7 +148,7 @@ class _CreateAccountState extends ConsumerState<CreateAccountScreen> {
             ),
           ),
         ] else
-          CodeBoxes(key: const ValueKey('code'), checking: _busy, controller: _code, error: _error, onSubmitted: (_) => _submit()),
+          CodeBoxes(key: const ValueKey('code'), checking: _busy && !_verified, verified: _verified, controller: _code, error: _error, onSubmitted: (_) => _submit()),
       ],
       actions: [
         const SizedBox(height: 20),

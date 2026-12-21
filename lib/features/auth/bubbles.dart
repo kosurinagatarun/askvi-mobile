@@ -85,7 +85,7 @@ class _ProblemBalloonsState extends State<ProblemBalloons> with SingleTickerProv
       }
     } else {
       _doneAt = _doneAt < 0 ? _t : _doneAt;
-      if (_t - _doneAt > 3.6) {
+      if (_t - _doneAt > 2.4) {
         // New balloons float in and it starts again.
         for (var i = 0; i < 5; i++) {
           _popAt[i] = null;
@@ -121,9 +121,11 @@ class _ProblemBalloonsState extends State<ProblemBalloons> with SingleTickerProv
                 final pop = _popAt[i];
                 final age = pop == null ? -1.0 : _t - pop;
                 final born = _still ? 1.0 : Curves.easeOutBack.transform(((_t - _cycle - i * .15) / .7).clamp(0.0, 1.0));
-                final bob = _still ? 0.0 : math.sin(_t * .9 + i * 1.7) * 7;
-                final sway = _still ? 0.0 : math.cos(_t * .6 + i * 2.1) * 6;
-                final cx = item.fx * (w - d) + d / 2 + sway, cy = top + item.fy * (fieldH - d) + d / 2 + bob;
+                // Each balloon wanders slowly over the whole field on its own loop.
+                final rx = (w - d) / 2, ry = (fieldH - d) / 2;
+                final px = _still ? item.fx * 2 - 1 : math.sin(_t * (.16 + i * .035) + i * 2.3);
+                final py = _still ? item.fy * 2 - 1 : math.cos(_t * (.13 + i * .03) + i * 1.4);
+                final cx = w / 2 + px * rx, cy = top + fieldH / 2 + py * ry;
                 if (age > .5) continue;
                 final scale = age < 0 ? born : 1 + age * .5;
                 final opacity = age < 0 ? born.clamp(0.0, 1.0) : (1 - age / .5).clamp(0.0, 1.0);
@@ -183,7 +185,7 @@ class _ProblemBalloonsState extends State<ProblemBalloons> with SingleTickerProv
                   }
                 }
                 final shown = cards.length > 2 ? cards.sublist(cards.length - 2) : cards;
-                final fading = _doneAt >= 0 ? (1 - ((_t - _doneAt - 2.8) / .8)).clamp(0.0, 1.0) : 1.0;
+                final fading = _doneAt >= 0 ? (1 - ((_t - _doneAt - 1.6) / .8)).clamp(0.0, 1.0) : 1.0;
                 for (final (n, card) in shown.indexed) {
                   children.add(
                     Positioned(
@@ -223,9 +225,9 @@ class _Balloon extends StatelessWidget {
       DecoratedBox(
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          gradient: const RadialGradient(center: Alignment(-.35, -.45), radius: 1.0, colors: [Color(0x55FFFFFF), Color(0x12FFFFFF)]),
-          border: Border.all(color: ring, width: 2),
-          boxShadow: [const BoxShadow(color: Color(0x33000000), blurRadius: 16, offset: Offset(0, 8)), BoxShadow(color: ring.withValues(alpha: .28), blurRadius: 18)],
+          gradient: const RadialGradient(center: Alignment(-.35, -.45), radius: 1.0, colors: [Color(0x2EFFFFFF), Color(0x05FFFFFF)]),
+          border: Border.all(color: ring.withValues(alpha: .75), width: 1.5),
+          boxShadow: [BoxShadow(color: ring.withValues(alpha: .18), blurRadius: 18)],
         ),
         child: Padding(
           padding: const EdgeInsets.all(12),

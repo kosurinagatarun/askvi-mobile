@@ -6,6 +6,16 @@ import 'package:flutter/services.dart';
 import '../../design/tokens.dart';
 import '../../l10n/l10n.dart';
 
+/// True while the "Verified" moment plays after a right code, so the router waits before moving on.
+final authHold = ValueNotifier<bool>(false);
+
+/// How long "Verified" stays on screen (none in tests, which wait for the screen to go quiet).
+Duration verifiedPause(BuildContext context) =>
+    (!kIsWeb && Platform.environment['FLUTTER_TEST'] == 'true') ||
+        MediaQuery.disableAnimationsOf(context)
+    ? Duration.zero
+    : const Duration(milliseconds: 1700);
+
 /// Six boxes for the emailed code. One real field lies over them, so typing,
 /// pasting and the phone's code suggestion all work as usual.
 class CodeBoxes extends StatefulWidget {
@@ -15,10 +25,14 @@ class CodeBoxes extends StatefulWidget {
     this.error,
     this.onSubmitted,
     this.checking = false,
+    this.verified = false,
   });
 
   /// The code is being checked: the boxes fold into a ring of petals that spins.
   final bool checking;
+
+  /// The code was right: a circle fills, a tick draws itself slowly, and "Verified" fades in.
+  final bool verified;
   final TextEditingController controller;
   final String? error;
   final ValueChanged<String>? onSubmitted;
@@ -78,7 +92,9 @@ class _CodeBoxesState extends State<CodeBoxes> with TickerProviderStateMixin {
             child: Stack(
               children: [
                 ExcludeSemantics(
-                  child: widget.checking && code.length == 6
+                  child: widget.verified
+                      ? const _Verified()
+                      : widget.checking && code.length == 6
                       ? _Petals(_spin, still: _still)
                       : AnimatedBuilder(
                           animation: _shake,
@@ -242,4 +258,84 @@ class _PetalPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_PetalPainter old) => old.t != t;
+}
+
+/// A blue circle that grows, a tick that draws itself, then the word "Verified": slow on purpose.
+class _Verified extends StatelessWidget {
+  const _Verified();
+  @override
+  Widget build(BuildContext context) => TweenAnimationBuilder<double>(
+    tween: Tween(begin: 0, end: 1),
+    duration: const Duration(milliseconds: 1500),
+    builder: (_, t, _) {
+      final grow = Curves.easeOutBack.transform((t / .35).clamp(0.0, 1.0));
+      final tick = Curves.easeInOut.transform(((t - .3) / .45).clamp(0.0, 1.0));
+      final word = Curves.easeOut.transform(((t - .65) / .35).clamp(0.0, 1.0));
+      return Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Transform.scale(
+            scale: grow,
+            child: SizedBox(
+              width: 50,
+              height: 50,
+              child: CustomPaint(painter: _TickPainter(tick)),
+            ),
+          ),
+          const SizedBox(width: 12),
+          Flexible(
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Opacity(
+                opacity: word,
+                child: Transform.translate(
+                  offset: Offset((1 - word) * 10, 0),
+                  child: Text(
+                    context.l10n.codeVerified,
+                    style: const TextStyle(
+                      fontSize: 22,
+                      fontWeight: FontWeight.w500,
+                      color: Color(0xFF2B5BE0),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
+      );
+    },
+  );
+}
+
+class _TickPainter extends CustomPainter {
+  _TickPainter(this.t);
+  final double t;
+  @override
+  void paint(Canvas canvas, Size size) {
+    final c = size.center(Offset.zero);
+    canvas.drawCircle(
+      c,
+      size.width / 2,
+      Paint()..color = const Color(0xFF2B5BE0),
+    );
+    final path = Path()
+      ..moveTo(size.width * .28, size.height * .52)
+      ..lineTo(size.width * .45, size.height * .68)
+      ..lineTo(size.width * .74, size.height * .34);
+    for (final m in path.computeMetrics()) {
+      canvas.drawPath(
+        m.extractPath(0, m.length * t),
+        Paint()
+          ..color = Colors.white
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 4.5
+          ..strokeCap = StrokeCap.round
+          ..strokeJoin = StrokeJoin.round,
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(_TickPainter old) => old.t != t;
 }

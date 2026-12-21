@@ -6706,4 +6706,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get doneCt => 'ضريبة الشركات جاهزة';
+
+  @override
+  String get codeVerified => 'تم التحقق';
 }

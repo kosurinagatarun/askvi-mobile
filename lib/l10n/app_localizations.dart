@@ -12138,6 +12138,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Corporate tax ready'**
   String get doneCt;
+
+  /// No description provided for @codeVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified'**
+  String get codeVerified;
 }
 
 class _AppLocalizationsDelegate

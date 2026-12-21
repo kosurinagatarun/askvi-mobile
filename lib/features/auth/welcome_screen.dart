@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -23,107 +24,80 @@ class WelcomeScreen extends ConsumerWidget {
       backgroundColor: const Color(0xFF0B1B4D),
       body: DecoratedBox(
         decoration: const BoxDecoration(
-          gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFF2B5BE0), Color(0xFF1E3A8A), Color(0xFF0B1B4D)]),
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [Color(0xFF2B5BE0), Color(0xFF1E3A8A), Color(0xFF0B1B4D)],
+          ),
         ),
-        child: Stack(
-          children: [
-            // A warm glow low on the screen, the amber of the brand.
-            const Positioned(
-              left: -140,
-              right: -140,
-              bottom: -300,
-              height: 600,
-              child: DecoratedBox(
-                decoration: BoxDecoration(gradient: RadialGradient(colors: [Color(0x66F5A30F), Color(0x00F5A30F)], radius: .5)),
-              ),
-            ),
-            Positioned.fill(
-              child: SafeArea(
-                bottom: false,
-                child: Padding(
-                  padding: const EdgeInsets.only(top: 56, bottom: 262),
-                  child: const ProblemBalloons(),
-                ),
-              ),
-            ),
-            // Keeps the words and buttons easy to read where bubbles drift behind them.
-            const Positioned(
-              left: 0,
-              right: 0,
-              bottom: 0,
-              height: 320,
-              child: IgnorePointer(child: DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0x000B1B4D), Color(0xB30B1B4D)])))),
-            ),
-            SafeArea(
-              child: Align(
-                alignment: AlignmentDirectional.topStart,
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(24, 14, 24, 0),
-                  child: Image.asset('assets/brand/logo-white.png', height: 30, semanticLabel: 'AskVi'),
-                ),
-              ),
-            ),
-            SafeArea(
-              child: Center(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 520),
-                  child: LayoutBuilder(
-                    builder: (context, c) {
-                      // The bubbles take the space the words and buttons leave; with huge text the page scrolls.
-                      final scale = MediaQuery.textScalerOf(context).scale(1);
-                      return SingleChildScrollView(
-                        child: ConstrainedBox(
-                          constraints: BoxConstraints(minHeight: c.maxHeight),
+        child: SafeArea(
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 520),
+              // Logo, then the balloons (they take whatever room is left), then the words and buttons:
+              // nothing can lie on top of anything else. Huge text scrolls instead.
+              child: LayoutBuilder(
+                builder: (context, c) => SingleChildScrollView(
+                  child: SizedBox(
+                    height: math.max(c.maxHeight, 440 + 260 * MediaQuery.textScalerOf(context).scale(1)),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.fromLTRB(24, 14, 24, 0),
+                          child: Align(
+                            alignment: AlignmentDirectional.centerStart,
+                            child: Image.asset(
+                              'assets/brand/logo-white.png',
+                              height: 30,
+                              semanticLabel: 'AskVi',
+                            ),
+                          ),
+                        ),
+                        const Expanded(child: ProblemBalloons()),
+                        Padding(
+                          padding: const EdgeInsets.fromLTRB(24, 8, 24, 20),
                           child: Column(
-                            mainAxisAlignment: MainAxisAlignment.end,
                             crossAxisAlignment: CrossAxisAlignment.stretch,
                             children: [
-                              SizedBox(height: (c.maxHeight - 56 - 330 * scale).clamp(60.0, 900.0)),
-                              Padding(
-                                padding: const EdgeInsets.symmetric(horizontal: 24),
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(title, style: const TextStyle(fontSize: 32, height: 1.12, fontWeight: FontWeight.w300, letterSpacing: -.9, color: Colors.white)),
-                                  ],
+                              Text(
+                                title,
+                                style: const TextStyle(
+                                  fontSize: 30,
+                                  height: 1.12,
+                                  fontWeight: FontWeight.w300,
+                                  letterSpacing: -.8,
+                                  color: Colors.white,
                                 ),
                               ),
-                              const SizedBox(height: AP.s5),
-                              Padding(
-                                padding: const EdgeInsets.fromLTRB(24, 0, 24, 20),
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                                  children: [
-                                    ApButton(
-                                      l.signIn,
-                                      kind: BtnKind.glassLight,
-                                      onPressed: () {
-                                        HapticFeedback.lightImpact();
-                                        context.push('/sign-in');
-                                      },
-                                    ),
-                                    const SizedBox(height: 12),
-                                    ApButton(
-                                      l.createAccount,
-                                      kind: BtnKind.glassDark,
-                                      onPressed: () {
-                                        HapticFeedback.lightImpact();
-                                        context.push('/create-account');
-                                      },
-                                    ),
-                                  ],
-                                ),
+                              const SizedBox(height: AP.s4),
+                              ApButton(
+                                l.signIn,
+                                kind: BtnKind.glassLight,
+                                onPressed: () {
+                                  HapticFeedback.lightImpact();
+                                  context.push('/sign-in');
+                                },
+                              ),
+                              const SizedBox(height: 12),
+                              ApButton(
+                                l.createAccount,
+                                kind: BtnKind.glassDark,
+                                onPressed: () {
+                                  HapticFeedback.lightImpact();
+                                  context.push('/create-account');
+                                },
                               ),
                             ],
                           ),
                         ),
-                      );
-                    },
+                      ],
+                    ),
                   ),
                 ),
               ),
             ),
-          ],
+          ),
         ),
       ),
     );

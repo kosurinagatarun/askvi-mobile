@@ -22,7 +22,7 @@ class SignInScreen extends ConsumerStatefulWidget {
 class _SignInState extends ConsumerState<SignInScreen> {
   final _email = TextEditingController();
   final _code = TextEditingController();
-  bool _codeStep = false, _busy = false;
+  bool _codeStep = false, _busy = false, _verified = false;
   String? _error;
 
   @override
@@ -57,7 +57,21 @@ class _SignInState extends ConsumerState<SignInScreen> {
           await repo.sendCode(_email.text.trim());
           if (mounted) setState(() => _codeStep = true);
         } else {
-          await repo.verifyCode(_email.text.trim(), _code.text.trim());
+          authHold.value = true; // stay here while "Verified" plays
+          try {
+            await repo.verifyCode(_email.text.trim(), _code.text.trim());
+          } catch (_) {
+            authHold.value = false;
+            rethrow;
+          }
+          if (!mounted) {
+            authHold.value = false;
+            return;
+          }
+          setState(() => _verified = true);
+          await Future<void>.delayed(verifiedPause(context));
+          authHold.value = false;
+          if (mounted) context.go('/home');
         }
       });
 
@@ -99,7 +113,7 @@ class _SignInState extends ConsumerState<SignInScreen> {
               error: _error,
               onSubmitted: (_) => _submit())
         else
-          CodeBoxes(key: const ValueKey('code'), checking: _busy, controller: _code, error: _error, onSubmitted: (_) => _submit()),
+          CodeBoxes(key: const ValueKey('code'), checking: _busy && !_verified, verified: _verified, controller: _code, error: _error, onSubmitted: (_) => _submit()),
       ],
       actions: [
         const SizedBox(height: 20),

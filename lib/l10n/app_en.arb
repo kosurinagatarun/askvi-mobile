@@ -3521,5 +3521,6 @@
   "donePayroll": "Payroll file ready",
   "doneReminder": "Expiry reminder set",
   "doneVat": "VAT filing ready",
-  "doneCt": "Corporate tax ready"
+  "doneCt": "Corporate tax ready",
+  "codeVerified": "Verified"
 }

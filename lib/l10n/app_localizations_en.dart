@@ -6778,4 +6778,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get doneCt => 'Corporate tax ready';
+
+  @override
+  String get codeVerified => 'Verified';
 }

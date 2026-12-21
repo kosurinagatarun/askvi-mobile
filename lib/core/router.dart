@@ -14,6 +14,7 @@ import '../features/auth/sign_in_screen.dart';
 import '../features/auth/two_step_screen.dart';
 import '../features/auth/create_account_screen.dart';
 import '../features/auth/welcome_screen.dart';
+import '../features/auth/code_step.dart' show authHold;
 import '../features/books/books_screens.dart';
 import '../features/books/estimate_screens.dart';
 import '../features/books/ledger_screens.dart';
@@ -155,6 +156,8 @@ final routerProvider = Provider<GoRouter>((ref) {
       if (repo.needsTwoStep) return here == '/two-step' ? null : '/two-step';
       final inAuth = here == '/intro' || here == '/welcome' || here == '/sign-in' || here == '/create-account' || here == '/two-step';
       if (!repo.signedIn) return inAuth && here != '/two-step' ? null : '/welcome';
+      // The code was right: let "Verified" play before moving on.
+      if (authHold.value && (here == '/sign-in' || here == '/create-account')) return null;
       if (prefs.setup) return here == '/setup' ? null : '/setup';
       if (inAuth || here == '/setup') return '/home';
       return null;

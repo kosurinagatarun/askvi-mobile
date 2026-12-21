@@ -3,7 +3,7 @@ import 'adaptive/sheet.dart' show SheetScope;
 import 'icons.dart';
 import 'tokens.dart';
 
-enum BtnKind { primary, amber, secondary, ghost, ghostOnBlue, danger }
+enum BtnKind { primary, amber, secondary, ghost, ghostOnBlue, danger, glassLight, glassDark }
 
 /// 48px button. One primary per screen; amber only for Vi or the key action.
 class ApButton extends StatelessWidget {
@@ -25,6 +25,9 @@ class ApButton extends StatelessWidget {
       BtnKind.ghost => (Colors.transparent, AP.mid, null, null),
       BtnKind.ghostOnBlue => (Colors.transparent, AP.onBlue, null, null),
       BtnKind.danger => (AP.neg, AP.onBlue, null, null),
+      // On the navy welcome screen: a white pill and a dark glass pill.
+      BtnKind.glassLight => (Colors.white, const Color(0xFF0B1B4D), null, null),
+      BtnKind.glassDark => (const Color(0x66000000), Colors.white, const Color(0x44FFFFFF), null),
     };
     final child = Opacity(
       opacity: enabled || loading ? 1 : .45,

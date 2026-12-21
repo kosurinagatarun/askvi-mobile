@@ -4,8 +4,9 @@ import 'package:flutter_test/flutter_test.dart';
 
 /// From the welcome screen to Home in demo mode, in any language.
 Future<void> signInDemo(WidgetTester t) async {
-  await t.ensureVisible(find.byType(ApButton).last);
-  await t.tap(find.byType(ApButton).last);
+  // Welcome: Sign in is the first button.
+  await t.ensureVisible(find.byType(ApButton).first);
+  await t.tap(find.byType(ApButton).first);
   await t.pumpAndSettle();
   await t.enterText(find.byType(TextField), 'sara@alnoor-trading.ae');
   await t.ensureVisible(find.byType(ApButton).first);

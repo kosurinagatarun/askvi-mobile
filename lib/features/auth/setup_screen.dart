@@ -17,7 +17,7 @@ import '../workspace/parts.dart';
 import '../referrals/referrals.dart' show showReferralCodeSheet;
 import '../company/companies.dart' show companiesProvider;
 
-enum _Step { protect, camera, done }
+enum _Step { notify, camera, lock, done }
 
 /// After the first sign-in: notifications, app lock, then in.
 class SetupScreen extends ConsumerStatefulWidget {
@@ -28,10 +28,11 @@ class SetupScreen extends ConsumerStatefulWidget {
 
 class _SetupState extends ConsumerState<SetupScreen> {
   /// Only phones can receive notifications.
-  _Step _step = _Step.protect;
+  _Step _step = !kIsWeb && (defaultTargetPlatform == TargetPlatform.android || defaultTargetPlatform == TargetPlatform.iOS)
+      ? _Step.notify
+      : _Step.lock;
   bool _canLock = false;
   bool _busy = false;
-  bool _notify = true, _lock = true;
 
   @override
   void initState() {
@@ -40,15 +41,14 @@ class _SetupState extends ConsumerState<SetupScreen> {
       if (!mounted) return;
       setState(() {
         _canLock = can;
-        _lock = can;
-        if (!can && !_isPhone && _step == _Step.protect) _step = _Step.done;
+        if (!can && _step == _Step.lock) _step = _Step.done;
       });
     });
   }
 
-  void _afterProtect() => setState(() => _step = _isPhone ? _Step.camera : _Step.done);
+  void _afterNotify() => setState(() => _step = _isPhone ? _Step.camera : (_canLock ? _Step.lock : _Step.done));
 
-  void _afterCamera() => setState(() => _step = _Step.done);
+  void _afterCamera() => setState(() => _step = _canLock ? _Step.lock : _Step.done);
 
   static bool get _isPhone => !kIsWeb && (defaultTargetPlatform == TargetPlatform.android || defaultTargetPlatform == TargetPlatform.iOS);
 
@@ -62,21 +62,21 @@ class _SetupState extends ConsumerState<SetupScreen> {
     _afterCamera();
   }
 
-  /// Applies the two switches: the phone asks for notifications, and for its face or fingerprint check.
-  Future<void> _applyProtect() async {
+  Future<void> _allow() async {
     setState(() => _busy = true);
-    if (_notify && _isPhone) {
-      try {
-        await ref.read(pushProvider).start(); // the phone asks here
-      } catch (_) {}
-    }
-    if (_lock && _canLock && mounted) {
-      final lock = ref.read(deviceLockProvider);
-      if (await lock.authenticate(context.l10n.unlockReason)) await lock.setEnabled(true);
-    }
+    try {
+      await ref.read(pushProvider).start(); // the phone asks here
+    } catch (_) {}
     if (!mounted) return;
     _busy = false;
-    _afterProtect();
+    _afterNotify();
+  }
+
+  Future<void> _turnOnLock() async {
+    final lock = ref.read(deviceLockProvider);
+    if (!await lock.authenticate(context.l10n.unlockReason)) return;
+    await lock.setEnabled(true);
+    if (mounted) setState(() => _step = _Step.done);
   }
 
   void _finish(String path) {
@@ -90,14 +90,14 @@ class _SetupState extends ConsumerState<SetupScreen> {
     final l = context.l10n;
     final hasCompanies = (ref.watch(companiesProvider).value ?? const []).isNotEmpty;
     final (icon, amber, title, body, buttons) = switch (_step) {
-      _Step.protect => (
-        TI.lockOpen,
-        false,
-        l.setupProtectTitle,
-        l.setupProtectBody,
+      _Step.notify => (
+        TI.bell,
+        true,
+        l.setupNotifyTitle,
+        l.setupNotifyBody,
         [
-          ApButton(l.continueLabel, loading: _busy, onPressed: _applyProtect),
-          ApButton(l.notNow, kind: BtnKind.ghost, onPressed: _afterProtect),
+          ApButton(l.allowNotificationsLabel, loading: _busy, onPressed: _allow),
+          ApButton(l.notNow, kind: BtnKind.ghost, onPressed: _afterNotify),
         ],
       ),
       _Step.camera => (
@@ -108,6 +108,16 @@ class _SetupState extends ConsumerState<SetupScreen> {
         [
           ApButton(l.continueLabel, loading: _busy, onPressed: _allowCamera),
           ApButton(l.notNow, kind: BtnKind.ghost, onPressed: _afterCamera),
+        ],
+      ),
+      _Step.lock => (
+        TI.lockOpen,
+        false,
+        l.setupLockTitle,
+        l.setupLockBody,
+        [
+          ApButton(l.turnOn, onPressed: _turnOnLock),
+          ApButton(l.notNow, kind: BtnKind.ghost, onPressed: () => setState(() => _step = _Step.done)),
         ],
       ),
       // A returning client (new phone or reinstall) already has companies: send them home, not to Add company.
@@ -133,8 +143,9 @@ class _SetupState extends ConsumerState<SetupScreen> {
       ),
     };
     final script = switch (_step) {
-      _Step.protect => l.handSetupProtect,
+      _Step.notify => l.handSetupNotify,
       _Step.camera => l.handSetupCamera,
+      _Step.lock => l.handSetupLock,
       _Step.done => l.handSetupDone,
     };
     final actions = Column(
@@ -159,13 +170,6 @@ class _SetupState extends ConsumerState<SetupScreen> {
           Text(title, textAlign: TextAlign.center, style: const TextStyle(fontSize: 28, height: 1.15, fontWeight: FontWeight.w300, letterSpacing: -.6)),
           const SizedBox(height: AP.s2),
           Text(body, textAlign: TextAlign.center, style: const TextStyle(color: AP.t2, fontSize: 15, height: 1.55)),
-          if (_step == _Step.protect) ...[
-            const SizedBox(height: AP.s4),
-            CardList([
-              if (_isPhone) ApRow(title: l.protectNotifyTitle, subtitle: l.protectNotifySub, icon: TI.bell, trailing: Switch.adaptive(value: _notify, onChanged: (v) => setState(() => _notify = v))),
-              if (_canLock) ApRow(title: l.protectLockTitle, subtitle: l.protectLockSub, icon: TI.lockOpen, trailing: Switch.adaptive(value: _lock, onChanged: (v) => setState(() => _lock = v))),
-            ]),
-          ],
           if (_step == _Step.camera) ...[
             const SizedBox(height: AP.s4),
             CardList([

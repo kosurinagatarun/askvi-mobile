@@ -42,12 +42,14 @@ void main() {
       expect(prefs.intro, isFalse);
 
       await signInDemo(t);
-      expect(find.text(l.setupProtectTitle), findsWidgets);
-      final go = find.widgetWithText(ApButton, l.continueLabel);
-      await t.ensureVisible(go);
-      await t.tap(go);
+      expect(find.text(l.setupNotifyTitle), findsWidgets);
+      final allow = find.widgetWithText(ApButton, l.allowNotificationsLabel);
+      await t.ensureVisible(allow);
+      await t.tap(allow);
       await t.pumpAndSettle();
       expect(find.text(l.setupCameraTitle), findsOneWidget);
+      await tap(t, l.notNow);
+      expect(find.text(l.setupLockTitle), findsOneWidget);
       await tap(t, l.notNow);
       await tap(t, l.goHome);
       expect(find.text(l.homeTitle), findsOneWidget);

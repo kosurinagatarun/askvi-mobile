@@ -1,7 +1,7 @@
 name: askvi_app
 description: "AskVi for iPhone, iPad, Android, Windows and macOS."
 publish_to: 'none'
-version: 1.0.22+32
+version: 1.0.18+34
 
 environment:
   sdk: ^3.10.1

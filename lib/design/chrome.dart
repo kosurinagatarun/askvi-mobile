@@ -461,8 +461,7 @@ class ArtPage extends StatelessWidget {
 }
 
 /// The title block of a page: a handwritten line, a light headline, a short line below.
-/// As the page scrolls the big title shrinks and fades; the small title in the top bar stays.
-class ApHero extends StatefulWidget {
+class ApHero extends StatelessWidget {
   const ApHero({super.key, required this.title, this.script, this.sub, this.badge, this.size = 36});
   final String title;
   final String? script;
@@ -470,62 +469,22 @@ class ApHero extends StatefulWidget {
   final Widget? badge;
   final double size;
   @override
-  State<ApHero> createState() => _ApHeroState();
-}
-
-class _ApHeroState extends State<ApHero> {
-  ScrollPosition? _position;
-  double _progress = 0;
-
-  void _onScroll() {
-    final p = _position;
-    if (p == null || !p.hasPixels) return;
-    final next = ((p.pixels - 8) / 90).clamp(0.0, 1.0);
-    if ((next - _progress).abs() > .01) setState(() => _progress = next);
-  }
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    final next = Scrollable.maybeOf(context)?.position;
-    if (next != _position) {
-      _position?.removeListener(_onScroll);
-      _position = next?..addListener(_onScroll);
-    }
-  }
-
-  @override
-  void dispose() {
-    _position?.removeListener(_onScroll);
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final still = MediaQuery.disableAnimationsOf(context);
-    final t = still ? 0.0 : _progress;
-    final body = Padding(
-      padding: const EdgeInsets.only(top: 8, bottom: 4),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          if (widget.script != null) ...[HandText(widget.script!), const SizedBox(height: 2)],
-          Wrap(
-            crossAxisAlignment: WrapCrossAlignment.center,
-            spacing: 12,
-            children: [
-              Text(widget.title, style: TextStyle(fontSize: widget.size, fontWeight: FontWeight.w300, letterSpacing: -widget.size * .025, height: 1.08)),
-              ?widget.badge,
-            ],
-          ),
-          if (widget.sub != null) Padding(padding: const EdgeInsets.only(top: 8), child: Text(widget.sub!, style: const TextStyle(fontSize: 14.5, color: AP.t2, height: 1.45))),
-        ],
-      ),
-    );
-    if (t == 0) return body;
-    return Opacity(
-      opacity: 1 - t * .85,
-      child: Transform.scale(scale: 1 - .08 * t, alignment: AlignmentDirectional.topStart, child: body),
-    );
-  }
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(top: 8, bottom: 4),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (script != null) ...[HandText(script!), const SizedBox(height: 2)],
+        Wrap(
+          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: 12,
+          children: [
+            Text(title, style: TextStyle(fontSize: size, fontWeight: FontWeight.w300, letterSpacing: -size * .025, height: 1.08)),
+            ?badge,
+          ],
+        ),
+        if (sub != null) Padding(padding: const EdgeInsets.only(top: 8), child: Text(sub!, style: const TextStyle(fontSize: 14.5, color: AP.t2, height: 1.45))),
+      ],
+    ),
+  );
 }

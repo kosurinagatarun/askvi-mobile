@@ -14,7 +14,6 @@ import '../features/auth/sign_in_screen.dart';
 import '../features/auth/two_step_screen.dart';
 import '../features/auth/create_account_screen.dart';
 import '../features/auth/welcome_screen.dart';
-import '../features/auth/code_step.dart' show authHold;
 import '../features/books/books_screens.dart';
 import '../features/books/estimate_screens.dart';
 import '../features/books/ledger_screens.dart';
@@ -111,39 +110,6 @@ Widget _page(NavPage page) => switch (page.path) {
   _ => ComingSoon(page.label),
 };
 
-/// Sign-in and sign-up rise from the bottom like a sheet. The page covers the whole screen while it moves,
-/// so the screen under it never shows through.
-Page<void> _risePage(GoRouterState state, Widget child) => CustomTransitionPage<void>(
-  key: state.pageKey,
-  opaque: false,
-  barrierColor: const Color(0x66000000),
-  child: _Sheet(child),
-  transitionDuration: const Duration(milliseconds: 380),
-  reverseTransitionDuration: const Duration(milliseconds: 300),
-  transitionsBuilder: (context, animation, _, page) => SlideTransition(
-    position: Tween(begin: const Offset(0, 1), end: Offset.zero).animate(CurvedAnimation(parent: animation, curve: Curves.easeOutCubic, reverseCurve: Curves.easeInCubic)),
-    child: page,
-  ),
-);
-
-/// The form sits in a rounded sheet over the welcome screen, so the bubbles keep moving above it.
-class _Sheet extends StatelessWidget {
-  const _Sheet(this.child);
-  final Widget child;
-  @override
-  Widget build(BuildContext context) => Column(
-    children: [
-      SizedBox(height: MediaQuery.sizeOf(context).height >= 740 && MediaQuery.sizeOf(context).width < 700 ? 90 : 0),
-      Expanded(
-        child: ClipRRect(
-          borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
-          child: MediaQuery.removePadding(context: context, removeTop: true, child: child),
-        ),
-      ),
-    ],
-  );
-}
-
 final routerProvider = Provider<GoRouter>((ref) {
   final repo = ref.watch(authRepositoryProvider);
   final changes = _Stream(repo.changes);
@@ -156,8 +122,6 @@ final routerProvider = Provider<GoRouter>((ref) {
       if (repo.needsTwoStep) return here == '/two-step' ? null : '/two-step';
       final inAuth = here == '/intro' || here == '/welcome' || here == '/sign-in' || here == '/create-account' || here == '/two-step';
       if (!repo.signedIn) return inAuth && here != '/two-step' ? null : '/welcome';
-      // The code was right: let "Verified" play before moving on.
-      if (authHold.value && (here == '/sign-in' || here == '/create-account')) return null;
       if (prefs.setup) return here == '/setup' ? null : '/setup';
       if (inAuth || here == '/setup') return '/home';
       return null;
@@ -167,8 +131,8 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/intro', builder: (_, _) => const IntroScreen()),
       GoRoute(path: '/setup', builder: (_, _) => const SetupScreen()),
       GoRoute(path: '/welcome', builder: (_, _) => const WelcomeScreen()),
-      GoRoute(path: '/sign-in', pageBuilder: (_, state) => _risePage(state, const SignInScreen())),
-      GoRoute(path: '/create-account', pageBuilder: (_, state) => _risePage(state, const CreateAccountScreen())),
+      GoRoute(path: '/sign-in', builder: (_, _) => const SignInScreen()),
+      GoRoute(path: '/create-account', builder: (_, _) => const CreateAccountScreen()),
       GoRoute(path: '/two-step', builder: (_, _) => const TwoStepScreen()),
       GoRoute(path: '/agreements', builder: (_, _) => const AgreementsScreen()),
       GoRoute(path: '/legal', builder: (_, _) => const LegalScreen()),

@@ -19,7 +19,6 @@ class WelcomeScreen extends ConsumerWidget {
     final saved = ref.watch(onboardingProvider).content?.welcome;
     // The words from admin, or the ones the app was built with.
     final title = saved?.title.of(language) ?? l.welcomeTitle;
-    final body = saved?.body.of(language) ?? l.welcomeBody;
     return Scaffold(
       backgroundColor: const Color(0xFF0B1B4D),
       body: DecoratedBox(
@@ -42,8 +41,8 @@ class WelcomeScreen extends ConsumerWidget {
               child: SafeArea(
                 bottom: false,
                 child: Padding(
-                  padding: const EdgeInsets.only(top: 56, bottom: 270),
-                  child: FloatingBubbles(labels: [l.navInvoices, l.navVat, l.navPayroll, l.navCompliance, l.navDocuments, l.navBooks], team: const ['Akash · Books', 'Raya · Payroll', 'Sarah · Compliance', 'Vi · Ask anything']),
+                  padding: const EdgeInsets.only(top: 56, bottom: 262),
+                  child: const ProblemBalloons(),
                 ),
               ),
             ),
@@ -86,8 +85,6 @@ class WelcomeScreen extends ConsumerWidget {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(title, style: const TextStyle(fontSize: 32, height: 1.12, fontWeight: FontWeight.w300, letterSpacing: -.9, color: Colors.white)),
-                                    const SizedBox(height: AP.s2),
-                                    Text(body, style: const TextStyle(fontSize: 15, height: 1.5, color: Color(0xCCFFFFFF))),
                                   ],
                                 ),
                               ),

@@ -6650,4 +6650,60 @@ class AppLocalizationsAr extends AppLocalizations {
   String dictCheckBeforeSend(String items) {
     return 'راجع قبل الإرسال: $items';
   }
+
+  @override
+  String get setupProtectTitle => 'ابقَ محمياً';
+
+  @override
+  String get setupProtectBody =>
+      'فعّل ما تريد. يمكنك تغييره لاحقاً من الإعدادات.';
+
+  @override
+  String get protectNotifyTitle => 'الإشعارات';
+
+  @override
+  String get protectNotifySub =>
+      'تذكيرات الرخصة وضريبة القيمة المضافة والرواتب';
+
+  @override
+  String get protectLockTitle => 'قفل الوجه أو البصمة';
+
+  @override
+  String get protectLockSub => 'افتح AskVi بوجهك أو ببصمتك';
+
+  @override
+  String get handSetupProtect => 'شيئان سريعان';
+
+  @override
+  String get problemInvoices => 'فواتير متراكمة؟';
+
+  @override
+  String get problemReceipts => 'إيصالات ضائعة؟';
+
+  @override
+  String get problemPayroll => 'ملف الرواتب؟';
+
+  @override
+  String get problemLicence => 'رخصة توشك على الانتهاء؟';
+
+  @override
+  String get problemTax => 'ضريبة القيمة المضافة وضريبة الشركات؟';
+
+  @override
+  String get doneInvoice => 'تم إنشاء الفاتورة';
+
+  @override
+  String get doneExpense => 'تم تسجيل المصروف';
+
+  @override
+  String get donePayroll => 'ملف الرواتب جاهز';
+
+  @override
+  String get doneReminder => 'تم ضبط تذكير الانتهاء';
+
+  @override
+  String get doneVat => 'إقرار القيمة المضافة جاهز';
+
+  @override
+  String get doneCt => 'ضريبة الشركات جاهزة';
 }

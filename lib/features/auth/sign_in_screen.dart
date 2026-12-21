@@ -99,7 +99,7 @@ class _SignInState extends ConsumerState<SignInScreen> {
               error: _error,
               onSubmitted: (_) => _submit())
         else
-          CodeBoxes(key: const ValueKey('code'), controller: _code, error: _error, onSubmitted: (_) => _submit()),
+          CodeBoxes(key: const ValueKey('code'), checking: _busy, controller: _code, error: _error, onSubmitted: (_) => _submit()),
       ],
       actions: [
         const SizedBox(height: 20),

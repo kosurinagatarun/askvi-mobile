@@ -1,3 +1,6 @@
+import 'dart:io' show Platform;
+import 'dart:math' as math;
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../../design/tokens.dart';
@@ -6,7 +9,16 @@ import '../../l10n/l10n.dart';
 /// Six boxes for the emailed code. One real field lies over them, so typing,
 /// pasting and the phone's code suggestion all work as usual.
 class CodeBoxes extends StatefulWidget {
-  const CodeBoxes({super.key, required this.controller, this.error, this.onSubmitted});
+  const CodeBoxes({
+    super.key,
+    required this.controller,
+    this.error,
+    this.onSubmitted,
+    this.checking = false,
+  });
+
+  /// The code is being checked: the boxes fold into a ring of petals that spins.
+  final bool checking;
   final TextEditingController controller;
   final String? error;
   final ValueChanged<String>? onSubmitted;
@@ -14,8 +26,29 @@ class CodeBoxes extends StatefulWidget {
   State<CodeBoxes> createState() => _CodeBoxesState();
 }
 
-class _CodeBoxesState extends State<CodeBoxes> {
+class _CodeBoxesState extends State<CodeBoxes> with TickerProviderStateMixin {
+  late final AnimationController _shake = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 420),
+  );
+  late final AnimationController _spin = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1100),
+  );
+  bool get _still =>
+      (!kIsWeb && Platform.environment['FLUTTER_TEST'] == 'true') ||
+      MediaQuery.disableAnimationsOf(context);
+
   void _changed() => setState(() {});
+
+  @override
+  void didUpdateWidget(CodeBoxes old) {
+    super.didUpdateWidget(old);
+    if (old.error == null && widget.error != null && !_still)
+      _shake.forward(from: 0);
+    if (widget.checking && !old.checking && !_still) _spin.repeat();
+    if (!widget.checking && old.checking) _spin.stop();
+  }
 
   @override
   void initState() {
@@ -26,6 +59,8 @@ class _CodeBoxesState extends State<CodeBoxes> {
   @override
   void dispose() {
     widget.controller.removeListener(_changed);
+    _shake.dispose();
+    _spin.dispose();
     super.dispose();
   }
 
@@ -43,28 +78,70 @@ class _CodeBoxesState extends State<CodeBoxes> {
             child: Stack(
               children: [
                 ExcludeSemantics(
-                  child: Row(
-                    children: [
-                      for (var i = 0; i < 6; i++) ...[
-                        if (i > 0) const SizedBox(width: 8),
-                        Expanded(
-                          child: Container(
-                            height: 58,
-                            alignment: Alignment.center,
-                            decoration: BoxDecoration(
-                              color: Colors.white,
-                              borderRadius: BorderRadius.circular(18),
-                              border: Border.all(
-                                color: widget.error != null ? AP.neg : (i == code.length ? AP.mid : AP.line3),
-                                width: i == code.length ? 1.6 : 1,
-                              ),
+                  child: widget.checking && code.length == 6
+                      ? _Petals(_spin, still: _still)
+                      : AnimatedBuilder(
+                          animation: _shake,
+                          builder: (_, child) => Transform.translate(
+                            offset: Offset(
+                              math.sin(_shake.value * math.pi * 6) *
+                                  9 *
+                                  (1 - _shake.value),
+                              0,
                             ),
-                            child: Text(i < code.length ? code[i] : '', style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w500)),
+                            child: child,
+                          ),
+                          child: Row(
+                            children: [
+                              for (var i = 0; i < 6; i++) ...[
+                                if (i > 0) const SizedBox(width: 8),
+                                Expanded(
+                                  child: Container(
+                                    height: 58,
+                                    alignment: Alignment.center,
+                                    decoration: BoxDecoration(
+                                      color: Colors.white,
+                                      borderRadius: BorderRadius.circular(18),
+                                      border: Border.all(
+                                        color: widget.error != null
+                                            ? AP.neg
+                                            : (i == code.length
+                                                  ? AP.mid
+                                                  : AP.line3),
+                                        width: i == code.length ? 1.6 : 1,
+                                      ),
+                                    ),
+                                    child: i < code.length
+                                        ? TweenAnimationBuilder<double>(
+                                            key: ValueKey('$i${code[i]}'),
+                                            tween: Tween(
+                                              begin: _still ? 1 : .4,
+                                              end: 1,
+                                            ),
+                                            duration: const Duration(
+                                              milliseconds: 380,
+                                            ),
+                                            curve: Curves.elasticOut,
+                                            builder: (_, v, child) =>
+                                                Transform.scale(
+                                                  scale: v,
+                                                  child: child,
+                                                ),
+                                            child: Text(
+                                              code[i],
+                                              style: const TextStyle(
+                                                fontSize: 22,
+                                                fontWeight: FontWeight.w500,
+                                              ),
+                                            ),
+                                          )
+                                        : const SizedBox.shrink(),
+                                  ),
+                                ),
+                              ],
+                            ],
                           ),
                         ),
-                      ],
-                    ],
-                  ),
                 ),
                 Positioned.fill(
                   child: Semantics(
@@ -80,7 +157,10 @@ class _CodeBoxesState extends State<CodeBoxes> {
                         showCursor: false,
                         keyboardType: TextInputType.number,
                         autofillHints: const [AutofillHints.oneTimeCode],
-                        inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(6)],
+                        inputFormatters: [
+                          FilteringTextInputFormatter.digitsOnly,
+                          LengthLimitingTextInputFormatter(6),
+                        ],
                         textInputAction: TextInputAction.done,
                         onSubmitted: widget.onSubmitted,
                       ),
@@ -94,9 +174,72 @@ class _CodeBoxesState extends State<CodeBoxes> {
         if (widget.error != null)
           Padding(
             padding: const EdgeInsets.only(top: 8),
-            child: Semantics(liveRegion: true, child: Text(widget.error!, style: const TextStyle(color: AP.neg, fontSize: 12.5))),
+            child: Semantics(
+              liveRegion: true,
+              child: Text(
+                widget.error!,
+                style: const TextStyle(color: AP.neg, fontSize: 12.5),
+              ),
+            ),
           ),
       ],
     );
   }
+}
+
+/// Eight petals in the brand blue and amber, turning round while the code is checked.
+class _Petals extends StatelessWidget {
+  const _Petals(this.spin, {required this.still});
+  final Animation<double> spin;
+  final bool still;
+  static const _colors = [
+    Color(0xFF2B5BE0),
+    Color(0xFFF5A30F),
+    Color(0xFF3F6CF0),
+    Color(0xFFFFC247),
+    Color(0xFF1E3A8A),
+    Color(0xFFF5A30F),
+    Color(0xFF2B5BE0),
+    Color(0xFFFFC247),
+  ];
+  @override
+  Widget build(BuildContext context) => Center(
+    child: SizedBox(
+      width: 58,
+      height: 58,
+      child: AnimatedBuilder(
+        animation: spin,
+        builder: (_, _) =>
+            CustomPaint(painter: _PetalPainter(still ? 0 : spin.value)),
+      ),
+    ),
+  );
+}
+
+class _PetalPainter extends CustomPainter {
+  _PetalPainter(this.t);
+  final double t;
+  @override
+  void paint(Canvas canvas, Size size) {
+    final c = size.center(Offset.zero);
+    for (var i = 0; i < 8; i++) {
+      final a = i * math.pi / 4 + t * math.pi * 2;
+      final breathe = .75 + .25 * math.sin(t * math.pi * 2 + i);
+      canvas.save();
+      canvas.translate(c.dx + math.cos(a) * 20, c.dy + math.sin(a) * 20);
+      canvas.rotate(a);
+      canvas.drawOval(
+        Rect.fromCenter(
+          center: Offset.zero,
+          width: 14 * breathe + 4,
+          height: 9 * breathe + 3,
+        ),
+        Paint()..color = _Petals._colors[i],
+      );
+      canvas.restore();
+    }
+  }
+
+  @override
+  bool shouldRepaint(_PetalPainter old) => old.t != t;
 }

@@ -40,5 +40,14 @@ void main() {
     await t.tap(find.text(l.navEstimates).last);
     await t.pumpAndSettle();
     expect(GoRouter.of(t.element(find.byType(Scaffold).first)).routeInformationProvider.value.uri.path, '/books/estimates');
+
+    // A quick swipe sideways moves along the Books row: Estimates -> Sales receipts, and back.
+    String path() => GoRouter.of(t.element(find.byType(Scaffold).first)).routeInformationProvider.value.uri.path;
+    await t.fling(find.byType(Scaffold).first, const Offset(-300, 0), 1500);
+    await t.pumpAndSettle();
+    expect(path(), '/books/receipts');
+    await t.fling(find.byType(Scaffold).first, const Offset(300, 0), 1500);
+    await t.pumpAndSettle();
+    expect(path(), '/books/estimates');
   });
 }

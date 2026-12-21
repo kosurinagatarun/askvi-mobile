@@ -66,6 +66,11 @@ class HomeScreen extends ConsumerWidget {
   }
 }
 
+String _greeting(AppLocalizations l) {
+  final h = DateTime.now().hour;
+  return h < 12 ? l.handMorning : (h < 18 ? l.handAfternoon : l.handEvening);
+}
+
 class _Hero extends StatelessWidget {
   const _Hero();
   @override
@@ -77,9 +82,8 @@ class _Hero extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const SizedBox(height: 6),
-          HandText(l.handHome),
-          Text(l.homeTitle, style: const TextStyle(fontSize: 40, fontWeight: FontWeight.w300, letterSpacing: -1, height: 1.05)),
-          const SizedBox(height: 22),
+          ApHero(script: _greeting(l), title: l.homeTitle, size: 40),
+          const SizedBox(height: 18),
           GestureDetector(
             onTap: () => context.go('/vi'),
             child: Container(

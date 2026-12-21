@@ -73,9 +73,22 @@ class _AppShellState extends State<AppShell> {
             behavior: HitTestBehavior.translucent,
             onHorizontalDragEnd: (d) {
               final v = d.primaryVelocity ?? 0;
-              final back = Directionality.of(context) == TextDirection.rtl ? v < -700 : v > 700;
+              if (v.abs() < 700) return;
+              final rtl = Directionality.of(context) == TextDirection.rtl;
+              final toRight = rtl ? v < 0 : v > 0; // finger moved towards the right edge
               final router = GoRouter.of(context);
-              if (back && router.canPop()) {
+              // Pages that sit in a row of tabs (Books, Payroll, Company): swipe moves along the row.
+              final tabs = subTabsFor(location);
+              final at = tabs?.indexWhere((t) => t.path == location) ?? -1;
+              if (tabs != null && at >= 0) {
+                final to = toRight ? at - 1 : at + 1;
+                if (to >= 0 && to < tabs.length) {
+                  HapticFeedback.selectionClick();
+                  context.go(tabs[to].path);
+                  return;
+                }
+              }
+              if (toRight && router.canPop()) {
                 HapticFeedback.selectionClick();
                 router.pop();
               }

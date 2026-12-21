@@ -3522,5 +3522,8 @@
   "doneReminder": "Expiry reminder set",
   "doneVat": "VAT filing ready",
   "doneCt": "Corporate tax ready",
-  "codeVerified": "Verified"
+  "codeVerified": "Verified",
+  "handMorning": "good morning",
+  "handAfternoon": "good afternoon",
+  "handEvening": "good evening"
 }

@@ -12144,6 +12144,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Verified'**
   String get codeVerified;
+
+  /// No description provided for @handMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'good morning'**
+  String get handMorning;
+
+  /// No description provided for @handAfternoon.
+  ///
+  /// In en, this message translates to:
+  /// **'good afternoon'**
+  String get handAfternoon;
+
+  /// No description provided for @handEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'good evening'**
+  String get handEvening;
 }
 
 class _AppLocalizationsDelegate

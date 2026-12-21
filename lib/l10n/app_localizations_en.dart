@@ -6781,4 +6781,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get codeVerified => 'Verified';
+
+  @override
+  String get handMorning => 'good morning';
+
+  @override
+  String get handAfternoon => 'good afternoon';
+
+  @override
+  String get handEvening => 'good evening';
 }

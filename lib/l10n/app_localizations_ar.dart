@@ -6709,4 +6709,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get codeVerified => 'تم التحقق';
+
+  @override
+  String get handMorning => 'صباح الخير';
+
+  @override
+  String get handAfternoon => 'مساء الخير';
+
+  @override
+  String get handEvening => 'مساء النور';
 }

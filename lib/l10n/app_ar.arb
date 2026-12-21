@@ -2020,5 +2020,8 @@
   "doneReminder": "تم ضبط تذكير الانتهاء",
   "doneVat": "إقرار القيمة المضافة جاهز",
   "doneCt": "ضريبة الشركات جاهزة",
-  "codeVerified": "تم التحقق"
+  "codeVerified": "تم التحقق",
+  "handMorning": "صباح الخير",
+  "handAfternoon": "مساء الخير",
+  "handEvening": "مساء النور"
 }

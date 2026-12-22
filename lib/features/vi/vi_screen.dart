@@ -113,6 +113,22 @@ class _ViScreenState extends ConsumerState<ViScreen> {
   /// Until the person asks or chooses something, the chat follows the company on screen.
   bool _chosen = false;
 
+  /// The company last seen on the app's screens, to notice when the person switches.
+  String? _appCompany;
+
+  /// A company chat moves with the app: after a switch or a newly added company, Ask Vi
+  /// must not go on saving into the one before.
+  void _followCompany(String? id) {
+    if (id == null) return;
+    final before = _appCompany;
+    _appCompany = id;
+    if (before == null || before == id || !_chosen) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || _appCompany != id) return;
+      if (_chat.scope == ViScope.company && _chat.companyId != id) _start(ViScope.company, id);
+    });
+  }
+
   /// False while another tab is on screen.
   bool _showing = true;
   Timer? _team;
@@ -272,6 +288,7 @@ class _ViScreenState extends ConsumerState<ViScreen> {
     final loaded = ref.watch(companiesProvider);
     final companies = loaded.value ?? const <Company>[];
     final current = ref.watch(currentCompanyProvider);
+    _followCompany(current?.id);
     final wide = MediaQuery.sizeOf(context).width >= _historyBeside;
     _showing = TickerMode.of(context);
     if (ref.watch(viAskProvider) != null && !loaded.isLoading) {
@@ -1018,10 +1035,10 @@ class _Bubble extends ConsumerWidget {
               ],
               _AnswerBody(
                 text: split.rest,
-                onOpen: (href) => openViLink(context, ref, href),
+                onOpen: (href) => openViLink(context, ref, href, companyId: companyId),
                 markdown: (data) => MarkdownBody(
                   data: data,
-                  onTapLink: (_, href, _) => openViLink(context, ref, href),
+                  onTapLink: (_, href, _) => openViLink(context, ref, href, companyId: companyId),
                   // Pictures in an answer are never fetched.
                   imageBuilder: (_, _, alt) => Text(alt ?? '', style: body),
                   styleSheet: MarkdownStyleSheet.fromTheme(Theme.of(context))

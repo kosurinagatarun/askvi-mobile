@@ -1,5 +1,7 @@
 import 'dart:async';
 import 'package:askvi_app/core/api_client.dart';
+import 'package:askvi_app/design/adaptive/states.dart';
+import 'package:askvi_app/features/company/companies.dart';
 import 'package:askvi_app/features/vi/vi_chat.dart';
 import 'package:askvi_app/features/vi/vi_links.dart';
 import 'package:askvi_app/features/vi/vi_screen.dart';
@@ -115,5 +117,39 @@ void main() {
     await t.pumpAndSettle();
     expect(find.textContaining('39 days', findRichText: true), findsOneWidget);
     expect(find.textContaining('demo answer', findRichText: true), findsNothing);
+  });
+
+  testWidgets('after the company is switched, Vi asks about the new one', (t) async {
+    t.view.devicePixelRatio = 1;
+    t.view.physicalSize = const Size(400, 900);
+    addTearDown(t.view.reset);
+    final l = lookupAppLocalizations(const Locale('en'));
+    final fake = Fake();
+    await t.pumpWidget(ProviderScope(overrides: [workspaceProvider.overrideWithValue(fake)], child: const AskViApp()));
+    await t.pumpAndSettle();
+    await signInDemo(t);
+    await t.tap(find.text(l.navVi).first);
+    await t.pumpAndSettle();
+    await t.tap(find.text(l.viSuggestDue));
+    await t.pumpAndSettle();
+    expect(fake.sent.last['companyId'], 'demo-1');
+
+    await t.tap(find.text(l.navHome).first);
+    await t.pumpAndSettle();
+    final container = ProviderScope.containerOf(t.element(find.byType(AskViApp).first));
+    final held = container.listen(selectedCompanyIdProvider, (_, _) {});
+    addTearDown(held.close);
+    container.read(selectedCompanyIdProvider.notifier).select('demo-2');
+    await t.pumpAndSettle();
+    await t.tap(find.text(l.navVi).first);
+    await t.pumpAndSettle();
+    await t.tap(find.text(l.viSuggestDue));
+    await t.pumpAndSettle();
+    expect(fake.sent.last['companyId'], 'demo-2');
+  });
+
+  test('a missing record says not found, not that AskVi is down', () {
+    final l = lookupAppLocalizations(const Locale('en'));
+    expect(describeError(l, const ApiException(ApiError.notFound)).$1, l.goneTitle);
   });
 }

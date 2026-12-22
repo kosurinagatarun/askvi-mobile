@@ -149,6 +149,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get offlineBody => 'Check your connection and try again.';
 
   @override
+  String get goneTitle => 'Not found';
+
+  @override
+  String get goneBody =>
+      'This is not here. It may belong to another company, or it was deleted.';
+
+  @override
   String get serverTitle => 'AskVi is not answering';
 
   @override

@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/api_client.dart';
 import '../../core/web_link.dart';
+import '../company/companies.dart';
 import '../../design/adaptive/sheet.dart';
 import '../../design/adaptive/states.dart';
 import '../../design/tokens.dart';
@@ -256,7 +257,9 @@ ViLink? parseViLink(String? href) {
   return ViWebLink(uri, ask: !ours);
 }
 
-Future<void> openViLink(BuildContext context, WidgetRef ref, String? href) async {
+/// [companyId] is the company the answer or card belongs to: its pages open under it,
+/// otherwise a record saved there is looked for in another company and not found.
+Future<void> openViLink(BuildContext context, WidgetRef ref, String? href, {String? companyId}) async {
   final l = context.l10n;
   switch (parseViLink(href)) {
     case null:
@@ -266,6 +269,8 @@ Future<void> openViLink(BuildContext context, WidgetRef ref, String? href) async
     case ViRequestLink(:final id):
       context.go('/company/requests/$id');
     case ViAppLink(:final route):
+      final companies = ref.read(companiesProvider).value ?? const [];
+      if (companies.any((c) => c.id == companyId)) ref.read(selectedCompanyIdProvider.notifier).select(companyId!);
       context.go(route);
     case ViWebPageLink(:final path):
       await openWebPage(context, ref, path);

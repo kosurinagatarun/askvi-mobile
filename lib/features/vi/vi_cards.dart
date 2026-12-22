@@ -100,7 +100,7 @@ class _ViApproveCardState extends ConsumerState<ViApproveCard> {
       // A new or posted invoice opens straight away, as the person expects after Approve.
       final opened = parseViLink(_link);
       if (opened is ViAppLink && opened.route.startsWith('/books/invoices/') && opened.route != '/books/invoices/new') {
-        await openViLink(context, ref, _link);
+        await openViLink(context, ref, _link, companyId: widget.companyId);
       }
     } catch (e) {
       if (!mounted) return;
@@ -145,7 +145,7 @@ class _ViApproveCardState extends ConsumerState<ViApproveCard> {
               Expanded(child: Text(_done!, style: const TextStyle(color: AP.pos, fontWeight: FontWeight.w600))),
             ]),
             if (_link != null && _link!.isNotEmpty)
-              TextButton(onPressed: () => openViLink(context, ref, _link), child: Text(l.open)),
+              TextButton(onPressed: () => openViLink(context, ref, _link, companyId: widget.companyId), child: Text(l.open)),
           ] else ...[
             if (_error != null) Padding(padding: const EdgeInsets.only(bottom: AP.s2), child: Text(_error!, style: const TextStyle(color: AP.neg, fontSize: 13))),
             ApButton(l.viApprove, icon: TI.check, loading: _busy, onPressed: _approve),

@@ -362,6 +362,18 @@ abstract class AppLocalizations {
   /// **'Check your connection and try again.'**
   String get offlineBody;
 
+  /// No description provided for @goneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Not found'**
+  String get goneTitle;
+
+  /// No description provided for @goneBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This is not here. It may belong to another company, or it was deleted.'**
+  String get goneBody;
+
   /// No description provided for @serverTitle.
   ///
   /// In en, this message translates to:

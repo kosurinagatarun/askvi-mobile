@@ -102,6 +102,7 @@ class _Tile extends StatelessWidget {
   ApiException(error: ApiError.offline) => (l.offlineTitle, l.offlineBody, TI.offline),
   ApiException(error: ApiError.forbidden, :final code) => (l.forbiddenTitle, code != null && code.contains(' ') ? code : l.forbiddenBody, TI.lock),
   ApiException(error: ApiError.signedOut) => (l.signedOutTitle, l.signedOutBody, TI.lock),
+  ApiException(error: ApiError.notFound) => (l.goneTitle, l.goneBody, TI.error),
   ApiException(error: ApiError.tooMany) => (l.busyTitle, l.errTooMany, TI.hourglass),
   _ => (l.serverTitle, l.serverBody, TI.error),
 };

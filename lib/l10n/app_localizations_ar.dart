@@ -147,6 +147,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get offlineBody => 'تحقق من اتصالك وحاول مرة أخرى.';
 
   @override
+  String get goneTitle => 'غير موجود';
+
+  @override
+  String get goneBody =>
+      'هذا العنصر غير موجود هنا. قد يكون تابعاً لشركة أخرى أو تم حذفه.';
+
+  @override
   String get serverTitle => 'تعذّر الوصول إلى AskVi';
 
   @override

@@ -58,6 +58,8 @@
   "noCompanyBody": "Add your company to see its licence and dates.",
   "offlineTitle": "You are offline",
   "offlineBody": "Check your connection and try again.",
+  "goneTitle": "Not found",
+  "goneBody": "This is not here. It may belong to another company, or it was deleted.",
   "serverTitle": "AskVi is not answering",
   "serverBody": "Try again in a minute. Your data is safe.",
   "busyTitle": "Please wait a moment",

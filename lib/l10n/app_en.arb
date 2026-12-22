@@ -3467,6 +3467,7 @@
   "aiNotAllowed": "Not sent. Vi, voice and document reading need your permission to share data with the AI providers.",
   "aiSharing": "AI data sharing",
   "dictTitle": "Dictate",
+  "dictByPhone": "Voice typing by your phone, which may send audio to Apple or Google.",
   "dictListening": "Start speaking. Your words appear here as you talk.",
   "dictLiveOff": "Live words aren’t available right now. Keep talking — your words appear when you tap Done.",
   "dictAllow": "Allow the microphone to begin…",

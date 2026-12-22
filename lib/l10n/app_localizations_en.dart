@@ -6609,6 +6609,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dictTitle => 'Dictate';
 
   @override
+  String get dictByPhone =>
+      'Voice typing by your phone, which may send audio to Apple or Google.';
+
+  @override
   String get dictListening =>
       'Start speaking. Your words appear here as you talk.';
 

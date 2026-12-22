@@ -6,6 +6,7 @@ import '../../design/tokens.dart';
 import '../../l10n/l10n.dart';
 import '../company/intake.dart';
 import '../workspace/workspace.dart';
+import 'phone_speech.dart';
 
 const _maxSeconds = 300;
 const _bars = 28;
@@ -18,7 +19,20 @@ enum DictationPhase { idle, requesting, recording, transcribing, failed }
 /// Voice typing for the chat box: words appear in the box while you speak, and stopping swaps in the
 /// tidied text. It only fills the box; the person still taps Send. Audio stays in memory only.
 class DictationController extends ChangeNotifier {
-  DictationController({required this.workspace, required this.words, required this.maxLetters, required this.strings});
+  DictationController({required this.workspace, required this.words, required this.maxLetters, required this.strings, PhoneSpeech? phone})
+      : _phone = phone ?? PhoneSpeech();
+
+  final PhoneSpeech _phone;
+  /// The phone itself is listening; otherwise AskVi's speech service is.
+  bool byPhone = false;
+  bool _phoneBroken = false;
+  bool _stopping = false;
+  int _segment = 0;
+  int _quickEnds = 0;
+  DateTime _segmentStarted = DateTime.now();
+  String _heard = '';
+  String _now = '';
+  Completer<void>? _lastWords;
 
   final Workspace workspace;
   final TextEditingController words;
@@ -61,6 +75,7 @@ class DictationController extends ChangeNotifier {
   void nextLanguage() {
     language = _languages[(_languages.indexOf(language) + 1) % _languages.length];
     _tell();
+    if (byPhone && phase == DictationPhase.recording) unawaited(_switchPhoneLanguage());
   }
 
   void _tell() {
@@ -101,8 +116,15 @@ class DictationController extends ChangeNotifier {
     for (var i = 0; i < levels.length; i++) {
       levels[i] = 0;
     }
+    byPhone = false;
     phase = DictationPhase.requesting;
     _tell();
+    if (!_phoneBroken && await _phone.ready()) {
+      final locale = await _phone.localeFor(language);
+      if (mine != _run || _disposed) return;
+      if (locale != null) return _startPhone(mine, locale);
+    }
+    if (mine != _run || _disposed) return;
     try {
       if (!await _recorder.hasPermission()) return _fail(l.dictNoMic);
       final stream = await _recorder.startStream(
@@ -150,6 +172,144 @@ class DictationController extends ChangeNotifier {
     _tell();
     unawaited(_startLive(mine));
   }
+
+  // ---- The phone's own recogniser ----
+
+  Future<void> _startPhone(int mine, String locale) async {
+    byPhone = true;
+    _stopping = false;
+    _heard = '';
+    _now = '';
+    _quickEnds = 0;
+    _lastWords = null;
+    _started = DateTime.now();
+    phase = DictationPhase.recording;
+    _clock?.cancel();
+    _clock = Timer.periodic(const Duration(milliseconds: 250), (_) {
+      seconds = DateTime.now().difference(_started).inSeconds;
+      _tell();
+      if (seconds >= _maxSeconds) unawaited(stop());
+    });
+    _tell();
+    await _listen(mine, locale);
+  }
+
+  Future<void> _listen(int mine, String locale) async {
+    final segment = ++_segment;
+    bool stale() => mine != _run && !_stopping || segment != _segment || _disposed || !byPhone;
+    _segmentStarted = DateTime.now();
+    try {
+      await _phone.listen(
+        locale: locale,
+        onWords: (text) {
+          if (stale()) return;
+          _now = text.trim();
+          live = [_heard, _now].where((x) => x.isNotEmpty).join(' ');
+          if (live.isNotEmpty) _put(live);
+          _tell();
+        },
+        onLevel: (level) {
+          if (stale() || phase != DictationPhase.recording) return;
+          levels..removeAt(0)..add(level);
+          speaking = level > _speakingAt;
+          _tell();
+        },
+        onEnded: () {
+          if (!stale()) _segmentEnded(mine, locale);
+        },
+        onError: (code) {
+          if (stale()) return;
+          // Silence is not a fault: carry on listening.
+          if (code == 'error_no_match' || code == 'error_speech_timeout') return _segmentEnded(mine, locale);
+          if (live.isEmpty) return unawaited(_useAskViInstead());
+          _endPhone();
+        },
+      );
+    } catch (_) {
+      if (!stale() && live.isEmpty) await _useAskViInstead();
+    }
+  }
+
+  void _segmentEnded(int mine, String locale) {
+    _segment++; // One ending is enough, even if the phone reports it twice.
+    _heard = live;
+    _now = '';
+    if (_stopping) {
+      if (!(_lastWords?.isCompleted ?? true)) _lastWords!.complete();
+      return;
+    }
+    _quickEnds = DateTime.now().difference(_segmentStarted).inMilliseconds < 1000 ? _quickEnds + 1 : 0;
+    if (_quickEnds > 4) {
+      if (live.isEmpty) {
+        unawaited(_useAskViInstead());
+      } else {
+        _endPhone();
+      }
+      return;
+    }
+    final next = _segment;
+    Future<void>.delayed(const Duration(milliseconds: 200), () {
+      if (mine == _run && next == _segment && !_disposed) _listen(mine, locale);
+    });
+  }
+
+  Future<void> _switchPhoneLanguage() async {
+    final mine = _run;
+    final segment = ++_segment;
+    _heard = live;
+    _now = '';
+    await _phone.cancel();
+    final locale = await _phone.localeFor(language);
+    if (mine == _run && segment == _segment && !_disposed && locale != null) await _listen(mine, locale);
+  }
+
+  /// The phone could not listen at all: record for AskVi's own service, for as long as this screen lives.
+  Future<void> _useAskViInstead() async {
+    _phoneBroken = true;
+    byPhone = false;
+    _segment++;
+    _clock?.cancel();
+    await _phone.cancel();
+    if (_disposed) return;
+    words.text = _base;
+    await start();
+  }
+
+  Future<void> _stopPhone() async {
+    _stopping = true;
+    _clock?.cancel();
+    final mine = _run;
+    final waiting = _lastWords = Completer<void>();
+    phase = DictationPhase.transcribing;
+    message = strings().dictFinishing;
+    speaking = false;
+    _tell();
+    await _phone.stop();
+    await waiting.future.timeout(const Duration(milliseconds: 1500), onTimeout: () {});
+    if (mine == _run && !_disposed && byPhone) _endPhone();
+  }
+
+  void _endPhone() {
+    _run++;
+    _segment++;
+    _clock?.cancel();
+    byPhone = false;
+    unawaited(_phone.cancel());
+    for (var i = 0; i < levels.length; i++) {
+      levels[i] = 0;
+    }
+    if (live.isEmpty) {
+      words.text = _base;
+      return _fail(strings().dictNoSpeech);
+    }
+    _put(live);
+    phase = DictationPhase.idle;
+    status = strings().dictAdded;
+    live = '';
+    _tell();
+  }
+
+  // ---- AskVi's speech service ----
 
   Future<void> _startLive(int mine) async {
     try {
@@ -243,6 +403,7 @@ class DictationController extends ChangeNotifier {
   /// Stop recording; the live words stay in the box until the tidied text replaces them.
   Future<void> stop() async {
     if (phase != DictationPhase.recording) return;
+    if (byPhone) return _stopPhone();
     final l = strings();
     _clock?.cancel();
     _soundTimer?.cancel();
@@ -397,6 +558,9 @@ class DictationController extends ChangeNotifier {
     _clock?.cancel();
     _soundTimer?.cancel();
     if (busy) words.text = _base;
+    _segment++;
+    if (byPhone) unawaited(_phone.cancel());
+    byPhone = false;
     phase = DictationPhase.idle;
     live = '';
     error = null;
@@ -408,12 +572,13 @@ class DictationController extends ChangeNotifier {
     if (job != null) unawaited(workspace.delete('/dictate?id=$job').catchError((_) {}));
     await _audio?.cancel();
     await _amp?.cancel();
-    await _recorder.cancel();
+    await _rec?.cancel(); // Never made when the phone did the listening.
   }
 
   @override
   void dispose() {
     _disposed = true;
+    if (byPhone) unawaited(_phone.cancel());
     _run++;
     _clock?.cancel();
     _soundTimer?.cancel();
@@ -535,7 +700,7 @@ class DictationStrip extends StatelessWidget {
           Align(alignment: AlignmentDirectional.centerStart, child: TextButton(onPressed: d.useLiveNow, child: Text(l.dictUseWords))),
         Padding(
           padding: const EdgeInsetsDirectional.only(start: 16, top: 2),
-          child: Text(hint, style: const TextStyle(fontSize: 12, color: AP.t3)),
+          child: Text(d.byPhone ? '${l.dictByPhone}\n$hint' : hint, style: const TextStyle(fontSize: 12, color: AP.t3)),
         ),
       ]),
     );

@@ -11833,6 +11833,12 @@ abstract class AppLocalizations {
   /// **'Dictate'**
   String get dictTitle;
 
+  /// No description provided for @dictByPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice typing by your phone, which may send audio to Apple or Google.'**
+  String get dictByPhone;
+
   /// No description provided for @dictListening.
   ///
   /// In en, this message translates to:

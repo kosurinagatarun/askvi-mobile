@@ -1,7 +1,7 @@
 name: askvi_app
 description: "AskVi for iPhone, iPad, Android, Windows and macOS."
 publish_to: 'none'
-version: 1.0.27+38
+version: 1.0.28+39
 
 environment:
   sdk: ^3.10.1
@@ -33,6 +33,7 @@ dependencies:
   lottie: ^3.3.3
   share_plus: ^13.3.1
   open_filex: ^5.0.0
+  speech_to_text: ^7.4.0
 
 dev_dependencies:
   flutter_test:

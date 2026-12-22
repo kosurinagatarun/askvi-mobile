@@ -6540,6 +6540,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get dictTitle => 'إملاء صوتي';
 
   @override
+  String get dictByPhone =>
+      'الإملاء الصوتي بواسطة هاتفك، وقد يُرسل الصوت إلى Apple أو Google.';
+
+  @override
   String get dictListening => 'ابدأ بالكلام. تظهر كلماتك هنا أثناء حديثك.';
 
   @override

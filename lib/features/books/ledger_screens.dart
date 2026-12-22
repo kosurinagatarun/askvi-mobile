@@ -2,9 +2,10 @@ import '../../core/api_client.dart' show ApiException;
 import 'open_period.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../design/adaptive/sheet.dart';
 import '../../design/adaptive/states.dart';
+import '../../design/form_frame.dart';
 import '../../design/icons.dart';
+import '../../design/search_list.dart';
 import '../../design/tokens.dart';
 import '../../design/widgets.dart';
 import '../../l10n/l10n.dart';
@@ -30,7 +31,7 @@ class ProductsScreen extends ConsumerWidget {
             l.addProduct,
             icon: TI.plus,
             onPressed: () async {
-              final added = await showApSheet<bool>(context, title: l.addProduct, builder: (_) => _NewProduct(companyId));
+              final added = await showApForm<bool>(context, title: l.addProduct, builder: (_) => _NewProduct(companyId));
               if (added == true) ref.invalidate(remoteProvider);
             },
           ),
@@ -38,8 +39,13 @@ class ProductsScreen extends ConsumerWidget {
           if (items.isEmpty)
             ApMessage(title: l.noProducts, icon: TI.overview)
           else
-            Column(children: [
-              for (final item in items)
+            SearchList(
+              rows: items,
+              capped: rowsOf(data['items']).length >= 200,
+              text: (i) => '${i['name']} ${i['sku'] ?? ''} ${i['description'] ?? ''} ${i['sellingPrice']}',
+              filters: [(l.productService, (i) => i['type'] == 'Service'), (l.productGoods, (i) => i['type'] != 'Service')],
+              builder: (shown) => Column(children: [
+              for (final item in shown)
                 ApRecord(
                   title: '${item['name']}',
                   fields: [
@@ -48,11 +54,12 @@ class ProductsScreen extends ConsumerWidget {
                     if ('${item['sku'] ?? ''}'.isNotEmpty) (l.productCode, Text('${item['sku']}')),
                   ],
                   onTap: () async {
-                    final changed = await showApSheet<bool>(context, title: l.editProduct, builder: (_) => _NewProduct(companyId, existing: item));
+                    final changed = await showApForm<bool>(context, title: l.editProduct, builder: (_) => _NewProduct(companyId, existing: item));
                     if (changed == true) ref.invalidate(remoteProvider);
                   },
                 ),
             ]),
+            ),
         ];
       },
     );
@@ -61,7 +68,7 @@ class ProductsScreen extends ConsumerWidget {
 
 /// The add / edit product form as a pop-up, for the screens that pick a product (invoice, estimate, sales receipt lines).
 Future<bool?> showProductForm(BuildContext context, String companyId, {Json? existing, ValueChanged<String>? onSaved}) =>
-    showApSheet<bool>(context, title: existing == null ? context.l10n.addProduct : context.l10n.editProduct, builder: (_) => _NewProduct(companyId, existing: existing, onSaved: onSaved));
+    showApForm<bool>(context, title: existing == null ? context.l10n.addProduct : context.l10n.editProduct, builder: (_) => _NewProduct(companyId, existing: existing, onSaved: onSaved));
 
 class _NewProduct extends ConsumerStatefulWidget {
   const _NewProduct(this.companyId, {this.existing, this.onSaved});
@@ -189,10 +196,9 @@ class _NewProductState extends ConsumerState<_NewProduct> {
           options: {'standard': l.vatStandard, 'zero_rated': l.vatZero, 'exempt': l.vatExempt, 'out_of_scope': l.vatOutOfScope},
           onChanged: (v) => setState(() => _vat = v),
         ),
-        if (_error != null) FormError(_error!),
-        ApButton(widget.existing == null ? l.save : l.saveChanges, loading: _busy, onPressed: _save),
-        if (widget.existing != null) ApButton(l.removeLabel, icon: TI.trash, kind: BtnKind.ghost, onPressed: _remove),
       ],
+      foot: FormFoot(main: ApButton(widget.existing == null ? l.save : l.saveChanges, loading: _busy, onPressed: _save),
+        second: widget.existing == null ? null : ApButton(l.removeLabel, kind: BtnKind.secondary, onPressed: _busy ? null : _remove), error: _error),
     );
   }
 }
@@ -230,7 +236,7 @@ class JournalsScreen extends ConsumerWidget {
             l.newJournal,
             icon: TI.plus,
             onPressed: () async {
-              final added = await showApSheet<bool>(context, title: l.newJournal, builder: (_) => _NewJournal(companyId));
+              final added = await showApForm<bool>(context, title: l.newJournal, builder: (_) => _NewJournal(companyId));
               if (added == true) ref.invalidate(remoteProvider);
             },
           ),
@@ -238,8 +244,12 @@ class JournalsScreen extends ConsumerWidget {
           if (journals.isEmpty)
             ApMessage(title: l.noEntries, icon: TI.history)
           else
-            Column(children: [
-              for (final j in journals)
+            SearchList(
+              rows: journals,
+              capped: rowsOf(data['journals']).length > 100,
+              text: (j) => '${j['partyName']} ${j['documentRef']} ${j['memo'] ?? ''} ${dayText(context, j['entryDate'])} ${amountWords(rowsOf(j['lines']).fold<int>(0, (sum, line) => sum + _fils(line['debitMinor'])))}',
+              builder: (shown) => Column(children: [
+              for (final j in shown)
                 ApRecord(
                   title: '${j['partyName']}'.isEmpty ? '${j['documentRef']}' : '${j['partyName']}',
                   fields: [
@@ -259,6 +269,7 @@ class JournalsScreen extends ConsumerWidget {
                   ],
                 ),
             ]),
+            ),
         ];
       },
     );
@@ -373,9 +384,8 @@ class _NewJournalState extends ConsumerState<_NewJournal> {
         ],
         ApButton(l.addLine, kind: BtnKind.ghost, icon: TI.plus, onPressed: () => setState(() => _entries.add(_Entry()))),
         Text('${l.debitLabel} ${money(_total(true))} · ${l.creditLabel} ${money(_total(false))}'),
-        if (_error != null) FormError(_error!),
-        ApButton(l.postJournal, loading: _busy, onPressed: _post),
       ],
+      foot: FormFoot(main: ApButton(l.postJournal, loading: _busy, onPressed: _post), error: _error),
     );
   }
 }

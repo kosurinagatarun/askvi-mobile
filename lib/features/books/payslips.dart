@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../design/adaptive/sheet.dart';
 import '../../design/adaptive/states.dart';
 import '../../design/icons.dart';
+import '../../design/search_list.dart';
 import '../../design/tokens.dart';
 import '../../design/widgets.dart';
 import '../../l10n/l10n.dart';
@@ -39,8 +40,8 @@ class PayslipsScreen extends StatelessWidget {
           else
             ...[
               ApSectionTitle(monthText(context, data['period'])),
-              CardList([
-              for (final slip in slips)
+              SearchList(rows: slips, text: (s) => '${s['name']} ${s['number'] ?? ''} ${s['jobTitle'] ?? ''}', builder: (shown) => CardList([
+              for (final slip in shown)
                 ApRow(
                   title: '${slip['name']}',
                   subtitle: joined([slip['number'], slip['jobTitle']]),
@@ -53,6 +54,7 @@ class PayslipsScreen extends StatelessWidget {
                   ),
                 ),
               ]),
+              ),
             ],
         ];
       },

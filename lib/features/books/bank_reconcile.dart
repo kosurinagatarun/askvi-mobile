@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../design/adaptive/page.dart';
 import '../../design/adaptive/sheet.dart';
 import '../../design/adaptive/states.dart';
+import '../../design/form_frame.dart';
 import '../../design/icons.dart';
 import '../../design/tokens.dart';
 import '../../design/widgets.dart';
@@ -318,9 +319,9 @@ class _BankAccountFormState extends ConsumerState<BankAccountForm> {
         PickField<String>(label: l.bnkCurrency, value: _currency, options: {for (final c in bookCurrencies) c: c}, onChanged: (v) => setState(() => _currency = v)),
         Text(l.bnkCurrencyNote, style: TextStyle(color: AP.t3, fontSize: 12.5)),
       ],
-      if (_error case final e?) FormError(e),
-      ApButton(widget.existing == null ? l.bnkAddAccount : l.save, loading: _busy, onPressed: _save),
-    ]);
+      ],
+      foot: FormFoot(main: ApButton(widget.existing == null ? l.bnkAddAccount : l.save, loading: _busy, onPressed: _save), error: _error),
+);
   }
 }
 

@@ -5,6 +5,7 @@ import '../../design/adaptive/page.dart';
 import '../../design/adaptive/sheet.dart';
 import '../../design/tokens.dart';
 import '../../design/widgets.dart';
+import '../../design/form_frame.dart';
 import '../../design/icons.dart';
 import '../../l10n/l10n.dart';
 import '../workspace/parts.dart';
@@ -246,8 +247,8 @@ class _RoleState extends ConsumerState<_Role> {
           options: {for (final r in _allowed) r: _roleName(l, r), 'remove': l.removeFromTeam},
           onChanged: (v) => setState(() => _role = v),
         ),
-        ApButton(l.save, loading: _busy, onPressed: _save),
       ],
+      foot: FormFoot(main: ApButton(l.save, loading: _busy, onPressed: _save)),
     );
   }
 }

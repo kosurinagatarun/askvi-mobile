@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/api_client.dart';
 import '../../design/adaptive/page.dart';
-import '../../design/adaptive/sheet.dart';
+import '../../design/form_frame.dart';
 import '../../design/icons.dart';
 import '../../design/tokens.dart';
 import '../../design/widgets.dart';
@@ -183,10 +183,16 @@ class _EmployeeFormState extends ConsumerState<_EmployeeForm> {
     final wps = _picked['payMethod'] != 'non_wps';
     final card = _picked['payMethod'] == 'salary_card';
     final iban = '${widget.data['ibanMasked'] ?? ''}';
-    return ApScroll(
-      maxWidth: 640,
+    return FormFrame(
+      foot: FormFoot(
+        error: _error,
+        main: ApButton(l.save, loading: _busy, onPressed: _save),
+        onCancel: () => context.go('/books/payroll/employees'),
+      ),
       children: [
-        SheetForm(
+        OutlineCard(
+          padding: const EdgeInsets.all(14),
+          child: SheetForm(
           children: [
             _field('fullName', l.fullName),
             _field('employeeNo', l.employeeNumber, help: 'AV-0001'),
@@ -217,9 +223,8 @@ class _EmployeeFormState extends ConsumerState<_EmployeeForm> {
               _field('iban', card ? l.cardNumber : l.ibanLabel, help: iban.isEmpty ? null : '$iban · ${l.storedReplace}'),
               _field('agentRoutingCode', l.routingCode, number: true),
             ],
-            if (_error != null) FormError(_error!),
-            ApButton(l.save, loading: _busy, onPressed: _save),
           ],
+        ),
         ),
       ],
     );
@@ -236,7 +241,7 @@ Future<void> showRunInputSheet(BuildContext context, WidgetRef ref, {required St
   if (!context.mounted) return;
   // Someone who cannot be in this month has nothing to enter.
   if (person == null) return toast(context, context.l10n.cannotBeIncluded);
-  final saved = await showApSheet<bool>(
+  final saved = await showApForm<bool>(
     context,
     title: '${person!['name']}',
     builder: (_) => _RunInput(companyId: companyId, runId: runId, person: person!, month: month, net: net),
@@ -416,9 +421,8 @@ class _RunInputState extends ConsumerState<_RunInput> {
         ],
         ApButton(l.addDeduction, kind: BtnKind.ghost, icon: TI.plus, onPressed: () => setState(() => _deductions.add(_Deduction()))),
         if (widget.net != null) TotalsCard([(l.netPay, widget.net)]),
-        if (_error != null) FormError(_error!),
-        ApButton(l.save, loading: _busy, onPressed: _save),
       ],
+      foot: FormFoot(main: ApButton(l.save, loading: _busy, onPressed: _save), error: _error),
     );
   }
 }

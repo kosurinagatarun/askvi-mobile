@@ -128,12 +128,12 @@ void main() {
   testWidgets('requests: send a new one, then answer what is asked', (t) async {
     final workspace = await start(t, '/company/requests');
     await tap(t, find.widgetWithText(ApButton, l.newRequest));
-    await t.enterText(find.byType(TextField), 'Add a trading activity');
+    await t.enterText(find.byType(TextField).last, 'Add a trading activity');
     await tap(t, find.widgetWithText(ApButton, l.sendRequest));
     expect(workspace.posts.single.$2, {'companyId': 'demo-1', 'type': 'licence_renewal', 'words': 'Add a trading activity'});
 
     await tap(t, find.text('Office address'));
-    await t.enterText(find.byType(TextField), 'Office 12, Dubai');
+    await t.enterText(find.byType(TextField).last, 'Office 12, Dubai');
     await tap(t, find.widgetWithText(ApButton, l.sendAnswer));
     expect(workspace.posts.last.$1, endsWith('/items/item-1'));
     expect(workspace.posts.last.$2, {'text': 'Office 12, Dubai'});
@@ -143,7 +143,7 @@ void main() {
     final fake = Fake()..failWrites = const ApiException(ApiError.offline);
     await start(t, '/company/requests', fake: fake);
     await tap(t, find.widgetWithText(ApButton, l.newRequest));
-    await t.enterText(find.byType(TextField), 'Keep these words');
+    await t.enterText(find.byType(TextField).last, 'Keep these words');
     await tap(t, find.widgetWithText(ApButton, l.sendRequest));
     expect(find.text('Keep these words'), findsOneWidget);
     expect(find.text(l.offlineTitle), findsOneWidget);

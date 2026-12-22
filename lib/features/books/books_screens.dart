@@ -10,7 +10,9 @@ import '../../design/adaptive/page.dart';
 import '../../design/adaptive/sheet.dart';
 import '../../design/adaptive/states.dart';
 import '../../design/chrome.dart';
+import '../../design/form_frame.dart';
 import '../../design/icons.dart';
+import '../../design/search_list.dart';
 import '../../design/tokens.dart';
 import '../../design/widgets.dart';
 import '../../l10n/l10n.dart';
@@ -418,22 +420,33 @@ class StatementScreen extends StatelessWidget {
           if (entries.isEmpty)
             ApMessage(title: l.noEntries, icon: TI.bank)
           else
-            for (final (month, group) in _byMonth(context, entries)) ...[
-              ApSectionTitle(month),
-              CardList([
-                for (final e in group)
-                  ApRow(
-                    title: '${e['party']}'.isEmpty
-                        ? '${e['ref']}'
-                        : '${e['party']}',
-                    subtitle: joined([dayText(context, e['date']), e['ref']]),
-                    icon: (e['in'] as num? ?? 0) > 0 ? TI.download : TI.upload,
-                    trailing: (e['in'] as num? ?? 0) > 0
-                        ? Money(e['in'], bold: true, color: AP.pos)
-                        : Money(-(e['out'] as num? ?? 0), bold: true),
-                  ),
-              ]),
-            ],
+            SearchList(
+              rows: entries,
+              text: (e) => '${e['party']} ${e['ref']} ${dayText(context, e['date'])} ${amountWords(e['in'])} ${amountWords(e['out'])}',
+              filters: [
+                (l.listMoneyIn, (e) => (e['in'] as num? ?? 0) > 0),
+                (l.listMoneyOut, (e) => (e['in'] as num? ?? 0) <= 0),
+              ],
+              builder: (shown) => Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  for (final (month, group) in _byMonth(context, shown)) ...[
+                    ApSectionTitle(month),
+                    CardList([
+                      for (final e in group)
+                        ApRow(
+                          title: '${e['party']}'.isEmpty ? '${e['ref']}' : '${e['party']}',
+                          subtitle: joined([dayText(context, e['date']), e['ref']]),
+                          icon: (e['in'] as num? ?? 0) > 0 ? TI.download : TI.upload,
+                          trailing: (e['in'] as num? ?? 0) > 0
+                              ? Money(e['in'], bold: true, color: AP.pos)
+                              : Money(-(e['out'] as num? ?? 0), bold: true),
+                        ),
+                    ]),
+                  ],
+                ],
+              ),
+            ),
         ];
       },
     );
@@ -835,7 +848,7 @@ class _VatRegistration extends ConsumerWidget {
 }
 
 Future<bool?> showCustomerForm(BuildContext context, String companyId) =>
-    showApSheet<bool>(context, title: context.l10n.addCustomer, builder: (_) => _NewCustomer(companyId));
+    showApForm<bool>(context, title: context.l10n.addCustomer, builder: (_) => _NewCustomer(companyId));
 
 class CustomersScreen extends ConsumerWidget {
   const CustomersScreen({super.key});
@@ -868,10 +881,19 @@ class CustomersScreen extends ConsumerWidget {
                 final invoices = rowsOf(ref.watch(remoteProvider('/books/$companyId/invoices')).value?['invoices']);
                 // The list stops at 200, so past that a total could be short: show none.
                 final complete = invoices.length < 200;
-                return CardList([
-                  for (final c in rows)
-                    _customerRow(context, ref, companyId, c, complete ? invoices : const []),
-                ]);
+                final owing = {
+                  for (final i in invoices)
+                    if (const ['unpaid', 'part_paid', 'overdue'].contains(i['status'])) '${i['customer']}',
+                };
+                return SearchList(
+                  rows: rows,
+                  capped: rowsOf(data['contacts']).length >= 200,
+                  text: (c) => '${c['legalName']} ${c['email'] ?? ''} ${c['phone'] ?? ''} ${c['trn'] ?? ''}',
+                  filters: [if (complete) (l.listOwesYou, (c) => owing.contains('${c['legalName']}'))],
+                  builder: (shown) => CardList([
+                    for (final c in shown) _customerRow(context, ref, companyId, c, complete ? invoices : const []),
+                  ]),
+                );
               },
             ),
         ];
@@ -906,7 +928,7 @@ Widget _customerRow(BuildContext context, WidgetRef ref, String companyId, Json 
             ],
           ),
     onTap: () async {
-      final changed = await showApSheet<bool>(context, title: l.editCustomer, builder: (_) => _NewCustomer(companyId, existing: c));
+      final changed = await showApForm<bool>(context, title: l.editCustomer, builder: (_) => _NewCustomer(companyId, existing: c));
       if (changed == true) ref.invalidate(remoteProvider);
     },
   );
@@ -1005,53 +1027,18 @@ class _NewCustomerState extends ConsumerState<_NewCustomer> {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    return Padding(
-      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          ApField(label: l.customerName, controller: _name, autofocus: true),
-          const SizedBox(height: AP.s3),
-          ApField(
-            label: l.addressLabel,
-            controller: _address,
-            error: _missing ? l.nameAndAddress : null,
-          ),
-          const SizedBox(height: AP.s3),
-          ApField(
-            label: l.emailOptional,
-            controller: _email,
-            keyboard: TextInputType.emailAddress,
-          ),
-          const SizedBox(height: AP.s3),
-          ApField(
-            label: l.phoneOptional,
-            controller: _phone,
-            keyboard: TextInputType.phone,
-          ),
-          const SizedBox(height: AP.s3),
-          ApField(
-            label: l.trnOptional,
-            controller: _trn,
-            keyboard: TextInputType.number,
-          ),
-          const SizedBox(height: AP.s4),
-          ApButton(
-            widget.existing == null ? l.save : l.saveChanges,
-            loading: _busy,
-            onPressed: _save,
-          ),
-          if (widget.existing != null) ...[
-            const SizedBox(height: AP.s2),
-            ApButton(
-              l.removeLabel,
-              icon: TI.trash,
-              kind: BtnKind.ghost,
-              onPressed: _remove,
-            ),
-          ],
-        ],
+    return SheetForm(
+      foot: FormFoot(
+        main: ApButton(widget.existing == null ? l.save : l.saveChanges, loading: _busy, onPressed: _save),
+        second: widget.existing == null ? null : ApButton(l.removeLabel, kind: BtnKind.secondary, onPressed: _busy ? null : _remove),
       ),
+      children: [
+        ApField(label: l.customerName, controller: _name, autofocus: widget.existing == null),
+        ApField(label: l.addressLabel, controller: _address, error: _missing ? l.nameAndAddress : null),
+        ApField(label: l.emailOptional, controller: _email, keyboard: TextInputType.emailAddress),
+        ApField(label: l.phoneOptional, controller: _phone, keyboard: TextInputType.phone),
+        ApField(label: l.trnOptional, controller: _trn, keyboard: TextInputType.number),
+      ],
     );
   }
 }

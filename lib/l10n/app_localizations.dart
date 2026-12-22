@@ -12786,6 +12786,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Save bill'**
   String get saveBill;
+
+  /// No description provided for @listAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get listAll;
+
+  /// No description provided for @listNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing found'**
+  String get listNoMatch;
+
+  /// No description provided for @listShowAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all'**
+  String get listShowAll;
+
+  /// No description provided for @listOwesYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Owes you'**
+  String get listOwesYou;
+
+  /// No description provided for @listCapped.
+  ///
+  /// In en, this message translates to:
+  /// **'These are the latest {count}. Older ones are on the website.'**
+  String listCapped(int count);
+
+  /// No description provided for @listMoneyIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Money in'**
+  String get listMoneyIn;
+
+  /// No description provided for @listMoneyOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Money out'**
+  String get listMoneyOut;
 }
 
 class _AppLocalizationsDelegate

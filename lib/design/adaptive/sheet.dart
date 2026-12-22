@@ -16,8 +16,10 @@ Color get _sheetGround => AP.canvasApp;
 /// Phone: a drawer from the bottom. Tablet and desktop: a drawer from the side,
 /// or, for a short choice ([window]), a window in the middle.
 Future<T?> showApSheet<T>(BuildContext context, {required String title, required WidgetBuilder builder, bool window = false, bool compact = false}) {
+  final phone = ScreenSize.of(context) == ScreenSize.phone;
+  // On a phone the pop-up runs to the edge of the screen: its end stays clear of the phone's own bar.
   Widget body(BuildContext c) => SingleChildScrollView(
-    padding: EdgeInsets.fromLTRB(AP.s4, 0, AP.s4, AP.s4 + (compact ? MediaQuery.paddingOf(c).bottom : 0)),
+    padding: EdgeInsets.fromLTRB(AP.s4, 0, AP.s4, AP.s4 + (phone ? MediaQuery.paddingOf(c).bottom : 0)),
     child: Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -36,7 +38,7 @@ Future<T?> showApSheet<T>(BuildContext context, {required String title, required
       ],
     ),
   );
-  if (ScreenSize.of(context) == ScreenSize.phone) {
+  if (phone) {
     return showModalBottomSheet<T>(
       context: context,
       useRootNavigator: true,

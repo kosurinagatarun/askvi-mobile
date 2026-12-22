@@ -274,7 +274,7 @@ void main() {
     expect(find.text('SR-0001'), findsOneWidget);
     await tap(t, find.text(l.rcptNew));
     noProblems(t, 'new receipt');
-    await tap(t, find.text(l.rcptSave));
+    await tap(t, find.widgetWithText(ApButton, l.lightSave));
     expect(find.text(l.invoiceIncomplete), findsOneWidget);
     expect(fake.posts.where((p) => p.$1.endsWith('/receipts')), isEmpty);
     await t.enterText(field(l.customerName), 'Marina Cafe');
@@ -282,7 +282,7 @@ void main() {
     await t.enterText(field(l.lineQuantity), '2');
     await t.enterText(field('${l.linePrice} (AED)'), '50');
     await t.pumpAndSettle();
-    await tap(t, find.text(l.rcptSave));
+    await tap(t, find.widgetWithText(ApButton, l.lightSave));
     final body = fake.posts.singleWhere((p) => p.$1.endsWith('/receipts')).$2;
     expect(body['customerName'], 'Marina Cafe');
     expect(body['key'], startsWith('app-'));
@@ -355,7 +355,7 @@ void main() {
     expect(find.text('SR-0001'), findsOneWidget);
     await open(t, '/books/receipts/new');
     noProblems(t, 'new receipt');
-    expect(Directionality.of(t.element(find.text(l.rcptSave))), TextDirection.rtl);
+    expect(Directionality.of(t.element(find.text(l.lightSave))), TextDirection.rtl);
   });
 
   test('the Vi box takes a question from Help once', () {

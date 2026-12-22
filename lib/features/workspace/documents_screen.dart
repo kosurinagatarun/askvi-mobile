@@ -10,6 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../design/adaptive/page.dart';
 import '../../design/adaptive/sheet.dart';
 import '../../design/adaptive/states.dart';
+import '../../design/form_frame.dart';
 import '../../design/icons.dart';
 import '../../design/tokens.dart';
 import '../../design/widgets.dart';
@@ -125,8 +126,8 @@ class _DocumentsState extends ConsumerState<DocumentsScreen> {
                 child: Text(expiry == null ? '' : dayText(sheet, isoDay(expiry!))),
               ),
             ),
-            ApButton(l.upload, onPressed: () => Navigator.of(sheet).pop(true)),
-          ],
+      ],
+      foot: FormFoot(main: ApButton(l.upload, onPressed: () => Navigator.of(sheet).pop(true))),
         ),
       ),
     );
@@ -169,8 +170,9 @@ class _DocumentsState extends ConsumerState<DocumentsScreen> {
         title: l.renameTitle,
         builder: (sheet) => SheetForm(children: [
           ApTextField(controller: name, autofocus: true, decoration: InputDecoration(labelText: l.fileName)),
-          ApButton(l.save, onPressed: () => Navigator.of(sheet).pop(name.text.trim())),
-        ]),
+      ],
+      foot: FormFoot(main: ApButton(l.save, onPressed: () => Navigator.of(sheet).pop(name.text.trim()))),
+),
       );
       name.dispose();
       if (next != null && next.isNotEmpty && next != '${document['filename']}' && mounted) {

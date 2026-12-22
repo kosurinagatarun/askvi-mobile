@@ -7181,4 +7181,27 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get saveBill => 'Save bill';
+
+  @override
+  String get listAll => 'All';
+
+  @override
+  String get listNoMatch => 'Nothing found';
+
+  @override
+  String get listShowAll => 'Show all';
+
+  @override
+  String get listOwesYou => 'Owes you';
+
+  @override
+  String listCapped(int count) {
+    return 'These are the latest $count. Older ones are on the website.';
+  }
+
+  @override
+  String get listMoneyIn => 'Money in';
+
+  @override
+  String get listMoneyOut => 'Money out';
 }

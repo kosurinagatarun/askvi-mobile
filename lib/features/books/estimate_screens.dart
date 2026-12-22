@@ -3,7 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../design/adaptive/sheet.dart';
 import '../../design/adaptive/states.dart';
+import '../../design/form_frame.dart';
 import '../../design/icons.dart';
+import '../../design/search_list.dart';
 import '../../design/tokens.dart';
 import '../../design/widgets.dart';
 import '../../l10n/l10n.dart';
@@ -119,7 +121,7 @@ Future<void> showNewEstimate(BuildContext context, WidgetRef ref, String company
   if (!ready || !context.mounted) return;
   final people = rowsOf(contacts?['contacts']);
   final names = {for (final c in people) '${c['id']}': '${c['legalName']}'};
-  final saved = await showApSheet<bool>(
+  final saved = await showApForm<bool>(
     context,
     title: context.l10n.newEstimate,
     builder: (_) => EstimateEditor(
@@ -154,7 +156,7 @@ class EstimatesScreen extends ConsumerWidget {
           names.putIfAbsent('${c['id']}', () => '${c['name']}');
         }
         Future<void> edit(Json? estimate) async {
-          final saved = await showApSheet<bool>(
+          final saved = await showApForm<bool>(
             context,
             title: estimate == null ? l.newEstimate : l.estEditTitle('${estimate['number']}'),
             builder: (_) => EstimateEditor(companyId: companyId, customers: names, emails: emails, number: nextEstimateNumber(estimates), estimate: estimate),
@@ -168,8 +170,18 @@ class EstimatesScreen extends ConsumerWidget {
           if (estimates.isEmpty)
             ApMessage(title: l.noEstimates, icon: TI.documents)
           else
-            Column(children: [
-              for (final e in estimates)
+            SearchList(
+              rows: estimates,
+              text: (e) => '${names['${e['customerId']}'] ?? ''} ${e['number']} ${dayText(context, e['issueDate'])} ${amountWords(estimateTotal(e))}',
+              filters: [
+                (l.statusSaved, (e) => !const ['issued', 'accepted', 'declined', 'expired', 'converted'].contains(e['status'])),
+                (l.estimateSent, (e) => e['status'] == 'issued'),
+                (l.estimateAccepted, (e) => e['status'] == 'accepted'),
+                (l.estimateInvoiced, (e) => e['status'] == 'converted'),
+                (l.estimateDeclined, (e) => e['status'] == 'declined' || e['status'] == 'expired'),
+              ],
+              builder: (shown) => Column(children: [
+              for (final e in shown)
                 ApRecord(
                   title: names['${e['customerId']}'] ?? '${e['number']}',
                   fields: [
@@ -191,6 +203,7 @@ class EstimatesScreen extends ConsumerWidget {
                         },
                 ),
             ]),
+            ),
         ];
       },
     );
@@ -252,6 +265,7 @@ class _EstimateEditorState extends ConsumerState<EstimateEditor> {
         ..price.text = '${line['unitPrice'] ?? ''}'
         ..vat = const ['standard', 'zero_rated', 'exempt'].contains(line['vatTreatment']) ? '${line['vatTreatment']}' : 'standard',
   ];
+  late bool _showNotes = _notes.text.isNotEmpty;
   bool _busy = false;
   String? _error;
 
@@ -340,9 +354,9 @@ class _EstimateEditorState extends ConsumerState<EstimateEditor> {
     Navigator.of(context).pop(true);
   }
 
-  Widget _lineCard(AppLocalizations l, _EstLine line, ValueChanged<String> changed) => ApCard(
+  Widget _lineCard(AppLocalizations l, _EstLine line, ValueChanged<String> changed) => OutlineCard(
     key: ObjectKey(line),
-    padding: const EdgeInsets.all(AP.s3),
+    padding: const EdgeInsets.all(14),
     child: Column(
       children: [
         ProductPickField(
@@ -418,29 +432,46 @@ class _EstimateEditorState extends ConsumerState<EstimateEditor> {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    if (widget.customers.isEmpty) return Text(l.addCustomerFirst);
+    if (widget.customers.isEmpty) return SheetForm(children: [Text(l.addCustomerFirst)]);
     void changed(String _) => setState(() => _error = null);
     final total = estimateTotal(_estimate());
     final customers = {...widget.customers, if (_customer != null && !widget.customers.containsKey(_customer)) _customer!: _customer!};
     return SheetForm(
+      card: false,
+      foot: FormFoot(
+        error: _error,
+        total: total == null ? null : FootTotal(l.totalWithVat, Money(total, size: 20, weight: FontWeight.w600)),
+        second: ApButton(l.lightSave, kind: BtnKind.secondary, onPressed: _busy ? null : _save),
+        main: ApButton(l.lightSaveSendEstimate, loading: _busy, onPressed: () => _save(send: true)),
+      ),
       children: [
-        PickField<String>(label: l.customerName, value: _customer, options: customers, onChanged: (c) => setState(() => _customer = c)),
-        DateField(label: l.dateLabel, value: _issue, onChanged: (d) => setState(() => _issue = d)),
-        DateField(label: l.estValidUntil, value: _expiry, onChanged: (d) => setState(() => _expiry = d)),
-        PickField<String>(
-          label: l.estPaymentTerms,
-          value: _paymentTerms,
-          options: {for (final entry in _terms.entries) entry.key: entry.value == 0 ? l.dueOnReceipt : l.inDays(entry.value)},
-          onChanged: (t) => setState(() => _paymentTerms = t),
+        OutlineCard(
+          padding: const EdgeInsets.all(14),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              PickField<String>(label: l.customerName, value: _customer, options: customers, onChanged: (c) => setState(() => _customer = c)),
+              const SizedBox(height: AP.s3),
+              DateField(label: l.dateLabel, value: _issue, onChanged: (d) => setState(() => _issue = d)),
+              const SizedBox(height: AP.s3),
+              DateField(label: l.estValidUntil, value: _expiry, onChanged: (d) => setState(() => _expiry = d)),
+              const SizedBox(height: AP.s3),
+              PickField<String>(
+                label: l.estPaymentTerms,
+                value: _paymentTerms,
+                options: {for (final entry in _terms.entries) entry.key: entry.value == 0 ? l.dueOnReceipt : l.inDays(entry.value)},
+                onChanged: (t) => setState(() => _paymentTerms = t),
+              ),
+            ],
+          ),
         ),
+        ApSectionTitle(l.productsAndServices),
         for (final line in _lines) _lineCard(l, line, changed),
-        ApButton(l.addLine, icon: TI.plus, kind: BtnKind.ghost, onPressed: _lines.length >= 200 ? null : () => setState(() => _lines.add(_EstLine()))),
-        if (_discountType == null)
-          Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: ApButton(l.salesAddDiscount, icon: TI.plus, kind: BtnKind.ghost, onPressed: () => setState(() => _discountType = 'percent')),
-          )
-        else ...[
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: ApButton(l.addLine, icon: TI.plus, kind: BtnKind.ghost, block: false, onPressed: _lines.length >= 200 ? null : () => setState(() => _lines.add(_EstLine()))),
+        ),
+        if (_discountType != null) ...[
           PickField<String>(
             label: l.discountLabel,
             value: _discountType,
@@ -454,11 +485,17 @@ class _EstimateEditorState extends ConsumerState<EstimateEditor> {
             decoration: InputDecoration(labelText: _discountType == 'percent' ? '${l.discountLabel} (%)' : '${l.discountLabel} (AED)'),
           ),
         ],
-        ApTextField(controller: _notes, minLines: 2, maxLines: 4, maxLength: 1000, decoration: InputDecoration(labelText: l.invoiceNotes, counterText: '')),
-        if (total != null) Text('${l.totalAmount} ${money(total)}', style: const TextStyle(fontWeight: FontWeight.w600)),
-        if (_error != null) FormError(_error!),
-        ApButton(l.lightSave, loading: _busy, onPressed: _save),
-        ApButton(l.lightSaveSendEstimate, icon: TI.send, kind: BtnKind.secondary, loading: _busy, onPressed: () => _save(send: true)),
+        if (_showNotes) ApTextField(controller: _notes, minLines: 2, maxLines: 4, maxLength: 1000, decoration: InputDecoration(labelText: l.invoiceNotes, counterText: '')),
+        if (!_showNotes || _discountType == null) ...[
+          ApSectionTitle(l.addIfNeeded),
+          Wrap(
+            spacing: AP.s2,
+            children: [
+              if (!_showNotes) AddChip(l.notesShort, onTap: () => setState(() => _showNotes = true)),
+              if (_discountType == null) AddChip(l.discountLabel, onTap: () => setState(() => _discountType = 'percent')),
+            ],
+          ),
+        ],
       ],
     );
   }

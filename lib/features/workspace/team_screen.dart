@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../design/adaptive/page.dart';
 import '../../design/adaptive/sheet.dart';
 import '../../design/adaptive/states.dart';
+import '../../design/form_frame.dart';
 import '../../design/icons.dart';
 import '../../design/tokens.dart';
 import '../../design/widgets.dart';
@@ -247,7 +248,7 @@ class _AccessFormState extends ConsumerState<_AccessForm> {
           const SizedBox(height: AP.s2),
           Text(l.lightRolesOnWeb, style: TextStyle(color: AP.t3, fontSize: 12.5)),
           const SizedBox(height: AP.s4),
-          ApButton(l.sendInvite, loading: _busy, onPressed: _send),
+          FormFoot(main: ApButton(l.sendInvite, loading: _busy, onPressed: _send)),
         ],
       ),
     );

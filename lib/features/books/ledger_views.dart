@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../../design/adaptive/page.dart';
 import '../../design/adaptive/sheet.dart';
 import '../../design/adaptive/states.dart';
+import '../../design/form_frame.dart';
 import '../../design/icons.dart';
 import '../../design/tokens.dart';
 import '../../design/widgets.dart';
@@ -287,9 +288,9 @@ class _AccountFormState extends ConsumerState<_AccountForm> {
       ApField(label: l.lgrAccountName, controller: _name, autofocus: true, onSubmitted: (_) => _save()),
       if (widget.existing == null)
         PickField<String>(label: l.lgrAccountType, value: _kind, options: {for (final k in _kinds) k: accountKindName(l, k)}, onChanged: (k) => setState(() => _kind = k)),
-      if (_error case final e?) FormError(e),
-      ApButton(widget.existing == null ? l.lgrAddAccount : l.save, loading: _busy, onPressed: _save),
-    ]);
+      ],
+      foot: FormFoot(main: ApButton(widget.existing == null ? l.lgrAddAccount : l.save, loading: _busy, onPressed: _save), error: _error),
+);
   }
 }
 

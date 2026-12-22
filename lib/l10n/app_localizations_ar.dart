@@ -7118,4 +7118,27 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get saveBill => 'حفظ الفاتورة';
+
+  @override
+  String get listAll => 'الكل';
+
+  @override
+  String get listNoMatch => 'لم يتم العثور على شيء';
+
+  @override
+  String get listShowAll => 'عرض الكل';
+
+  @override
+  String get listOwesYou => 'مدين لك';
+
+  @override
+  String listCapped(int count) {
+    return 'هذه أحدث $count. الأقدم موجودة على الموقع.';
+  }
+
+  @override
+  String get listMoneyIn => 'الوارد';
+
+  @override
+  String get listMoneyOut => 'الصادر';
 }

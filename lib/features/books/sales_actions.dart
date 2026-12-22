@@ -10,6 +10,7 @@ import 'package:file_picker/file_picker.dart';
 import 'package:open_filex/open_filex.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import '../../design/form_frame.dart';
 import '../../design/icons.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/api_client.dart';
@@ -141,9 +142,8 @@ class _PaymentState extends ConsumerState<_Payment> {
           onChanged: (code) => setState(() => _account = code),
         ),
         Text(l.paymentOnlyRecords, style: TextStyle(color: AP.t2, fontSize: 13)),
-        if (_error != null) FormError(_error!),
-        ApButton(l.recordPayment, loading: _busy, onPressed: () => _save(account)),
       ],
+      foot: FormFoot(main: ApButton(l.recordPayment, loading: _busy, onPressed: () => _save(account)), error: _error),
     );
   }
 }
@@ -572,9 +572,8 @@ class _EmailState extends ConsumerState<_Email> {
         if (widget.quote) Text(l.salesQuoteEmailNote, style: TextStyle(color: AP.t2, fontSize: 13)),
         if (widget.number != null)
           CardList([ApRow(title: '${widget.number!.replaceAll(RegExp(r'[\\/:*?"<>|]+'), '-')}.pdf', subtitle: l.attachedLabel, icon: TI.documents)]),
-        if (_error != null) FormError(_error!),
-        ApButton(l.sendEmail, loading: _busy, onPressed: _send),
       ],
+      foot: FormFoot(main: ApButton(l.sendEmail, loading: _busy, onPressed: _send), error: _error),
     );
   }
 }
@@ -738,9 +737,8 @@ class _CreditState extends ConsumerState<_Credit> {
           ]),
           Text(l.salesFxCreditRate(_foreign!), style: TextStyle(color: AP.t3, fontSize: 12.5)),
         ],
-        if (_error != null) FormError(_error!),
-        ApButton(l.issueCreditNote, loading: _busy, onPressed: _issue),
       ],
+      foot: FormFoot(main: ApButton(l.issueCreditNote, loading: _busy, onPressed: _issue), error: _error),
     );
   }
 }

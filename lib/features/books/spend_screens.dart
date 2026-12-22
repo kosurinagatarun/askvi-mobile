@@ -7,6 +7,7 @@ import '../../design/adaptive/sheet.dart';
 import '../../design/adaptive/states.dart';
 import '../../design/form_frame.dart';
 import '../../design/icons.dart';
+import '../../design/search_list.dart';
 import '../../design/tokens.dart';
 import '../../design/widgets.dart';
 import '../../l10n/l10n.dart';
@@ -122,8 +123,17 @@ class SpendScreen extends ConsumerWidget {
           if (rows.isEmpty)
             ApMessage(title: bills ? l.noBills : l.noExpenses, icon: bills ? TI.bills : TI.expenses)
           else
-            Column(children: [
-              for (final d in rows)
+            SearchList(
+              rows: rows,
+              capped: rowsOf(data['documents']).length >= 200,
+              text: (d) => '${d['supplier']} ${d['category'] ?? ''} ${d['number'] ?? ''} ${d['reference'] ?? ''} ${dayText(context, d['issueDate'])} ${amountWords(d['total'])}',
+              filters: [
+                (l.statusUnpaid, (d) => d['status'] == 'unpaid'),
+                (l.statusPaid, (d) => d['status'] == 'paid'),
+                (l.statusSaved, (d) => d['status'] != 'unpaid' && d['status'] != 'paid'),
+              ],
+              builder: (shown) => Column(children: [
+              for (final d in shown)
                 ApRecord(
                   title: '${d['supplier']}',
                   fields: [
@@ -149,6 +159,7 @@ class SpendScreen extends ConsumerWidget {
                   },
                 ),
             ]),
+            ),
         ];
       },
     );
@@ -639,17 +650,14 @@ class _NewSpendScreenState extends ConsumerState<NewSpendScreen> {
         if (_account case final kept? when !accounts.containsKey(kept)) accounts[kept] = kept;
         final read = _receipt != null && !_reading && !_notRead;
         return FormFrame(
-          foot: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              if (_error != null) Padding(padding: const EdgeInsets.only(bottom: 10), child: FormError(_error!)),
-              ApButton(
-                widget.editId != null ? l.saveChanges : _bill ? l.saveBill : l.saveExpense,
-                loading: _busy,
-                onPressed: _reading ? null : () => _save(company, account),
-              ),
-            ],
+          foot: FormFoot(
+            error: _error,
+            onCancel: () => context.go('/books/${_bill ? 'bills' : 'expenses'}'),
+            main: ApButton(
+              widget.editId != null ? l.saveChanges : _bill ? l.saveBill : l.saveExpense,
+              loading: _busy,
+              onPressed: _reading ? null : () => _save(company, account),
+            ),
           ),
           children: [
             _Segments(

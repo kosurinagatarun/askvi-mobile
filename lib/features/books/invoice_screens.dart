@@ -9,6 +9,7 @@ import '../../design/adaptive/table.dart';
 import '../../design/chrome.dart';
 import '../../design/form_frame.dart';
 import '../../design/icons.dart';
+import '../../design/search_list.dart';
 import '../../design/tokens.dart';
 import '../../design/widgets.dart';
 import '../../l10n/l10n.dart';
@@ -55,8 +56,19 @@ class InvoicesScreen extends ConsumerWidget {
                     if (invoices.isEmpty)
                       ApMessage(title: l.noInvoices, body: l.noInvoicesBody, icon: TI.invoices)
                     else
-                      CardList([
-                        for (final i in invoices)
+                      SearchList(
+                        rows: invoices,
+                        capped: invoices.length >= 200,
+                        text: (i) => '${i['customer']} ${i['number'] ?? ''} ${dayText(context, i['issueDate'])} ${amountWords(i['total'])}',
+                        filters: [
+                          // Unpaid is everything still owed: late and part-paid ones too.
+                          (l.statusUnpaid, (i) => const ['unpaid', 'part_paid', 'overdue'].contains(i['status'])),
+                          (l.statusOverdue, (i) => i['status'] == 'overdue'),
+                          (l.statusPaid, (i) => i['status'] == 'paid'),
+                          (l.statusSaved, (i) => !const ['unpaid', 'part_paid', 'overdue', 'paid'].contains(i['status'])),
+                        ],
+                        builder: (shown) => CardList([
+                        for (final i in shown)
                           ApRow(
                             title: '${i['customer']}',
                             subtitle: joined(['${i['number'] ?? l.notIssued}', dayText(context, i['issueDate'])]),
@@ -68,6 +80,7 @@ class InvoicesScreen extends ConsumerWidget {
                             onTap: () => context.go('/books/invoices/${i['id']}'),
                           ),
                       ]),
+                      ),
                   ],
                 )),
               ),

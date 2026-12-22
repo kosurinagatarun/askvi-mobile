@@ -2,6 +2,8 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import '../../design/adaptive/breakpoints.dart';
 import '../../design/adaptive/date_sheet.dart';
+import '../../design/adaptive/page.dart' show ApScroll;
+import '../../design/form_frame.dart';
 import '../../core/api_client.dart';
 import '../../design/icons.dart';
 import '../../design/tokens.dart';
@@ -147,21 +149,32 @@ class PickField<T> extends StatelessWidget {
   ));
 }
 
-/// Fields of a short form in a sheet, spaced and lifted above the keyboard.
+/// Fields of a form, spaced. On a page of its own (showApForm) the [foot] stays at the bottom of the
+/// screen; in a sheet it follows the fields, lifted above the keyboard.
 class SheetForm extends StatelessWidget {
-  const SheetForm({super.key, required this.children});
+  const SheetForm({super.key, required this.children, this.foot, this.card = true});
   final List<Widget> children;
+  final Widget? foot;
+
+  /// On a page the fields sit in one outlined card, as on an invoice; false when the form has its own cards.
+  final bool card;
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
-    child: Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        for (final (i, child) in children.indexed) ...[if (i > 0) const SizedBox(height: AP.s3), child],
-      ],
-    ),
-  );
+  Widget build(BuildContext context) {
+    final page = FormPageScope.of(context);
+    final spaced = [
+      for (final (i, child) in [...children, if (!page) ?foot].indexed) ...[if (i > 0) const SizedBox(height: AP.s3), child],
+    ];
+    if (page) {
+      final body = !card || foot == null
+          ? spaced
+          : [OutlineCard(padding: const EdgeInsets.all(14), child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: spaced))];
+      return foot == null ? ApScroll(children: body) : FormFrame(foot: foot!, children: body);
+    }
+    return Padding(
+      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+      child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: spaced),
+    );
+  }
 }
 
 /// Why a form was not sent.

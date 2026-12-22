@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../design/adaptive/page.dart';
 import '../../design/adaptive/states.dart';
+import '../../design/form_frame.dart';
 import '../../design/icons.dart';
 import '../../design/tokens.dart';
 import '../../design/widgets.dart';
@@ -195,8 +196,11 @@ class _NewTicketScreenState extends ConsumerState<NewTicketScreen> {
     final company = _company ?? ref.watch(currentCompanyProvider)?.id ?? '';
     return ApPage(
       title: l.newTicket,
-      child: ApScroll(
-        maxWidth: 640,
+      child: FormFrame(
+        foot: FormFoot(
+          main: ApButton(l.sendTicket, loading: _busy, onPressed: () => _send(company)),
+          onCancel: () => context.go('/more/support'),
+        ),
         children: [
           ApTextField(controller: _subject, maxLength: 160, decoration: InputDecoration(labelText: l.ticketSubject, counterText: '')),
           const SizedBox(height: AP.s3),
@@ -213,8 +217,6 @@ class _NewTicketScreenState extends ConsumerState<NewTicketScreen> {
           const SizedBox(height: AP.s3),
           ApTextField(controller: _body, minLines: 4, maxLines: 10, maxLength: 8000, decoration: InputDecoration(labelText: l.ticketBody, counterText: '', errorText: _error)),
           _Attach(_file, (f) => setState(() => _file = f)),
-          const SizedBox(height: AP.s3),
-          ApButton(l.sendTicket, icon: TI.send, loading: _busy, onPressed: () => _send(company)),
         ],
       ),
     );

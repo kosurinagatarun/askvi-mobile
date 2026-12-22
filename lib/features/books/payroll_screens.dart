@@ -8,6 +8,7 @@ import '../../design/adaptive/states.dart';
 import '../../design/adaptive/breakpoints.dart';
 import '../../design/chrome.dart';
 import '../../design/icons.dart';
+import '../../design/search_list.dart';
 import '../../design/tokens.dart';
 import '../../design/widgets.dart';
 import '../../l10n/l10n.dart';
@@ -346,8 +347,12 @@ class EmployeesScreen extends StatelessWidget {
             ]),
             const SizedBox(height: AP.s3),
           ],
-          if (rows.isEmpty) ApMessage(title: l.noEmployees, icon: TI.customers) else Column(children: [
-            for (final e in rows)
+          if (rows.isEmpty) ApMessage(title: l.noEmployees, icon: TI.customers) else SearchList(
+            rows: rows,
+            text: (e) => '${e['name']} ${e['number'] ?? ''} ${e['jobTitle'] ?? ''}',
+            filters: [(l.activeLabel, (e) => e['status'] != 'inactive'), (l.inactive, (e) => e['status'] == 'inactive')],
+            builder: (shown) => Column(children: [
+            for (final e in shown)
               ApRecord(
                 title: '${e['name']}',
                 fields: [
@@ -418,6 +423,7 @@ class EmployeesScreen extends StatelessWidget {
                 ),
               ),
           ]),
+          ),
         ];
       },
     );

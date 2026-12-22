@@ -4,11 +4,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:path_provider/path_provider.dart';
-import '../../design/adaptive/date_sheet.dart';
 import '../../design/adaptive/page.dart';
 import '../../design/adaptive/states.dart';
 import '../../design/chrome.dart';
+import '../../design/form_frame.dart';
 import '../../design/icons.dart';
+import '../../design/search_list.dart';
 import '../../design/tokens.dart';
 import '../../design/widgets.dart';
 import '../../l10n/l10n.dart';
@@ -16,7 +17,7 @@ import '../company/companies.dart';
 import '../vi/vi_chat.dart' show newViId;
 import '../workspace/parts.dart';
 import '../workspace/workspace.dart';
-import 'forms.dart' show PickField, isoDay;
+import 'forms.dart' show DateField, PickField, isoDay;
 import 'invoice_details.dart' show ProductPickField, productFill;
 import 'invoice_screens.dart' show TotalsCard;
 import 'money.dart';
@@ -38,24 +39,11 @@ ApBadge _receiptBadge(AppLocalizations l, Object? status) => switch (status) {
   _ => ApBadge(l.statusSaved),
 };
 
-class ReceiptsScreen extends ConsumerStatefulWidget {
+class ReceiptsScreen extends ConsumerWidget {
   const ReceiptsScreen({super.key});
-  @override
-  ConsumerState<ReceiptsScreen> createState() => _ReceiptsScreenState();
-}
-
-class _ReceiptsScreenState extends ConsumerState<ReceiptsScreen> {
-  final _search = TextEditingController();
-  String _query = '';
 
   @override
-  void dispose() {
-    _search.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
     return CompanyPage(
       title: l.rcptTitle,
@@ -63,9 +51,6 @@ class _ReceiptsScreenState extends ConsumerState<ReceiptsScreen> {
         '/books/${company.id}/receipts',
         builder: (data, refresh) {
           final all = rowsOf(data['receipts']);
-          final q = _query.trim().toLowerCase();
-          final shown = q.isEmpty ? all : all.where((r) => '${r['customer']} ${r['number']}'.toLowerCase().contains(q)).toList();
-          final total = shown.fold<num>(0, (sum, r) => sum + (r['total'] is num ? r['total'] as num : 0));
           return ApScroll(
             maxWidth: 1000,
             onRefresh: refresh,
@@ -76,31 +61,34 @@ class _ReceiptsScreenState extends ConsumerState<ReceiptsScreen> {
               ],
               if (all.isEmpty)
                 ApMessage(title: l.rcptEmpty, body: l.rcptEmptyBody, icon: TI.invoices)
-              else ...[
-                ApTextField(
-                  controller: _search,
-                  onChanged: (v) => setState(() => _query = v),
-                  decoration: InputDecoration(hintText: l.rcptSearchHint, prefixIcon: const Icon(TI.search, size: 20)),
+              else
+                SearchList(
+                  rows: all,
+                  capped: all.length >= 200,
+                  text: (r) => '${r['customer']} ${r['number']} ${dayText(context, r['date'])} ${amountWords(r['total'])}',
+                  filters: [
+                    for (final m in _methods)
+                      if (all.any((r) => r['method'] == m)) (_methodName(l, m), (r) => r['method'] == m),
+                  ],
+                  builder: (shown) => Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      TotalsCard([(l.rcptTotalSum, shown.fold<num>(0, (sum, r) => sum + (r['total'] is num ? r['total'] as num : 0)))]),
+                      const SizedBox(height: AP.s3),
+                      for (final r in shown)
+                        ApRecord(
+                          title: '${r['customer']}',
+                          fields: [
+                            (l.recNumber, Text('${r['number']}')),
+                            (l.recDate, Text(dayText(context, r['date']))),
+                            (l.rcptMethod, Text(_methodName(l, r['method']))),
+                            (l.recTotal, Money(r['total'], bold: true)),
+                          ],
+                          onTap: () => context.go('/books/receipts/${r['id']}'),
+                        ),
+                    ],
+                  ),
                 ),
-                const SizedBox(height: AP.s3),
-                if (shown.isEmpty)
-                  Padding(padding: const EdgeInsets.only(top: AP.s4), child: ApMessage(title: l.rcptNoMatch, icon: TI.search))
-                else ...[
-                  TotalsCard([(l.rcptTotalSum, total)]),
-                  const SizedBox(height: AP.s3),
-                  for (final r in shown)
-                    ApRecord(
-                      title: '${r['customer']}',
-                      fields: [
-                        (l.recNumber, Text('${r['number']}')),
-                        (l.recDate, Text(dayText(context, r['date']))),
-                        (l.rcptMethod, Text(_methodName(l, r['method']))),
-                        (l.recTotal, Money(r['total'], bold: true)),
-                      ],
-                      onTap: () => context.go('/books/receipts/${r['id']}'),
-                    ),
-                ],
-              ],
             ],
           );
         },
@@ -154,6 +142,8 @@ class _NewReceiptScreenState extends ConsumerState<NewReceiptScreen> {
   String _currency = 'AED';
   String _method = 'cash';
   String? _account;
+  bool _showNotes = false;
+  bool _showCurrency = false;
   bool _busy = false;
   String? _error;
 
@@ -221,11 +211,16 @@ class _NewReceiptScreenState extends ConsumerState<NewReceiptScreen> {
         final books = ref.watch(remoteProvider('/books/${company.id}')).value;
         final accounts = {for (final a in rowsOf(books?['bank'])) '${a['code']}': '${a['name']}'};
         final account = accounts.containsKey(_account) ? _account : accounts.keys.firstOrNull;
-        return ApScroll(
-          maxWidth: 640,
+        return FormFrame(
+          foot: FormFoot(
+            error: _error,
+            total: FootTotal(l.totalWithVat, _in(net + vat)),
+            second: ApButton(l.lightSave, kind: BtnKind.secondary, onPressed: _busy ? null : () => _save(company, account, send: false)),
+            main: ApButton(l.lightSaveSendEstimate, loading: _busy, onPressed: () => _save(company, account, send: true)),
+          ),
           children: [
-            ApCard(
-              padding: const EdgeInsets.all(AP.s4),
+            OutlineCard(
+              padding: const EdgeInsets.all(14),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
@@ -243,18 +238,7 @@ class _NewReceiptScreenState extends ConsumerState<NewReceiptScreen> {
                     },
                   ),
                   const SizedBox(height: AP.s3),
-                  ApButton(
-                    dayText(context, _date.toIso8601String()),
-                    icon: TI.calendar,
-                    kind: BtnKind.secondary,
-                    onPressed: () async {
-                      final now = DateTime.now();
-                      final picked = await showApDatePicker(context: context, initialDate: _date, firstDate: DateTime(now.year - 1), lastDate: DateTime(now.year + 1));
-                      if (picked != null) setState(() => _date = picked);
-                    },
-                  ),
-                  const SizedBox(height: AP.s3),
-                  PickField<String>(label: l.salesCurrency, value: _currency, options: {for (final c in bookCurrencies) c: c}, onChanged: (v) => setState(() => _currency = v)),
+                  DateField(label: l.dateLabel, value: _date, onChanged: (d) => setState(() => _date = d)),
                   const SizedBox(height: AP.s3),
                   if (accounts.isEmpty && books != null)
                     Text(l.rcptNoAccounts, style: TextStyle(color: AP.t2, fontSize: 13))
@@ -265,22 +249,31 @@ class _NewReceiptScreenState extends ConsumerState<NewReceiptScreen> {
                 ],
               ),
             ),
-            for (var n = 0; n < _lines.length; n++) ...[const SizedBox(height: AP.s3), _lineCard(l, _lines[n], changed)],
-            const SizedBox(height: AP.s2),
-            ApButton(l.addLine, icon: TI.plus, kind: BtnKind.ghost, onPressed: () => setState(() => _lines.add(_Line()))),
-            const SizedBox(height: AP.s2),
-            ApTextField(controller: _notes, minLines: 2, maxLines: 4, maxLength: 1000, decoration: InputDecoration(labelText: l.invoiceNotes, counterText: '')),
-            const SizedBox(height: AP.s2),
-            TotalsCard([
-              (l.netAmount, _in(net)),
-              (l.vatLabel, _in(vat)),
-              (l.totalAmount, _in(net + vat)),
-            ]),
-            if (_error != null) ...[const SizedBox(height: AP.s3), Text(_error!, style: TextStyle(color: AP.neg))],
-            const SizedBox(height: AP.s4),
-            ApButton(l.rcptSaveSend, icon: TI.send, loading: _busy, onPressed: () => _save(company, account, send: true)),
-            const SizedBox(height: AP.s2),
-            ApButton(l.rcptSave, icon: TI.check, kind: BtnKind.secondary, loading: _busy, onPressed: () => _save(company, account, send: false)),
+            ApSectionTitle(l.productsAndServices),
+            for (final (n, line) in _lines.indexed) ...[if (n > 0) const SizedBox(height: AP.s2), _lineCard(l, line, changed)],
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: ApButton(l.addLine, icon: TI.plus, kind: BtnKind.ghost, block: false, onPressed: () => setState(() => _lines.add(_Line()))),
+            ),
+            TotalsCard([(l.netAmount, _in(net)), (l.vatLabel, _in(vat))]),
+            if (_currency != 'AED' || _showCurrency) ...[
+              const SizedBox(height: AP.s3),
+              PickField<String>(label: l.salesCurrency, value: _currency, options: {for (final c in bookCurrencies) c: c}, onChanged: (v) => setState(() => _currency = v)),
+            ],
+            if (_showNotes) ...[
+              const SizedBox(height: AP.s3),
+              ApTextField(controller: _notes, minLines: 2, maxLines: 4, maxLength: 1000, decoration: InputDecoration(labelText: l.invoiceNotes, counterText: '')),
+            ],
+            if (!_showNotes || (_currency == 'AED' && !_showCurrency)) ...[
+              ApSectionTitle(l.addIfNeeded),
+              Wrap(
+                spacing: AP.s2,
+                children: [
+                  if (!_showNotes) AddChip(l.notesShort, onTap: () => setState(() => _showNotes = true)),
+                  if (_currency == 'AED' && !_showCurrency) AddChip(l.salesCurrency, onTap: () => setState(() => _showCurrency = true)),
+                ],
+              ),
+            ],
           ],
         );
       },
@@ -289,9 +282,9 @@ class _NewReceiptScreenState extends ConsumerState<NewReceiptScreen> {
 
   Widget _in(int fils) => _currency == 'AED' ? Money(fils, bold: true) : Text(money(fils, _currency), textDirection: TextDirection.ltr, style: const TextStyle(fontWeight: FontWeight.w700));
 
-  Widget _lineCard(AppLocalizations l, _Line line, ValueChanged<String> changed) => ApCard(
+  Widget _lineCard(AppLocalizations l, _Line line, ValueChanged<String> changed) => OutlineCard(
     key: ObjectKey(line),
-    padding: const EdgeInsets.all(AP.s3),
+    padding: const EdgeInsets.all(14),
     child: Column(
       children: [
         ProductPickField(

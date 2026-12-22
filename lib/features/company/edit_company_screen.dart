@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import '../../design/adaptive/page.dart';
+import '../../design/form_frame.dart';
 import '../../design/icons.dart';
 import '../../design/tokens.dart';
 import '../../design/widgets.dart';
@@ -89,8 +89,11 @@ class _EditFormState extends ConsumerState<_EditForm> {
       'incorporationDate': l.fieldIssueDate,
       'licenceExpiry': l.fieldExpiry,
     };
-    return ApScroll(
-      maxWidth: 640,
+    return FormFrame(
+      foot: FormFoot(
+        main: ApButton(l.save, loading: _busy, onPressed: _save),
+        onCancel: () => context.go('/company'),
+      ),
       children: [
         for (final key in companyFields) ...[
           const SizedBox(height: AP.s3),
@@ -103,8 +106,6 @@ class _EditFormState extends ConsumerState<_EditForm> {
           ),
         ],
         const SizedBox(height: AP.s5),
-        ApButton(l.save, icon: TI.check, loading: _busy, onPressed: _save),
-        const SizedBox(height: AP.s8),
         _DeleteCompany(companyId: widget.companyId, name: '${widget.company['name'] ?? ''}'),
         const SizedBox(height: AP.s8),
       ],

@@ -136,7 +136,7 @@ const sectionRoots = {'/company', '/books', '/books/payroll', '/books/reports', 
 String lastPhoneRoot = '/home';
 
 /// Forms that fill the phone's screen, with their own buttons at the bottom instead of the menu.
-final _fullForm = RegExp(r'^/books/(invoices/new|invoices/[^/]+/edit|(expenses|bills)/[^/]+)$');
+final _fullForm = RegExp(r'^(/books/(invoices/new|invoices/[^/]+/edit|receipts/new|(expenses|bills)/[^/]+|payroll/employees/[^/]+)|/company/edit|/more/support/new)$');
 bool isFullForm(String location) => _fullForm.hasMatch(location);
 
 int tabOf(String location) {

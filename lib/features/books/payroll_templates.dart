@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../design/adaptive/sheet.dart';
 import '../../design/adaptive/states.dart';
+import '../../design/form_frame.dart';
 import '../../design/icons.dart';
 import '../../design/tokens.dart';
 import '../../design/widgets.dart';
@@ -57,7 +57,7 @@ class PayrollTemplatesScreen extends ConsumerWidget {
               l.payTAdd,
               icon: TI.plus,
               onPressed: () async {
-                final saved = await showApSheet<bool>(context, title: l.payTAdd, builder: (_) => _TemplateForm(companyId: companyId, data: data, fields: fields));
+                final saved = await showApForm<bool>(context, title: l.payTAdd, builder: (_) => _TemplateForm(companyId: companyId, data: data, fields: fields));
                 if (saved == true && context.mounted) {
                   toast(context, l.payTSaved);
                   ref.invalidate(remoteProvider);
@@ -150,8 +150,8 @@ class _TemplateFormState extends ConsumerState<_TemplateForm> {
         ],
         if (_columns.length < _max)
           ApButton(l.payTAddColumn, icon: TI.plus, kind: BtnKind.ghost, onPressed: () => setState(() => _columns.add(('', TextEditingController())))),
-        ApButton(l.payTSave, loading: _busy, onPressed: _save),
       ],
+      foot: FormFoot(main: ApButton(l.payTSave, loading: _busy, onPressed: _save)),
     );
   }
 }

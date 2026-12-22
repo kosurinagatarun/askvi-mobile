@@ -2151,5 +2151,12 @@
   "includesVat": "يشمل ضريبة {amount}",
   "splitLines": "تقسيم إلى بنود",
   "saveExpense": "حفظ المصروف",
-  "saveBill": "حفظ الفاتورة"
+  "saveBill": "حفظ الفاتورة",
+  "listAll": "الكل",
+  "listNoMatch": "لم يتم العثور على شيء",
+  "listShowAll": "عرض الكل",
+  "listOwesYou": "مدين لك",
+  "listCapped": "هذه أحدث {count}. الأقدم موجودة على الموقع.",
+  "listMoneyIn": "الوارد",
+  "listMoneyOut": "الصادر"
 }

@@ -3775,5 +3775,19 @@
   },
   "splitLines": "Split into lines",
   "saveExpense": "Save expense",
-  "saveBill": "Save bill"
+  "saveBill": "Save bill",
+  "listAll": "All",
+  "listNoMatch": "Nothing found",
+  "listShowAll": "Show all",
+  "listOwesYou": "Owes you",
+  "listCapped": "These are the latest {count}. Older ones are on the website.",
+  "@listCapped": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "listMoneyIn": "Money in",
+  "listMoneyOut": "Money out"
 }

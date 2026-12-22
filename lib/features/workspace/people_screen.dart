@@ -3,7 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../design/adaptive/page.dart';
 import '../../design/adaptive/sheet.dart';
 import '../../design/adaptive/states.dart';
+import '../../design/form_frame.dart';
 import '../../design/icons.dart';
+import '../../design/search_list.dart';
 import '../../design/tokens.dart';
 import '../../design/widgets.dart';
 import '../../l10n/l10n.dart';
@@ -80,8 +82,8 @@ class _PeopleScreenState extends ConsumerState<PeopleScreen> {
               if (people.isEmpty)
                 ApMessage(title: l.noPeople, body: l.noPeopleBody, icon: TI.people)
               else
-                Column(children: [
-                  for (final p in people)
+                SearchList(rows: people, text: (p) => '${p['name']} ${p['jobTitle'] ?? ''} ${[for (final role in p['roles'] as List? ?? const []) roleLabel(l, role)].join(' ')}', builder: (shown) => Column(children: [
+                  for (final p in shown)
                     ApRecord(
                       title: '${p['name']}',
                       fields: [
@@ -96,6 +98,7 @@ class _PeopleScreenState extends ConsumerState<PeopleScreen> {
                       onTap: canEdit || byParty.containsKey('${p['id']}') ? () => open(p) : null,
                     ),
                 ]),
+                ),
               if (expiries != null) ...[
                 ApSectionTitle(l.pplEmployees),
                 _ExpiryPanel(
@@ -340,7 +343,7 @@ class _PersonFormState extends ConsumerState<_PersonForm> {
             ApField(label: l.jobTitleLabel, controller: _job),
           ],
           const SizedBox(height: AP.s4),
-          ApButton(l.save, loading: _busy, onPressed: _save),
+          FormFoot(main: ApButton(l.save, loading: _busy, onPressed: _save)),
         ],
       ),
     );

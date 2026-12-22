@@ -4,7 +4,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../design/adaptive/sheet.dart';
 import '../../design/adaptive/states.dart';
+import '../../design/form_frame.dart';
 import '../../design/icons.dart';
+import '../../design/search_list.dart';
 import '../../design/tokens.dart';
 import '../../design/widgets.dart';
 import '../../l10n/l10n.dart';
@@ -32,7 +34,12 @@ class CreditNotesScreen extends ConsumerWidget {
         final notes = rowsOf(data['creditNotes']);
         if (notes.isEmpty) return [ApMessage(title: l.salesNoCreditNotes, body: l.salesNoCreditNotesBody, icon: TI.invoices)];
         return [
-          for (final n in notes)
+          SearchList(
+            rows: notes,
+            text: (n) => '${n['customer']} ${n['number'] ?? ''} ${n['invoice'] ?? ''} ${n['reason'] ?? ''} ${amountWords(n['total'])}',
+            filters: [(l.salesIssued, (n) => n['status'] == 'issued'), (l.statusSaved, (n) => n['status'] != 'issued')],
+            builder: (shown) => Column(children: [
+          for (final n in shown)
             ApRecord(
               title: '${n['customer']}',
               fields: [
@@ -44,6 +51,8 @@ class CreditNotesScreen extends ConsumerWidget {
               ],
               onTap: () => _open(context, ref, companyId, n),
             ),
+            ]),
+          ),
         ];
       },
     );
@@ -110,7 +119,11 @@ class PaymentsListScreen extends ConsumerWidget {
               icon: TI.bank,
             )
           else
-            for (final p in payments)
+            SearchList(
+              rows: payments,
+              text: (p) => '${p['who'] ?? ''} ${p['method'] ?? ''} ${p['detail'] ?? ''} ${p['appliedTo'] ?? ''} ${dayText(context, p['date'])} ${amountWords(p['amount'])}',
+              builder: (shown) => Column(children: [
+            for (final p in shown)
               ApRecord(
                 title: '${p['who'] ?? l.paymentLabel}',
                 fields: [
@@ -123,6 +136,8 @@ class PaymentsListScreen extends ConsumerWidget {
                 // A customer payment opens the invoice it paid.
                 onTap: incoming && p['appliedId'] != null ? () => context.go('/books/invoices/${p['appliedId']}') : null,
               ),
+              ]),
+            ),
         ];
       },
     );
@@ -130,7 +145,7 @@ class PaymentsListScreen extends ConsumerWidget {
 }
 
 Future<bool?> showSupplierForm(BuildContext context, String companyId) =>
-    showApSheet<bool>(context, title: context.l10n.salesAddSupplier, builder: (_) => _SupplierForm(companyId));
+    showApForm<bool>(context, title: context.l10n.salesAddSupplier, builder: (_) => _SupplierForm(companyId));
 
 /// Purchases → Suppliers: the company's supplier contacts, as Customers does for customers.
 class SuppliersScreen extends ConsumerWidget {
@@ -167,8 +182,13 @@ class SuppliersScreen extends ConsumerWidget {
                   final name = '${d['supplier']}'.trim().toLowerCase();
                   owed[name] = (owed[name] ?? 0) + ((d['remaining'] as num?) ?? 0).toInt();
                 }
-                return CardList([
-                  for (final c in rows)
+                return SearchList(
+                  rows: rows,
+                  capped: rowsOf(data['contacts']).length >= 200,
+                  text: (c) => '${c['legalName']} ${c['email'] ?? ''} ${c['phone'] ?? ''} ${c['trn'] ?? ''}',
+                  filters: [(l.youOwe, (c) => (owed['${c['legalName']}'.trim().toLowerCase()] ?? 0) > 0)],
+                builder: (shown) => CardList([
+                  for (final c in shown)
                     ApRow(
                       title: '${c['legalName']}',
                       subtitle: ['${c['email'] ?? ''}', '${c['phone'] ?? ''}'].where((v) => v.isNotEmpty).firstOrNull,
@@ -182,11 +202,12 @@ class SuppliersScreen extends ConsumerWidget {
                         _ => null,
                       },
                       onTap: () async {
-                        final changed = await showApSheet<bool>(context, title: l.salesEditSupplier, builder: (_) => _SupplierForm(companyId, existing: c));
+                        final changed = await showApForm<bool>(context, title: l.salesEditSupplier, builder: (_) => _SupplierForm(companyId, existing: c));
                         if (changed == true) ref.invalidate(remoteProvider);
                       },
                     ),
-                ]);
+                ]),
+                );
               },
             ),
         ];
@@ -295,9 +316,9 @@ class _SupplierFormState extends ConsumerState<_SupplierForm> {
           options: {for (final c in expenseCategories) c: c},
           onChanged: (c) => setState(() => _category = c),
         ),
-        ApButton(widget.existing == null ? l.save : l.saveChanges, loading: _busy, onPressed: _save),
-        if (widget.existing != null) ApButton(l.removeLabel, icon: TI.trash, kind: BtnKind.ghost, onPressed: _remove),
       ],
+      foot: FormFoot(main: ApButton(widget.existing == null ? l.save : l.saveChanges, loading: _busy, onPressed: _save),
+        second: widget.existing == null ? null : ApButton(l.removeLabel, kind: BtnKind.secondary, onPressed: _busy ? null : _remove)),
     );
   }
 }
@@ -325,7 +346,7 @@ class VendorCreditsScreen extends ConsumerWidget {
               onPressed: bills.isEmpty
                   ? () => toast(context, l.salesNoOpenBills)
                   : () async {
-                      final done = await showApSheet<bool>(context, title: l.salesNewSupplierCredit, builder: (_) => _NewVendorCredit(companyId, data));
+                      final done = await showApForm<bool>(context, title: l.salesNewSupplierCredit, builder: (_) => _NewVendorCredit(companyId, data));
                       if (done == true && context.mounted) {
                         ref.invalidate(remoteProvider);
                         toast(context, l.salesSupplierCreditDone);
@@ -339,7 +360,11 @@ class VendorCreditsScreen extends ConsumerWidget {
           else ...[
             TotalsCard([(l.totalAmount, data['total'] ?? 0)]),
             const SizedBox(height: AP.s3),
-            for (final c in credits)
+            SearchList(
+              rows: credits,
+              text: (c) => '${c['supplier']} ${c['reference']} ${c['bill'] ?? ''} ${dayText(context, c['date'])} ${amountWords(c['amount'])}',
+              builder: (shown) => Column(children: [
+            for (final c in shown)
               ApRecord(
                 title: '${c['supplier']}',
                 fields: [
@@ -349,6 +374,8 @@ class VendorCreditsScreen extends ConsumerWidget {
                   (l.amountLabel, Money(c['amount'], bold: true)),
                 ],
               ),
+              ]),
+            ),
           ],
         ];
       },
@@ -446,9 +473,8 @@ class _NewVendorCreditState extends ConsumerState<_NewVendorCredit> {
         PickField<String>(label: l.salesExpenseAccount, value: account, options: accounts, onChanged: (c) => setState(() => _account = c)),
         DateField(label: l.dateLabel, value: _date, onChanged: (d) => setState(() => _date = d)),
         ApTextField(controller: _reason, maxLength: 200, decoration: InputDecoration(labelText: l.creditReason, counterText: '')),
-        if (_error != null) FormError(_error!),
-        ApButton(l.salesNewSupplierCredit, loading: _busy, onPressed: () => _post(bill, account)),
       ],
+      foot: FormFoot(main: ApButton(l.save, loading: _busy, onPressed: () => _post(bill, account)), error: _error),
     );
   }
 }

@@ -4,7 +4,9 @@ import 'package:go_router/go_router.dart';
 import '../../design/adaptive/page.dart';
 import '../../design/adaptive/sheet.dart';
 import '../../design/adaptive/states.dart';
+import '../../design/form_frame.dart';
 import '../../design/icons.dart';
+import '../../design/search_list.dart';
 import '../../design/tokens.dart';
 import '../../design/widgets.dart';
 import '../../l10n/l10n.dart';
@@ -45,8 +47,15 @@ class RequestsScreen extends ConsumerWidget {
               if (requests.isEmpty)
                 ApMessage(title: l.noRequests, body: l.noRequestsBody, icon: TI.requests)
               else
-                CardList([
-                  for (final r in requests)
+                SearchList(
+                  rows: requests,
+                  text: (r) => '${r['title']} ${r['companyName'] ?? ''} ${r['number'] ?? ''}',
+                  filters: [
+                    (l.open, (r) => r['status'] != 'completed' && r['status'] != 'cancelled'),
+                    (l.statusCompleted, (r) => r['status'] == 'completed'),
+                  ],
+                  builder: (shown) => CardList([
+                  for (final r in shown)
                     ApRow(
                       title: '${r['title']}',
                       subtitle: joined([r['companyName'], r['number'], dayText(context, r['createdAt'])]),
@@ -55,6 +64,7 @@ class RequestsScreen extends ConsumerWidget {
                       onTap: () => context.go('/company/requests/${r['id']}'),
                     ),
                 ]),
+                ),
             ],
           );
         },
@@ -123,7 +133,7 @@ class _NewRequestState extends ConsumerState<_NewRequest> {
             decoration: InputDecoration(labelText: l.describeNeed, alignLabelWithHint: true),
           ),
           const SizedBox(height: AP.s2),
-          ApButton(l.sendRequest, icon: TI.check, loading: _busy, onPressed: _send),
+          FormFoot(main: ApButton(l.sendRequest, icon: TI.check, loading: _busy, onPressed: _send)),
         ],
       ),
     );

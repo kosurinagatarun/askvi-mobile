@@ -12498,6 +12498,294 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, one{1 step done} other{{count} steps done}}'**
   String viStepsDone(int count);
+
+  /// No description provided for @navMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Menu'**
+  String get navMenu;
+
+  /// No description provided for @menuCompany.
+  ///
+  /// In en, this message translates to:
+  /// **'Company settings'**
+  String get menuCompany;
+
+  /// No description provided for @menuHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Help and support'**
+  String get menuHelp;
+
+  /// No description provided for @menuYouSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile, security, language, sign out'**
+  String get menuYouSub;
+
+  /// No description provided for @menuBooksSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoices, expenses, bills, customers'**
+  String get menuBooksSub;
+
+  /// No description provided for @menuPayrollSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Employees, payslips, WPS, gratuity'**
+  String get menuPayrollSub;
+
+  /// No description provided for @menuComplianceSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Licences, visas, reminders, requests'**
+  String get menuComplianceSub;
+
+  /// No description provided for @menuReportsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Profit and loss, balance sheet, ledger'**
+  String get menuReportsSub;
+
+  /// No description provided for @menuDocumentsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Company files, uploads, shared files'**
+  String get menuDocumentsSub;
+
+  /// No description provided for @menuCompanySub.
+  ///
+  /// In en, this message translates to:
+  /// **'Details, people, team, plan'**
+  String get menuCompanySub;
+
+  /// No description provided for @menuHelpSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Advisor, tickets, guides, legal'**
+  String get menuHelpSub;
+
+  /// No description provided for @addToBooks.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to Books'**
+  String get addToBooks;
+
+  /// No description provided for @addToPayroll.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to Payroll'**
+  String get addToPayroll;
+
+  /// No description provided for @addToCompliance.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to Compliance'**
+  String get addToCompliance;
+
+  /// No description provided for @groupSales.
+  ///
+  /// In en, this message translates to:
+  /// **'Sales'**
+  String get groupSales;
+
+  /// No description provided for @groupPurchases.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchases'**
+  String get groupPurchases;
+
+  /// No description provided for @groupContacts.
+  ///
+  /// In en, this message translates to:
+  /// **'Contacts and products'**
+  String get groupContacts;
+
+  /// No description provided for @groupPay.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay'**
+  String get groupPay;
+
+  /// No description provided for @actInvoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Create invoice'**
+  String get actInvoice;
+
+  /// No description provided for @actEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create estimate'**
+  String get actEstimate;
+
+  /// No description provided for @actReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Create sales receipt'**
+  String get actReceipt;
+
+  /// No description provided for @actReceivePayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Receive payment'**
+  String get actReceivePayment;
+
+  /// No description provided for @actExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Record expense'**
+  String get actExpense;
+
+  /// No description provided for @actBill.
+  ///
+  /// In en, this message translates to:
+  /// **'Create bill'**
+  String get actBill;
+
+  /// No description provided for @actPaySupplier.
+  ///
+  /// In en, this message translates to:
+  /// **'Record supplier payment'**
+  String get actPaySupplier;
+
+  /// No description provided for @actPayslip.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate payslip'**
+  String get actPayslip;
+
+  /// No description provided for @actSalaryPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Record salary payment'**
+  String get actSalaryPayment;
+
+  /// No description provided for @actGratuity.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculate gratuity'**
+  String get actGratuity;
+
+  /// No description provided for @actLicence.
+  ///
+  /// In en, this message translates to:
+  /// **'Update trade licence'**
+  String get actLicence;
+
+  /// No description provided for @actVisa.
+  ///
+  /// In en, this message translates to:
+  /// **'Add visa or ID'**
+  String get actVisa;
+
+  /// No description provided for @booksMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank, VAT, payments and more'**
+  String get booksMore;
+
+  /// No description provided for @recentInvoices.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent invoices'**
+  String get recentInvoices;
+
+  /// No description provided for @previousPayrolls.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous payrolls'**
+  String get previousPayrolls;
+
+  /// No description provided for @netPayFor.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Net pay for 1 employee} other{Net pay for {count} employees}}'**
+  String netPayFor(int count);
+
+  /// No description provided for @saveDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Save draft'**
+  String get saveDraft;
+
+  /// No description provided for @draftSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft saved. It is not in your books yet.'**
+  String get draftSaved;
+
+  /// No description provided for @totalWithVat.
+  ///
+  /// In en, this message translates to:
+  /// **'Total including VAT'**
+  String get totalWithVat;
+
+  /// No description provided for @productsAndServices.
+  ///
+  /// In en, this message translates to:
+  /// **'Products and services'**
+  String get productsAndServices;
+
+  /// No description provided for @addIfNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Add if needed'**
+  String get addIfNeeded;
+
+  /// No description provided for @notesShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get notesShort;
+
+  /// No description provided for @scanReceiptTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan receipt'**
+  String get scanReceiptTab;
+
+  /// No description provided for @enterManually.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter manually'**
+  String get enterManually;
+
+  /// No description provided for @viReadReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Vi read this receipt'**
+  String get viReadReceipt;
+
+  /// No description provided for @replaceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace'**
+  String get replaceLabel;
+
+  /// No description provided for @includesVat.
+  ///
+  /// In en, this message translates to:
+  /// **'Includes {amount} VAT'**
+  String includesVat(String amount);
+
+  /// No description provided for @splitLines.
+  ///
+  /// In en, this message translates to:
+  /// **'Split into lines'**
+  String get splitLines;
+
+  /// No description provided for @saveExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Save expense'**
+  String get saveExpense;
+
+  /// No description provided for @saveBill.
+  ///
+  /// In en, this message translates to:
+  /// **'Save bill'**
+  String get saveBill;
 }
 
 class _AppLocalizationsDelegate

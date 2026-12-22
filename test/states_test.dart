@@ -66,7 +66,9 @@ void main() {
     await start(t, () => load());
     expect(find.text('First Account LLC'), findsWidgets);
 
-    await t.tap(find.text(l.navMore));
+    await t.tap(find.text(l.navMenu));
+    await t.pumpAndSettle();
+    await t.tap(find.text(l.menuYouSub));
     await t.pumpAndSettle();
     await t.ensureVisible(find.text(l.signOut));
     await t.tap(find.text(l.signOut));

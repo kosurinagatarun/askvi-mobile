@@ -6963,4 +6963,159 @@ class AppLocalizationsAr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get navMenu => 'القائمة';
+
+  @override
+  String get menuCompany => 'إعدادات الشركة';
+
+  @override
+  String get menuHelp => 'المساعدة والدعم';
+
+  @override
+  String get menuYouSub => 'الملف الشخصي والأمان واللغة وتسجيل الخروج';
+
+  @override
+  String get menuBooksSub => 'الفواتير والمصروفات والعملاء';
+
+  @override
+  String get menuPayrollSub =>
+      'الموظفون وكشوف الرواتب ونظام حماية الأجور والمكافأة';
+
+  @override
+  String get menuComplianceSub => 'الرخص والتأشيرات والتذكيرات والطلبات';
+
+  @override
+  String get menuReportsSub => 'الأرباح والخسائر والميزانية ودفتر الأستاذ';
+
+  @override
+  String get menuDocumentsSub => 'ملفات الشركة والملفات المرفوعة والمشتركة';
+
+  @override
+  String get menuCompanySub => 'البيانات والأشخاص والفريق والباقة';
+
+  @override
+  String get menuHelpSub => 'المستشار والتذاكر والأدلة والشروط';
+
+  @override
+  String get addToBooks => 'إضافة إلى الدفاتر';
+
+  @override
+  String get addToPayroll => 'إضافة إلى الرواتب';
+
+  @override
+  String get addToCompliance => 'إضافة إلى الامتثال';
+
+  @override
+  String get groupSales => 'المبيعات';
+
+  @override
+  String get groupPurchases => 'المشتريات';
+
+  @override
+  String get groupContacts => 'جهات الاتصال والمنتجات';
+
+  @override
+  String get groupPay => 'الدفع';
+
+  @override
+  String get actInvoice => 'إنشاء فاتورة';
+
+  @override
+  String get actEstimate => 'إنشاء عرض سعر';
+
+  @override
+  String get actReceipt => 'إنشاء إيصال بيع';
+
+  @override
+  String get actReceivePayment => 'استلام دفعة';
+
+  @override
+  String get actExpense => 'تسجيل مصروف';
+
+  @override
+  String get actBill => 'إنشاء فاتورة مورد';
+
+  @override
+  String get actPaySupplier => 'تسجيل دفعة لمورد';
+
+  @override
+  String get actPayslip => 'إصدار كشف راتب';
+
+  @override
+  String get actSalaryPayment => 'تسجيل دفع راتب';
+
+  @override
+  String get actGratuity => 'حساب المكافأة';
+
+  @override
+  String get actLicence => 'تحديث الرخصة التجارية';
+
+  @override
+  String get actVisa => 'إضافة تأشيرة أو هوية';
+
+  @override
+  String get booksMore => 'البنك والضريبة والمدفوعات والمزيد';
+
+  @override
+  String get recentInvoices => 'أحدث الفواتير';
+
+  @override
+  String get previousPayrolls => 'الرواتب السابقة';
+
+  @override
+  String netPayFor(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'صافي الرواتب لعدد $count موظفين',
+      one: 'صافي الراتب لموظف واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get saveDraft => 'حفظ كمسودة';
+
+  @override
+  String get draftSaved => 'تم حفظ المسودة. لم تُسجل في دفاترك بعد.';
+
+  @override
+  String get totalWithVat => 'الإجمالي شامل الضريبة';
+
+  @override
+  String get productsAndServices => 'المنتجات والخدمات';
+
+  @override
+  String get addIfNeeded => 'أضف عند الحاجة';
+
+  @override
+  String get notesShort => 'ملاحظات';
+
+  @override
+  String get scanReceiptTab => 'مسح الإيصال';
+
+  @override
+  String get enterManually => 'إدخال يدوي';
+
+  @override
+  String get viReadReceipt => 'قرأ Vi هذا الإيصال';
+
+  @override
+  String get replaceLabel => 'استبدال';
+
+  @override
+  String includesVat(String amount) {
+    return 'يشمل ضريبة $amount';
+  }
+
+  @override
+  String get splitLines => 'تقسيم إلى بنود';
+
+  @override
+  String get saveExpense => 'حفظ المصروف';
+
+  @override
+  String get saveBill => 'حفظ الفاتورة';
 }

@@ -20,9 +20,9 @@ void main() {
     t.view.physicalSize = const Size(390 * 3, 844 * 3);
     t.view.devicePixelRatio = 3;
     addTearDown(t.view.reset);
-    final router = GoRouter(initialLocation: '/books/invoices', routes: [
-      GoRoute(path: '/books', builder: (_, _) => const _Page('overview'), routes: [
-        GoRoute(path: 'invoices', builder: (_, _) => const _Page('invoices')),
+    final router = GoRouter(initialLocation: '/company/documents', routes: [
+      GoRoute(path: '/company', builder: (_, _) => const _Page('overview'), routes: [
+        GoRoute(path: 'documents', builder: (_, _) => const _Page('documents')),
       ]),
     ]);
     addTearDown(router.dispose);
@@ -41,15 +41,15 @@ void main() {
       return (box.decoration! as BoxDecoration).color!;
     }
 
-    bool lit(String label) => fill(label) != fill('Estimates');
+    bool lit(String label) => fill(label) != fill('Requests');
 
-    expect(lit('Invoices'), isTrue);
+    expect(lit('Documents'), isTrue);
     expect(lit('Overview'), isFalse);
     // Swiping back reveals the overview that was built underneath.
-    router.go('/books');
+    router.go('/company');
     await t.pumpAndSettle();
     expect(find.text('page overview'), findsOneWidget);
     expect(lit('Overview'), isTrue);
-    expect(lit('Invoices'), isFalse);
+    expect(lit('Documents'), isFalse);
   });
 }

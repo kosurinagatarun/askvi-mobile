@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import '../../design/adaptive/breakpoints.dart';
 import '../../design/adaptive/page.dart';
 import '../../design/adaptive/states.dart';
 import '../../design/chrome.dart';
@@ -32,6 +33,18 @@ class ComplianceScreen extends ConsumerWidget {
       );
     }
 
+    final phone = ScreenSize.of(context) == ScreenSize.phone;
+    Widget list(List<Widget> rows) => phone
+        ? OutlineCard(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (final (i, r) in rows.indexed) ...[if (i > 0) Divider(height: 1, color: AP.line), r],
+              ],
+            ),
+          )
+        : CardList(rows);
+
     return ApPage(
       title: l.navCompliance,
       child: Remote(
@@ -49,11 +62,14 @@ class ComplianceScreen extends ConsumerWidget {
               await refresh();
             },
             children: [
-              ApHero(script: l.handCompliance, title: l.navCompliance, sub: l.compSub),
+              // On a phone the header already names the page.
+              if (!phone) ApHero(script: l.handCompliance, title: l.navCompliance, sub: l.compSub),
               const SizedBox(height: AP.s2),
               if (partial) Text(l.partialData, style: TextStyle(color: AP.warn)),
-              if (now.isNotEmpty) ...[ApSectionTitle(l.needsAction), CardList([for (final r in now) row(r)])],
-              if (later.isNotEmpty) ...[ApSectionTitle(l.upcoming), CardList([for (final r in later) row(r)])],
+              if (now.isNotEmpty) ...[ApSectionTitle(l.needsAction), list([for (final r in now) row(r)])],
+              if (later.isNotEmpty) ...[ApSectionTitle(l.upcoming), list([for (final r in later) row(r)])],
+              // Room for the + over the end of the page.
+              if (phone) const SizedBox(height: 56),
             ],
           );
         },
@@ -109,7 +125,7 @@ class _ReminderActionsState extends ConsumerState<ReminderActions> {
         spacing: AP.s2,
         runSpacing: AP.s2,
         children: [
-          if (renew) ApButton(l.compRenewed, kind: BtnKind.secondary, block: false, loading: _busy, icon: TI.check, onPressed: _renewed),
+          if (renew) ApButton(l.compRenewed, kind: ScreenSize.of(context) == ScreenSize.phone ? BtnKind.ghost : BtnKind.secondary, block: false, loading: _busy, icon: TI.check, onPressed: _renewed),
           if (widget.showHelp)
             ApButton(
               l.compAskHelp,

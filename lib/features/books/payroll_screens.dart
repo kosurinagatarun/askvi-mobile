@@ -7,11 +7,11 @@ import '../../design/adaptive/sheet.dart';
 import '../../design/adaptive/states.dart';
 import '../../design/adaptive/breakpoints.dart';
 import '../../design/chrome.dart';
-import '../company/companies.dart';
 import '../../design/icons.dart';
 import '../../design/tokens.dart';
 import '../../design/widgets.dart';
 import '../../l10n/l10n.dart';
+import '../shell/section_add.dart' show PlaceGrid;
 import '../workspace/parts.dart';
 import '../workspace/workspace.dart';
 import 'books_screens.dart';
@@ -36,27 +36,28 @@ ApBadge runBadge(AppLocalizations l, Object? status) => switch (status) {
 
 TextStyle get _note => TextStyle(color: AP.t2, fontSize: 13);
 
+/// Choose a month and start its payroll.
+Future<void> startPayroll(BuildContext context, WidgetRef ref, String companyId, List<String> periods) async {
+  final l = context.l10n;
+  final period = await showApSheet<String>(
+    context,
+    title: l.chooseMonth,
+    builder: (c) => CardList([
+      for (final p in periods) ApRow(title: monthText(c, p), subtitle: l.notStarted, onTap: () => Navigator.pop(c, p)),
+    ]),
+  );
+  if (period == null || !context.mounted) return;
+  String? id;
+  await attempt(context, () async {
+    id = (await ref.read(workspaceProvider).post('/payroll/$companyId/runs', {'period': period}))['id'] as String?;
+  });
+  if (id == null || !context.mounted) return;
+  ref.invalidate(remoteProvider);
+  context.go('/books/payroll/runs/$id');
+}
+
 class PayrollScreen extends ConsumerWidget {
   const PayrollScreen({super.key});
-
-  Future<void> _start(BuildContext context, WidgetRef ref, String companyId, List<String> periods) async {
-    final l = context.l10n;
-    final period = await showApSheet<String>(
-      context,
-      title: l.chooseMonth,
-      builder: (c) => CardList([
-        for (final p in periods) ApRow(title: monthText(c, p), subtitle: l.notStarted, onTap: () => Navigator.pop(c, p)),
-      ]),
-    );
-    if (period == null || !context.mounted) return;
-    String? id;
-    await attempt(context, () async {
-      id = (await ref.read(workspaceProvider).post('/payroll/$companyId/runs', {'period': period}))['id'] as String?;
-    });
-    if (id == null || !context.mounted) return;
-    ref.invalidate(remoteProvider);
-    context.go('/books/payroll/runs/$id');
-  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -69,14 +70,19 @@ class PayrollScreen extends ConsumerWidget {
         final periods = [for (final p in data['periods'] as List? ?? const []) '$p'];
         final phone = ScreenSize.of(context) == ScreenSize.phone;
         return [
-          if (phone)
-            Consumer(builder: (context, ref, _) => ApHero(script: l.handPayroll, title: l.navPayroll, sub: joined([ref.watch(currentCompanyProvider)?.name, l.activeCount(data['activeEmployees'] as int? ?? 0)]))),
-          if (phone && runs.isNotEmpty)
-            ApStats([
-              (l.latestRun, Money(runs.first['net'], size: 24, weight: FontWeight.w600)),
-              (l.employeesTitle, Text('${data['activeEmployees'] ?? 0}')),
+          if (phone) ...[
+            if (runs.isNotEmpty) _LatestRun(runs.first),
+            const SizedBox(height: AP.s2),
+            PlaceGrid(columns: 3, [
+              (TI.people, l.employeesTitle, '/books/payroll/employees'),
+              (TI.documents, l.payslipsTitle, '/books/payroll/payslips'),
+              (TI.bank, l.paymentsShort, '/books/payroll/payments'),
+              (TI.gratuity, l.navGratuity, '/books/gratuity'),
+              (TI.reports, l.navPayrollReports, '/books/payroll/reports'),
+              (TI.settings, l.payrollSettings, '/books/payroll/settings'),
             ]),
-          if (phone) const SizedBox(height: AP.s4),
+            const SizedBox(height: AP.s2),
+          ],
           if (!phone) ...[
             CardList([
               ApRow(
@@ -89,15 +95,17 @@ class PayrollScreen extends ConsumerWidget {
             ]),
             const SizedBox(height: AP.s4),
           ],
-          if (data['canPrepare'] == true && periods.isNotEmpty) ...[
-            ApButton(l.startPayroll, icon: TI.plus, onPressed: () => _start(context, ref, companyId, periods)),
+          // On a phone this is in the + menu, and here only until the first payroll exists.
+          if (data['canPrepare'] == true && periods.isNotEmpty && (!phone || runs.isEmpty)) ...[
+            ApButton(l.startPayroll, icon: TI.plus, onPressed: () => startPayroll(context, ref, companyId, periods)),
             const SizedBox(height: AP.s4),
           ],
           if (runs.isEmpty)
             ApMessage(title: l.noRuns, icon: TI.payroll)
-          else
+          else if (!phone || runs.length > 1) ...[
+            if (phone) ApSectionTitle(l.previousPayrolls),
             CardList([
-              for (final r in runs)
+              for (final r in runs.skip(phone ? 1 : 0))
                 ApRow(
                   title: monthText(context, r['period']),
                   subtitle: l.employeeCount(r['employees'] as int? ?? 0),
@@ -109,6 +117,7 @@ class PayrollScreen extends ConsumerWidget {
                   onTap: () => context.go('/books/payroll/runs/${r['id']}'),
                 ),
             ]),
+          ],
           if (data['canPayments'] == true && runs.any((r) => r['status'] != 'draft' && r['status'] != 'calculated')) ...[
             const SizedBox(height: AP.s3),
             CardList([
@@ -121,8 +130,53 @@ class PayrollScreen extends ConsumerWidget {
             ]),
           ],
           ...payrollOverview(context, data, companyId),
+          // Room for the + over the end of the page.
+          if (phone) const SizedBox(height: 56),
         ];
       },
+    );
+  }
+}
+
+/// The newest month on a phone: its net pay, how far it got, and the way in.
+class _LatestRun extends StatelessWidget {
+  const _LatestRun(this.run);
+  final Json run;
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final path = '/books/payroll/runs/${run['id']}';
+    return OutlineCard(
+      padding: const EdgeInsets.all(14),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Wrap(
+            spacing: AP.s2,
+            runSpacing: AP.s1,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              Text(monthText(context, run['period']), style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
+              runBadge(l, run['status']),
+            ],
+          ),
+          const SizedBox(height: 8),
+          Money(run['net'], size: 26, weight: FontWeight.w600),
+          const SizedBox(height: 2),
+          Text(
+            joined([l.netPayFor(run['employees'] as int? ?? 0), if (run['due'] != null) '${l.wagesDueOn} ${dayText(context, run['due'])}']),
+            style: TextStyle(fontSize: 12.5, color: AP.t3),
+          ),
+          const SizedBox(height: 12),
+          Row(
+            children: [
+              Flexible(child: ApButton(l.reviewLabel, block: false, onPressed: () => context.go(path))),
+              const SizedBox(width: 10),
+              Flexible(child: ApButton(l.payslipsTitle, block: false, kind: BtnKind.secondary, onPressed: () => context.go('$path/payslips'))),
+            ],
+          ),
+        ],
+      ),
     );
   }
 }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'adaptive/sheet.dart' show SheetScope;
+import 'adaptive/breakpoints.dart';
 import 'icons.dart';
 import 'tokens.dart';
 
@@ -19,10 +20,14 @@ class ApButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final enabled = onPressed != null && !loading;
+    // On a phone a button is only its words, with a plus after them when it creates something (owner, 2026-12-22).
+    final phone = ScreenSize.of(context) == ScreenSize.phone;
+    final icon = phone ? null : this.icon;
+    final plus = phone && this.icon == TI.plus;
     final (Color bg, Color fg, Color? border, Color? glow) = switch (kind) {
       BtnKind.primary => (AP.mid, AP.onBlue, null, const Color(0x402563EB)),
       BtnKind.amber => (AP.amber, AP.onAmber, null, const Color(0x59F59E0B)),
-      BtnKind.secondary => (AP.surf2, AP.t1, AP.line3, null),
+      BtnKind.secondary => (AP.surf2, AP.t1, AP.t1, null),
       BtnKind.ghost => (Colors.transparent, AP.link, null, null),
       BtnKind.ghostOnBlue => (Colors.transparent, AP.onBlue, null, null),
       BtnKind.soft => (AP.tint, AP.link2, AP.tint2, null),
@@ -35,15 +40,15 @@ class ApButton extends StatelessWidget {
       opacity: enabled || loading ? 1 : .45,
       child: Container(
         height: AP.control,
-        padding: const EdgeInsets.symmetric(horizontal: 14),
+        padding: EdgeInsets.symmetric(horizontal: block ? 14 : 18),
         decoration: BoxDecoration(
           color: bg,
           borderRadius: BorderRadius.circular(14),
           border: border == null ? null : Border.all(color: border),
           boxShadow: glow == null ? null : [BoxShadow(color: glow, blurRadius: 20, offset: const Offset(0, 8))],
         ),
-        alignment: Alignment.center,
-        child: loading
+        // A button that is not full width is only as wide as its words.
+        child: Center(widthFactor: block ? null : 1, child: loading
             ? SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2, color: fg))
             : Row(
                 mainAxisSize: MainAxisSize.min,
@@ -58,8 +63,9 @@ class ApButton extends StatelessWidget {
                       style: TextStyle(color: fg, fontWeight: FontWeight.w600, fontSize: 15),
                     ),
                   ),
+                  if (plus) ...[const SizedBox(width: 10), Icon(TI.plus, size: 18, color: fg)],
                 ],
-              ),
+              )),
       ),
     );
     return Semantics(
@@ -121,6 +127,19 @@ class ApCard extends StatelessWidget {
     );
     return onTap == null ? box : InkWell(borderRadius: BorderRadius.circular(AP.rMoment), onTap: onTap, child: box);
   }
+}
+
+/// A white card with a fine edge, for the main figures of a section.
+class OutlineCard extends StatelessWidget {
+  const OutlineCard({super.key, required this.child, this.padding = EdgeInsets.zero});
+  final Widget child;
+  final EdgeInsetsGeometry padding;
+  @override
+  Widget build(BuildContext context) => Container(
+    clipBehavior: Clip.antiAlias,
+    decoration: BoxDecoration(color: AP.surf2, borderRadius: BorderRadius.circular(20), border: Border.all(color: AP.line)),
+    child: Material(type: MaterialType.transparency, child: Padding(padding: padding, child: child)),
+  );
 }
 
 /// 64px list row: tile icon, title, subtitle, trailing.

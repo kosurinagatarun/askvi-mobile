@@ -109,6 +109,32 @@ ApBadge _badge(AppLocalizations l, Object? status) => switch (status) {
 /// The website's payment terms on an estimate, and the days each gives.
 const _terms = {'Due on receipt': 0, 'Net 7 days': 7, 'Net 14 days': 14, 'Net 30 days': 30};
 
+/// A new estimate from the + of Books: the list is read first, for the next number and the customers.
+Future<void> showNewEstimate(BuildContext context, WidgetRef ref, String companyId) async {
+  Json? data, contacts;
+  final ready = await attempt(context, () async {
+    data = await ref.read(workspaceProvider).get(sharedBooks(companyId, 'estimates'));
+    contacts = await ref.read(workspaceProvider).get(sharedBooks(companyId, 'contacts?role=customer&limit=200'));
+  });
+  if (!ready || !context.mounted) return;
+  final people = rowsOf(contacts?['contacts']);
+  final names = {for (final c in people) '${c['id']}': '${c['legalName']}'};
+  final saved = await showApSheet<bool>(
+    context,
+    title: context.l10n.newEstimate,
+    builder: (_) => EstimateEditor(
+      companyId: companyId,
+      customers: names,
+      emails: {for (final c in people) '${c['id']}': '${c['email'] ?? ''}'},
+      number: nextEstimateNumber(rowsOf(data?['estimates'])),
+      estimate: null,
+    ),
+  );
+  if (saved != true) return;
+  ref.invalidate(remoteProvider);
+  if (context.mounted) context.go('/books/estimates');
+}
+
 class EstimatesScreen extends ConsumerWidget {
   const EstimatesScreen({super.key});
 

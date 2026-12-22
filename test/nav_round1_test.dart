@@ -26,15 +26,20 @@ void main() {
     await t.pumpAndSettle();
     expect(GoRouter.of(t.element(find.byType(Scaffold).first)).routeInformationProvider.value.uri.path, '/books/expenses/new');
 
+    // The form fills the screen, with its own buttons instead of the menu.
+    expect(find.text(l.navVi), findsNothing);
+    GoRouter.of(t.element(find.byType(Scaffold).first)).go('/home');
+    await t.pumpAndSettle();
+
     // A tap on Ask Vi opens the chat.
     await t.tap(find.text(l.navVi).last);
     await t.pumpAndSettle();
     expect(GoRouter.of(t.element(find.byType(Scaffold).first)).routeInformationProvider.value.uri.path, '/vi');
 
-    // Holding the Books tab lists its places.
-    GoRouter.of(t.element(find.byType(Scaffold).first)).go('/books');
+    // Holding Menu lists the sections.
+    await t.longPress(find.text(l.navMenu).last);
     await t.pumpAndSettle();
-    await t.longPress(find.text(l.navBooks).last);
+    await t.tap(find.text(l.navBooks).last);
     await t.pumpAndSettle();
     expect(find.text(l.navInvoices), findsWidgets);
     await t.tap(find.text(l.navEstimates).last);

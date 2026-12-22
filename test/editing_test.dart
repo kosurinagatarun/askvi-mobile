@@ -1,4 +1,5 @@
 import 'dart:typed_data';
+import 'package:askvi_app/design/widgets.dart';
 import 'package:askvi_app/features/books/sales_actions.dart';
 import 'package:askvi_app/features/workspace/workspace.dart';
 import 'package:askvi_app/l10n/app_localizations.dart';
@@ -55,7 +56,7 @@ void main() {
     await t.enterText(field('${l.discountLabel} (%)'), '15');
     await t.drag(find.byType(Scrollable).last, const Offset(0, -1500));
     await t.pumpAndSettle();
-    await ws.tap(t, find.text(l.lightSave));
+    await ws.tap(t, find.widgetWithText(ApButton, l.issueInvoice));
     final (_, body) = fake.puts.single;
     expect(body['discount'], {'type': 'percent', 'value': '15'});
     expect(body['lines'], [
@@ -71,7 +72,7 @@ void main() {
     await t.pumpAndSettle();
     // Typing does not rebuild the form from scratch.
     expect(t.testTextInput.isVisible, isTrue);
-    await ws.tap(t, find.text(l.lightSave));
+    await ws.tap(t, find.widgetWithText(ApButton, l.issueInvoice));
     final (path, body) = fake.puts.single;
     expect(path, endsWith('/invoices/inv-1'));
     expect(body['revision'], 3);

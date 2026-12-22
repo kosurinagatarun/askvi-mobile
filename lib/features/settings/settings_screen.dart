@@ -51,7 +51,7 @@ class SettingsScreen extends ConsumerWidget {
         ),
         const SizedBox(height: AP.s4),
         ApSectionTitle(l.groupAccount),
-        CardList([ApRow(title: l.lightSettingsProfile, icon: TI.people, trailing: Icon(TI.chevronForward, color: AP.t3), onTap: () => context.go('/more/profile'))]),
+        CardList([ApRow(title: l.lightSettingsProfile, icon: TI.people, trailing: Icon(TI.chevronForward, color: AP.t3), onTap: () => context.go('/more/profile')), ApRow(title: l.navSecurity, icon: TI.lock, onTap: () => context.go('/more/security')), ApRow(title: l.inboxTitle, icon: TI.mail, onTap: () => context.go('/more/inbox'))]),
         const SizedBox(height: AP.s4),
         ApSectionTitle(l.groupApp),
         CardList([ApRow(title: l.navNotifications, icon: TI.bell, trailing: Icon(TI.chevronForward, color: AP.t3), onTap: () => context.go('/more/alerts')), ApRow(title: l.navLanguage, icon: TI.language, trailing: Icon(TI.chevronForward, color: AP.t3), onTap: () => context.go('/more/language'))]),

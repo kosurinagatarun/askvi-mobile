@@ -1,3 +1,4 @@
+import 'package:askvi_app/design/form_frame.dart';
 import 'package:askvi_app/design/widgets.dart';
 import 'package:askvi_app/features/books/invoice_details.dart';
 import 'package:askvi_app/features/workspace/workspace.dart';
@@ -98,7 +99,7 @@ void main() {
     for (final text in ['ops@gulffreight.example', '100234567890123', 'Jebel Ali Free Zone, Dubai']) {
       expect(find.textContaining(text, findRichText: true), findsWidgets, reason: text);
     }
-    await tap(t, find.text(l.invBillTo));
+    await tap(t, find.widgetWithText(AddChip, l.invReference));
     await t.enterText(field(l.invReference), 'PO-778');
 
     // The company's logistics fields: shipment details on the invoice, the charge type on the line.
@@ -111,7 +112,7 @@ void main() {
     await tap(t, find.text('Freight').last);
     noProblems(t, 'filled in');
 
-    await tap(t, find.text(l.lightSave));
+    await tap(t, find.widgetWithText(ApButton, l.issueInvoice));
     final (path, body) = fake.posts.single;
     expect(path, endsWith('/invoices'));
     expect(body['customerId'], _freightCustomer);
@@ -142,12 +143,12 @@ void main() {
     await t.enterText(field('${l.linePrice} (AED)'), '300');
     await tap(t, find.text(l.invBillTo));
     await t.enterText(field(l.invTrn), '123');
-    await tap(t, find.text(l.lightSave));
+    await tap(t, find.widgetWithText(ApButton, l.issueInvoice));
     expect(find.text(l.invTrnBad), findsOneWidget);
     expect(fake.posts, isEmpty);
     await t.enterText(field(l.invTrn), '100 2345 6789 0123');
     await t.enterText(field(l.invEmail), 'accounts@newship.example');
-    await tap(t, find.text(l.lightSave));
+    await tap(t, find.widgetWithText(ApButton, l.issueInvoice));
     final (_, body) = fake.posts.single;
     expect(body.containsKey('customerId'), isFalse);
     expect(body['customer'], 'Brand New Shipping Co');
@@ -167,7 +168,7 @@ void main() {
     expect(find.text('PO-778'), findsOneWidget);
     expect(find.text('Freight'), findsOneWidget); // line field, already open
     await t.enterText(field('Container no.'), 'MSCU7654321');
-    await tap(t, find.text(l.lightSave));
+    await tap(t, find.widgetWithText(ApButton, l.issueInvoice));
     final (path, body) = fake.puts.single;
     expect(path, endsWith('/invoices/inv-log'));
     expect(body['revision'], 3);

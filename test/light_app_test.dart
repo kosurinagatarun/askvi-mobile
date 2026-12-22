@@ -101,28 +101,54 @@ void main() {
     List<String> labels(String area) => [for (final p in navAreas.firstWhere((a) => a.path == area).pages) p.label(l)];
     expect(labels('/books'), booksMenu(l));
     expect(labels('/more'), moreMenu(l));
+    // The approved phone design (owner, 2026-12-22): Books shows nine places less profit and loss, which
+    // is under "Bank, VAT, payments and more"; Menu is a short list; Payroll shows its reports and settings.
+    final booksGrid = booksMenu(l)..remove(l.profitAndLoss);
+    final menu = [l.navBooks, l.navPayroll, l.navCompliance, l.navReports, l.navDocuments, l.menuCompany, l.menuHelp, l.navRefer];
     for (final area in navAreas) {
       for (final page in area.pages) {
         expect(hiddenLabels(l), isNot(contains(page.label(l))), reason: '${page.path} must not be in a menu');
       }
     }
     // What the phone really shows on the Books and More pages, and on the payroll tab.
-    for (final (path, shown) in [('/books', booksMenu(l)), ('/more', moreMenu(l))]) {
+    for (final (path, shown) in [('/books', [...booksGrid, l.booksMore]), ('/more', menu)]) {
       await open(t, path);
       noProblems(t, path);
       for (final label in shown) {
         expect(find.text(label), findsWidgets, reason: '$path shows $label');
       }
       for (final label in hiddenLabels(l)) {
+        if (path == '/more' && label == l.navReports) continue;
         expect(find.text(label), findsNothing, reason: '$path must not show $label');
       }
     }
+    // One tap further in, everything else is still there.
+    await open(t, '/books');
+    await tap(t, find.text(l.booksMore));
+    for (final label in [l.navBank, l.navVat, l.navPaymentsIn, l.navPaymentsOut, l.navCreditNotes, l.navVendorCredits, l.navJournals, l.profitAndLoss, l.navLedger, l.navChart]) {
+      expect(find.text(label), findsWidgets, reason: 'more in Books shows $label');
+    }
+    await tap(t, find.text(l.navBank));
+    noProblems(t, 'bank');
+    await open(t, '/more/company-settings');
+    for (final label in [l.navCompany, l.navPeople, l.navTeam, l.lightSubscription, l.navBooksSettings, l.payrollSettings, l.navApiKeys]) {
+      expect(find.text(label), findsWidgets, reason: 'company settings shows $label');
+    }
+    await open(t, '/more/help-support');
+    for (final label in [l.navHelp, l.navSupport, l.navRequests, l.legalTitle, l.navAbout]) {
+      expect(find.text(label), findsWidgets, reason: 'help shows $label');
+    }
+    await open(t, '/more/settings');
+    for (final label in [l.lightSettingsProfile, l.navSecurity, l.inboxTitle, l.navNotifications, l.navLanguage]) {
+      expect(find.text(label), findsWidgets, reason: 'your settings show $label');
+    }
     await open(t, '/books/payroll');
     noProblems(t, 'payroll');
-    for (final label in [l.navOverview, l.payslipsTitle, l.paymentsShort, l.employeesTitle, l.navGratuity]) {
+    for (final label in [l.payslipsTitle, l.paymentsShort, l.employeesTitle, l.navGratuity, l.navPayrollReports, l.payrollSettings]) {
       expect(find.text(label), findsWidgets, reason: 'payroll shows $label');
     }
     for (final label in hiddenLabels(l)) {
+      if (label == l.navPayrollReports || label == l.payrollSettings) continue;
       expect(find.text(label), findsNothing, reason: 'payroll must not show $label');
     }
   });
@@ -151,7 +177,8 @@ void main() {
     }
     await open(t, '/books/invoices/new');
     noProblems(t, 'new invoice');
-    expect(find.text(l.lightSave), findsOneWidget);
+    expect(find.text(l.saveDraft), findsOneWidget);
+    expect(find.widgetWithText(ApButton, l.issueInvoice), findsOneWidget);
     expect(find.text(l.lightSaveSend), findsOneWidget);
     // Save & send: saved, issued, then the email sheet opens.
     await t.enterText(field(l.customerName), 'Gulf Star Supplies LLC');
@@ -297,7 +324,7 @@ void main() {
     final l = _l(const Locale('ar'));
     final fake = await boot(t, locale: const Locale('ar'), path: '/books');
     noProblems(t, 'books');
-    for (final label in booksMenu(l)) {
+    for (final label in [...booksMenu(l)..remove(l.profitAndLoss), l.booksMore]) {
       expect(find.text(label), findsWidgets, reason: label);
     }
     for (final label in hiddenLabels(l)) {

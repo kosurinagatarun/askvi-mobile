@@ -7027,4 +7027,158 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get navMenu => 'Menu';
+
+  @override
+  String get menuCompany => 'Company settings';
+
+  @override
+  String get menuHelp => 'Help and support';
+
+  @override
+  String get menuYouSub => 'Profile, security, language, sign out';
+
+  @override
+  String get menuBooksSub => 'Invoices, expenses, bills, customers';
+
+  @override
+  String get menuPayrollSub => 'Employees, payslips, WPS, gratuity';
+
+  @override
+  String get menuComplianceSub => 'Licences, visas, reminders, requests';
+
+  @override
+  String get menuReportsSub => 'Profit and loss, balance sheet, ledger';
+
+  @override
+  String get menuDocumentsSub => 'Company files, uploads, shared files';
+
+  @override
+  String get menuCompanySub => 'Details, people, team, plan';
+
+  @override
+  String get menuHelpSub => 'Advisor, tickets, guides, legal';
+
+  @override
+  String get addToBooks => 'Add to Books';
+
+  @override
+  String get addToPayroll => 'Add to Payroll';
+
+  @override
+  String get addToCompliance => 'Add to Compliance';
+
+  @override
+  String get groupSales => 'Sales';
+
+  @override
+  String get groupPurchases => 'Purchases';
+
+  @override
+  String get groupContacts => 'Contacts and products';
+
+  @override
+  String get groupPay => 'Pay';
+
+  @override
+  String get actInvoice => 'Create invoice';
+
+  @override
+  String get actEstimate => 'Create estimate';
+
+  @override
+  String get actReceipt => 'Create sales receipt';
+
+  @override
+  String get actReceivePayment => 'Receive payment';
+
+  @override
+  String get actExpense => 'Record expense';
+
+  @override
+  String get actBill => 'Create bill';
+
+  @override
+  String get actPaySupplier => 'Record supplier payment';
+
+  @override
+  String get actPayslip => 'Generate payslip';
+
+  @override
+  String get actSalaryPayment => 'Record salary payment';
+
+  @override
+  String get actGratuity => 'Calculate gratuity';
+
+  @override
+  String get actLicence => 'Update trade licence';
+
+  @override
+  String get actVisa => 'Add visa or ID';
+
+  @override
+  String get booksMore => 'Bank, VAT, payments and more';
+
+  @override
+  String get recentInvoices => 'Recent invoices';
+
+  @override
+  String get previousPayrolls => 'Previous payrolls';
+
+  @override
+  String netPayFor(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Net pay for $count employees',
+      one: 'Net pay for 1 employee',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get saveDraft => 'Save draft';
+
+  @override
+  String get draftSaved => 'Draft saved. It is not in your books yet.';
+
+  @override
+  String get totalWithVat => 'Total including VAT';
+
+  @override
+  String get productsAndServices => 'Products and services';
+
+  @override
+  String get addIfNeeded => 'Add if needed';
+
+  @override
+  String get notesShort => 'Notes';
+
+  @override
+  String get scanReceiptTab => 'Scan receipt';
+
+  @override
+  String get enterManually => 'Enter manually';
+
+  @override
+  String get viReadReceipt => 'Vi read this receipt';
+
+  @override
+  String get replaceLabel => 'Replace';
+
+  @override
+  String includesVat(String amount) {
+    return 'Includes $amount VAT';
+  }
+
+  @override
+  String get splitLines => 'Split into lines';
+
+  @override
+  String get saveExpense => 'Save expense';
+
+  @override
+  String get saveBill => 'Save bill';
 }

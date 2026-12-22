@@ -56,7 +56,7 @@ void main() {
     final fake = await ws.start(t, '/books/bills/new');
     await ws.tap(t, find.text(l.chooseReceipt));
     expect(find.text('City Stationery'), findsOneWidget);
-    await ws.tap(t, find.text(l.save));
+    await ws.tap(t, find.text(l.saveBill));
     // City Stationery is new, so it is added as a supplier before the bill.
     expect(fake.posts.first.$1, endsWith('/contacts'));
     expect((fake.posts.first.$2['contact'] as Map)['defaultExpenseCategory'], isNotNull);

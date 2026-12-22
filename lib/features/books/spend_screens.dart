@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../design/adaptive/page.dart';
 import '../../design/adaptive/sheet.dart';
 import '../../design/adaptive/states.dart';
+import '../../design/form_frame.dart';
 import '../../design/icons.dart';
 import '../../design/tokens.dart';
 import '../../design/widgets.dart';
@@ -113,13 +114,7 @@ class SpendScreen extends ConsumerWidget {
                 l.salesSeveralReceipts,
                 icon: TI.upload,
                 kind: BtnKind.secondary,
-                onPressed: () async {
-                  final saved = await showApSheet<int>(context, title: l.salesSeveralReceipts, builder: (_) => _BulkReceipts(companyId));
-                  if (saved != null && saved > 0 && context.mounted) {
-                    ref.invalidate(remoteProvider);
-                    toast(context, l.salesBulkSaved(saved));
-                  }
-                },
+                onPressed: () => _severalReceipts(context, ref, companyId),
               ),
             ],
             const SizedBox(height: AP.s4),
@@ -231,6 +226,15 @@ class SpendScreen extends ConsumerWidget {
   return (net, vat == 'standard' ? (net * rate + 5000) ~/ 10000 : 0);
 }
 
+Future<void> _severalReceipts(BuildContext context, WidgetRef ref, String companyId) async {
+  final l = context.l10n;
+  final saved = await showApSheet<int>(context, title: l.salesSeveralReceipts, builder: (_) => _BulkReceipts(companyId));
+  if (saved != null && saved > 0 && context.mounted) {
+    ref.invalidate(remoteProvider);
+    toast(context, l.salesBulkSaved(saved));
+  }
+}
+
 /// One line of a bill or expense, as the website's editor has them.
 class _SpendLine {
   _SpendLine();
@@ -282,6 +286,9 @@ class _NewSpendScreenState extends ConsumerState<NewSpendScreen> {
   String? _account;
   PickedDocument? _receipt;
   bool _reading = false;
+
+  /// Typing it in instead of scanning: the scan card is put away.
+  late bool _manual = widget.editId != null;
 
   /// Nothing useful came back from the last file.
   bool _notRead = false;
@@ -550,9 +557,9 @@ class _NewSpendScreenState extends ConsumerState<NewSpendScreen> {
     );
   }
 
-  Widget _lineCard(AppLocalizations l, _SpendLine line, ValueChanged<String> changed) => ApCard(
+  Widget _lineCard(AppLocalizations l, _SpendLine line, ValueChanged<String> changed) => OutlineCard(
     key: ObjectKey(line),
-    padding: const EdgeInsets.all(AP.s3),
+    padding: const EdgeInsets.all(14),
     child: Column(
       children: [
         ApTextField(controller: line.description, onChanged: changed, maxLength: 500, decoration: InputDecoration(labelText: l.lineDescription, counterText: '')),
@@ -630,31 +637,76 @@ class _NewSpendScreenState extends ConsumerState<NewSpendScreen> {
         final account = _account ?? accounts.keys.firstOrNull;
         // An account named on the website is kept as a choice.
         if (_account case final kept? when !accounts.containsKey(kept)) accounts[kept] = kept;
-        return ApScroll(
-          maxWidth: 640,
-          children: [
-            Container(
-              padding: const EdgeInsets.all(18),
-              decoration: BoxDecoration(color: AP.ink, borderRadius: BorderRadius.circular(AP.rMoment)),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  const Icon(TI.camera, size: 30, color: AP.amber),
-                  const SizedBox(height: AP.s2),
-                  Text(l.scanHint, textAlign: TextAlign.center, style: const TextStyle(color: Color(0xFFCBD5E1), fontSize: 13)),
-                  const SizedBox(height: AP.s3),
-                  if (picker.hasCamera) ...[
-                    ApButton(l.photographReceipt, icon: TI.camera, kind: BtnKind.glassLight, onPressed: () => _scan(company, picker.camera)),
-                    const SizedBox(height: AP.s2),
-                  ],
-                  if (picker.hasCamera) ...[
-                    ApButton(l.choosePhoto, icon: TI.image, kind: BtnKind.glassDark, onPressed: () => _scan(company, picker.gallery)),
-                    const SizedBox(height: AP.s2),
-                  ],
-                  ApButton(l.chooseReceipt, icon: TI.upload, kind: BtnKind.glassDark, onPressed: () => _scan(company, picker.file)),
-                ],
+        final read = _receipt != null && !_reading && !_notRead;
+        return FormFrame(
+          foot: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (_error != null) Padding(padding: const EdgeInsets.only(bottom: 10), child: FormError(_error!)),
+              ApButton(
+                widget.editId != null ? l.saveChanges : _bill ? l.saveBill : l.saveExpense,
+                loading: _busy,
+                onPressed: _reading ? null : () => _save(company, account),
               ),
+            ],
+          ),
+          children: [
+            _Segments(
+              labels: [(TI.camera, l.scanReceiptTab), (null, l.enterManually)],
+              selected: _manual ? 1 : 0,
+              onChanged: (i) => setState(() => _manual = i == 1),
             ),
+            if (!_manual) ...[
+              const SizedBox(height: AP.s3),
+              if (read)
+                OutlineCard(
+                  padding: const EdgeInsetsDirectional.fromSTEB(14, 6, 6, 6),
+                  child: Row(
+                    children: [
+                      const ViAgentFace(ViAgent.akash, size: 36),
+                      const SizedBox(width: AP.s3),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(l.viReadReceipt, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
+                            Text(l.checkWhatWasRead(_receipt!.name), style: TextStyle(color: AP.t2, fontSize: 12.5)),
+                          ],
+                        ),
+                      ),
+                      TextButton(
+                        onPressed: () => setState(() => _receipt = null),
+                        style: TextButton.styleFrom(minimumSize: const Size(48, 48), foregroundColor: AP.link2),
+                        child: Text(l.replaceLabel),
+                      ),
+                    ],
+                  ),
+                )
+              else
+                OutlineCard(
+                  padding: const EdgeInsets.all(AP.s2),
+                  child: Column(
+                    children: [
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          for (final (icon, label, pick) in [
+                            if (picker.hasCamera) (TI.camera, l.photographReceipt, picker.camera),
+                            if (picker.hasCamera) (TI.image, l.choosePhoto, picker.gallery),
+                            (TI.upload, l.chooseReceipt, picker.file),
+                          ])
+                            Expanded(child: _ScanWay(icon: icon, label: label, onTap: () => _scan(company, pick))),
+                        ],
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(AP.s2, AP.s1, AP.s2, AP.s2),
+                        child: Text(l.scanHint, textAlign: TextAlign.center, style: TextStyle(color: AP.t3, fontSize: 12.5)),
+                      ),
+                    ],
+                  ),
+                ),
+            ],
             if (_reading) ...[const SizedBox(height: AP.s3), const LinearProgressIndicator(), Text(l.readingReceipt)],
             if (_receipt != null && !_reading && _notRead) ...[
               const SizedBox(height: AP.s3),
@@ -664,15 +716,19 @@ class _NewSpendScreenState extends ConsumerState<NewSpendScreen> {
               const SizedBox(height: AP.s3),
               ApCard(child: ApRow(title: l.receiptForeign(currency), icon: TI.help)),
             ],
-            if (_receipt != null && !_reading && !_notRead) ...[
-              const SizedBox(height: AP.s2),
-              Row(children: [const ViAgentFace(ViAgent.akash, size: 28), const SizedBox(width: AP.s2), Expanded(child: Text(l.checkReading, style: TextStyle(fontSize: 12.5, color: AP.t2)))]),
-              const SizedBox(height: AP.s2),
-              Text(l.checkWhatWasRead(_receipt!.name), style: TextStyle(color: AP.t2, fontSize: 13)),
-            ],
             const SizedBox(height: AP.s4),
-            ApCard(
-              padding: const EdgeInsets.all(AP.s4),
+            Column(
+              children: [
+                Text(l.totalAmount, style: TextStyle(fontSize: 13, color: AP.t3)),
+                const SizedBox(height: 2),
+                Money(net + tax, size: 30, weight: FontWeight.w600),
+                const SizedBox(height: 2),
+                Text(l.includesVat(money(tax)), style: TextStyle(fontSize: 12.5, color: AP.t3)),
+              ],
+            ),
+            const SizedBox(height: AP.s4),
+            OutlineCard(
+              padding: const EdgeInsets.all(14),
               child: SheetForm(
                 children: [
                   ApTextField(controller: _supplier, onChanged: changed, decoration: InputDecoration(labelText: l.supplierName)),
@@ -692,20 +748,25 @@ class _NewSpendScreenState extends ConsumerState<NewSpendScreen> {
             ),
             for (final line in _lines) ...[const SizedBox(height: AP.s3), _lineCard(l, line, changed)],
             const SizedBox(height: AP.s2),
-            ApButton(l.addLine, icon: TI.plus, kind: BtnKind.ghost, onPressed: _lines.length >= 100 ? null : () => setState(() => _lines.add(_SpendLine()..category = _lines.last.category))),
-            const SizedBox(height: AP.s2),
-            TotalsCardLite([(l.netAmount, net), (l.vatLabel, tax), (l.totalAmount, net + tax)]),
+            if (_lines.length < 100) Align(alignment: AlignmentDirectional.centerStart, child: AddChip(l.splitLines, onTap: () => setState(() => _lines.add(_SpendLine()..category = _lines.last.category)))),
+            // With one line the figures at the top say it all.
+            if (_lines.length > 1) ...[const SizedBox(height: AP.s2), TotalsCardLite([(l.netAmount, net), (l.vatLabel, tax), (l.totalAmount, net + tax)])],
             if (_rate != 500) Text(l.spendRateKept('${_rate / 100}'), style: TextStyle(color: AP.t2, fontSize: 13)),
             if (widget.editId case final editing?) ...[const SizedBox(height: AP.s2), _files(l, company, editing, picker)],
-            if (_error != null) ...[const SizedBox(height: AP.s3), FormError(_error!)],
-            const SizedBox(height: AP.s4),
-            ApButton(widget.editId == null ? l.save : l.saveChanges, loading: _busy, onPressed: _reading ? null : () => _save(company, account)),
           ],
         );
     }
     final editing = widget.editId;
     return CompanyPage(
-      title: editing == null ? (_bill ? l.addBill : l.addExpense) : (_bill ? l.editBill : l.editExpense),
+      title: editing == null ? (_bill ? l.actBill : l.actExpense) : (_bill ? l.editBill : l.editExpense),
+      actions: (company) => [
+        if (editing == null && !_bill)
+          TextButton(
+            onPressed: _busy || _reading ? null : () => _severalReceipts(context, ref, company.id),
+            style: TextButton.styleFrom(minimumSize: const Size(48, 48), foregroundColor: AP.link2, textStyle: const TextStyle(fontFamily: 'Sora', fontFamilyFallback: ['IBMPlexSansArabic'], fontSize: 13.5, fontWeight: FontWeight.w600)),
+            child: FittedBox(fit: BoxFit.scaleDown, child: Text(l.salesSeveralReceipts)),
+          ),
+      ],
       body: (company) {
         // The same tree before and after filling, so typing keeps its place.
         if (editing == null) return form(company);
@@ -734,6 +795,79 @@ class _NewSpendScreenState extends ConsumerState<NewSpendScreen> {
       },
     );
   }
+}
+
+/// Two choices in one light bar, the current one raised.
+class _Segments extends StatelessWidget {
+  const _Segments({required this.labels, required this.selected, required this.onChanged});
+  final List<(IconData?, String)> labels;
+  final int selected;
+  final ValueChanged<int> onChanged;
+  @override
+  Widget build(BuildContext context) => Container(
+    decoration: BoxDecoration(color: AP.surf3, borderRadius: BorderRadius.circular(14)),
+    child: Row(
+      children: [
+        for (final (i, (icon, label)) in labels.indexed)
+          Expanded(
+            child: Semantics(
+              button: true,
+              selected: i == selected,
+              label: label,
+              excludeSemantics: true,
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () => onChanged(i),
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(minHeight: 48),
+                  child: Container(
+                    margin: const EdgeInsets.all(4),
+                    padding: const EdgeInsets.symmetric(horizontal: AP.s2, vertical: 6),
+                    decoration: BoxDecoration(color: i == selected ? AP.card : Colors.transparent, borderRadius: BorderRadius.circular(11)),
+                    alignment: Alignment.center,
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        if (icon != null) ...[Icon(icon, size: 17, color: i == selected ? AP.t1 : AP.t2), const SizedBox(width: 6)],
+                        Flexible(child: Text(label, textAlign: TextAlign.center, style: TextStyle(fontSize: 13.5, fontWeight: i == selected ? FontWeight.w600 : FontWeight.w500, color: i == selected ? AP.t1 : AP.t2))),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+      ],
+    ),
+  );
+}
+
+/// One way to hand over a receipt: an icon with its words under it.
+class _ScanWay extends StatelessWidget {
+  const _ScanWay({required this.icon, required this.label, required this.onTap});
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+  @override
+  Widget build(BuildContext context) => InkWell(
+    borderRadius: BorderRadius.circular(14),
+    onTap: onTap,
+    child: Padding(
+      padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 4),
+      child: Column(
+        children: [
+          Container(
+            width: 40,
+            height: 40,
+            decoration: BoxDecoration(color: AP.tint, borderRadius: BorderRadius.circular(12)),
+            child: Icon(icon, size: 21, color: AP.link),
+          ),
+          const SizedBox(height: 7),
+          Text(label, textAlign: TextAlign.center, style: const TextStyle(fontSize: 12.5, height: 1.2, fontWeight: FontWeight.w500)),
+        ],
+      ),
+    ),
+  );
 }
 
 /// Net, VAT and total under the lines.

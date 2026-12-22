@@ -1992,13 +1992,25 @@
   "dictAllow": "اسمح باستخدام الميكروفون للبدء…",
   "dictHint": "لا بأس بالتوقف. عند الضغط على تم نضيف علامات الترقيم والأرقام لتراجعها.",
   "dictSecondsLeft": "باقي {seconds} ثانية — يتوقف الإملاء عند 5:00",
-  "@dictSecondsLeft": {"placeholders": {"seconds": {"type": "int"}}},
+  "@dictSecondsLeft": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
   "dictDone": "تم",
   "dictCancel": "إلغاء",
   "dictPolishing": "نضيف الترقيم والأرقام والإملاء",
   "dictFinishing": "ننهي كلماتك…",
   "dictWaiting": "بانتظار مكان شاغر — أمامك {count}",
-  "@dictWaiting": {"placeholders": {"count": {"type": "int"}}},
+  "@dictWaiting": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "dictServerNote": "تتم المعالجة على خوادم AskVi نفسها. يُحذف التسجيل فور تحويله إلى نص.",
   "dictUseWords": "استخدم الكلمات الحالية",
   "dictCheckEdit": "راجع كلماتك وعدّلها",
@@ -2019,13 +2031,25 @@
   "dictLangAr": "العربية",
   "dictOpen": "إملاء صوتي",
   "dictRecordingNoLive": "جارٍ التسجيل. الكلمات المباشرة غير متاحة لـ {language}؛ سيظهر نصك عند الضغط على إيقاف.",
-  "@dictRecordingNoLive": {"placeholders": {"language": {"type": "String"}}},
+  "@dictRecordingNoLive": {
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
   "dictKeepTalking": "واصل الحديث. التوقف القصير لا بأس به.",
   "dictStop": "إيقاف",
   "dictAdded": "أُضيف بالصوت. يمكنك تعديله قبل الإرسال.",
   "dictUsedLive": "استخدمنا كلماتك المباشرة حتى لا يضيع شيء. يرجى مراجعة الصياغة.",
   "dictCheckBeforeSend": "راجع قبل الإرسال: {items}",
-  "@dictCheckBeforeSend": {"placeholders": {"items": {"type": "String"}}},
+  "@dictCheckBeforeSend": {
+    "placeholders": {
+      "items": {
+        "type": "String"
+      }
+    }
+  },
   "setupProtectTitle": "ابقَ محمياً",
   "setupProtectBody": "فعّل ما تريد. يمكنك تغييره لاحقاً من الإعدادات.",
   "protectNotifyTitle": "الإشعارات",
@@ -2079,5 +2103,53 @@
   "viStepDone": "تم",
   "viStepFailed": "لم يتم",
   "viWriting": "يكتب إجابتك",
-  "viStepsDone": "{count, plural, one{تمت خطوة واحدة} two{تمت خطوتان} few{تمت {count} خطوات} other{تمت {count} خطوة}}"
+  "viStepsDone": "{count, plural, one{تمت خطوة واحدة} two{تمت خطوتان} few{تمت {count} خطوات} other{تمت {count} خطوة}}",
+  "navMenu": "القائمة",
+  "menuCompany": "إعدادات الشركة",
+  "menuHelp": "المساعدة والدعم",
+  "menuYouSub": "الملف الشخصي والأمان واللغة وتسجيل الخروج",
+  "menuBooksSub": "الفواتير والمصروفات والعملاء",
+  "menuPayrollSub": "الموظفون وكشوف الرواتب ونظام حماية الأجور والمكافأة",
+  "menuComplianceSub": "الرخص والتأشيرات والتذكيرات والطلبات",
+  "menuReportsSub": "الأرباح والخسائر والميزانية ودفتر الأستاذ",
+  "menuDocumentsSub": "ملفات الشركة والملفات المرفوعة والمشتركة",
+  "menuCompanySub": "البيانات والأشخاص والفريق والباقة",
+  "menuHelpSub": "المستشار والتذاكر والأدلة والشروط",
+  "addToBooks": "إضافة إلى الدفاتر",
+  "addToPayroll": "إضافة إلى الرواتب",
+  "addToCompliance": "إضافة إلى الامتثال",
+  "groupSales": "المبيعات",
+  "groupPurchases": "المشتريات",
+  "groupContacts": "جهات الاتصال والمنتجات",
+  "groupPay": "الدفع",
+  "actInvoice": "إنشاء فاتورة",
+  "actEstimate": "إنشاء عرض سعر",
+  "actReceipt": "إنشاء إيصال بيع",
+  "actReceivePayment": "استلام دفعة",
+  "actExpense": "تسجيل مصروف",
+  "actBill": "إنشاء فاتورة مورد",
+  "actPaySupplier": "تسجيل دفعة لمورد",
+  "actPayslip": "إصدار كشف راتب",
+  "actSalaryPayment": "تسجيل دفع راتب",
+  "actGratuity": "حساب المكافأة",
+  "actLicence": "تحديث الرخصة التجارية",
+  "actVisa": "إضافة تأشيرة أو هوية",
+  "booksMore": "البنك والضريبة والمدفوعات والمزيد",
+  "recentInvoices": "أحدث الفواتير",
+  "previousPayrolls": "الرواتب السابقة",
+  "netPayFor": "{count, plural, one{صافي الراتب لموظف واحد} other{صافي الرواتب لعدد {count} موظفين}}",
+  "saveDraft": "حفظ كمسودة",
+  "draftSaved": "تم حفظ المسودة. لم تُسجل في دفاترك بعد.",
+  "totalWithVat": "الإجمالي شامل الضريبة",
+  "productsAndServices": "المنتجات والخدمات",
+  "addIfNeeded": "أضف عند الحاجة",
+  "notesShort": "ملاحظات",
+  "scanReceiptTab": "مسح الإيصال",
+  "enterManually": "إدخال يدوي",
+  "viReadReceipt": "قرأ Vi هذا الإيصال",
+  "replaceLabel": "استبدال",
+  "includesVat": "يشمل ضريبة {amount}",
+  "splitLines": "تقسيم إلى بنود",
+  "saveExpense": "حفظ المصروف",
+  "saveBill": "حفظ الفاتورة"
 }

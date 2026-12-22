@@ -341,8 +341,8 @@ class _ViScreenState extends ConsumerState<ViScreen> {
                   padding: const EdgeInsets.fromLTRB(AP.s4, 0, AP.s4, AP.s2),
                   child: Align(
                     alignment: AlignmentDirectional.centerStart,
-                    // With very large text, or on a short phone, the suggestions sit in one row that slides, to leave room.
-                    child: MediaQuery.textScalerOf(context).scale(10) >= 16 || MediaQuery.sizeOf(context).height < 640
+                    // With very large text, or on a phone, the suggestions sit in one row that slides, to leave room.
+                    child: MediaQuery.textScalerOf(context).scale(10) >= 16 || MediaQuery.sizeOf(context).width < 600
                         ? SingleChildScrollView(
                             scrollDirection: Axis.horizontal,
                             child: Row(spacing: AP.s2, children: [for (final s in _suggestions(l)) ActionChip(

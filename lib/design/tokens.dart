@@ -72,7 +72,7 @@ class AP {
   static const med = Duration(milliseconds: 240);
   static const ease = Cubic(.2, .7, .2, 1);
   // touch sizes
-  static const control = 56.0;
+  static const control = 48.0;
   static const row = 66.0;
   static const tabBarHeight = 84.0;
 }

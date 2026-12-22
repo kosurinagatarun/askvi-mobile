@@ -1,3 +1,4 @@
+import 'package:askvi_app/features/shell/section_add.dart';
 import 'package:askvi_app/design/widgets.dart';
 import 'package:askvi_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -22,6 +23,7 @@ void main() {
 
   testWidgets('starting a month opens its run', (t) async {
     final fake = await ws.start(t, '/books/payroll');
+    await ws.tap(t, find.byType(SectionAdd));
     await ws.tap(t, find.text(l.startPayroll));
     await ws.tap(t, find.text(l.notStarted).last);
     expect(fake.posts.single.$1, endsWith('/runs'));

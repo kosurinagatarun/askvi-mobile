@@ -43,7 +43,7 @@ class HomeScreen extends ConsumerWidget {
         await ref.read(companiesProvider.future);
       },
       child: ListView(
-        padding: EdgeInsets.only(left: phone ? 0 : pageGutter(context), right: phone ? 0 : pageGutter(context), bottom: AP.s4),
+        padding: EdgeInsets.only(left: phone ? 0 : pageGutter(context), right: phone ? 0 : pageGutter(context), bottom: AP.s4 + MediaQuery.paddingOf(context).bottom),
         children: [
           Center(
             child: SizedBox(
@@ -157,7 +157,7 @@ class _Hero extends ConsumerWidget {
 /// The first few things waiting, each with the teammate who looks after it.
 class _Attention extends ConsumerWidget {
   const _Attention();
-  static const _shown = 3;
+  static const _shown = 2;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -195,9 +195,9 @@ class _Attention extends ConsumerWidget {
           // An unread company must not look like "all clear".
           if (data['partial'] == true) ApRow(title: l.partialData, icon: TI.error, amber: true),
           if (todos.isEmpty && data['partial'] != true) ApRow(title: l.allClear, subtitle: l.allClearBody, icon: TI.checkCircle),
-          for (final (i, t) in todos.take(_shown).indexed) ...[
+          for (final t in todos.take(_shown)) ...[
             Divider(height: 1, color: AP.line),
-            _TodoRow(t, first: i == 0),
+            _TodoRow(t),
           ],
         ],
       ),
@@ -206,32 +206,45 @@ class _Attention extends ConsumerWidget {
 }
 
 class _TodoRow extends StatelessWidget {
-  const _TodoRow(this.todo, {required this.first});
+  const _TodoRow(this.todo);
   final _Todo todo;
-  final bool first;
   @override
   Widget build(BuildContext context) {
-    // On a small phone or with large text the button goes under the words.
+    // On a small phone or with large text the word goes under the others.
     final under = MediaQuery.sizeOf(context).width < 360 || MediaQuery.textScalerOf(context).scale(10) >= 13;
-    final button = ApButton(context.l10n.reviewLabel, block: false, kind: first ? BtnKind.primary : BtnKind.secondary, onPressed: () => context.go(todo.open));
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 12),
-      child: Row(
-        children: [
-          ViAgentFace(todo.agent, size: 42),
-          const SizedBox(width: AP.s3),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(todo.title, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
-                Text(todo.note, style: TextStyle(fontSize: 12.5, color: AP.t3)),
-                if (under) Padding(padding: const EdgeInsets.only(top: AP.s2), child: button),
-              ],
-            ),
+    final review = Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(context.l10n.reviewLabel, style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600, color: AP.link2)),
+        const SizedBox(width: 3),
+        Icon(TI.chevronForward, size: 17, color: AP.link2),
+      ],
+    );
+    // The whole row opens it.
+    return Semantics(
+      button: true,
+      child: InkWell(
+        onTap: () => context.go(todo.open),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 12),
+          child: Row(
+            children: [
+              ViAgentFace(todo.agent, size: 42),
+              const SizedBox(width: AP.s3),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(todo.title, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
+                    Text(todo.note, style: TextStyle(fontSize: 12.5, color: AP.t3)),
+                    if (under) Padding(padding: const EdgeInsets.only(top: AP.s1), child: review),
+                  ],
+                ),
+              ),
+              if (!under) ...[const SizedBox(width: AP.s2), review],
+            ],
           ),
-          if (!under) ...[const SizedBox(width: AP.s2), button],
-        ],
+        ),
       ),
     );
   }
@@ -303,7 +316,11 @@ class _Body extends ConsumerWidget {
     if (all.isEmpty) return const NewClientWelcome();
 
     Widget card(List<Widget> rows) => CardList(rows);
-    const attention = Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [_Attention(), _Quick()]);
+    // The four shortcuts are always on the first screen: on a short phone, with large text, or when an
+    // invitation takes the room above, they come first.
+    final invited = (ref.watch(remoteProvider('/team/invitations')).value?['invitations'] as List?)?.isNotEmpty == true;
+    final short = invited || MediaQuery.sizeOf(context).height < 760 || MediaQuery.textScalerOf(context).scale(10) > 12;
+    final attention = Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: short ? const [_Quick(), _Attention(), SizedBox(height: AP.s4)] : const [_Attention(), _Quick()]);
     final yours = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [

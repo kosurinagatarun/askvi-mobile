@@ -44,7 +44,7 @@ final navAreas = <NavArea>[
     NavPage('/books/expenses', (l) => l.navExpenses, TI.expenses),
     NavPage('/books/bills', (l) => l.navBills, TI.bills),
     NavPage('/books/customers', (l) => l.navCustomers, TI.customers),
-    NavPage('/books/suppliers', (l) => l.navSuppliers, TI.customers),
+    NavPage('/books/suppliers', (l) => l.navSuppliers, TI.people),
     NavPage('/books/products', (l) => l.navProducts, TI.overview),
     NavPage('/books/profit-loss', (l) => l.profitAndLoss, TI.reports),
   ]),
@@ -81,6 +81,8 @@ final hiddenPages = <String, List<NavPage>>{
     NavPage('/books/gratuity', (l) => l.navGratuity, TI.gratuity),
   ],
   '/more': [
+    NavPage('/more/company-settings', (l) => l.menuCompany, TI.settings),
+    NavPage('/more/help-support', (l) => l.menuHelp, TI.help),
     NavPage('/more/profile', (l) => l.navProfile, TI.people),
     NavPage('/more/alerts', (l) => l.navNotifications, TI.bell),
     NavPage('/more/reminders', (l) => l.navReminders, TI.bell),
@@ -116,6 +118,26 @@ final appTabs = <AppTab>[
   AppTab('/books/payroll', (l) => l.navPayroll, TI.payroll, TI.payroll, _payrollPath),
   AppTab('/more', (l) => l.navMore, TI.more, TI.more, (p) => p.startsWith('/more')),
 ];
+
+/// The phone's bottom menu: Home, Ask Vi and Menu. Every section page belongs to Menu.
+final phoneTabs = <AppTab>[
+  AppTab('/home', (l) => l.navHome, TI.home, TI.homeFilled, (p) => p.startsWith('/home') || p == '/company' || p == '/company/add' || p == '/company/edit'),
+  AppTab('/vi', (l) => l.navVi, TI.star, TI.starFilled, (p) => p.startsWith('/vi')),
+  AppTab('/more', (l) => l.navMenu, TI.more, TI.more, (_) => true),
+];
+
+int phoneTabOf(String location) => phoneTabs.indexWhere((t) => t.owns(location));
+
+/// The first page of each section in the phone's Menu: going back from one returns to Menu,
+/// or to Home when that is where the person came from.
+const sectionRoots = {'/company', '/books', '/books/payroll', '/books/reports', '/company/compliance', '/company/documents'};
+
+/// Home or Menu, whichever was on screen last.
+String lastPhoneRoot = '/home';
+
+/// Forms that fill the phone's screen, with their own buttons at the bottom instead of the menu.
+final _fullForm = RegExp(r'^/books/(invoices/new|invoices/[^/]+/edit|(expenses|bills)/[^/]+)$');
+bool isFullForm(String location) => _fullForm.hasMatch(location);
 
 int tabOf(String location) {
   final i = appTabs.indexWhere((t) => t.owns(location));

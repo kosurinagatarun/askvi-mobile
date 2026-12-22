@@ -15,18 +15,18 @@ Color get _sheetGround => AP.canvasApp;
 
 /// Phone: a drawer from the bottom. Tablet and desktop: a drawer from the side,
 /// or, for a short choice ([window]), a window in the middle.
-Future<T?> showApSheet<T>(BuildContext context, {required String title, required WidgetBuilder builder, bool window = false}) {
+Future<T?> showApSheet<T>(BuildContext context, {required String title, required WidgetBuilder builder, bool window = false, bool compact = false}) {
   Widget body(BuildContext c) => SingleChildScrollView(
-    padding: const EdgeInsets.fromLTRB(AP.s4, 0, AP.s4, AP.s4),
+    padding: EdgeInsets.fromLTRB(AP.s4, 0, AP.s4, AP.s4 + (compact ? MediaQuery.paddingOf(c).bottom : 0)),
     child: Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Padding(
-          padding: const EdgeInsets.only(bottom: AP.s3),
+          padding: EdgeInsets.only(bottom: compact ? AP.s1 : AP.s3),
           child: Row(
             children: [
-              Expanded(child: Text(title, style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w600, letterSpacing: -.5, height: 1.1))),
+              Expanded(child: Text(title, style: TextStyle(fontSize: compact ? 18 : 26, fontWeight: FontWeight.w600, letterSpacing: compact ? -.2 : -.5, height: 1.1))),
               const SizedBox(width: AP.s3),
               _CloseDot(onPressed: () => Navigator.of(c).pop()),
             ],
@@ -111,7 +111,7 @@ class _CloseDot extends StatelessWidget {
   Widget build(BuildContext context) => IconButton(
     tooltip: MaterialLocalizations.of(context).closeButtonLabel,
     onPressed: onPressed,
-    style: IconButton.styleFrom(backgroundColor: AP.surf3, foregroundColor: AP.t1, fixedSize: const Size(40, 40)),
+    style: IconButton.styleFrom(foregroundColor: AP.t1, fixedSize: const Size(40, 40)),
     icon: const Icon(TI.close, size: 18),
   );
 }

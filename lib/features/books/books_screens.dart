@@ -16,6 +16,7 @@ import '../../design/widgets.dart';
 import '../../l10n/l10n.dart';
 import '../company/companies.dart';
 import '../shell/nav.dart';
+import '../shell/section_add.dart' show PlaceGrid;
 import '../workspace/parts.dart';
 import '../workspace/workspace.dart';
 import 'bank_reconcile.dart';
@@ -51,49 +52,156 @@ class BooksPage extends StatelessWidget {
   );
 }
 
-/// Under the figures on a phone: the three things people add, and the latest invoices.
-class _QuickBooks extends ConsumerWidget {
-  const _QuickBooks(this.companyId);
+/// The rest of the books, one tap further in.
+void _more(BuildContext context) {
+  final l = context.l10n;
+  showApSheet<void>(
+    context,
+    title: l.booksMore,
+    compact: true,
+    builder: (sheet) => CardList([
+      for (final path in [
+        '/books/bank',
+        '/books/vat',
+        '/books/payments-received',
+        '/books/payments-made',
+        '/books/credit-notes',
+        '/books/vendor-credits',
+        '/books/journals',
+        '/books/profit-loss',
+        '/books/reports',
+        '/books/ledger',
+        '/books/chart',
+      ])
+        ApRow(
+          title: pageAt(path).label(l),
+          icon: pageAt(path).icon,
+          onTap: () {
+            Navigator.of(sheet).pop();
+            context.go(path);
+          },
+        ),
+    ]),
+  );
+}
+
+/// The four figures of the books and VAT so far, on one card.
+class _Figures extends ConsumerWidget {
+  const _Figures(this.companyId, {required this.cash, required this.receivable, required this.payable, this.profit});
+  final String companyId;
+  final Object? cash, receivable, payable, profit;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
+    final headline = ref.watch(remoteProvider('/books/$companyId/reports/overview')).value?['headline'];
+    final extra = {for (final h in rowsOf(headline)) '${h['key']}': h};
+    final invoices = extra['overdueInvoices'];
+    final bills = extra['overdueBills'];
+    final vat = extra['vatThisQuarter'];
+    Widget? late(Json? h, String Function(int) words) {
+      if (h == null) return null;
+      final n = h['count'] as int? ?? 0;
+      return Text(
+        n == 0 ? words(0) : joined([words(n), money(h['minor'])]),
+        style: TextStyle(fontSize: 12, color: n == 0 ? AP.t3 : AP.neg),
+      );
+    }
+
+    final cells = [
+      (l.cashAndBank, cash, null),
+      if (profit != null) (l.profitThisYear, profit, null),
+      (l.owedToYou, receivable, late(invoices, l.rptOverdueInvoices)),
+      (l.youOwe, payable, late(bills, l.rptOverdueBills)),
+    ];
+    Widget cell((String, Object?, Widget?) c) => Padding(
+      padding: const EdgeInsets.fromLTRB(14, 12, 10, 12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(c.$1, style: TextStyle(fontSize: 12.5, color: AP.t3)),
+          const SizedBox(height: 4),
+          FittedBox(fit: BoxFit.scaleDown, alignment: AlignmentDirectional.centerStart, child: Money(c.$2, size: 18, weight: FontWeight.w600)),
+          if (c.$3 case final note?) ...[const SizedBox(height: 3), note],
+        ],
+      ),
+    );
+    return OutlineCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          for (var i = 0; i < cells.length; i += 2) ...[
+            if (i > 0) Divider(height: 1, color: AP.line),
+            IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Expanded(child: cell(cells[i])),
+                  if (i + 1 < cells.length) ...[VerticalDivider(width: 1, color: AP.line), Expanded(child: cell(cells[i + 1]))],
+                ],
+              ),
+            ),
+          ],
+          if (vat?['minor'] != null) ...[
+            Divider(height: 1, color: AP.line),
+            InkWell(
+              onTap: () => context.go('/books/vat'),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: 48),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                  child: Row(
+                    children: [
+                      Expanded(flex: 3, child: Text(l.rptVatThisQuarter, style: const TextStyle(fontSize: 13.5))),
+                      const SizedBox(width: AP.s2),
+                      Expanded(flex: 2, child: FittedBox(fit: BoxFit.scaleDown, alignment: AlignmentDirectional.centerEnd, child: Money(vat!['minor'], weight: FontWeight.w600))),
+                      const SizedBox(width: 6),
+                      Icon(TI.chevronForward, size: 18, color: AP.t3),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+/// The latest invoices, under the places on a phone.
+class _RecentInvoices extends ConsumerWidget {
+  const _RecentInvoices(this.companyId);
   final String companyId;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
-    final data = ref.watch(remoteProvider('/books/$companyId/invoices')).value;
-    if (data == null) return const SizedBox.shrink();
-    final invoices = rowsOf(data['invoices']).take(3).toList();
+    final invoices = rowsOf(ref.watch(remoteProvider('/books/$companyId/invoices')).value?['invoices']).take(3).toList();
+    if (invoices.isEmpty) return const SizedBox.shrink();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (data['canDraft'] == true) ...[
-          const SizedBox(height: AP.s3),
-          Row(
+        ApSectionTitle(l.recentInvoices, action: l.seeAll, onAction: () => context.go('/books/invoices')),
+        OutlineCard(
+          child: Column(
             children: [
-              Expanded(child: ApButton(l.newInvoice, icon: TI.plus, onPressed: () => context.go('/books/invoices/new'))),
-              const SizedBox(width: AP.s2),
-              Expanded(child: ApButton(l.addBill, kind: BtnKind.secondary, onPressed: () => context.go('/books/bills/new'))),
+              for (final (n, i) in invoices.indexed) ...[
+                if (n > 0) Divider(height: 1, color: AP.line),
+                ApRow(
+                  title: '${i['customer']}',
+                  subtitle: joined(['${i['number']}', dayText(context, i['issueDate'])]),
+                  trailing: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [Money(i['total']), const SizedBox(height: 4), invoiceBadge(l, i['status'])],
+                  ),
+                  onTap: () => context.go('/books/invoices/${i['id']}'),
+                ),
+              ],
             ],
           ),
-          const SizedBox(height: AP.s2),
-          ApButton(l.addExpense, kind: BtnKind.secondary, onPressed: () => context.go('/books/expenses/new')),
-        ],
-        if (invoices.isNotEmpty) ...[
-          ApSectionTitle(l.navInvoices, action: l.seeAll, onAction: () => context.go('/books/invoices')),
-          CardList([
-            for (final i in invoices)
-              ApRow(
-                title: '${i['customer']}',
-                subtitle: joined(['${i['number']}', dayText(context, i['issueDate'])]),
-                icon: TI.invoices,
-                trailing: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [Money(i['total']), const SizedBox(height: 4), invoiceBadge(l, i['status'])],
-                ),
-                onTap: () => context.go('/books/invoices/${i['id']}'),
-              ),
-          ]),
-        ],
+        ),
       ],
     );
   }
@@ -114,40 +222,10 @@ class BooksOverviewScreen extends StatelessWidget {
           data['bank'],
         ).fold<int>(0, (sum, a) => sum + (a['balance'] as num? ?? 0).round());
         final profit = data['profit'] as Map?;
+        final phone = ScreenSize.of(context) == ScreenSize.phone;
         return [
-          if (ScreenSize.of(context) == ScreenSize.phone)
-            Consumer(
-              builder: (context, ref, _) => ApHero(
-                script: l.handBooks,
-                title: l.navBooks,
-                sub: ref.watch(currentCompanyProvider)?.name,
-              ),
-            ),
-          if (ScreenSize.of(context) == ScreenSize.phone)
-            ApStats([
-              (l.cashAndBank, Money(cash, size: 24, weight: FontWeight.w600)),
-              (
-                l.owedToYou,
-                Money(
-                  (data['receivable'] as Map?)?['total'] ?? 0,
-                  size: 24,
-                  weight: FontWeight.w600,
-                ),
-              ),
-              (
-                l.youOwe,
-                Money(
-                  (data['payable'] as Map?)?['total'] ?? 0,
-                  size: 24,
-                  weight: FontWeight.w600,
-                ),
-              ),
-              if (profit != null)
-                (
-                  l.profitThisYear,
-                  Money(profit['net'], size: 24, weight: FontWeight.w600),
-                ),
-            ])
+          if (phone)
+            _Figures(companyId, cash: cash, receivable: (data['receivable'] as Map?)?['total'] ?? 0, payable: (data['payable'] as Map?)?['total'] ?? 0, profit: profit?['net'])
           else
             TotalsCard([
               (l.cashAndBank, cash),
@@ -155,8 +233,16 @@ class BooksOverviewScreen extends StatelessWidget {
               (l.youOwe, (data['payable'] as Map?)?['total'] ?? 0),
               if (profit != null) (l.profitThisYear, profit['net']),
             ]),
-          _OverviewExtras(companyId),
-          if (ScreenSize.of(context) == ScreenSize.phone) _QuickBooks(companyId),
+          if (!phone) _OverviewExtras(companyId),
+          if (phone) ...[
+            const SizedBox(height: AP.s2),
+            PlaceGrid([for (final p in navAreas.firstWhere((a) => a.path == '/books').pages) if (p.path != '/books/profit-loss') (p.icon, p.label(l), p.path)]),
+            const SizedBox(height: AP.s2),
+            OutlineCard(child: ApRow(title: l.booksMore, onTap: () => _more(context))),
+            _RecentInvoices(companyId),
+            // Room for the + over the end of the page.
+            const SizedBox(height: 56),
+          ],
           if (ScreenSize.of(context) == ScreenSize.tablet)
             const AreaMenu('/books'),
         ];
@@ -748,6 +834,9 @@ class _VatRegistration extends ConsumerWidget {
   }
 }
 
+Future<bool?> showCustomerForm(BuildContext context, String companyId) =>
+    showApSheet<bool>(context, title: context.l10n.addCustomer, builder: (_) => _NewCustomer(companyId));
+
 class CustomersScreen extends ConsumerWidget {
   const CustomersScreen({super.key});
 
@@ -766,11 +855,7 @@ class CustomersScreen extends ConsumerWidget {
             l.addCustomer,
             icon: TI.plus,
             onPressed: () async {
-              final added = await showApSheet<bool>(
-                context,
-                title: l.addCustomer,
-                builder: (_) => _NewCustomer(companyId),
-              );
+              final added = await showCustomerForm(context, companyId);
               if (added == true) ref.invalidate(remoteProvider);
             },
           ),

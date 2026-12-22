@@ -129,6 +129,9 @@ class PaymentsListScreen extends ConsumerWidget {
   }
 }
 
+Future<bool?> showSupplierForm(BuildContext context, String companyId) =>
+    showApSheet<bool>(context, title: context.l10n.salesAddSupplier, builder: (_) => _SupplierForm(companyId));
+
 /// Purchases → Suppliers: the company's supplier contacts, as Customers does for customers.
 class SuppliersScreen extends ConsumerWidget {
   const SuppliersScreen({super.key});
@@ -146,7 +149,7 @@ class SuppliersScreen extends ConsumerWidget {
             l.salesAddSupplier,
             icon: TI.plus,
             onPressed: () async {
-              final added = await showApSheet<bool>(context, title: l.salesAddSupplier, builder: (_) => _SupplierForm(companyId));
+              final added = await showSupplierForm(context, companyId);
               if (added == true) ref.invalidate(remoteProvider);
             },
           ),

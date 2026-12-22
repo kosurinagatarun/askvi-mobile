@@ -1,3 +1,4 @@
+import 'package:askvi_app/design/widgets.dart';
 import 'package:askvi_app/features/books/books_screens.dart';
 import 'package:askvi_app/features/books/money.dart';
 import 'package:askvi_app/features/workspace/workspace.dart';
@@ -25,7 +26,7 @@ void main() {
 
   testWidgets('a new invoice is checked, totalled and sent once with its key', (t) async {
     final fake = await ws.start(t, '/books/invoices/new');
-    await ws.tap(t, find.text(l.lightSave));
+    await ws.tap(t, find.widgetWithText(ApButton, l.issueInvoice));
     expect(find.text(l.invoiceIncomplete), findsOneWidget);
     expect(fake.posts, isEmpty);
 
@@ -37,7 +38,7 @@ void main() {
     await t.pumpAndSettle();
     expect(find.text('AED 2,100.00'), findsOneWidget);
 
-    await ws.tap(t, find.text(l.lightSave));
+    await ws.tap(t, find.widgetWithText(ApButton, l.issueInvoice));
     final (path, body) = fake.posts.single;
     expect(path, endsWith('/invoices'));
     expect(body['key'], startsWith('app-'));

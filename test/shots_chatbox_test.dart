@@ -15,6 +15,8 @@ import 'shots_test.dart' show loadFonts, shot, dir, on, shotKey;
 
 class _Camera implements LicencePicker {
   @override
+  Future<PickedDocument?> gallery() async => null;
+  @override
   bool get hasCamera => true;
   @override
   Future<PickedDocument?> camera() async => PickedDocument('IMG-20261215-WA0004.jpg', Uint8List(2000));

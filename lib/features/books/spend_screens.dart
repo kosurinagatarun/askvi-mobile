@@ -43,6 +43,20 @@ const expenseCategories = [
   return (net, vatOf(net, vat));
 }
 
+/// A reference the books accept: letters, numbers and hyphens ("HS/2026-0418" becomes "HS-2026-0418").
+String cleanReference(String read) {
+  final clean = read.replaceAll(RegExp('[^A-Za-z0-9]+'), '-').replaceAll(RegExp(r'^-+|-+$'), '');
+  return clean.length > 30 ? clean.substring(0, 30) : clean;
+}
+
+/// The VAT treatment to start from: a receipt that shows no VAT must not claim any back.
+String readVat(Map found) {
+  final lines = (found['lines'] as List? ?? const []).whereType<Map>();
+  final read = lines.isEmpty ? null : lines.first['vatTreatment'];
+  if ((found['taxMinor'] as Map?)?['value'] case final num tax when tax > 0) return 'standard';
+  return const ['zero_rated', 'exempt', 'out_of_scope'].contains(read) ? '$read' : 'out_of_scope';
+}
+
 /// The supplier on file with this name, or a new one.
 Future<String> supplierIdFor(Workspace workspace, String companyId, String name, String category) async {
   final saved = await workspace.get(sharedBooks(companyId, 'contacts?role=supplier&limit=200'));
@@ -268,6 +282,12 @@ class _NewSpendScreenState extends ConsumerState<NewSpendScreen> {
   String? _account;
   PickedDocument? _receipt;
   bool _reading = false;
+
+  /// Nothing useful came back from the last file.
+  bool _notRead = false;
+
+  /// The currency printed on it, when that is not AED.
+  String? _foreign;
   bool _busy = false;
   bool _attaching = false;
   String? _error;
@@ -348,6 +368,8 @@ class _NewSpendScreenState extends ConsumerState<NewSpendScreen> {
       _reading = true;
       _error = null;
       _receipt = file;
+      _notRead = true;
+      _foreign = null;
     });
     await attempt(context, () async {
       final answer = await ref.read(workspaceProvider).file(sharedBooks(company.id, 'spend/extract'), file);
@@ -357,13 +379,17 @@ class _NewSpendScreenState extends ConsumerState<NewSpendScreen> {
       final line = _lines.first;
       setState(() {
         if (value('supplierName') case final String name) _supplier.text = name;
-        if (value('invoiceNumber') case final String number) _reference.text = number;
+        if (value('invoiceNumber') case final String number) _reference.text = cleanReference(number);
         if (value('lineDescription') case final String text) line.description.text = text;
         if (value('grossMinor') case final num gross when gross > 0) {
           line.price.text = plainAmount(gross);
           line.quantity.text = '1';
           line.inclusive = true;
+          line.vat = readVat(found);
         }
+        _notRead = value('supplierName') == null && value('grossMinor') == null;
+        final currency = found['documentCurrency'];
+        _foreign = currency is String && currency != 'AED' ? currency : null;
         if (value('issueDate') case final String day) _date = DateTime.tryParse(day) ?? _date;
         if (found['category'] case final String category when expenseCategories.contains(category)) line.category = category;
       });
@@ -512,15 +538,13 @@ class _NewSpendScreenState extends ConsumerState<NewSpendScreen> {
           ]),
         if (canEdit && files.length < 10) ...[
           const SizedBox(height: AP.s2),
-          Row(
-            children: [
-              if (picker.hasCamera) ...[
-                Expanded(child: ApButton(l.photographReceipt, icon: TI.camera, kind: BtnKind.ghost, loading: _attaching, onPressed: () => _attach(company.id, documentId, picker.camera))),
-                const SizedBox(width: AP.s2),
-              ],
-              Expanded(child: ApButton(l.spendAddFile, icon: TI.upload, kind: BtnKind.ghost, loading: _attaching, onPressed: () => _attach(company.id, documentId, picker.file))),
-            ],
-          ),
+          if (picker.hasCamera) ...[
+            ApButton(l.photographReceipt, icon: TI.camera, kind: BtnKind.ghost, loading: _attaching, onPressed: () => _attach(company.id, documentId, picker.camera)),
+            const SizedBox(height: AP.s2),
+            ApButton(l.choosePhoto, icon: TI.image, kind: BtnKind.ghost, loading: _attaching, onPressed: () => _attach(company.id, documentId, picker.gallery)),
+            const SizedBox(height: AP.s2),
+          ],
+          ApButton(l.spendAddFile, icon: TI.upload, kind: BtnKind.ghost, loading: _attaching, onPressed: () => _attach(company.id, documentId, picker.file)),
         ],
       ],
     );
@@ -623,12 +647,24 @@ class _NewSpendScreenState extends ConsumerState<NewSpendScreen> {
                     ApButton(l.photographReceipt, icon: TI.camera, kind: BtnKind.glassLight, onPressed: () => _scan(company, picker.camera)),
                     const SizedBox(height: AP.s2),
                   ],
+                  if (picker.hasCamera) ...[
+                    ApButton(l.choosePhoto, icon: TI.image, kind: BtnKind.glassDark, onPressed: () => _scan(company, picker.gallery)),
+                    const SizedBox(height: AP.s2),
+                  ],
                   ApButton(l.chooseReceipt, icon: TI.upload, kind: BtnKind.glassDark, onPressed: () => _scan(company, picker.file)),
                 ],
               ),
             ),
             if (_reading) ...[const SizedBox(height: AP.s3), const LinearProgressIndicator(), Text(l.readingReceipt)],
-            if (_receipt != null && !_reading) ...[
+            if (_receipt != null && !_reading && _notRead) ...[
+              const SizedBox(height: AP.s3),
+              ApCard(child: ApRow(title: l.receiptNotRead, icon: TI.help)),
+            ],
+            if (_foreign case final currency? when !_reading) ...[
+              const SizedBox(height: AP.s3),
+              ApCard(child: ApRow(title: l.receiptForeign(currency), icon: TI.help)),
+            ],
+            if (_receipt != null && !_reading && !_notRead) ...[
               const SizedBox(height: AP.s2),
               Row(children: [const ViAgentFace(ViAgent.akash, size: 28), const SizedBox(width: AP.s2), Expanded(child: Text(l.checkReading, style: TextStyle(fontSize: 12.5, color: AP.t2)))]),
               const SizedBox(height: AP.s2),
@@ -767,6 +803,7 @@ class _Receipt {
   int gross = 0;
   DateTime? date;
   String category = 'Other';
+  String vat = 'standard';
   bool reading = true;
   String? state; // null, 'saved' or a reason it was not saved
 
@@ -800,9 +837,10 @@ class _BulkReceiptsState extends ConsumerState<_BulkReceipts> {
       final found = (answer['extraction'] as Map?) ?? const {};
       Object? value(String field) => (found[field] as Map?)?['value'];
       if (value('supplierName') case final String name) receipt.supplier = name;
-      if (value('invoiceNumber') case final String number) receipt.reference = number.replaceAll(RegExp(r'[^A-Za-z0-9-]'), '');
+      if (value('invoiceNumber') case final String number) receipt.reference = cleanReference(number);
       if (value('lineDescription') case final String text) receipt.description = text;
       if (value('grossMinor') case final num gross when gross > 0) receipt.gross = gross.toInt();
+      receipt.vat = readVat(found);
       if (value('issueDate') case final String day) receipt.date = DateTime.tryParse(day);
       if (found['category'] case final String category when expenseCategories.contains(category)) receipt.category = category;
     } catch (_) {
@@ -819,7 +857,7 @@ class _BulkReceiptsState extends ConsumerState<_BulkReceipts> {
     final workspace = ref.read(workspaceProvider);
     var saved = 0;
     for (final r in _receipts.where((r) => r.state == null && r.complete)) {
-      final (net, tax) = spendAmounts(r.gross, 'standard', true);
+      final (net, tax) = spendAmounts(r.gross, r.vat, true);
       final day = isoDay(r.date ?? DateTime.now());
       final payload = <String, dynamic>{
         'schemaVersion': 1,
@@ -840,8 +878,8 @@ class _BulkReceiptsState extends ConsumerState<_BulkReceipts> {
             'unitMinor': r.gross,
             'taxMinor': tax,
             'category': r.category,
-            'vatTreatment': 'standard',
-            'amountMode': 'inclusive',
+            'vatTreatment': r.vat,
+            'amountMode': r.vat == 'standard' ? 'inclusive' : 'exclusive',
           },
         ],
         'netMinor': net,
@@ -902,6 +940,7 @@ class _BulkReceiptsState extends ConsumerState<_BulkReceipts> {
                 trailing: r.gross > 0 ? Money(r.gross, bold: true) : null,
               ),
           ]),
+        if (picker.hasCamera) ApButton(l.choosePhoto, icon: TI.image, kind: BtnKind.secondary, onPressed: _busy ? null : () => _add(picker.gallery)),
         Row(
           children: [
             if (picker.hasCamera) ...[

@@ -10,7 +10,13 @@ enum ApiError { offline, signedOut, forbidden, notFound, tooMany, rejected, unav
 
 class ApiException implements Exception {
   const ApiException(this.error, {this.code, this.fields = const {}});
+
+  /// The plan's limit is used up and a bigger plan has more: the server's sentence ends with "Upgrade to ... for more."
+  bool get needsUpgrade => code != null && RegExp(r'\bUpgrade to (Starter|Business)\b').hasMatch(code!);
   final ApiError error;
+
+  /// This month's AI requests are used up, on any plan. Everything done by hand still works.
+  bool get aiUsedUp => code != null && RegExp(r'^You have used all \d+ AI requests').hasMatch(code!);
 
   /// The server's `error` text, for calls that answer with a short reason.
   final String? code;

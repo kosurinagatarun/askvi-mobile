@@ -46,6 +46,8 @@ class Fake extends DemoWorkspace {
 
 class Picker implements LicencePicker {
   @override
+  Future<PickedDocument?> gallery() async => null;
+  @override
   bool get hasCamera => false;
   @override
   Future<PickedDocument?> camera() async => null;

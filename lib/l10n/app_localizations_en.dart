@@ -1639,6 +1639,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chooseReceipt => 'Choose a file';
 
   @override
+  String get choosePhoto => 'Choose a photo';
+
+  @override
+  String get receiptNotRead =>
+      'We could not read this one. Try a clearer photo, or fill in the form yourself. Your file stays attached.';
+
+  @override
+  String receiptForeign(String currency) {
+    return 'This receipt is in $currency. Enter the amount in AED.';
+  }
+
+  @override
   String get readingReceipt => 'Reading it…';
 
   @override
@@ -3065,7 +3077,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get planBusinessName => 'Business';
 
   @override
-  String get planPremiumName => 'Premium';
+  String get planPremiumName => 'Business Plus';
 
   @override
   String freeMonthBadge(int days) {
@@ -3101,6 +3113,80 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get usageNotIncluded => 'Not in this plan';
+
+  @override
+  String usageAllUsed(int limit) {
+    return 'All $limit used';
+  }
+
+  @override
+  String usageStaff(int used) {
+    return '$used used · no limit';
+  }
+
+  @override
+  String get usageStaffNote =>
+      'Staff account: plan limits do not apply to you.';
+
+  @override
+  String usageResets(String date) {
+    return 'Your limit is reached. It resets on $date. Upgrade for more.';
+  }
+
+  @override
+  String usageResetsTop(String date) {
+    return 'Your limit is reached. It resets on $date.';
+  }
+
+  @override
+  String planWasCancelled(String plan) {
+    return 'Your $plan plan was cancelled.';
+  }
+
+  @override
+  String planWasEnded(String plan, String date) {
+    return 'Your $plan plan ended on $date.';
+  }
+
+  @override
+  String get aiOnlyUsedUp =>
+      'Only your AI is used up. You can still do everything in your plan yourself, by hand.';
+
+  @override
+  String get aiActionsUsedUp =>
+      'Only your AI actions are used up. You can still ask Vi questions, and do everything in your plan yourself, by hand.';
+
+  @override
+  String aiResets(String date) {
+    return 'AI resets on $date. Upgrade for more AI.';
+  }
+
+  @override
+  String aiResetsTop(String date) {
+    return 'AI resets on $date.';
+  }
+
+  @override
+  String get upgradePlan => 'Upgrade plan';
+
+  @override
+  String get upgradeTitle => 'Upgrade your plan';
+
+  @override
+  String get upgradeBody =>
+      'Plans cannot be changed in the app. Please upgrade on the AskVi website:';
+
+  @override
+  String get upgradeStep1 => 'Open askvi.ae in your browser.';
+
+  @override
+  String get upgradeStep2 => 'Sign in with the same account you use here.';
+
+  @override
+  String get upgradeStep3 => 'Open Billing and choose your plan.';
+
+  @override
+  String get upgradeAfter => 'Your new plan then works in the app too.';
 
   @override
   String get celebrateTitle => 'Congratulations! Business is yours, free';
@@ -3237,7 +3323,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Every morning at 8:00 Dubai time, Vi reads your new email and tells you what needs you. Read only: Vi never sends, deletes or moves email.';
 
   @override
-  String get inboxUpgrade => 'Part of AskVi Business and Premium';
+  String get inboxUpgrade => 'Part of AskVi Business and Business Plus';
 
   @override
   String get inboxConnect => 'Connect mailbox';

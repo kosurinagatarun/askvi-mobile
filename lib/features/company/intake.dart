@@ -30,6 +30,9 @@ class PickedDocument {
 abstract class LicencePicker {
   bool get hasCamera;
   Future<PickedDocument?> camera();
+
+  /// A photo already on the phone.
+  Future<PickedDocument?> gallery();
   Future<PickedDocument?> file();
 }
 
@@ -38,9 +41,14 @@ class PluginLicencePicker implements LicencePicker {
   bool get hasCamera => defaultTargetPlatform == TargetPlatform.android || defaultTargetPlatform == TargetPlatform.iOS;
 
   @override
-  Future<PickedDocument?> camera() async {
+  Future<PickedDocument?> camera() => _image(ImageSource.camera);
+
+  @override
+  Future<PickedDocument?> gallery() => _image(ImageSource.gallery);
+
+  Future<PickedDocument?> _image(ImageSource source) async {
     // Resized on the way in: readable, and a fraction of the size of a raw photo.
-    final x = await ImagePicker().pickImage(source: ImageSource.camera, maxWidth: 2500, maxHeight: 2500, imageQuality: 85);
+    final x = await ImagePicker().pickImage(source: source, maxWidth: 2500, maxHeight: 2500, imageQuality: 85);
     return x == null ? null : PickedDocument(x.name, await x.readAsBytes());
   }
 

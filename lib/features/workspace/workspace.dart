@@ -140,6 +140,7 @@ String fileType(String name) => switch (name.split('.').last.toLowerCase()) {
   'png' => 'image/png',
   'jpg' || 'jpeg' => 'image/jpeg',
   'webp' => 'image/webp',
+  'heic' || 'heif' => 'image/heic',
   _ => 'application/octet-stream',
 };
 

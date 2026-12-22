@@ -7,6 +7,7 @@ import '../../design/tokens.dart';
 import '../../design/widgets.dart';
 import '../../l10n/l10n.dart';
 import '../workspace/workspace.dart';
+import '../support/upgrade.dart';
 import 'vi_links.dart' show ViAppLink, openViLink, parseViLink;
 
 /// One figure from a "Label: AED 1.00 · Label: AED 2.00" line.
@@ -80,6 +81,7 @@ class _ViApproveCardState extends ConsumerState<ViApproveCard> {
   String? _done;
   String? _link;
   String? _error;
+  bool _upgrade = false;
 
   Future<void> _approve() async {
     setState(() {
@@ -105,7 +107,10 @@ class _ViApproveCardState extends ConsumerState<ViApproveCard> {
     } catch (e) {
       if (!mounted) return;
       final text = e is ApiException && e.code != null && e.code!.contains(' ') ? e.code! : describeError(context.l10n, e).$1;
-      setState(() => _error = text);
+      setState(() {
+        _error = text;
+        _upgrade = e is ApiException && e.needsUpgrade;
+      });
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -148,6 +153,7 @@ class _ViApproveCardState extends ConsumerState<ViApproveCard> {
               TextButton(onPressed: () => openViLink(context, ref, _link, companyId: widget.companyId), child: Text(l.open)),
           ] else ...[
             if (_error != null) Padding(padding: const EdgeInsets.only(bottom: AP.s2), child: Text(_error!, style: TextStyle(color: AP.neg, fontSize: 13))),
+            if (_upgrade) Padding(padding: const EdgeInsets.only(bottom: AP.s2), child: ApButton(l.upgradePlan, kind: BtnKind.amber, onPressed: () => showUpgrade(context))),
             ApButton(l.viApprove, icon: TI.check, loading: _busy, onPressed: _approve),
           ],
         ],

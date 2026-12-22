@@ -197,7 +197,7 @@ void main() {
     noProblems(t, 'after the link');
   });
 
-  testWidgets('(d) subscription: plan, status and usage, with no amounts, upgrade, pay or coupon', (t) async {
+  testWidgets('(d) subscription: plan, status and usage, with no amounts, pay or coupon; Upgrade only explains', (t) async {
     final l = _l(const Locale('en'));
     await boot(t, path: '/more/billing');
     noProblems(t, 'subscription');
@@ -206,11 +206,12 @@ void main() {
     expect(find.text(l.planActive), findsOneWidget);
     expect(find.text(l.usageThisMonth), findsWidgets);
     expect(find.text(l.usageAiRequests), findsWidgets);
-    for (final pattern in [RegExp(r'AED|USD|EUR|\$|د\.إ'), RegExp(r'upgrade|pay |payment|coupon|checkout|buy|subscribe', caseSensitive: false)]) {
+    for (final pattern in [RegExp(r'AED|USD|EUR|\$|د\.إ'), RegExp(r'pay |payment|coupon|checkout|buy|subscribe', caseSensitive: false)]) {
       expect(find.textContaining(pattern), findsNothing, reason: '$pattern');
     }
     expect(find.text(l.billingOnWebsite), findsNothing);
-    expect(find.byType(ApButton), findsNothing);
+    // The one button on each plan is Upgrade (owner, 2026-12-22), and it only says to use the website.
+    expect(find.byType(ApButton).evaluate().length, find.widgetWithText(ApButton, l.upgradePlan).evaluate().length);
   });
 
   testWidgets('(e) help: search finds articles, an article opens with steps, and Ask Vi about this fills the Vi box', (t) async {
@@ -318,7 +319,7 @@ void main() {
     final l = _l(const Locale('ar'));
     await boot(t, locale: const Locale('ar'), path: '/more/billing');
     noProblems(t, 'subscription');
-    expect(find.byType(ApButton), findsNothing);
+    expect(find.widgetWithText(ApButton, l.upgradePlan), findsWidgets);
     await open(t, '/more/help');
     noProblems(t, 'help');
     expect(find.text(l.helpPopular), findsOneWidget);

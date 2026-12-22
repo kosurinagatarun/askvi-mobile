@@ -18,6 +18,7 @@ import '../company/intake.dart';
 import '../workspace/parts.dart' show CardList;
 import '../workspace/workspace.dart';
 import '../legal/ai_consent.dart';
+import '../support/upgrade.dart';
 import 'vi_chat.dart';
 import 'vi_steps.dart';
 import 'vi_cards.dart';
@@ -593,21 +594,41 @@ class _ViScreenState extends ConsumerState<ViScreen> {
             color: AP.warnBg,
             borderRadius: BorderRadius.circular(AP.r),
           ),
-          child: Row(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Expanded(
-                child: Text(
+              // At the plan's limit only the AI stops, so say that and what still works.
+              if (failure is ApiException && failure.aiUsedUp) ...[
+                Text(
+                  l.aiOnlyUsedUp,
+                  style: TextStyle(color: AP.t1, fontSize: 14, height: 1.4),
+                ),
+                const SizedBox(height: AP.s1),
+                Text(
+                  _reason(l, failure),
+                  style: TextStyle(color: AP.t2, fontSize: 13, height: 1.4),
+                ),
+              ] else
+                Text(
                   '${l.viNotSent} ${_reason(l, failure)}',
                   style: TextStyle(color: AP.warn, fontSize: 13),
                 ),
+              Wrap(
+                children: [
+                  if (failure is ApiException && failure.needsUpgrade)
+                    TextButton(
+                      onPressed: () => showUpgrade(context),
+                      child: Text(l.upgradePlan),
+                    ),
+                  if (_chat.canRetry)
+                    TextButton(
+                      onPressed: () async {
+                        if (await aiAllowed(context, ref)) await _chat.retry();
+                      },
+                      child: Text(l.retry),
+                    ),
+                ],
               ),
-              if (_chat.canRetry)
-                TextButton(
-                  onPressed: () async {
-                    if (await aiAllowed(context, ref)) await _chat.retry();
-                  },
-                  child: Text(l.retry),
-                ),
             ],
           ),
         ),

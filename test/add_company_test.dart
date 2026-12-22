@@ -19,6 +19,8 @@ import 'legal_test.dart' show Pending;
 class FakePicker implements LicencePicker {
   PickedDocument? next = PickedDocument('licence.pdf', Uint8List(10));
   @override
+  Future<PickedDocument?> gallery() async => null;
+  @override
   bool get hasCamera => true;
   @override
   Future<PickedDocument?> camera() async => next;

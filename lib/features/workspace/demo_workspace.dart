@@ -2060,6 +2060,7 @@ class DemoWorkspace implements Workspace {
             'invoiceNumber': {'value': 'CS-1042'},
             'lineDescription': {'value': 'Paper and pens'},
             'grossMinor': {'value': 21000},
+            'taxMinor': {'value': 1000},
             'issueDate': {'value': _in(-3)},
             'category': 'Office supplies',
           },

@@ -3158,6 +3158,24 @@ abstract class AppLocalizations {
   /// **'Choose a file'**
   String get chooseReceipt;
 
+  /// No description provided for @choosePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a photo'**
+  String get choosePhoto;
+
+  /// No description provided for @receiptNotRead.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not read this one. Try a clearer photo, or fill in the form yourself. Your file stays attached.'**
+  String get receiptNotRead;
+
+  /// No description provided for @receiptForeign.
+  ///
+  /// In en, this message translates to:
+  /// **'This receipt is in {currency}. Enter the amount in AED.'**
+  String receiptForeign(String currency);
+
   /// No description provided for @readingReceipt.
   ///
   /// In en, this message translates to:
@@ -5771,7 +5789,7 @@ abstract class AppLocalizations {
   /// No description provided for @planPremiumName.
   ///
   /// In en, this message translates to:
-  /// **'Premium'**
+  /// **'Business Plus'**
   String get planPremiumName;
 
   /// No description provided for @freeMonthBadge.
@@ -5827,6 +5845,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not in this plan'**
   String get usageNotIncluded;
+
+  /// No description provided for @usageAllUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'All {limit} used'**
+  String usageAllUsed(int limit);
+
+  /// No description provided for @usageStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'{used} used · no limit'**
+  String usageStaff(int used);
+
+  /// No description provided for @usageStaffNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff account: plan limits do not apply to you.'**
+  String get usageStaffNote;
+
+  /// No description provided for @usageResets.
+  ///
+  /// In en, this message translates to:
+  /// **'Your limit is reached. It resets on {date}. Upgrade for more.'**
+  String usageResets(String date);
+
+  /// No description provided for @usageResetsTop.
+  ///
+  /// In en, this message translates to:
+  /// **'Your limit is reached. It resets on {date}.'**
+  String usageResetsTop(String date);
+
+  /// No description provided for @planWasCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Your {plan} plan was cancelled.'**
+  String planWasCancelled(String plan);
+
+  /// No description provided for @planWasEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'Your {plan} plan ended on {date}.'**
+  String planWasEnded(String plan, String date);
+
+  /// No description provided for @aiOnlyUsedUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Only your AI is used up. You can still do everything in your plan yourself, by hand.'**
+  String get aiOnlyUsedUp;
+
+  /// No description provided for @aiActionsUsedUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Only your AI actions are used up. You can still ask Vi questions, and do everything in your plan yourself, by hand.'**
+  String get aiActionsUsedUp;
+
+  /// No description provided for @aiResets.
+  ///
+  /// In en, this message translates to:
+  /// **'AI resets on {date}. Upgrade for more AI.'**
+  String aiResets(String date);
+
+  /// No description provided for @aiResetsTop.
+  ///
+  /// In en, this message translates to:
+  /// **'AI resets on {date}.'**
+  String aiResetsTop(String date);
+
+  /// No description provided for @upgradePlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Upgrade plan'**
+  String get upgradePlan;
+
+  /// No description provided for @upgradeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Upgrade your plan'**
+  String get upgradeTitle;
+
+  /// No description provided for @upgradeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Plans cannot be changed in the app. Please upgrade on the AskVi website:'**
+  String get upgradeBody;
+
+  /// No description provided for @upgradeStep1.
+  ///
+  /// In en, this message translates to:
+  /// **'Open askvi.ae in your browser.'**
+  String get upgradeStep1;
+
+  /// No description provided for @upgradeStep2.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with the same account you use here.'**
+  String get upgradeStep2;
+
+  /// No description provided for @upgradeStep3.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Billing and choose your plan.'**
+  String get upgradeStep3;
+
+  /// No description provided for @upgradeAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'Your new plan then works in the app too.'**
+  String get upgradeAfter;
 
   /// No description provided for @celebrateTitle.
   ///
@@ -6071,7 +6197,7 @@ abstract class AppLocalizations {
   /// No description provided for @inboxUpgrade.
   ///
   /// In en, this message translates to:
-  /// **'Part of AskVi Business and Premium'**
+  /// **'Part of AskVi Business and Business Plus'**
   String get inboxUpgrade;
 
   /// No description provided for @inboxConnect.

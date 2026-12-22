@@ -1614,6 +1614,18 @@ class AppLocalizationsAr extends AppLocalizations {
   String get chooseReceipt => 'اختيار ملف';
 
   @override
+  String get choosePhoto => 'اختيار صورة';
+
+  @override
+  String get receiptNotRead =>
+      'تعذرت قراءة هذا الملف. جرّب صورة أوضح أو املأ النموذج بنفسك. سيبقى ملفك مرفقاً.';
+
+  @override
+  String receiptForeign(String currency) {
+    return 'هذا الإيصال بعملة $currency. أدخل المبلغ بالدرهم.';
+  }
+
+  @override
   String get readingReceipt => 'جارٍ القراءة…';
 
   @override
@@ -3019,7 +3031,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get planBusinessName => 'Business';
 
   @override
-  String get planPremiumName => 'Premium';
+  String get planPremiumName => 'Business Plus';
 
   @override
   String freeMonthBadge(int days) {
@@ -3055,6 +3067,79 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get usageNotIncluded => 'غير مشمول في هذه الباقة';
+
+  @override
+  String usageAllUsed(int limit) {
+    return 'تم استخدام $limit بالكامل';
+  }
+
+  @override
+  String usageStaff(int used) {
+    return 'تم استخدام $used · بلا حد';
+  }
+
+  @override
+  String get usageStaffNote => 'حساب موظف: لا تنطبق عليك حدود الباقة.';
+
+  @override
+  String usageResets(String date) {
+    return 'وصلت إلى الحد. يتجدد في $date. قم بالترقية للحصول على المزيد.';
+  }
+
+  @override
+  String usageResetsTop(String date) {
+    return 'وصلت إلى الحد. يتجدد في $date.';
+  }
+
+  @override
+  String planWasCancelled(String plan) {
+    return 'تم إلغاء باقة $plan الخاصة بك.';
+  }
+
+  @override
+  String planWasEnded(String plan, String date) {
+    return 'انتهت باقة $plan الخاصة بك في $date.';
+  }
+
+  @override
+  String get aiOnlyUsedUp =>
+      'انتهى رصيد الذكاء الاصطناعي فقط. لا يزال بإمكانك القيام بكل ما تشمله باقتك بنفسك يدويًا.';
+
+  @override
+  String get aiActionsUsedUp =>
+      'انتهت إجراءات الذكاء الاصطناعي فقط. لا يزال بإمكانك طرح الأسئلة على Vi والقيام بكل ما تشمله باقتك بنفسك يدويًا.';
+
+  @override
+  String aiResets(String date) {
+    return 'يتجدد الذكاء الاصطناعي في $date. قم بالترقية للحصول على المزيد.';
+  }
+
+  @override
+  String aiResetsTop(String date) {
+    return 'يتجدد الذكاء الاصطناعي في $date.';
+  }
+
+  @override
+  String get upgradePlan => 'ترقية الباقة';
+
+  @override
+  String get upgradeTitle => 'ترقية باقتك';
+
+  @override
+  String get upgradeBody =>
+      'لا يمكن تغيير الباقة من التطبيق. يرجى الترقية من موقع AskVi:';
+
+  @override
+  String get upgradeStep1 => 'افتح askvi.ae في المتصفح.';
+
+  @override
+  String get upgradeStep2 => 'سجّل الدخول بالحساب نفسه الذي تستخدمه هنا.';
+
+  @override
+  String get upgradeStep3 => 'افتح صفحة الفوترة (Billing) واختر باقتك.';
+
+  @override
+  String get upgradeAfter => 'بعدها تعمل باقتك الجديدة في التطبيق أيضًا.';
 
   @override
   String get celebrateTitle => 'تهانينا! باقة Business لك مجانًا';
@@ -3191,7 +3276,7 @@ class AppLocalizationsAr extends AppLocalizations {
       'كل صباح عند الساعة 8:00 بتوقيت دبي، يقرأ Vi بريدك الجديد ويخبرك بما يحتاج إليك. للقراءة فقط: لا يرسل Vi البريد ولا يحذفه ولا ينقله.';
 
   @override
-  String get inboxUpgrade => 'جزء من باقتي AskVi Business وPremium';
+  String get inboxUpgrade => 'جزء من باقتي AskVi Business وBusiness Plus';
 
   @override
   String get inboxConnect => 'ربط صندوق البريد';

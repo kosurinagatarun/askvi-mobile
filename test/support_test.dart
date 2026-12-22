@@ -39,7 +39,11 @@ void main() {
   testWidgets('the subscription page has no way to pay or to open the website billing page', (t) async {
     await ws.start(t, '/more/billing');
     expect(find.text(l.billingOnWebsite), findsNothing);
-    expect(find.byType(ApButton), findsNothing);
+    // Upgrade only explains (owner, 2026-12-22): it opens nothing and shows no price.
+    expect(find.widgetWithText(ApButton, l.upgradePlan), findsWidgets);
+    await ws.tap(t, find.widgetWithText(ApButton, l.upgradePlan).first);
+    expect(find.text(l.upgradeBody), findsOneWidget);
+    expect(find.textContaining('AED'), findsNothing);
     expect(ws.opened, isEmpty);
   });
 }

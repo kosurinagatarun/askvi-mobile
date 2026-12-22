@@ -51,7 +51,7 @@ class ComplianceScreen extends ConsumerWidget {
             children: [
               ApHero(script: l.handCompliance, title: l.navCompliance, sub: l.compSub),
               const SizedBox(height: AP.s2),
-              if (partial) Text(l.partialData, style: const TextStyle(color: AP.warn)),
+              if (partial) Text(l.partialData, style: TextStyle(color: AP.warn)),
               if (now.isNotEmpty) ...[ApSectionTitle(l.needsAction), CardList([for (final r in now) row(r)])],
               if (later.isNotEmpty) ...[ApSectionTitle(l.upcoming), CardList([for (final r in later) row(r)])],
             ],
@@ -98,7 +98,7 @@ class _ReminderActionsState extends ConsumerState<ReminderActions> {
     if (item['paused'] == true) {
       return Padding(
         padding: const EdgeInsets.fromLTRB(AP.s4, 0, AP.s4, AP.s3),
-        child: Text(l.compPausedNote, style: const TextStyle(fontSize: 12.5, color: AP.t2)),
+        child: Text(l.compPausedNote, style: TextStyle(fontSize: 12.5, color: AP.t2)),
       );
     }
     final renew = item['canMarkRenewed'] == true;

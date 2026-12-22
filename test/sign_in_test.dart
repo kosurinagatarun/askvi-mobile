@@ -145,8 +145,6 @@ void main() {
       debugDefaultTargetPlatformOverride = apple ? TargetPlatform.iOS : TargetPlatform.android;
       await t.pumpWidget(ProviderScope(key: UniqueKey(), child: const AskViApp()));
       await t.pumpAndSettle();
-      await t.tap(find.text(l.signIn));
-      await t.pumpAndSettle();
       expect(find.text(l.continueWithApple), apple ? findsOneWidget : findsNothing);
       expect(find.text(l.continueWithGoogle), findsOneWidget);
     }
@@ -168,10 +166,9 @@ void main() {
         child: const AskViApp(),
       ));
       await t.pumpAndSettle();
-      await t.tap(find.text(l.signIn));
-      await t.pumpAndSettle();
       await t.enterText(find.byType(TextField), 'a@b.ae');
-      await t.tap(find.widgetWithText(ApButton, l.sendCode));
+      await t.ensureVisible(find.widgetWithText(ApButton, l.continueLabel));
+      await t.tap(find.widgetWithText(ApButton, l.continueLabel));
       await t.pumpAndSettle();
       await t.enterText(find.byType(TextField), '123456');
       await t.tap(find.widgetWithText(ApButton, l.verify));
@@ -185,7 +182,7 @@ void main() {
       await t.enterText(find.byType(TextField), '111111');
       await t.tap(find.widgetWithText(ApButton, l.verify));
       await t.pumpAndSettle();
-      expect(find.text(l.homeTitle), findsOneWidget);
+      expect(find.text(l.handNeverMiss), findsOneWidget);
       expect(t.takeException(), isNull);
     });
   }

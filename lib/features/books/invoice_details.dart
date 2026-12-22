@@ -260,7 +260,7 @@ class _ProductListState extends ConsumerState<_ProductList> {
         if (data.isLoading && !data.hasValue)
           const Center(child: Padding(padding: EdgeInsets.all(AP.s4), child: CircularProgressIndicator()))
         else if (items.isEmpty)
-          Text(l.invProductNone, style: const TextStyle(color: AP.t2))
+          Text(l.invProductNone, style: TextStyle(color: AP.t2))
         else
           ApCard(
             child: Column(
@@ -359,7 +359,7 @@ class _CustomerListState extends ConsumerState<_CustomerList> {
         if (data.isLoading && !data.hasValue)
           const Center(child: Padding(padding: EdgeInsets.all(AP.s4), child: CircularProgressIndicator()))
         else if (rows.isEmpty)
-          Text(l.invCustomerNone, style: const TextStyle(color: AP.t2))
+          Text(l.invCustomerNone, style: TextStyle(color: AP.t2))
         else
           ApCard(
             child: Column(
@@ -399,7 +399,7 @@ class CustomerSummary extends StatelessWidget {
           for (final (label, value) in rows)
             Padding(
               padding: const EdgeInsets.only(bottom: 2),
-              child: Text.rich(TextSpan(children: [TextSpan(text: '$label  ', style: const TextStyle(color: AP.t3)), TextSpan(text: value)]), style: const TextStyle(fontSize: 13, color: AP.t2)),
+              child: Text.rich(TextSpan(children: [TextSpan(text: '$label  ', style: TextStyle(color: AP.t3)), TextSpan(text: value)]), style: TextStyle(fontSize: 13, color: AP.t2)),
             ),
         ],
       ),

@@ -99,9 +99,9 @@ class _ReconcileViewState extends ConsumerState<ReconcileView> {
       title: l.bnkImportTitle,
       builder: (c) => SheetForm(children: [
         Text(rows.isEmpty ? l.bnkNoLines : l.bnkLinesFound(rows.length), style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500)),
-        if (rows.isNotEmpty) Text(l.periodRange(dayText(context, rows.first['date']), dayText(context, rows.last['date'])), style: const TextStyle(color: AP.t2)),
-        for (final p in problems) Text(p, style: const TextStyle(color: AP.neg, fontSize: 13)),
-        Text(l.bnkImportNote, style: const TextStyle(color: AP.t3, fontSize: 13)),
+        if (rows.isNotEmpty) Text(l.periodRange(dayText(context, rows.first['date']), dayText(context, rows.last['date'])), style: TextStyle(color: AP.t2)),
+        for (final p in problems) Text(p, style: TextStyle(color: AP.neg, fontSize: 13)),
+        Text(l.bnkImportNote, style: TextStyle(color: AP.t3, fontSize: 13)),
         if (rows.isNotEmpty) ApButton(l.bnkImportLines(rows.length), onPressed: () => Navigator.pop(c, true)),
         ApButton(l.cancel, kind: BtnKind.ghost, onPressed: () => Navigator.pop(c, false)),
       ]),
@@ -185,7 +185,7 @@ class _ReconcileViewState extends ConsumerState<ReconcileView> {
                 ),
               ),
               const SizedBox(height: AP.s3),
-              Text(l.bnkIntro, style: const TextStyle(color: AP.t2)),
+              Text(l.bnkIntro, style: TextStyle(color: AP.t2)),
               const SizedBox(height: AP.s3),
               if (canEdit) ApButton(l.bnkImportCsv, icon: TI.upload, loading: _busy, onPressed: () => _import(company.id)),
               if (lines.isEmpty) ...[
@@ -194,7 +194,7 @@ class _ReconcileViewState extends ConsumerState<ReconcileView> {
               ] else ...[
                 const SizedBox(height: AP.s3),
                 ApStats([
-                  (l.bnkBooksBalance, Money(check.ledger, size: 22, weight: FontWeight.w300)),
+                  (l.bnkBooksBalance, Money(check.ledger, size: 22, weight: FontWeight.w600)),
                   (l.bnkToMatch, Text('$open')),
                 ]),
                 ApSectionTitle(l.bnkStatementLines(lines.length)),
@@ -217,7 +217,7 @@ class _ReconcileViewState extends ConsumerState<ReconcileView> {
                     ),
                 ]),
                 if (lines.any((x) => x['status'] == 'open' && x['suggestedJournalId'] == null))
-                  Padding(padding: const EdgeInsets.only(top: AP.s2), child: Text(l.bnkNoMatchNote, style: const TextStyle(fontSize: 12.5, color: AP.t3))),
+                  Padding(padding: const EdgeInsets.only(top: AP.s2), child: Text(l.bnkNoMatchNote, style: TextStyle(fontSize: 12.5, color: AP.t3))),
                 ApSectionTitle(l.bnkFinish),
                 ApCard(
                   padding: const EdgeInsets.all(AP.s4),
@@ -229,14 +229,14 @@ class _ReconcileViewState extends ConsumerState<ReconcileView> {
                       decoration: InputDecoration(labelText: l.bnkClosingBalance, errorText: _balance.text.trim().isNotEmpty && statement == null ? l.bnkAmountInvalid : null),
                       onChanged: (_) => setState(() {}),
                     ),
-                    Text('${l.bnkBooksOnDate} ${money(check.ledger)}', style: const TextStyle(color: AP.t2)),
+                    Text('${l.bnkBooksOnDate} ${money(check.ledger)}', style: TextStyle(color: AP.t2)),
                     if (statement == null || _balance.text.trim().isEmpty)
-                      Text(l.bnkEnterBalance, style: const TextStyle(color: AP.t3))
+                      Text(l.bnkEnterBalance, style: TextStyle(color: AP.t3))
                     else ...[
                       Text('${l.bnkDifference} ${money(check.difference)}', style: TextStyle(fontWeight: FontWeight.w600, color: check.difference == 0 ? AP.pos : AP.neg)),
-                      if (check.unmatchedLedger != 0) Text(l.bnkBooksNotOnStatement(money(check.unmatchedLedger.abs())), style: const TextStyle(color: AP.t3, fontSize: 13)),
-                      if (check.open > 0) Text(l.bnkLinesOpen(check.open), style: const TextStyle(color: AP.t3, fontSize: 13)),
-                      if (check.difference != 0) Text(l.bnkNotAgree, style: const TextStyle(color: AP.t3, fontSize: 13)),
+                      if (check.unmatchedLedger != 0) Text(l.bnkBooksNotOnStatement(money(check.unmatchedLedger.abs())), style: TextStyle(color: AP.t3, fontSize: 13)),
+                      if (check.open > 0) Text(l.bnkLinesOpen(check.open), style: TextStyle(color: AP.t3, fontSize: 13)),
+                      if (check.difference != 0) Text(l.bnkNotAgree, style: TextStyle(color: AP.t3, fontSize: 13)),
                     ],
                     if (canEdit)
                       ApButton(
@@ -312,11 +312,11 @@ class _BankAccountFormState extends ConsumerState<BankAccountForm> {
   Widget build(BuildContext context) {
     final l = context.l10n;
     return SheetForm(children: [
-      Text(widget.existing == null ? l.bnkAddNote : l.lgrRenameNote, style: const TextStyle(color: AP.t2)),
+      Text(widget.existing == null ? l.bnkAddNote : l.lgrRenameNote, style: TextStyle(color: AP.t2)),
       ApField(label: l.lgrAccountName, controller: _name, hint: l.bnkNameHint, autofocus: true, onSubmitted: (_) => _save()),
       if (widget.existing == null) ...[
         PickField<String>(label: l.bnkCurrency, value: _currency, options: {for (final c in bookCurrencies) c: c}, onChanged: (v) => setState(() => _currency = v)),
-        Text(l.bnkCurrencyNote, style: const TextStyle(color: AP.t3, fontSize: 12.5)),
+        Text(l.bnkCurrencyNote, style: TextStyle(color: AP.t3, fontSize: 12.5)),
       ],
       if (_error case final e?) FormError(e),
       ApButton(widget.existing == null ? l.bnkAddAccount : l.save, loading: _busy, onPressed: _save),

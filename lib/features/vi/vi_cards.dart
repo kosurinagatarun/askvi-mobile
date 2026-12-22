@@ -52,7 +52,7 @@ class ViFigures extends StatelessWidget {
             border: Border.all(color: i == figures.length - 1 ? AP.tint2 : AP.line),
           ),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-            Text(figures[i].label, style: const TextStyle(color: AP.t2, fontSize: 12)),
+            Text(figures[i].label, style: TextStyle(color: AP.t2, fontSize: 12)),
             const SizedBox(height: 2),
             Text(
               figures[i].value,
@@ -128,26 +128,26 @@ class _ViApproveCardState extends ConsumerState<ViApproveCard> {
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 3),
               child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Expanded(flex: 2, child: Text(label, style: const TextStyle(color: AP.t2, fontSize: 13))),
+                Expanded(flex: 2, child: Text(label, style: TextStyle(color: AP.t2, fontSize: 13))),
                 const SizedBox(width: AP.s2),
                 Expanded(flex: 3, child: Text(value, style: const TextStyle(fontSize: 13.5))),
               ]),
             ),
           if ('${widget.card['note'] ?? ''}'.isNotEmpty) ...[
             const SizedBox(height: AP.s2),
-            Text('${widget.card['note']}', style: const TextStyle(color: AP.t3, fontSize: 12.5, height: 1.4)),
+            Text('${widget.card['note']}', style: TextStyle(color: AP.t3, fontSize: 12.5, height: 1.4)),
           ],
           const SizedBox(height: AP.s3),
           if (_done != null) ...[
             Row(children: [
-              const Icon(TI.checkCircle, color: AP.pos, size: 18),
+              Icon(TI.checkCircle, color: AP.pos, size: 18),
               const SizedBox(width: AP.s2),
-              Expanded(child: Text(_done!, style: const TextStyle(color: AP.pos, fontWeight: FontWeight.w600))),
+              Expanded(child: Text(_done!, style: TextStyle(color: AP.pos, fontWeight: FontWeight.w600))),
             ]),
             if (_link != null && _link!.isNotEmpty)
               TextButton(onPressed: () => openViLink(context, ref, _link, companyId: widget.companyId), child: Text(l.open)),
           ] else ...[
-            if (_error != null) Padding(padding: const EdgeInsets.only(bottom: AP.s2), child: Text(_error!, style: const TextStyle(color: AP.neg, fontSize: 13))),
+            if (_error != null) Padding(padding: const EdgeInsets.only(bottom: AP.s2), child: Text(_error!, style: TextStyle(color: AP.neg, fontSize: 13))),
             ApButton(l.viApprove, icon: TI.check, loading: _busy, onPressed: _approve),
           ],
         ],

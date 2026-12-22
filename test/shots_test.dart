@@ -18,7 +18,7 @@ final on = Platform.environment['SHOTS'] == '1';
 
 Future<void> loadFonts() async {
   for (final f in {
-    'Urbanist': ['300', '400', '500', '600', '700'],
+    'Sora': ['300', '400', '500', '600', '700'],
     'Caveat': ['600'],
     'TablerIcons': [''],
     'TablerIconsFilled': [''],
@@ -26,7 +26,7 @@ Future<void> loadFonts() async {
     final l = FontLoader(f.key);
     for (final w in f.value) {
       final names = {'300': 'Light', '400': 'Regular', '500': 'Medium', '600': 'SemiBold', '700': 'Bold'};
-      final file = f.key == 'Urbanist' ? 'Urbanist-${names[w]}.ttf' : f.key == 'Caveat' ? 'Caveat-600.ttf' : f.key == 'TablerIcons' ? 'TablerIcons.ttf' : 'TablerIcons-Filled.ttf';
+      final file = f.key == 'Sora' ? 'Sora-${names[w]}.ttf' : f.key == 'Caveat' ? 'Caveat-600.ttf' : f.key == 'TablerIcons' ? 'TablerIcons.ttf' : 'TablerIcons-Filled.ttf';
       l.addFont(Future.value(ByteData.sublistView(File('assets/fonts/$file').readAsBytesSync())));
     }
     await l.load();
@@ -53,10 +53,19 @@ void main() {
     testWidgets('shots $tag', (t) async {
       Directory(dir).createSync(recursive: true);
       await loadFonts();
+      debugDisableShadows = false;
       t.view.physicalSize = size * 2;
       t.view.devicePixelRatio = 2;
       addTearDown(t.view.reset);
+      if (Platform.environment['DARK'] == '1') t.platformDispatcher.platformBrightnessTestValue = Brightness.dark;
+      addTearDown(t.platformDispatcher.clearPlatformBrightnessTestValue);
       await t.pumpWidget(RepaintBoundary(key: shotKey, child: const ProviderScope(child: AskViApp())));
+      await t.pumpAndSettle();
+      await t.runAsync(() async {
+        for (final e in find.byType(Image).evaluate()) {
+          await precacheImage((e.widget as Image).image, e);
+        }
+      });
       await t.pumpAndSettle();
       await shot(t, '$tag-welcome');
       await signInDemo(t);
@@ -66,6 +75,7 @@ void main() {
         GoRouter.of(t.element(find.byType(Scaffold).first)).go(p);
         await shot(t, '$tag${p.replaceAll('/', '-')}');
       }
+      debugDisableShadows = true;
     }, skip: !on);
   }
 }

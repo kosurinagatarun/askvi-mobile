@@ -309,7 +309,7 @@ class _Cards extends StatelessWidget {
         color: AP.surf2,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AP.rSm),
-          side: const BorderSide(color: AP.line),
+          side: BorderSide(color: AP.line),
         ),
         child: InkWell(
           borderRadius: BorderRadius.circular(AP.rSm),
@@ -325,7 +325,7 @@ class _Cards extends StatelessWidget {
                     Expanded(
                       child: Text(
                         title,
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: AP.t1,
                           fontSize: 14.5,
                           fontWeight: FontWeight.w700,
@@ -341,7 +341,7 @@ class _Cards extends StatelessWidget {
                 ),
                 if (fields.isNotEmpty) ...[
                   const SizedBox(height: AP.s2),
-                  const Divider(height: 1, color: AP.line2),
+                  Divider(height: 1, color: AP.line2),
                   const SizedBox(height: AP.s2),
                   for (final (label, value) in fields)
                     Padding(
@@ -353,7 +353,7 @@ class _Cards extends StatelessWidget {
                             flex: 4,
                             child: Text(
                               label,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 color: AP.t3,
                                 fontSize: 12.5,
                                 height: 1.35,
@@ -386,7 +386,7 @@ class _Cards extends StatelessWidget {
     return Text(
       text,
       textAlign: TextAlign.end,
-      style: const TextStyle(color: AP.t1, fontSize: 13, height: 1.35),
+      style: TextStyle(color: AP.t1, fontSize: 13, height: 1.35),
     );
   }
 }
@@ -440,14 +440,14 @@ class _Grid extends StatelessWidget {
     Widget table(double? width) {
       final rows = [
         TableRow(
-          decoration: const BoxDecoration(color: AP.surf),
+          decoration: BoxDecoration(color: AP.surf),
           children: [
             for (var c = 0; c < cols; c++) cell(data.heads[c], c, head: true),
           ],
         ),
         for (final row in data.rows)
           TableRow(
-            decoration: const BoxDecoration(
+            decoration: BoxDecoration(
               border: Border(top: BorderSide(color: AP.line2)),
             ),
             children: [for (var c = 0; c < cols; c++) cell(row[c], c)],

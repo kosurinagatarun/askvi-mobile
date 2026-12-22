@@ -1,7 +1,7 @@
 name: askvi_app
 description: "AskVi for iPhone, iPad, Android, Windows and macOS."
 publish_to: 'none'
-version: 1.0.28+39
+version: 1.0.29+40
 
 environment:
   sdk: ^3.10.1
@@ -47,12 +47,14 @@ flutter:
   assets:
     - assets/fonts/OFL-DMSans.txt
     - assets/fonts/OFL-Caveat.txt
+    - assets/fonts/OFL-Sora.txt
     - assets/fonts/OFL-IBMPlexSansArabic.txt
     - assets/fonts/MIT-TablerIcons.txt
     - assets/brand/logo-white.png
     - assets/brand/ribbon-right.png
     - assets/brand/ribbon-left.png
     - assets/brand/logo-blue.png
+    - assets/brand/google-g.png
     - assets/brand/bg-b.jpg
     - assets/brand/bg-c.jpg
     - assets/lottie/
@@ -70,17 +72,17 @@ flutter:
     - family: TablerIconsFilled
       fonts:
         - asset: assets/fonts/TablerIcons-Filled.ttf
-    - family: Urbanist
+    - family: Sora
       fonts:
-        - asset: assets/fonts/Urbanist-Light.ttf
+        - asset: assets/fonts/Sora-Light.ttf
           weight: 300
-        - asset: assets/fonts/Urbanist-Regular.ttf
+        - asset: assets/fonts/Sora-Regular.ttf
           weight: 400
-        - asset: assets/fonts/Urbanist-Medium.ttf
+        - asset: assets/fonts/Sora-Medium.ttf
           weight: 500
-        - asset: assets/fonts/Urbanist-SemiBold.ttf
+        - asset: assets/fonts/Sora-SemiBold.ttf
           weight: 600
-        - asset: assets/fonts/Urbanist-Bold.ttf
+        - asset: assets/fonts/Sora-Bold.ttf
           weight: 700
     - family: Caveat
       fonts:

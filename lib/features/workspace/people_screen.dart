@@ -316,7 +316,7 @@ class _PersonFormState extends ConsumerState<_PersonForm> {
             ),
             const SizedBox(height: AP.s3),
           ],
-          Text(l.rolesLabel, style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w500, color: AP.t2)),
+          Text(l.rolesLabel, style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w500, color: AP.t2)),
           const SizedBox(height: AP.s1),
           Wrap(
             spacing: AP.s2,

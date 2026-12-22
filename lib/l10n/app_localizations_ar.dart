@@ -29,7 +29,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get welcomeTitle => 'شركتك في أيدٍ أمينة.';
+  String get welcomeTitle => 'أنت تدير عملك.';
 
   @override
   String get welcomeBody =>
@@ -6729,4 +6729,153 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get handEvening => 'مساء النور';
+
+  @override
+  String get welcomeTitleTeam => 'وفريقك الذكي يتولى الباقي.';
+
+  @override
+  String get welcomeTeam => 'الامتثال والمحاسبة والرواتب';
+
+  @override
+  String get newToAskVi => 'جديد على AskVi؟';
+
+  @override
+  String get handNeverMiss => 'لا يفوتك موعد';
+
+  @override
+  String get greetMorning => 'صباح الخير،';
+
+  @override
+  String get greetAfternoon => 'مساء الخير،';
+
+  @override
+  String get greetEvening => 'مساء الخير،';
+
+  @override
+  String get greetMorningAlone => 'صباح الخير.';
+
+  @override
+  String get greetAfternoonAlone => 'مساء الخير.';
+
+  @override
+  String get greetEveningAlone => 'مساء الخير.';
+
+  @override
+  String homeNeeds(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count أمرًا يحتاج إلى انتباهك.',
+      few: '$count أمور تحتاج إلى انتباهك.',
+      two: 'أمران يحتاجان إلى انتباهك.',
+      one: 'أمر واحد يحتاج إلى انتباهك.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeQuiet => 'لا شيء يحتاج إليك اليوم.';
+
+  @override
+  String get reviewLabel => 'مراجعة';
+
+  @override
+  String get quickInvoice => 'فاتورة';
+
+  @override
+  String get quickExpense => 'مصروف';
+
+  @override
+  String get quickScan => 'مسح';
+
+  @override
+  String payrollToApprove(String month) {
+    return 'رواتب $month';
+  }
+
+  @override
+  String payrollReady(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count موظفًا · جاهزة للاعتماد',
+      few: '$count موظفين · جاهزة للاعتماد',
+      two: 'موظفان · جاهزة للاعتماد',
+      one: 'موظف واحد · جاهزة للاعتماد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String overdueDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'متأخر $days يومًا',
+      few: 'متأخر $days أيام',
+      two: 'متأخر يومين',
+      one: 'متأخر يومًا واحدًا',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get totalToPay => 'المبلغ المستحق للدفع';
+
+  @override
+  String get nothingPaidYet => 'لا يُدفع شيء حتى تعتمد.';
+
+  @override
+  String get nextDate => 'الموعد التالي';
+
+  @override
+  String get seeDates => 'عرض كل المواعيد';
+
+  @override
+  String get scanHint => 'صوّر الإيصال وسيملأ Vi النموذج.';
+
+  @override
+  String get checkReading => 'قرأ AI Akash إيصالك. يرجى مراجعته.';
+
+  @override
+  String dueWithin(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'خلال $days يومًا',
+      few: 'خلال $days أيام',
+      two: 'خلال يومين',
+      one: 'خلال يوم واحد',
+      zero: 'مستحق اليوم',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get viStepWorking => 'يعمل';
+
+  @override
+  String get viStepWaiting => 'بالانتظار';
+
+  @override
+  String get viStepDone => 'تم';
+
+  @override
+  String get viStepFailed => 'لم يتم';
+
+  @override
+  String get viWriting => 'يكتب إجابتك';
+
+  @override
+  String viStepsDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تمت $count خطوة',
+      few: 'تمت $count خطوات',
+      two: 'تمت خطوتان',
+      one: 'تمت خطوة واحدة',
+    );
+    return '$_temp0';
+  }
 }

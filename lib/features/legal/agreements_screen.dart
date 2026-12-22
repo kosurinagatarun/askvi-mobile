@@ -75,7 +75,7 @@ class _AgreementsScreenState extends ConsumerState<AgreementsScreen> {
               ? const Center(child: CircularProgressIndicator())
               : ApScroll(maxWidth: 640, children: [
                   ApHero(title: l.legalAgreeTitle),
-                  Text(l.legalAgreeLede, style: const TextStyle(color: AP.t2, height: 1.5)),
+                  Text(l.legalAgreeLede, style: TextStyle(color: AP.t2, height: 1.5)),
                   for (final item in pending) ...[
                     const SizedBox(height: AP.s4),
                     if (item.organisationName != null) ApSectionTitle(item.organisationName!),

@@ -56,7 +56,7 @@ class ReferralScreen extends ConsumerWidget {
             ],
             if (data['referredBy'] is String) ...[
               const SizedBox(height: AP.s4),
-              Text(l.referredBy('${data['referredBy']}'), style: const TextStyle(color: AP.t2, fontSize: 13.5)),
+              Text(l.referredBy('${data['referredBy']}'), style: TextStyle(color: AP.t2, fontSize: 13.5)),
             ],
             if (data['canEnterCode'] == true) ...[
               ApSectionTitle(l.haveCodeTitle),
@@ -81,7 +81,7 @@ class ReferralScreen extends ConsumerWidget {
       if (referrer['status'] != null && referrer['status'] != 'active') ...[
         ApCard(
           padding: const EdgeInsets.all(AP.s4),
-          child: Text(l.referPaused, style: const TextStyle(color: AP.warn, fontSize: 14, height: 1.45)),
+          child: Text(l.referPaused, style: TextStyle(color: AP.warn, fontSize: 14, height: 1.45)),
         ),
         const SizedBox(height: AP.s3),
       ],
@@ -91,24 +91,24 @@ class ReferralScreen extends ConsumerWidget {
         (l.referVisits, Text(n(counts['visits']))),
         (l.referSignedUp, Text(n(counts['signedUp']))),
         (l.referPaying, Text(n(counts['paying']))),
-        (l.referRewards, Money(_fils(earned), size: 24, weight: FontWeight.w300)),
+        (l.referRewards, Money(_fils(earned), size: 24, weight: FontWeight.w600)),
       ]),
       const SizedBox(height: AP.s2),
       Text(
         l.referRewardsLine(_aed(rewards['pending']), _aed(rewards['approved']), _aed(rewards['paid'])),
-        style: const TextStyle(color: AP.t3, fontSize: 12.5),
+        style: TextStyle(color: AP.t3, fontSize: 12.5),
       ),
       ApSectionTitle(l.referPeople),
       if (people.isEmpty)
         ApCard(
           padding: const EdgeInsets.all(AP.s4),
-          child: Text(l.referNoPeople, style: const TextStyle(color: AP.t2, fontSize: 14)),
+          child: Text(l.referNoPeople, style: TextStyle(color: AP.t2, fontSize: 14)),
         )
       else
         for (final p in people) _Person(p),
       if (invites > 0) Padding(
         padding: const EdgeInsets.only(top: AP.s1),
-        child: Text(l.referInvites(invites), style: const TextStyle(color: AP.t3, fontSize: 12.5)),
+        child: Text(l.referInvites(invites), style: TextStyle(color: AP.t3, fontSize: 12.5)),
       ),
       ApSectionTitle(l.referRule),
       _Rule('${data['rule'] ?? ''}'),
@@ -131,7 +131,7 @@ class _Rule extends ConsumerWidget {
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Icon(TI.gift, color: AP.amberInk, size: 22),
+              Icon(TI.gift, color: AP.amberInk, size: 22),
               const SizedBox(width: AP.s3),
               Expanded(child: Text(text, style: const TextStyle(fontSize: 14.5, height: 1.45))),
             ],
@@ -174,7 +174,7 @@ class _LinkCard extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(label, style: const TextStyle(color: AP.t3, fontSize: 12.5)),
+                Text(label, style: TextStyle(color: AP.t3, fontSize: 12.5)),
                 const SizedBox(height: 2),
                 SelectableText(
                   value,
@@ -184,7 +184,7 @@ class _LinkCard extends ConsumerWidget {
               ],
             ),
           ),
-          IconButton(tooltip: '${l.copyLabel} $label', onPressed: () => copy(value), icon: const Icon(TI.copy, color: AP.mid)),
+          IconButton(tooltip: '${l.copyLabel} $label', onPressed: () => copy(value), icon: Icon(TI.copy, color: AP.link)),
         ],
       ),
     );
@@ -195,7 +195,7 @@ class _LinkCard extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           line(l.referYourLink, link),
-          const Divider(height: AP.s4, color: AP.line2),
+          Divider(height: AP.s4, color: AP.line2),
           line(l.referYourCode, code, big: true),
           const SizedBox(height: AP.s3),
           Row(
@@ -259,7 +259,7 @@ class _Person extends StatelessWidget {
               alignment: WrapAlignment.end,
               crossAxisAlignment: WrapCrossAlignment.center,
               spacing: AP.s2,
-              children: [Money(_fils(reward), bold: true), if (rewardStatus != null) Text(rewardStatus, style: const TextStyle(color: AP.t3, fontSize: 12.5))],
+              children: [Money(_fils(reward), bold: true), if (rewardStatus != null) Text(rewardStatus, style: TextStyle(color: AP.t3, fontSize: 12.5))],
             ),
           ),
       ],
@@ -408,7 +408,7 @@ class _ReferralCodeBoxState extends ConsumerState<ReferralCodeBox> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text(l.haveCodeBody, style: const TextStyle(color: AP.t2, fontSize: 13.5, height: 1.45)),
+        Text(l.haveCodeBody, style: TextStyle(color: AP.t2, fontSize: 13.5, height: 1.45)),
         const SizedBox(height: AP.s3),
         ApTextField(
           controller: _code,

@@ -104,7 +104,7 @@ class _NewRequestState extends ConsumerState<_NewRequest> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(widget.company.name, style: const TextStyle(color: AP.t2)),
+          Text(widget.company.name, style: TextStyle(color: AP.t2)),
           const SizedBox(height: AP.s3),
           ApDropdown<String>(
             initialValue: _type,
@@ -153,7 +153,7 @@ class RequestScreen extends ConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(text, style: const TextStyle(height: 1.5)),
-                if (under != null) Text(under, style: const TextStyle(fontSize: 12, color: AP.t3)),
+                if (under != null) Text(under, style: TextStyle(fontSize: 12, color: AP.t3)),
               ],
             ),
           );
@@ -168,7 +168,7 @@ class RequestScreen extends ConsumerWidget {
                 crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
                   statusBadge(l, data['status']),
-                  Text(joined([data['number'], data['provider']]), style: const TextStyle(fontSize: 12.5, color: AP.t2)),
+                  Text(joined([data['number'], data['provider']]), style: TextStyle(fontSize: 12.5, color: AP.t2)),
                 ],
               ),
               ApSectionTitle(l.youAsked),
@@ -181,7 +181,7 @@ class RequestScreen extends ConsumerWidget {
                       title: '${item['label']}',
                       subtitle: _waiting(item) ? l.tapToAnswer : '${item['response'] ?? item['filename'] ?? l.answered}',
                       icon: item['type'] == 'document' ? TI.documents : TI.help,
-                      trailing: _waiting(item) ? ApBadge(l.waitingLabel, kind: BadgeKind.warn) : const Icon(TI.checkCircle, size: 20, color: AP.pos),
+                      trailing: _waiting(item) ? ApBadge(l.waitingLabel, kind: BadgeKind.warn) : Icon(TI.checkCircle, size: 20, color: AP.pos),
                       onTap: _waiting(item)
                           ? () => showApSheet<void>(context, title: '${item['label']}', builder: (_) => _Item(id, '${data['companyId']}', item))
                           : null,
@@ -280,7 +280,7 @@ class _ItemState extends ConsumerState<_Item> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (item['description'] case final String text when text.isNotEmpty) ...[
-          Text(text, style: const TextStyle(color: AP.t2, fontSize: 13.5)),
+          Text(text, style: TextStyle(color: AP.t2, fontSize: 13.5)),
           const SizedBox(height: AP.s3),
         ],
         if (item['type'] == 'document')

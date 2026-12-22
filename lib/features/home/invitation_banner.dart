@@ -79,8 +79,8 @@ class _IncomingInvitationsState extends ConsumerState<IncomingInvitations> {
                         Container(
                           width: 40,
                           height: 40,
-                          decoration: const BoxDecoration(color: AP.amberSoft, shape: BoxShape.circle),
-                          child: const Icon(TI.mail, size: 19, color: AP.amberInk),
+                          decoration: BoxDecoration(color: AP.amberSoft, shape: BoxShape.circle),
+                          child: Icon(TI.mail, size: 19, color: AP.amberInk),
                         ),
                         const SizedBox(width: AP.s3),
                         Expanded(
@@ -90,7 +90,7 @@ class _IncomingInvitationsState extends ConsumerState<IncomingInvitations> {
                               Text(l.teamInviteTo('${i['companyName']}'), style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
                               Text(
                                 joined([i['email'], i['role'] == 'staff' ? l.teamRoleStaff : roleLabel(l, i['role']), i['permissions'], if (i['expiresAt'] != null) l.teamExpires(dayText(context, '${i['expiresAt']}'.split('T').first))]),
-                                style: const TextStyle(fontSize: 12.5, color: AP.t3),
+                                style: TextStyle(fontSize: 12.5, color: AP.t3),
                               ),
                             ],
                           ),
@@ -99,7 +99,7 @@ class _IncomingInvitationsState extends ConsumerState<IncomingInvitations> {
                     ),
                     const SizedBox(height: AP.s3),
                     if (!open)
-                      Text(l.teamAcceptClosed, style: const TextStyle(fontSize: 13, color: AP.t2))
+                      Text(l.teamAcceptClosed, style: TextStyle(fontSize: 13, color: AP.t2))
                     else
                       Row(
                         children: [

@@ -130,7 +130,7 @@ class _NoticeSettingsState extends ConsumerState<NoticeSettingsScreen> {
                   ])
                     SwitchListTile(
                       title: Text(title, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
-                      subtitle: Text(note, style: const TextStyle(fontSize: 12.5, color: AP.t2)),
+                      subtitle: Text(note, style: TextStyle(fontSize: 12.5, color: AP.t2)),
                       value: _changed[key] ?? data[key] != false,
                       onChanged: (v) => _set(data, key, v),
                     ),

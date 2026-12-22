@@ -54,13 +54,13 @@ Future<bool> confirmFirst(BuildContext context, {required String title, required
             width: 64,
             height: 64,
             decoration: BoxDecoration(color: danger ? AP.negBg : AP.tint, borderRadius: BorderRadius.circular(22)),
-            child: Icon(icon ?? (danger ? TI.trash : TI.help), size: 28, color: danger ? AP.neg : AP.mid),
+            child: Icon(icon ?? (danger ? TI.trash : TI.help), size: 28, color: danger ? AP.neg : AP.link),
           ),
         ),
         const SizedBox(height: AP.s4),
-        Text(title, textAlign: TextAlign.center, style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w300, letterSpacing: -.5, height: 1.12)),
+        Text(title, textAlign: TextAlign.center, style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w600, letterSpacing: -.5, height: 1.12)),
         const SizedBox(height: AP.s2),
-        Text(body, textAlign: TextAlign.center, style: const TextStyle(color: AP.t2, fontSize: 14.5, height: 1.45)),
+        Text(body, textAlign: TextAlign.center, style: TextStyle(color: AP.t2, fontSize: 14.5, height: 1.45)),
         const SizedBox(height: AP.s5),
         ApButton(action, kind: danger ? BtnKind.danger : BtnKind.primary, onPressed: () => Navigator.pop(c, true)),
         const SizedBox(height: AP.s2),
@@ -75,14 +75,14 @@ Future<bool> confirmFirst(BuildContext context, {required String title, required
           barrierColor: const Color(0x61151515),
           isScrollControlled: true,
           showDragHandle: true,
-          backgroundColor: const Color(0xFFF4F4F1),
+          backgroundColor: AP.canvasApp,
           shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(AP.rMomentXl))),
           builder: (c) => SafeArea(child: SingleChildScrollView(child: content(c))),
         )
       : await showDialog<bool>(
           context: context,
           builder: (c) => Dialog(
-            backgroundColor: const Color(0xFFF4F4F1),
+            backgroundColor: AP.canvasApp,
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AP.rMomentXl)),
             child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 420), child: Padding(padding: const EdgeInsets.only(top: AP.s4), child: content(c))),
           ),
@@ -169,7 +169,7 @@ class FormError extends StatelessWidget {
   const FormError(this.text, {super.key});
   final String text;
   @override
-  Widget build(BuildContext context) => Semantics(liveRegion: true, child: Text(text, style: const TextStyle(color: AP.neg)));
+  Widget build(BuildContext context) => Semantics(liveRegion: true, child: Text(text, style: TextStyle(color: AP.neg)));
 }
 
 /// Asks, then takes a saved record off its list. Returns whether it did.

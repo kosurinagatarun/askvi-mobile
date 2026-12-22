@@ -12,20 +12,9 @@ class AppBackdrop extends StatelessWidget {
   const AppBackdrop({super.key, required this.child});
   final Widget child;
   @override
-  Widget build(BuildContext context) => Stack(
-    fit: StackFit.expand,
-    children: [
-      const ColoredBox(color: AP.canvasApp),
-      const _Glow(Alignment(1.15, -1.05), Color(0x574673F0), radius: .85),
-      const _Glow(Alignment(.45, -1.0), Color(0x38F5AA1E), radius: .5),
-      const _Glow(Alignment(-1.2, 1.1), Color(0x38F5A30F), radius: .8),
-      const _Glow(Alignment(1.25, .45), Color(0x294673F0), radius: .7),
-      child,
-    ],
-  );
+  Widget build(BuildContext context) => ColoredBox(color: AP.canvasApp, child: child);
 }
 
-/// What sits on the ground under the header. The ground itself comes from [AppBackdrop].
 class ApSheet extends StatelessWidget {
   const ApSheet({super.key, required this.child, this.rounded = true});
   final Widget child;
@@ -113,9 +102,9 @@ class SoftEdge extends StatelessWidget {
 
 /// The short handwritten line above a heading.
 class HandText extends StatelessWidget {
-  const HandText(this.text, {super.key, this.color = const Color(0xFF8A3A14)});
+  const HandText(this.text, {super.key, this.color});
   final String text;
-  final Color color;
+  final Color? color;
   @override
   Widget build(BuildContext context) => Text(
     text,
@@ -125,7 +114,7 @@ class HandText extends StatelessWidget {
       fontSize: 25,
       height: 1.2,
       fontWeight: FontWeight.w600,
-      color: color,
+      color: color ?? (AP.dark ? const Color(0xFFF5A06B) : const Color(0xFF8A3A14)),
     ),
   );
 }
@@ -186,7 +175,7 @@ class RibbonArt extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ColoredBox(
-    color: const Color(0xFFF4F4F1),
+    color: AP.canvasApp,
     child: LayoutBuilder(
       builder: (context, box) {
         final showPhoto =
@@ -245,7 +234,7 @@ class _LogoChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) => DecoratedBox(
     decoration: BoxDecoration(
-      color: const Color(0xE6FFFFFF),
+      color: AP.card.withValues(alpha: .9),
       borderRadius: BorderRadius.circular(AP.rXl),
       boxShadow: const [
         BoxShadow(
@@ -275,7 +264,7 @@ class _PhotoCard extends StatelessWidget {
     child: Container(
       padding: const EdgeInsets.all(5),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AP.card,
         borderRadius: BorderRadius.circular(AP.rMomentXl),
       ),
       child: ClipRRect(
@@ -291,7 +280,7 @@ class _PhotoCard extends StatelessWidget {
               child: child,
             ),
             // A picture that cannot load leaves a soft blue panel, never a broken-image icon.
-            errorBuilder: (_, _, _) => const DecoratedBox(
+            errorBuilder: (_, _, _) => DecoratedBox(
               decoration: BoxDecoration(
                 gradient: LinearGradient(colors: [AP.tint, AP.tint2]),
               ),
@@ -344,13 +333,13 @@ class ArtPage extends StatelessWidget {
     final card = DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: wide ? radius : (solidCard ? BorderRadius.circular(AP.rMomentXl) : BorderRadius.zero),
-        color: wide || solidCard ? Colors.white : Colors.transparent,
+        color: wide || solidCard ? AP.card : Colors.transparent,
         boxShadow: wide ? const [BoxShadow(color: Color(0x0F000000), blurRadius: 40, offset: Offset(0, -10))] : null,
       ),
       child: ClipRRect(
         borderRadius: wide ? radius : (solidCard ? BorderRadius.circular(AP.rMomentXl) : BorderRadius.zero),
         child: Material(
-          color: wide || solidCard ? Colors.white : Colors.transparent,
+          color: wide || solidCard ? AP.card : Colors.transparent,
           child: SafeArea(
             top: wide,
             child: Center(
@@ -395,7 +384,7 @@ class ArtPage extends StatelessWidget {
     );
     if (!wide && photo == null && hero == null) {
       return Scaffold(
-        backgroundColor: const Color(0xFFF4F4F1),
+        backgroundColor: AP.canvasApp,
         body: Stack(
           children: [
             const Positioned.fill(child: RibbonArt(Ribbons.both, logo: false)),
@@ -431,7 +420,7 @@ class ArtPage extends StatelessWidget {
       );
     }
     return Scaffold(
-      backgroundColor: const Color(0xFFF4F4F1),
+      backgroundColor: AP.canvasApp,
       body: wide
           ? Row(
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -514,11 +503,11 @@ class _ApHeroState extends State<ApHero> {
             crossAxisAlignment: WrapCrossAlignment.center,
             spacing: 12,
             children: [
-              Text(widget.title, style: TextStyle(fontSize: widget.size, fontWeight: FontWeight.w300, letterSpacing: -widget.size * .025, height: 1.08)),
+              Text(widget.title, style: TextStyle(fontSize: widget.size, fontWeight: FontWeight.w600, letterSpacing: -widget.size * .025, height: 1.08)),
               ?widget.badge,
             ],
           ),
-          if (widget.sub != null) Padding(padding: const EdgeInsets.only(top: 8), child: Text(widget.sub!, style: const TextStyle(fontSize: 14.5, color: AP.t2, height: 1.45))),
+          if (widget.sub != null) Padding(padding: const EdgeInsets.only(top: 8), child: Text(widget.sub!, style: TextStyle(fontSize: 14.5, color: AP.t2, height: 1.45))),
         ],
       ),
     );

@@ -30,9 +30,9 @@ class AuthPage extends StatelessWidget {
       children: [
         if (hero != null) ...[Center(child: hero), const SizedBox(height: AP.s4)],
         if (script != null) HandText(script!),
-        Text(title, style: const TextStyle(fontSize: 30, fontWeight: FontWeight.w300, letterSpacing: -.7, height: 1.12)),
+        Text(title, style: const TextStyle(fontSize: 30, fontWeight: FontWeight.w600, letterSpacing: -.7, height: 1.12)),
         const SizedBox(height: 6),
-        Text(lede, style: const TextStyle(color: AP.t2, fontSize: 14, height: 1.5)),
+        Text(lede, style: TextStyle(color: AP.t2, fontSize: 14, height: 1.5)),
         const SizedBox(height: AP.s5),
         ...children,
         if (ScreenSize.of(context) != ScreenSize.phone) ...actions,

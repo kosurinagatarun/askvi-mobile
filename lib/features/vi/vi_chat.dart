@@ -1,16 +1,21 @@
+import 'dart:async';
 import 'dart:math';
 import 'package:flutter/foundation.dart';
 import '../../core/api_client.dart';
 import '../company/intake.dart';
 import '../workspace/workspace.dart';
 import 'vi_agents.dart';
+import 'vi_steps.dart';
 
 /// What a chat is about. "company" reads that company's records, "all" answers
 /// across every company, "general" uses no company records.
 enum ViScope { company, all, general }
 
 class ViMessage {
-  const ViMessage(this.text, {required this.mine, this.team = false, this.cards = const [], this.steps = 0, this.agent});
+  const ViMessage(this.text, {required this.mine, this.team = false, this.cards = const [], this.steps = 0, this.stepList = const [], this.agent});
+
+  /// What those steps were, when the server says.
+  final List<ViStep> stepList;
   final String text;
   final bool mine;
 
@@ -66,6 +71,9 @@ class ViChat extends ChangeNotifier {
   bool busy = false;
   bool attaching = false;
 
+  /// The steps of the answer being worked on right now.
+  List<ViStep> liveSteps = const [];
+
   /// Why the last message, or opening a past chat, did not work.
   Object? failure;
   _Job? _unsent;
@@ -96,6 +104,7 @@ class ViChat extends ChangeNotifier {
     conversationId = null;
     choices = const [];
     busy = false;
+    liveSteps = const [];
     attaching = false;
     failure = null;
     _unsent = null;
@@ -199,11 +208,13 @@ class ViChat extends ChangeNotifier {
     busy = true;
     failure = null;
     _unsent = job;
+    liveSteps = const [];
     _changed();
+    final watch = scope == ViScope.company ? _watchSteps(job.turnId, chat) : null;
     try {
       final reply = await _ask(job);
       if (chat != _chat) return;
-      messages.add(ViMessage(reply['answer'] as String? ?? '', mine: false, cards: rowsOf(reply['cards']), steps: (reply['steps'] as num?)?.toInt() ?? 0, agent: pickViAgent(job.text)));
+      messages.add(ViMessage(reply['answer'] as String? ?? '', mine: false, cards: rowsOf(reply['cards']), steps: (reply['steps'] as num?)?.toInt() ?? 0, stepList: ViStep.listFrom(reply['stepList']), agent: pickViAgent(job.text)));
       conversationId = reply['conversationId'] as String? ?? conversationId;
       choices = rowsOf(reply['choices']);
       _routing = reply['routingContextToken'] as String?;
@@ -215,9 +226,34 @@ class ViChat extends ChangeNotifier {
       // With no reply at all the server may have finished, so the same id is
       // sent again and is answered once. After a clear failure it is a new try.
       if (e is! ApiException || (e.error != ApiError.offline && e.error != ApiError.rejected)) job.turnId = newViId();
+    } finally {
+      watch?.cancel();
     }
     busy = false;
+    liveSteps = const [];
     _changed();
+  }
+
+  /// Asks for the steps while the answer is on its way. A server without them is asked once.
+  Timer _watchSteps(String turnId, int chat) {
+    var asking = false;
+    return Timer.periodic(const Duration(milliseconds: 1200), (timer) async {
+      if (asking) return;
+      asking = true;
+      try {
+        final data = await _workspace.get('/conversations/turn?turnId=$turnId');
+        if (chat != _chat || !timer.isActive) return;
+        final next = ViStep.listFrom(data['steps']);
+        if (next.isNotEmpty) {
+          liveSteps = next;
+          _changed();
+        }
+      } catch (_) {
+        timer.cancel();
+      } finally {
+        asking = false;
+      }
+    });
   }
 
   Future<Json> _ask(_Job job) async {

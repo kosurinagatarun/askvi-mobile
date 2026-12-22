@@ -16,7 +16,7 @@ import 'payroll_overview.dart' show stampText;
 import 'payroll_screens.dart' show monthText;
 import 'sales_actions.dart' show fileSaverProvider;
 
-const _note = TextStyle(color: AP.t2, fontSize: 13);
+TextStyle get _note => TextStyle(color: AP.t2, fontSize: 13);
 
 /// The words and colour of a run's state, as the website's history and WPS pages show them.
 ApBadge payStateBadge(AppLocalizations l, Object? state) => switch (state) {
@@ -168,7 +168,7 @@ class _PayrollHistoryScreenState extends ConsumerState<PayrollHistoryScreen> {
         const SizedBox(height: AP.s2),
       ],
       const SizedBox(height: AP.s2),
-      Row(children: [const Icon(TI.lock, size: 15, color: AP.t3), const SizedBox(width: AP.s2), Expanded(child: Text(l.payHLockNote, style: _note))]),
+      Row(children: [Icon(TI.lock, size: 15, color: AP.t3), const SizedBox(width: AP.s2), Expanded(child: Text(l.payHLockNote, style: _note))]),
     ];
   }
 

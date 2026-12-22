@@ -116,7 +116,7 @@ class _CodeBoxesState extends State<CodeBoxes> with TickerProviderStateMixin {
                                     height: 58,
                                     alignment: Alignment.center,
                                     decoration: BoxDecoration(
-                                      color: Colors.white,
+                                      color: AP.card,
                                       borderRadius: BorderRadius.circular(18),
                                       border: Border.all(
                                         color: widget.error != null
@@ -194,7 +194,7 @@ class _CodeBoxesState extends State<CodeBoxes> with TickerProviderStateMixin {
               liveRegion: true,
               child: Text(
                 widget.error!,
-                style: const TextStyle(color: AP.neg, fontSize: 12.5),
+                style: TextStyle(color: AP.neg, fontSize: 12.5),
               ),
             ),
           ),

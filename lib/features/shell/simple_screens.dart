@@ -1,3 +1,5 @@
+import '../company/companies.dart';
+import '../workspace/workspace.dart';
 import 'package:flutter/material.dart';
 import '../books/forms.dart' show confirmFirst;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -43,6 +45,7 @@ class MoreScreen extends ConsumerWidget {
       maxWidth: 640,
       children: [
         if (ScreenSize.of(context) == ScreenSize.phone) ...[
+          const _Me(),
           for (final (title, paths) in [
             (context.l10n.groupHelp, ['/more/support', '/more/help']),
             (context.l10n.groupCompany, ['/more/documents', '/more/team', '/more/billing', '/more/refer']),
@@ -59,6 +62,38 @@ class MoreScreen extends ConsumerWidget {
   );
 }
 
+class _Me extends ConsumerWidget {
+  const _Me();
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final me = ref.watch(remoteProvider('/profile')).value;
+    final name = '${me?['name'] ?? ''}'.trim();
+    if (name.isEmpty) return const SizedBox.shrink();
+    final initials = name.split(RegExp(r'\s+')).take(2).map((w) => w.characters.first.toUpperCase()).join();
+    final company = ref.watch(currentCompanyProvider)?.name;
+    return ApCard(
+      onTap: () => context.go('/more/settings'),
+      padding: const EdgeInsets.all(16),
+      child: Row(
+        children: [
+          CircleAvatar(radius: 23, backgroundColor: AP.ink, child: Text(initials, style: const TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.w600))),
+          const SizedBox(width: AP.s3),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(name, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
+                if (company != null) Text(company, style: TextStyle(fontSize: 12.5, color: AP.t3)),
+              ],
+            ),
+          ),
+          Icon(TI.chevronForward, size: 18, color: AP.t3),
+        ],
+      ),
+    );
+  }
+}
+
 class _MoreGroup extends StatelessWidget {
   const _MoreGroup(this.paths);
   final List<String> paths;
@@ -69,7 +104,7 @@ class _MoreGroup extends StatelessWidget {
       child: Column(
         children: [
           for (var i = 0; i < pages.length; i++) ...[
-            if (i > 0) const Divider(height: 1, color: AP.line2),
+            if (i > 0) Divider(height: 1, color: AP.line2),
             ApRow(
               title: pages[i].label(context.l10n),
               subtitle: switch (pages[i].path) {
@@ -84,7 +119,7 @@ class _MoreGroup extends StatelessWidget {
                 _ => null,
               },
               icon: pages[i].icon,
-              trailing: const Icon(TI.chevronForward, color: AP.t3),
+              trailing: Icon(TI.chevronForward, color: AP.t3),
               onTap: () => context.go(pages[i].path),
             ),
           ],

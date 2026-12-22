@@ -79,7 +79,7 @@ class AccountMoney extends StatelessWidget {
         Text(
           [money(account[balanceKey]), if (foreign['partly'] == true && partlyLabel != null) partlyLabel].join(' · '),
           textDirection: TextDirection.ltr,
-          style: const TextStyle(fontSize: 12, color: AP.t3),
+          style: TextStyle(fontSize: 12, color: AP.t3),
         ),
       ],
     );

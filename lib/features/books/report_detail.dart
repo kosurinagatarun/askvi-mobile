@@ -97,7 +97,7 @@ class ReportPeriodPicker extends StatelessWidget {
         title: reportPeriodName(l, value.id),
         subtitle: dates.isEmpty ? null : dates,
         icon: TI.calendar,
-        trailing: const Icon(TI.selector, size: 18, color: AP.t3),
+        trailing: Icon(TI.selector, size: 18, color: AP.t3),
         onTap: () => _choose(context),
       ),
     );
@@ -223,10 +223,10 @@ class _ReportDetailViewState extends ConsumerState<ReportDetailView> {
                             ? Text(h['percent'] == null ? '—' : '${h['percent']}%')
                             : h.containsKey('prior')
                             ? Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-                                Money(h['minor'], size: 22, weight: FontWeight.w300),
-                                Text(l.rptVs(h['prior'] == null ? '—' : money(h['prior'])), style: const TextStyle(fontSize: 12, color: AP.t3)),
+                                Money(h['minor'], size: 22, weight: FontWeight.w600),
+                                Text(l.rptVs(h['prior'] == null ? '—' : money(h['prior'])), style: TextStyle(fontSize: 12, color: AP.t3)),
                               ])
-                            : Money(h['minor'], size: 22, weight: FontWeight.w300),
+                            : Money(h['minor'], size: 22, weight: FontWeight.w600),
                       ),
                   ]),
                 if (data['balanced'] == false) ...[
@@ -236,7 +236,7 @@ class _ReportDetailViewState extends ConsumerState<ReportDetailView> {
                 const SizedBox(height: AP.s3),
                 ReportLines(kind: widget.kind, lines: lines),
                 const SizedBox(height: AP.s2),
-                Text(l.rptFootnote, style: const TextStyle(fontSize: 12.5, color: AP.t3)),
+                Text(l.rptFootnote, style: TextStyle(fontSize: 12.5, color: AP.t3)),
                 const SizedBox(height: AP.s4),
                 Row(
                   children: [
@@ -285,7 +285,7 @@ class ReportLines extends StatelessWidget {
       if (type == 'group') {
         rows.add(Padding(
           padding: const EdgeInsets.fromLTRB(AP.s4, AP.s4, AP.s4, AP.s1),
-          child: Text(label, style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600, color: AP.t3)),
+          child: Text(label, style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600, color: AP.t3)),
         ));
         continue;
       }
@@ -346,7 +346,7 @@ class _Line extends StatelessWidget {
   Widget build(BuildContext context) => InkWell(
     onTap: onTap,
     child: Container(
-      decoration: strong ? const BoxDecoration(border: Border(top: BorderSide(color: AP.line2))) : null,
+      decoration: strong ? BoxDecoration(border: Border(top: BorderSide(color: AP.line2))) : null,
       padding: EdgeInsetsDirectional.fromSTEB(strong ? AP.s4 : AP.s5, AP.s2, AP.s4, AP.s2),
       child: Row(
         children: [
@@ -354,8 +354,8 @@ class _Line extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(label, style: TextStyle(fontSize: big ? 15.5 : 14.5, fontWeight: strong ? FontWeight.w600 : FontWeight.w400, color: onTap != null ? AP.mid2 : null)),
-                if (code != null || (sub?.isNotEmpty ?? false)) Text(joined([code, sub]), style: const TextStyle(fontSize: 12, color: AP.t3)),
+                Text(label, style: TextStyle(fontSize: big ? 15.5 : 14.5, fontWeight: strong ? FontWeight.w600 : FontWeight.w400, color: onTap != null ? AP.link2 : null)),
+                if (code != null || (sub?.isNotEmpty ?? false)) Text(joined([code, sub]), style: TextStyle(fontSize: 12, color: AP.t3)),
               ],
             ),
           ),
@@ -393,10 +393,10 @@ class UnbalancedHelp extends StatelessWidget {
     return ApCard(
       padding: const EdgeInsets.all(AP.s4),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Text(trialBalance ? l.rptTbNotBalanced : l.sheetNotBalanced, style: const TextStyle(color: AP.neg, fontWeight: FontWeight.w600)),
-        if (difference != null && difference != 0) Text(l.rptUnbalancedDiff(money(difference!.abs())), style: const TextStyle(color: AP.neg)),
+        Text(trialBalance ? l.rptTbNotBalanced : l.sheetNotBalanced, style: TextStyle(color: AP.neg, fontWeight: FontWeight.w600)),
+        if (difference != null && difference != 0) Text(l.rptUnbalancedDiff(money(difference!.abs())), style: TextStyle(color: AP.neg)),
         const SizedBox(height: AP.s2),
-        Text(l.rptUnbalancedHelp, style: const TextStyle(color: AP.t2, fontSize: 13)),
+        Text(l.rptUnbalancedHelp, style: TextStyle(color: AP.t2, fontSize: 13)),
         const SizedBox(height: AP.s3),
         Row(children: [
           if (!trialBalance) ...[
@@ -429,7 +429,7 @@ class _ComparePicker extends StatelessWidget {
         title: '${l.rptCompare}: ${name(value)}',
         subtitle: dates,
         icon: TI.overview,
-        trailing: const Icon(TI.selector, size: 18, color: AP.t3),
+        trailing: Icon(TI.selector, size: 18, color: AP.t3),
         onTap: () async {
           final picked = await showApSheet<String>(
             context,

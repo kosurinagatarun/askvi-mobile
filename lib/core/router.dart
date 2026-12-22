@@ -134,7 +134,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/intro', builder: (_, _) => const IntroScreen()),
       GoRoute(path: '/setup', builder: (_, _) => const SetupScreen()),
       GoRoute(path: '/welcome', builder: (_, _) => const WelcomeScreen()),
-      GoRoute(path: '/sign-in', builder: (_, _) => const SignInScreen()),
+      GoRoute(path: '/sign-in', builder: (_, state) => SignInScreen(email: state.extra as String?)),
       GoRoute(path: '/create-account', builder: (_, _) => const CreateAccountScreen()),
       GoRoute(path: '/two-step', builder: (_, _) => const TwoStepScreen()),
       GoRoute(path: '/agreements', builder: (_, _) => const AgreementsScreen()),
@@ -169,7 +169,7 @@ final routerProvider = Provider<GoRouter>((ref) {
                             GoRoute(path: ':id', builder: (_, state) => NewSpendScreen('bill', editId: state.pathParameters['id'])),
                           ],
                           if (page.path == '/books/expenses') ...[
-                            GoRoute(path: 'new', builder: (_, _) => const NewSpendScreen('expense')),
+                            GoRoute(path: 'new', builder: (_, state) => NewSpendScreen('expense', scan: state.uri.queryParameters['scan'] == '1')),
                             GoRoute(path: ':id', builder: (_, state) => NewSpendScreen('expense', editId: state.pathParameters['id'])),
                           ],
                           if (page.path == '/books/payroll') ...[

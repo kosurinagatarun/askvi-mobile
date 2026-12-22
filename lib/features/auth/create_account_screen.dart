@@ -144,7 +144,7 @@ class _CreateAccountState extends ConsumerState<CreateAccountScreen> {
             alignment: AlignmentDirectional.centerStart,
             child: GestureDetector(
               onTap: () => context.go('/sign-in'),
-              child: Text(l.alreadyHaveSignIn, style: const TextStyle(fontSize: 12.5, color: AP.t2)),
+              child: Text(l.alreadyHaveSignIn, style: TextStyle(fontSize: 12.5, color: AP.t2)),
             ),
           ),
         ] else

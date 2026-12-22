@@ -101,10 +101,10 @@ class _IntroState extends ConsumerState<IntroScreen> {
           if (slide.hand.isNotEmpty) HandText(slide.hand),
           Text(
             slide.title,
-            style: const TextStyle(fontSize: 28, height: 1.15, fontWeight: FontWeight.w300, letterSpacing: -.6),
+            style: const TextStyle(fontSize: 28, height: 1.15, fontWeight: FontWeight.w600, letterSpacing: -.6),
           ),
           const SizedBox(height: AP.s2),
-          Text(slide.body, style: const TextStyle(color: AP.t2, fontSize: 15, height: 1.55)),
+          Text(slide.body, style: TextStyle(color: AP.t2, fontSize: 15, height: 1.55)),
           const SizedBox(height: AP.s5),
           ApButton(
             last ? l.getStarted : l.nextLabel,

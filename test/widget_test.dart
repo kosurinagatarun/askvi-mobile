@@ -9,15 +9,13 @@ void main() {
     await t.pumpWidget(const ProviderScope(child: AskViApp()));
     await t.pumpAndSettle();
     expect(find.text('Create account'), findsOneWidget);
-    await t.tap(find.text('Sign in'));
-    await t.pumpAndSettle();
     await t.enterText(find.byType(TextField), 'sara@alnoor-trading.ae');
-    await t.tap(find.text('Send code'));
+    await t.tap(find.text('Continue'));
     await t.pumpAndSettle();
     await t.enterText(find.byType(TextField), '123456');
     await t.tap(find.text('Verify'));
     await t.pumpAndSettle();
-    expect(find.text('What do you need today?'), findsOneWidget);
+    expect(find.text('Never miss a date'), findsOneWidget);
     expect(find.text('Payroll'), findsOneWidget);
   });
 

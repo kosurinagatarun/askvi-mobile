@@ -140,7 +140,7 @@ class _PaymentState extends ConsumerState<_Payment> {
           options: accounts,
           onChanged: (code) => setState(() => _account = code),
         ),
-        Text(l.paymentOnlyRecords, style: const TextStyle(color: AP.t2, fontSize: 13)),
+        Text(l.paymentOnlyRecords, style: TextStyle(color: AP.t2, fontSize: 13)),
         if (_error != null) FormError(_error!),
         ApButton(l.recordPayment, loading: _busy, onPressed: () => _save(account)),
       ],
@@ -273,7 +273,7 @@ class _ForeignPaymentState extends ConsumerState<_ForeignPayment> {
     final fxDiff = cleared == null || home == null ? null : home - cleared;
     return SheetForm(
       children: [
-        Text(l.salesFxBalance('$_currency ${plainIn(_owedForeign, _decimals)}', money(_owedHome)), style: const TextStyle(color: AP.t2)),
+        Text(l.salesFxBalance('$_currency ${plainIn(_owedForeign, _decimals)}', money(_owedHome)), style: TextStyle(color: AP.t2)),
         ApTextField(
           controller: _amount,
           keyboardType: const TextInputType.numberWithOptions(decimal: true),
@@ -304,10 +304,10 @@ class _ForeignPaymentState extends ConsumerState<_ForeignPayment> {
         ),
         if (fxDiff != null && fxDiff != 0)
           Text(fxDiff > 0 ? l.salesFxGain(money(fxDiff)) : l.salesFxLoss(money(-fxDiff)), style: TextStyle(color: fxDiff > 0 ? AP.pos : AP.neg, fontSize: 13)),
-        Text(foreign != null && foreign >= _owedForeign ? l.salesFxMarksPaid : l.salesFxStaysOpen(_currency), style: const TextStyle(color: AP.t3, fontSize: 12.5)),
+        Text(foreign != null && foreign >= _owedForeign ? l.salesFxMarksPaid : l.salesFxStaysOpen(_currency), style: TextStyle(color: AP.t3, fontSize: 12.5)),
         PickField<String>(label: l.paidInto, value: account, options: accounts, onChanged: (code) => setState(() => _account = code)),
         if (account != null && bank.any((a) => '${a['code']}' == account && a['currency'] == _currency))
-          Text(l.salesFxKeptInAccount(_currency), style: const TextStyle(color: AP.t3, fontSize: 12.5)),
+          Text(l.salesFxKeptInAccount(_currency), style: TextStyle(color: AP.t3, fontSize: 12.5)),
         if (_error != null) FormError(_error!),
         ApButton('${l.recordPayment} · $_currency ${_amount.text.trim()}', loading: _busy, onPressed: () => _save(account)),
       ],
@@ -430,8 +430,8 @@ class _PdfActionsState extends ConsumerState<PdfActions> {
     // Icon over label, so Preview, Download and Share are never cut to "Pre…" on a narrow phone.
     Widget button(String label, IconData icon, PdfAction action) => Expanded(
       child: Material(
-        color: Colors.white.withValues(alpha: 0.78),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18), side: const BorderSide(color: AP.line2)),
+        color: AP.card.withValues(alpha: 0.78),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18), side: BorderSide(color: AP.line2)),
         child: InkWell(
           borderRadius: BorderRadius.circular(18),
           onTap: () => runPdf(context, ref, companyId, which, action),
@@ -442,7 +442,7 @@ class _PdfActionsState extends ConsumerState<PdfActions> {
               children: [
                 Icon(icon, size: 22, color: AP.t1),
                 const SizedBox(height: 4),
-                Text(label, maxLines: 1, overflow: TextOverflow.visible, textAlign: TextAlign.center, style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w500, color: AP.t1)),
+                Text(label, maxLines: 1, overflow: TextOverflow.visible, textAlign: TextAlign.center, style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w500, color: AP.t1)),
               ],
             ),
           ),
@@ -470,7 +470,7 @@ class _Preparing extends StatelessWidget {
   final String text;
   @override
   Widget build(BuildContext context) => Dialog(
-    backgroundColor: const Color(0xFFF4F4F1),
+    backgroundColor: AP.canvasApp,
     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AP.rMomentXl)),
     child: Padding(
       padding: const EdgeInsets.all(AP.s5),
@@ -479,7 +479,7 @@ class _Preparing extends StatelessWidget {
         children: [
           const SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2.4)),
           const SizedBox(width: AP.s4),
-          Flexible(child: Text(text, style: const TextStyle(color: AP.t2, fontSize: 14.5, height: 1.4))),
+          Flexible(child: Text(text, style: TextStyle(color: AP.t2, fontSize: 14.5, height: 1.4))),
         ],
       ),
     ),
@@ -569,7 +569,7 @@ class _EmailState extends ConsumerState<_Email> {
             decoration: InputDecoration(labelText: l.subjectLabel),
           ),
         ApTextField(controller: _message, maxLines: 3, decoration: InputDecoration(labelText: l.messageOptional)),
-        if (widget.quote) Text(l.salesQuoteEmailNote, style: const TextStyle(color: AP.t2, fontSize: 13)),
+        if (widget.quote) Text(l.salesQuoteEmailNote, style: TextStyle(color: AP.t2, fontSize: 13)),
         if (widget.number != null)
           CardList([ApRow(title: '${widget.number!.replaceAll(RegExp(r'[\\/:*?"<>|]+'), '-')}.pdf', subtitle: l.attachedLabel, icon: TI.documents)]),
         if (_error != null) FormError(_error!),
@@ -736,7 +736,7 @@ class _CreditState extends ConsumerState<_Credit> {
             (l.vatLabel, Text(money(_tax, _foreign!), textDirection: TextDirection.ltr)),
             (l.creditTotal, Text(money((_net ?? 0) + _tax, _foreign!), textDirection: TextDirection.ltr, style: const TextStyle(fontWeight: FontWeight.w700))),
           ]),
-          Text(l.salesFxCreditRate(_foreign!), style: const TextStyle(color: AP.t3, fontSize: 12.5)),
+          Text(l.salesFxCreditRate(_foreign!), style: TextStyle(color: AP.t3, fontSize: 12.5)),
         ],
         if (_error != null) FormError(_error!),
         ApButton(l.issueCreditNote, loading: _busy, onPressed: _issue),

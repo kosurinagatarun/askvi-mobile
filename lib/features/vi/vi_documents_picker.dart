@@ -60,7 +60,7 @@ class _PickerState extends ConsumerState<_Picker> {
       return Padding(
         padding: const EdgeInsets.all(AP.s5),
         child: loaded.hasError
-            ? Text(l.viDocsNone, textAlign: TextAlign.center, style: const TextStyle(color: AP.t2))
+            ? Text(l.viDocsNone, textAlign: TextAlign.center, style: TextStyle(color: AP.t2))
             : const Center(child: SizedBox(width: 24, height: 24, child: CircularProgressIndicator(strokeWidth: 2))),
       );
     }
@@ -97,7 +97,7 @@ class _PickerState extends ConsumerState<_Picker> {
             ConstrainedBox(
               constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * .45),
               child: shown.isEmpty
-                  ? Padding(padding: const EdgeInsets.all(AP.s4), child: Text(l.viDocsNone, textAlign: TextAlign.center, style: const TextStyle(color: AP.t2)))
+                  ? Padding(padding: const EdgeInsets.all(AP.s4), child: Text(l.viDocsNone, textAlign: TextAlign.center, style: TextStyle(color: AP.t2)))
                   : ListView(
                       shrinkWrap: true,
                       children: [
@@ -107,13 +107,13 @@ class _PickerState extends ConsumerState<_Picker> {
                             onChanged: (on) => setState(() => on == true ? _chosen['${d['id']}'] = '${d['filename']}' : _chosen.remove('${d['id']}')),
                             controlAffinity: ListTileControlAffinity.trailing,
                             contentPadding: EdgeInsets.zero,
-                            secondary: CircleAvatar(backgroundColor: AP.tint, child: Icon(TI.documents, size: 18, color: AP.mid)),
+                            secondary: CircleAvatar(backgroundColor: AP.tint, child: Icon(TI.documents, size: 18, color: AP.link)),
                             title: Text(documentLabel(l, d['type']), style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14.5)),
                             subtitle: Text(
                               joined(['${d['filename']}', if (d['expiry'] != null) '${l.expiresOn} ${dayText(context, d['expiry'])}']),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(color: AP.t2, fontSize: 12.5),
+                              style: TextStyle(color: AP.t2, fontSize: 12.5),
                             ),
                           ),
                       ],

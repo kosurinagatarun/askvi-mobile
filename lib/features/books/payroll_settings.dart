@@ -12,7 +12,7 @@ import '../workspace/workspace.dart';
 import 'forms.dart';
 import 'payroll_templates.dart';
 
-const _note = TextStyle(color: AP.t2, fontSize: 13);
+TextStyle get _note => TextStyle(color: AP.t2, fontSize: 13);
 
 String _roleName(dynamic l, String? role) => switch (role) {
   'owner' => l.roleOwner,

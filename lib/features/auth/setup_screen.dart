@@ -156,9 +156,9 @@ class _SetupState extends ConsumerState<SetupScreen> {
           Center(child: ApRingIcon(icon, amber: amber, key: ValueKey(_step))),
           const SizedBox(height: AP.s5),
           Center(child: HandText(script)),
-          Text(title, textAlign: TextAlign.center, style: const TextStyle(fontSize: 28, height: 1.15, fontWeight: FontWeight.w300, letterSpacing: -.6)),
+          Text(title, textAlign: TextAlign.center, style: const TextStyle(fontSize: 28, height: 1.15, fontWeight: FontWeight.w600, letterSpacing: -.6)),
           const SizedBox(height: AP.s2),
-          Text(body, textAlign: TextAlign.center, style: const TextStyle(color: AP.t2, fontSize: 15, height: 1.55)),
+          Text(body, textAlign: TextAlign.center, style: TextStyle(color: AP.t2, fontSize: 15, height: 1.55)),
           if (_step == _Step.protect) ...[
             const SizedBox(height: AP.s4),
             CardList([

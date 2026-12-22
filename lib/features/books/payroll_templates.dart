@@ -11,7 +11,7 @@ import '../workspace/workspace.dart';
 import 'books_screens.dart';
 import 'forms.dart' show confirmFirst, PickField, SheetForm;
 
-const _note = TextStyle(color: AP.t2, fontSize: 13);
+TextStyle get _note => TextStyle(color: AP.t2, fontSize: 13);
 
 /// The website's "Bank file templates" (Payroll settings): the company's own column layouts for its bank or exchange house.
 class PayrollTemplatesScreen extends ConsumerWidget {
@@ -47,7 +47,7 @@ class PayrollTemplatesScreen extends ConsumerWidget {
                   subtitle: [for (final c in rowsOf(t['columns'])) '${c['header']}'].join(', '),
                   icon: TI.documents,
                   trailing: data['canEdit'] == true
-                      ? IconButton(tooltip: l.payTDelete('${t['name']}'), icon: const Icon(TI.trash, size: 18, color: AP.t2), onPressed: () => _delete(context, ref, companyId, t))
+                      ? IconButton(tooltip: l.payTDelete('${t['name']}'), icon: Icon(TI.trash, size: 18, color: AP.t2), onPressed: () => _delete(context, ref, companyId, t))
                       : null,
                 ),
             ]),

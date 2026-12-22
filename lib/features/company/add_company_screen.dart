@@ -145,14 +145,14 @@ class _AddCompanyState extends ConsumerState<AddCompanyScreen> {
 
   Widget _errorText() => Padding(
         padding: const EdgeInsets.only(top: AP.s3),
-        child: Semantics(liveRegion: true, child: Text(_error!, style: const TextStyle(color: AP.neg, height: 1.5))),
+        child: Semantics(liveRegion: true, child: Text(_error!, style: TextStyle(color: AP.neg, height: 1.5))),
       );
 
   List<Widget> _choose(AppLocalizations l) {
     final picker = ref.watch(licencePickerProvider);
     if (_busy) {
       return [
-        Text(l.scanReading, textAlign: TextAlign.center, style: const TextStyle(color: AP.t2, height: 1.5)),
+        Text(l.scanReading, textAlign: TextAlign.center, style: TextStyle(color: AP.t2, height: 1.5)),
         const SizedBox(height: AP.s3),
         const ApLoading(),
       ];
@@ -164,17 +164,17 @@ class _AddCompanyState extends ConsumerState<AddCompanyScreen> {
         child: Column(children: [
           if (picker.hasCamera) ...[
             ApRow(title: l.scanCamera, subtitle: l.scanCameraBody, icon: TI.camera, amber: true, onTap: () => _scan(picker.camera)),
-            const Divider(height: 1, color: AP.line2),
+            Divider(height: 1, color: AP.line2),
           ],
           ApRow(title: l.scanFile, subtitle: l.scanFileBody, icon: TI.upload, onTap: () => _scan(picker.file)),
-          const Divider(height: 1, color: AP.line2),
+          Divider(height: 1, color: AP.line2),
           ApRow(title: l.typeItIn, subtitle: l.typeItInBody, icon: TI.pencil, onTap: () => _review(const CompanyDraft())),
         ]),
       ),
       if (_error != null) _errorText(),
       const SizedBox(height: AP.s3),
       // The reading uses an outside AI service, so say so before a file is chosen.
-      Text(l.scanPrivacy, style: const TextStyle(color: AP.t3, fontSize: 12, height: 1.5)),
+      Text(l.scanPrivacy, style: TextStyle(color: AP.t3, fontSize: 12, height: 1.5)),
     ];
   }
 
@@ -190,8 +190,8 @@ class _AddCompanyState extends ConsumerState<AddCompanyScreen> {
     };
     return [
       Text(draft.activities.isEmpty && draft.values.isEmpty ? l.typeItInBody : l.checkDetails,
-          style: const TextStyle(color: AP.t2, height: 1.5)),
-      if (!draft.stored) Text(l.scanNotStored, style: const TextStyle(color: AP.warn, height: 1.5)),
+          style: TextStyle(color: AP.t2, height: 1.5)),
+      if (!draft.stored) Text(l.scanNotStored, style: TextStyle(color: AP.warn, height: 1.5)),
       for (final key in companyFields) ...[
         const SizedBox(height: AP.s3),
         if (key == 'incorporationDate' || key == 'licenceExpiry')
@@ -234,7 +234,7 @@ class _DateField extends StatelessWidget {
         builder: (context, value, _) {
           final day = DateTime.tryParse(value.text);
           return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            Text(label, style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w500, color: AP.t2)),
+            Text(label, style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w500, color: AP.t2)),
             const SizedBox(height: 6),
             InkWell(
               borderRadius: BorderRadius.circular(AP.rLg),

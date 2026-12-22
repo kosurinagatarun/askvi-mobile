@@ -3,11 +3,12 @@ import 'adaptive/sheet.dart' show SheetScope;
 import 'icons.dart';
 import 'tokens.dart';
 
-enum BtnKind { primary, amber, secondary, ghost, ghostOnBlue, danger, glassLight, glassDark }
+enum BtnKind { primary, amber, secondary, ghost, ghostOnBlue, soft, danger, glassLight, glassDark }
 
 /// 48px button. One primary per screen; amber only for Vi or the key action.
 class ApButton extends StatelessWidget {
-  const ApButton(this.label, {super.key, this.onPressed, this.kind = BtnKind.primary, this.block = true, this.loading = false, this.icon});
+  const ApButton(this.label, {super.key, this.onPressed, this.kind = BtnKind.primary, this.block = true, this.loading = false, this.icon, this.leading});
+  final Widget? leading;
   final String label;
   final VoidCallback? onPressed;
   final BtnKind kind;
@@ -19,11 +20,12 @@ class ApButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final enabled = onPressed != null && !loading;
     final (Color bg, Color fg, Color? border, Color? glow) = switch (kind) {
-      BtnKind.primary => (AP.mid, AP.onBlue, null, const Color(0x402B5BE0)),
-      BtnKind.amber => (AP.amber, AP.onAmber, null, const Color(0x59F5A30F)),
-      BtnKind.secondary => (AP.surf, AP.t1, AP.line3, null),
-      BtnKind.ghost => (Colors.transparent, AP.mid, null, null),
+      BtnKind.primary => (AP.mid, AP.onBlue, null, const Color(0x402563EB)),
+      BtnKind.amber => (AP.amber, AP.onAmber, null, const Color(0x59F59E0B)),
+      BtnKind.secondary => (AP.surf2, AP.t1, AP.line3, null),
+      BtnKind.ghost => (Colors.transparent, AP.link, null, null),
       BtnKind.ghostOnBlue => (Colors.transparent, AP.onBlue, null, null),
+      BtnKind.soft => (AP.tint, AP.link2, AP.tint2, null),
       BtnKind.danger => (AP.neg, AP.onBlue, null, null),
       // On the navy welcome screen: a white pill and a dark glass pill.
       BtnKind.glassLight => (Colors.white, const Color(0xFF0B1B4D), null, null),
@@ -33,10 +35,10 @@ class ApButton extends StatelessWidget {
       opacity: enabled || loading ? 1 : .45,
       child: Container(
         height: AP.control,
-        padding: const EdgeInsets.symmetric(horizontal: 22),
+        padding: const EdgeInsets.symmetric(horizontal: 14),
         decoration: BoxDecoration(
           color: bg,
-          borderRadius: BorderRadius.circular(AP.control / 2),
+          borderRadius: BorderRadius.circular(14),
           border: border == null ? null : Border.all(color: border),
           boxShadow: glow == null ? null : [BoxShadow(color: glow, blurRadius: 20, offset: const Offset(0, 8))],
         ),
@@ -46,13 +48,14 @@ class ApButton extends StatelessWidget {
             : Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
+                  if (leading != null) ...[leading!, const SizedBox(width: 10)],
                   if (icon case final icon?) ...[Icon(icon, size: 19, color: fg), const SizedBox(width: AP.s2)],
                   Flexible(
                     child: Text(
                       label,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyle(color: fg, fontWeight: FontWeight.w600, fontSize: 16),
+                      style: TextStyle(color: fg, fontWeight: FontWeight.w600, fontSize: 15),
                     ),
                   ),
                 ],
@@ -100,7 +103,7 @@ class ApBadge extends StatelessWidget {
   }
 }
 
-/// White card with a hairline border and no shadow.
+/// Very light panel on the white page.
 class ApCard extends StatelessWidget {
   const ApCard({super.key, required this.child, this.padding, this.onTap});
   final Widget child;
@@ -109,7 +112,7 @@ class ApCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final box = DecoratedBox(
-      decoration: BoxDecoration(color: SheetScope.of(context) ? Colors.white : AP.surf, borderRadius: BorderRadius.circular(SheetScope.of(context) ? 24 : AP.rMoment)),
+      decoration: BoxDecoration(color: AP.surf, borderRadius: BorderRadius.circular(SheetScope.of(context) ? 24 : AP.rMoment)),
       child: Material(
         type: MaterialType.transparency,
         borderRadius: BorderRadius.circular(AP.rMoment),
@@ -136,8 +139,8 @@ class ApRow extends StatelessWidget {
   Widget build(BuildContext context) {
     // With large text there is no room beside the title, so what trails it goes underneath.
     // A row that opens something gets a small arrow, as on the board; pop-up menus and red rows do not.
-    final trailing = this.trailing ?? (onTap != null && !danger && !SheetScope.of(context) ? const Icon(TI.chevronForward, size: 18, color: AP.t3) : null);
-    final stacked = trailing != null && trailing is! Icon && MediaQuery.textScalerOf(context).scale(10) > 13;
+    final trailing = this.trailing ?? (onTap != null && !danger && !SheetScope.of(context) ? Icon(TI.chevronForward, size: 18, color: AP.t3) : null);
+    final stacked = trailing != null && trailing is! Icon && (MediaQuery.textScalerOf(context).scale(10) >= 13 || MediaQuery.sizeOf(context).width < 360);
     return InkWell(
       onTap: onTap,
       child: ConstrainedBox(
@@ -151,7 +154,7 @@ class ApRow extends StatelessWidget {
                   width: 40,
                   height: 40,
                   decoration: BoxDecoration(color: danger ? AP.negBg : (amber ? AP.amberSoft : AP.tint), shape: BoxShape.circle),
-                  child: Icon(icon, size: 19, color: danger ? AP.neg : (amber ? AP.amberInk : AP.mid)),
+                  child: Icon(icon, size: 19, color: danger ? AP.neg : (amber ? AP.amberInk : AP.link)),
                 ),
                 const SizedBox(width: AP.s3),
               ],
@@ -161,7 +164,7 @@ class ApRow extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Text(title, style: TextStyle(color: danger ? AP.neg : null, fontSize: 15, fontWeight: FontWeight.w500)),
-                    if (subtitle case final subtitle?) Text(subtitle, style: const TextStyle(fontSize: 12.5, color: AP.t3)),
+                    if (subtitle case final subtitle?) Text(subtitle, style: TextStyle(fontSize: 12.5, color: AP.t3)),
                     if (stacked) trailing,
                   ],
                 ),
@@ -189,7 +192,7 @@ class ApSectionTitle extends StatelessWidget {
         Expanded(
           child: Text(
             title,
-            style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600, color: AP.t3, letterSpacing: .2),
+            style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600, color: AP.t3, letterSpacing: .2),
           ),
         ),
         if (action != null)
@@ -198,8 +201,8 @@ class ApSectionTitle extends StatelessWidget {
             style: TextButton.styleFrom(
               minimumSize: const Size(48, 48),
               padding: const EdgeInsets.symmetric(horizontal: AP.s2),
-              foregroundColor: AP.mid2,
-              textStyle: const TextStyle(fontFamily: 'Urbanist', fontFamilyFallback: ['IBMPlexSansArabic'], fontSize: 13, fontWeight: FontWeight.w600),
+              foregroundColor: AP.link2,
+              textStyle: const TextStyle(fontFamily: 'Sora', fontFamilyFallback: ['IBMPlexSansArabic'], fontSize: 13, fontWeight: FontWeight.w600),
             ),
             child: Text(action!),
           ),
@@ -236,7 +239,7 @@ class ApField extends StatelessWidget {
     children: [
       Text(
         label,
-        style: const TextStyle(fontSize: 12.5, color: AP.t2),
+        style: TextStyle(fontSize: 12.5, color: AP.t2),
       ),
       const SizedBox(height: 6),
       TextField(
@@ -276,7 +279,7 @@ class ApRecord extends StatelessWidget {
               padding: const EdgeInsets.symmetric(vertical: 5),
               child: Row(
                 children: [
-                  Expanded(flex: 2, child: Text(label, style: const TextStyle(fontSize: 14, color: AP.t3))),
+                  Expanded(flex: 2, child: Text(label, style: TextStyle(fontSize: 14, color: AP.t3))),
                   const SizedBox(width: 12),
                   Expanded(flex: 3, child: Align(alignment: AlignmentDirectional.centerEnd, child: DefaultTextStyle.merge(textAlign: TextAlign.end, style: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w400), child: value))),
                 ],
@@ -304,13 +307,13 @@ class ApStats extends StatelessWidget {
             Container(
               width: w,
               padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
-              decoration: BoxDecoration(color: AP.surf, borderRadius: BorderRadius.circular(24)),
+              decoration: BoxDecoration(color: AP.surf, borderRadius: BorderRadius.circular(20)),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(label, style: const TextStyle(fontSize: 13.5, color: AP.t3)),
+                  Text(label, style: TextStyle(fontSize: 13.5, color: AP.t3)),
                   const SizedBox(height: 14),
-                  FittedBox(fit: BoxFit.scaleDown, alignment: AlignmentDirectional.centerStart, child: DefaultTextStyle.merge(style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w300, letterSpacing: -.5), child: value)),
+                  FittedBox(fit: BoxFit.scaleDown, alignment: AlignmentDirectional.centerStart, child: DefaultTextStyle.merge(style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w600, letterSpacing: -.5), child: value)),
                 ],
               ),
             ),
@@ -346,7 +349,7 @@ Widget labelAbove(InputDecoration d, Widget Function(InputDecoration) build) {
     children: [
       Padding(
         padding: const EdgeInsets.only(left: 4, bottom: 6),
-        child: ExcludeSemantics(child: Text(label, style: const TextStyle(fontSize: 12.5, color: AP.t2))),
+        child: ExcludeSemantics(child: Text(label, style: TextStyle(fontSize: 12.5, color: AP.t2))),
       ),
       Semantics(label: label, child: build(plain)),
     ],
@@ -427,12 +430,57 @@ class SheetMenu extends StatelessWidget {
   final List<Widget> rows;
   @override
   Widget build(BuildContext context) => Material(
-    color: Colors.white,
-    borderRadius: BorderRadius.circular(24),
+    color: AP.surf,
+    borderRadius: BorderRadius.circular(22),
     clipBehavior: Clip.antiAlias,
     child: Column(
       mainAxisSize: MainAxisSize.min,
       children: [for (final (i, row) in rows.indexed) ...[if (i > 0) const Divider(height: 1, indent: 18, endIndent: 18), row]],
+    ),
+  );
+}
+
+/// The website's navy block for the one figure that matters on a screen.
+class ApNavyTotal extends StatelessWidget {
+  const ApNavyTotal(this.label, this.value, {super.key});
+  final String label;
+  final String value;
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
+    decoration: BoxDecoration(color: AP.ink, borderRadius: BorderRadius.circular(AP.rMoment)),
+    child: SizedBox(
+      width: double.infinity,
+      child: Wrap(
+        alignment: WrapAlignment.spaceBetween,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        spacing: AP.s3,
+        children: [
+          Text(label, style: const TextStyle(color: Color(0xFFCBD5E1), fontSize: 13)),
+          Text(value, textDirection: TextDirection.ltr, style: const TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.w600, letterSpacing: -.5)),
+        ],
+      ),
+    ),
+  );
+}
+
+/// The blue headline figure, as on the website.
+class ApBlueTotal extends StatelessWidget {
+  const ApBlueTotal(this.label, this.value, {super.key});
+  final String label;
+  final String value;
+  @override
+  Widget build(BuildContext context) => Container(
+    width: double.infinity,
+    padding: const EdgeInsets.all(20),
+    decoration: BoxDecoration(gradient: const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [AP.mid, AP.mid2, AP.mid3], stops: [0, .6, 1]), borderRadius: BorderRadius.circular(AP.rMoment)),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(label, style: const TextStyle(color: Colors.white, fontSize: 13)),
+        const SizedBox(height: 4),
+        FittedBox(fit: BoxFit.scaleDown, alignment: AlignmentDirectional.centerStart, child: Text(value, textDirection: TextDirection.ltr, style: const TextStyle(color: Colors.white, fontSize: 30, fontWeight: FontWeight.w600, letterSpacing: -1))),
+      ],
     ),
   );
 }

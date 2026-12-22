@@ -16,7 +16,7 @@ import '../workspace/workspace.dart';
 
 const _categories = ['billing', 'books', 'payroll', 'company', 'documents', 'technical', 'other'];
 const _priorities = ['low', 'normal', 'high', 'urgent'];
-const _note = TextStyle(color: AP.t2, fontSize: 13);
+TextStyle get _note => TextStyle(color: AP.t2, fontSize: 13);
 
 String categoryText(AppLocalizations l, String value) => switch (value) {
   'billing' => l.topicBilling,
@@ -356,7 +356,7 @@ class _Bubble extends StatelessWidget {
             alignment: mine ? AlignmentDirectional.centerEnd : AlignmentDirectional.centerStart,
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-              decoration: BoxDecoration(color: mine ? AP.t1 : Colors.white, borderRadius: BorderRadius.circular(22)),
+              decoration: BoxDecoration(color: mine ? AP.ink : AP.card, borderRadius: BorderRadius.circular(22)),
               child: SelectionArea(
                 child: Text(body, textDirection: viDirection(body), style: TextStyle(color: mine ? Colors.white : AP.t1, height: 1.4)),
               ),

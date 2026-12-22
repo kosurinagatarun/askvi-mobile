@@ -138,27 +138,27 @@ class BillingScreen extends ConsumerWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('${company['name']}', style: const TextStyle(color: AP.t3, fontSize: 13)),
+            Text('${company['name']}', style: TextStyle(color: AP.t3, fontSize: 13)),
             const SizedBox(height: AP.s1),
             Wrap(
               crossAxisAlignment: WrapCrossAlignment.center,
               spacing: AP.s2,
               runSpacing: AP.s1,
-              children: [Text(name, style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w300)), badge],
+              children: [Text(name, style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w600)), badge],
             ),
             if (onTrial && trialEnd != null) ...[
               const SizedBox(height: AP.s2),
-              Text(l.lightFreeMonthNote(dayText(context, trialEnd)), style: const TextStyle(color: AP.t2, fontSize: 13, height: 1.45)),
+              Text(l.lightFreeMonthNote(dayText(context, trialEnd)), style: TextStyle(color: AP.t2, fontSize: 13, height: 1.45)),
             ] else if (plan != null && end != null) ...[
               const SizedBox(height: AP.s2),
               Text(
                 plan['state'] == 'canceled' || plan['state'] == 'lapsed' || plan['state'] == 'ending' ? l.lightEndsOn(dayText(context, end)) : l.lightRenewsOn(dayText(context, end)),
-                style: const TextStyle(color: AP.t2, fontSize: 13),
+                style: TextStyle(color: AP.t2, fontSize: 13),
               ),
             ],
             if (usage != null && usage['meterOn'] == true) ...[
               const SizedBox(height: AP.s4),
-              Text(l.usageThisMonth, style: const TextStyle(color: AP.t2, fontSize: 12.5, fontWeight: FontWeight.w600)),
+              Text(l.usageThisMonth, style: TextStyle(color: AP.t2, fontSize: 12.5, fontWeight: FontWeight.w600)),
               const SizedBox(height: AP.s2),
               _meter(l, l.usageInvoices, usage['invoices']),
               _meter(l, l.usageAiRequests, usage['aiRequests']),

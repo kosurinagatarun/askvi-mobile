@@ -2187,6 +2187,11 @@ class DemoWorkspace implements Workspace {
       return {
         'conversationId': 'demo-chat',
         'steps': 3,
+        'stepList': [
+          {'label': 'Reading your accounts', 'state': 'done'},
+          {'label': 'Checking invoices', 'state': 'done'},
+          {'label': 'Checking expenses', 'state': 'done'},
+        ],
         'answer':
             'Your business made a **profit of AED 196,119.87** so far this year.\nIncome: AED 1,912,891.02 · Expenses: AED 1,716,771.15 · Net profit: AED 196,119.87\nPeriod: 1 Jan – 14 Dec 2026\n\n| Top income | Amount AED |\n|---|---:|\n| Services | 1,896,427.41 |\n| Sales - retail | 16,463.61 |\n\n[Open Profit and Loss](/app/accounting/reports/profit-and-loss)',
       };

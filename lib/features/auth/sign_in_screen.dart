@@ -12,9 +12,13 @@ import 'code_step.dart';
 import 'auth_repository.dart';
 import 'apple.dart';
 import 'google.dart';
+import 'welcome_screen.dart' show GoogleMark;
 
 class SignInScreen extends ConsumerStatefulWidget {
-  const SignInScreen({super.key});
+  const SignInScreen({super.key, this.email});
+
+  /// Typed on the welcome screen: the code is sent straight away.
+  final String? email;
   @override
   ConsumerState<SignInScreen> createState() => _SignInState();
 }
@@ -24,6 +28,16 @@ class _SignInState extends ConsumerState<SignInScreen> {
   final _code = TextEditingController();
   bool _codeStep = false, _busy = false, _verified = false;
   String? _error;
+
+  @override
+  void initState() {
+    super.initState();
+    final email = widget.email;
+    if (email != null) {
+      _email.text = email;
+      WidgetsBinding.instance.addPostFrameCallback((_) => _submit());
+    }
+  }
 
   @override
   void dispose() {
@@ -135,7 +149,7 @@ class _SignInState extends ConsumerState<SignInScreen> {
         if (!_codeStep && ref.watch(googleAvailableProvider)) ...[
           const SizedBox(height: 10),
           ApButton(l.continueWithGoogle,
-              icon: TI.google,
+              leading: const GoogleMark(),
               kind: BtnKind.secondary,
               onPressed: _busy
                   ? null

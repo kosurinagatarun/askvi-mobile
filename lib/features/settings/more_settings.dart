@@ -55,16 +55,16 @@ Widget _fact(String label, String value, {Widget? trailing}) => Padding(
   child: Row(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      Expanded(flex: 2, child: Text(label, style: const TextStyle(fontSize: 12.5, color: AP.t2))),
+      Expanded(flex: 2, child: Text(label, style: TextStyle(fontSize: 12.5, color: AP.t2))),
       const SizedBox(width: AP.s3),
-      Expanded(flex: 3, child: trailing ?? Text(value, style: const TextStyle(fontSize: 14, color: AP.t1))),
+      Expanded(flex: 3, child: trailing ?? Text(value, style: TextStyle(fontSize: 14, color: AP.t1))),
     ],
   ),
 );
 
 Widget _note(String text) => Padding(
   padding: const EdgeInsets.fromLTRB(AP.s1, AP.s2, AP.s1, 0),
-  child: Text(text, style: const TextStyle(fontSize: 12.5, color: AP.t2)),
+  child: Text(text, style: TextStyle(fontSize: 12.5, color: AP.t2)),
 );
 
 // ───────────────────────────── Reminders ─────────────────────────────
@@ -166,7 +166,7 @@ class _RemindersState extends ConsumerState<RemindersSettingsScreen> {
                           children: [
                             for (final m in members)
                               CheckboxListTile(
-                                secondary: const Icon(TI.people, size: 18, color: AP.mid2),
+                                secondary: Icon(TI.people, size: 18, color: AP.link2),
                                 title: Text('${m['email']}', style: const TextStyle(fontSize: 14.5)),
                                 value: chosen.contains('${m['userId']}'),
                                 onChanged: (v) => setState(() {
@@ -244,7 +244,7 @@ class BooksSettingsScreen extends StatelessWidget {
             title: context.l10n.bsetImportData,
             subtitle: context.l10n.bsetImportBody,
             icon: TI.upload,
-            trailing: const Icon(TI.chevronForward, size: 18, color: AP.t3),
+            trailing: Icon(TI.chevronForward, size: 18, color: AP.t3),
             onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const ImportsScreen())),
           ),
         ]),
@@ -487,7 +487,7 @@ class _DesignState extends ConsumerState<_Design> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text(l.bsetTemplate, style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w500, color: AP.t2)),
+              Text(l.bsetTemplate, style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w500, color: AP.t2)),
               const SizedBox(height: AP.s2),
               Wrap(
                 spacing: AP.s2,
@@ -502,7 +502,7 @@ class _DesignState extends ConsumerState<_Design> {
                 ],
               ),
               const SizedBox(height: AP.s4),
-              Text(l.bsetColour, style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w500, color: AP.t2)),
+              Text(l.bsetColour, style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w500, color: AP.t2)),
               const SizedBox(height: AP.s2),
               Wrap(
                 spacing: 10,
@@ -521,7 +521,7 @@ class _DesignState extends ConsumerState<_Design> {
                           decoration: BoxDecoration(
                             color: _hex(hex),
                             shape: BoxShape.circle,
-                            border: Border.all(color: hex == accent ? AP.ink : Colors.transparent, width: 3),
+                            border: Border.all(color: hex == accent ? AP.t1 : Colors.transparent, width: 3),
                           ),
                           child: hex == accent ? const Icon(TI.check, size: 16, color: Colors.white) : null,
                         ),
@@ -530,12 +530,12 @@ class _DesignState extends ConsumerState<_Design> {
                 ],
               ),
               const SizedBox(height: AP.s4),
-              Text(l.bsetLogo, style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w500, color: AP.t2)),
+              Text(l.bsetLogo, style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w500, color: AP.t2)),
               const SizedBox(height: AP.s2),
               if (bytes != null)
                 Align(alignment: AlignmentDirectional.centerStart, child: Image.memory(bytes, height: 64, fit: BoxFit.contain))
               else
-                Text(l.bsetNoLogo, style: const TextStyle(fontSize: 13.5, color: AP.t3)),
+                Text(l.bsetNoLogo, style: TextStyle(fontSize: 13.5, color: AP.t3)),
               if (canEdit) ...[
                 const SizedBox(height: AP.s3),
                 Row(
@@ -550,7 +550,7 @@ class _DesignState extends ConsumerState<_Design> {
                   ],
                 ),
                 const SizedBox(height: AP.s2),
-                Text(l.bsetLogoRule, style: const TextStyle(fontSize: 12.5, color: AP.t3, height: 1.4)),
+                Text(l.bsetLogoRule, style: TextStyle(fontSize: 12.5, color: AP.t3, height: 1.4)),
               ],
               if (canEdit) ...[
                 const SizedBox(height: AP.s4),
@@ -670,7 +670,7 @@ class _FieldsState extends ConsumerState<_Fields> {
       final f = _fields[i];
       return SwitchListTile(
         title: Text('${f['label']}', style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w500)),
-        subtitle: Text(f['scope'] == 'line' ? l.bsetOnLine : l.bsetOnInvoice, style: const TextStyle(fontSize: 12.5, color: AP.t2)),
+        subtitle: Text(f['scope'] == 'line' ? l.bsetOnLine : l.bsetOnInvoice, style: TextStyle(fontSize: 12.5, color: AP.t2)),
         value: f['enabled'] != false,
         onChanged: canEdit ? (v) => setState(() => _fields[i] = {...f, 'enabled': v}) : null,
       );
@@ -797,14 +797,14 @@ class _SecurityState extends ConsumerState<SecurityScreen> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(l.secRemoveHelp, style: const TextStyle(fontSize: 13.5, color: AP.t2)),
+            Text(l.secRemoveHelp, style: TextStyle(fontSize: 13.5, color: AP.t2)),
             const SizedBox(height: AP.s3),
             ApField(label: l.secCode, controller: code, keyboard: TextInputType.number, autofocus: true),
           ],
         ),
         actions: [
           TextButton(onPressed: () => Navigator.of(c).pop(false), child: Text(l.cancel)),
-          TextButton(onPressed: () => Navigator.of(c).pop(true), child: Text(l.secConfirmRemove, style: const TextStyle(color: AP.neg))),
+          TextButton(onPressed: () => Navigator.of(c).pop(true), child: Text(l.secConfirmRemove, style: TextStyle(color: AP.neg))),
         ],
       ),
     );
@@ -839,7 +839,7 @@ class _SecurityState extends ConsumerState<SecurityScreen> {
             children: [
               ApHero(title: l.secTitle, sub: l.secIntro),
               const SizedBox(height: AP.s3),
-              if (_notice != null) ...[Text(_notice!, style: const TextStyle(color: AP.mid, fontWeight: FontWeight.w500)), const SizedBox(height: AP.s3)],
+              if (_notice != null) ...[Text(_notice!, style: TextStyle(color: AP.link, fontWeight: FontWeight.w500)), const SizedBox(height: AP.s3)],
               if (enrollment == null) ...[
                 ApCard(
                   child: ApRow(
@@ -858,7 +858,7 @@ class _SecurityState extends ConsumerState<SecurityScreen> {
                         title: l.secAuthenticatorN(i + 1),
                         subtitle: f['primary'] == true ? l.secPrimary : l.secBackup,
                         icon: TI.lock,
-                        trailing: TextButton(onPressed: _busy ? null : () => _remove(f), child: Text(l.akeyRemove, style: const TextStyle(color: AP.neg))),
+                        trailing: TextButton(onPressed: _busy ? null : () => _remove(f), child: Text(l.akeyRemove, style: TextStyle(color: AP.neg))),
                       ),
                   ]),
                 ],
@@ -884,7 +884,7 @@ class _SecurityState extends ConsumerState<SecurityScreen> {
                         },
                       ),
                       const SizedBox(height: AP.s3),
-                      Text(l.secKeyLabel, style: const TextStyle(fontSize: 12.5, color: AP.t2)),
+                      Text(l.secKeyLabel, style: TextStyle(fontSize: 12.5, color: AP.t2)),
                       const SizedBox(height: AP.s1),
                       Container(
                         padding: const EdgeInsets.all(AP.s3),
@@ -902,7 +902,7 @@ class _SecurityState extends ConsumerState<SecurityScreen> {
                           },
                         ),
                       ),
-                      Text(l.secThenCode, style: const TextStyle(fontSize: 12.5, color: AP.t2)),
+                      Text(l.secThenCode, style: TextStyle(fontSize: 12.5, color: AP.t2)),
                       const SizedBox(height: AP.s3),
                       ApField(label: l.secCode, controller: _code, keyboard: TextInputType.number, onSubmitted: (_) => _finish()),
                       const SizedBox(height: AP.s3),
@@ -1024,7 +1024,7 @@ class _ApiKeysState extends ConsumerState<ApiKeysScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      Text(l.akeyMakeHelp, style: const TextStyle(fontSize: 13.5, color: AP.t2)),
+                      Text(l.akeyMakeHelp, style: TextStyle(fontSize: 13.5, color: AP.t2)),
                       const SizedBox(height: AP.s3),
                       ApDropdown<String>(
                         initialValue: _companyId ?? '${companies.first['id']}',
@@ -1049,7 +1049,7 @@ class _ApiKeysState extends ConsumerState<ApiKeysScreen> {
                         title: '${k['name']} · ${k['companyName']}',
                         subtitle: '${k['prefix']}… · ${l.akeyMeta(dayText(context, k['createdAt']), k['lastUsedAt'] == null ? l.akeyNever : dayText(context, k['lastUsedAt']))}',
                         icon: TI.link,
-                        trailing: TextButton(onPressed: () => _remove(k), child: Text(l.akeyRemove, style: const TextStyle(color: AP.neg))),
+                        trailing: TextButton(onPressed: () => _remove(k), child: Text(l.akeyRemove, style: TextStyle(color: AP.neg))),
                       ),
                   ]),
                 if (keys.isNotEmpty) _note(l.akeyLive(keys.length)),
@@ -1057,7 +1057,7 @@ class _ApiKeysState extends ConsumerState<ApiKeysScreen> {
               ApSectionTitle(l.akeyHowTo),
               ApCard(
                 padding: const EdgeInsets.all(AP.s4),
-                child: SelectableText(l.akeyHowToBody('${data['baseUrl'] ?? 'https://api.askvi.ae/api/v1'}'), style: const TextStyle(fontSize: 13.5, color: AP.t2)),
+                child: SelectableText(l.akeyHowToBody('${data['baseUrl'] ?? 'https://api.askvi.ae/api/v1'}'), style: TextStyle(fontSize: 13.5, color: AP.t2)),
               ),
               const SizedBox(height: AP.s6),
             ],

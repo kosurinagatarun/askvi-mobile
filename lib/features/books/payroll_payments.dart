@@ -18,7 +18,7 @@ import 'payroll_overview.dart' show stampText;
 import 'payroll_screens.dart' show monthText;
 import 'sales_actions.dart' show fileSaverProvider;
 
-const _note = TextStyle(color: AP.t2, fontSize: 13);
+TextStyle get _note => TextStyle(color: AP.t2, fontSize: 13);
 
 /// The bank file and the record of who was paid, for one approved payroll.
 class PaymentsScreen extends ConsumerWidget {
@@ -120,7 +120,7 @@ class PaymentsScreen extends ConsumerWidget {
                       padding: const EdgeInsets.symmetric(vertical: 3),
                       child: Row(
                         children: [
-                          Icon(i < rank ? TI.checkCircle : TI.hourglass, size: 16, color: i < rank ? AP.pos : i == rank ? AP.mid : AP.t4),
+                          Icon(i < rank ? TI.checkCircle : TI.hourglass, size: 16, color: i < rank ? AP.pos : i == rank ? AP.link : AP.t4),
                           const SizedBox(width: AP.s2),
                           Expanded(child: Text(steps[i], style: TextStyle(fontSize: 13.5, color: i <= rank ? AP.t1 : AP.t3, fontWeight: i == rank ? FontWeight.w600 : FontWeight.w400))),
                         ],
@@ -134,7 +134,7 @@ class PaymentsScreen extends ConsumerWidget {
           if (validation != null) ...[
             ApStats([
               (l.payWRecords, Text('${validation['records']} · ${validation['ok'] == true ? l.payWValid : l.payWNotValid}')),
-              (l.payWFileTotal, Money(validation['fileTotal'], size: 22, weight: FontWeight.w300)),
+              (l.payWFileTotal, Money(validation['fileTotal'], size: 22, weight: FontWeight.w600)),
               (l.payWMarkedPaid, Text(l.payWOf(data['paidCount'] as int? ?? 0, employees.length))),
               (l.payWPendingPayments, Text('${data['pending'] ?? 0}')),
             ]),

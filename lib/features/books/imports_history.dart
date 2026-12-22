@@ -148,7 +148,7 @@ class _QuickBooksHistoryCardState extends ConsumerState<QuickBooksHistoryCard> {
     final book = p?['askviBook'] as Map?;
     final needsFresh = book?['freshBookNeeded'] == true;
     final byType = ((p?['byType'] as Map?) ?? const {}).entries.toList()..sort((a, b) => ((b.value as num?) ?? 0).compareTo((a.value as num?) ?? 0));
-    final hint = const TextStyle(color: AP.t3, fontSize: 12.5);
+    final hint = TextStyle(color: AP.t3, fontSize: 12.5);
     return ApCard(
       padding: const EdgeInsets.all(AP.s4),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -208,7 +208,7 @@ class _QuickBooksHistoryCardState extends ConsumerState<QuickBooksHistoryCard> {
             children: [for (final x in _problems) Align(alignment: AlignmentDirectional.centerStart, child: Text(x, style: hint))],
           ),
         ],
-        if (_error != null) ...[const SizedBox(height: AP.s2), Text(_error!, style: const TextStyle(color: AP.neg))],
+        if (_error != null) ...[const SizedBox(height: AP.s2), Text(_error!, style: TextStyle(color: AP.neg))],
       ]),
     );
   }

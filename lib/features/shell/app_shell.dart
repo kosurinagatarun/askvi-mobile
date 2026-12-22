@@ -158,11 +158,12 @@ class _TabBar extends StatelessWidget {
           curve: Curves.easeOutCubic,
           padding: EdgeInsets.all(small ? 4 : 6),
           decoration: BoxDecoration(
-            color: const Color(0xD1DEDEDA),
+            color: AP.dark ? const Color(0xF2151E33) : const Color(0xF2F3F3F0),
             borderRadius: BorderRadius.circular(999),
             boxShadow: const [BoxShadow(color: Color(0x14000000), blurRadius: 30, offset: Offset(0, 10))],
           ),
-          child: Row(
+          // Shrinks, rather than being cut off, on a very narrow phone.
+          child: FittedBox(fit: BoxFit.scaleDown, child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
               for (var i = 0; i < appTabs.length; i++) ...[
@@ -171,7 +172,7 @@ class _TabBar extends StatelessWidget {
                     ? _Orb(onViScreen: current == i, small: small, onAsk: () => onTap(i))
                     : _Tab(tab: appTabs[i], index: i, selected: current == i, small: small, onTap: () => onTap(i)),
               ],
-            ],
+            ]),
           ),
         ),
       ),
@@ -189,7 +190,7 @@ class _Tab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final label = tab.label(context.l10n);
-    final color = selected ? AP.t1 : const Color(0xFF5F5F5B);
+    final color = selected ? AP.t1 : AP.t2;
     return Semantics(
       button: true,
       selected: selected,
@@ -207,7 +208,7 @@ class _Tab extends StatelessWidget {
           width: small ? 46 : 58,
           height: small ? 40 : 52,
           decoration: BoxDecoration(
-            color: selected ? Colors.white : Colors.transparent,
+            color: selected ? AP.card : Colors.transparent,
             borderRadius: BorderRadius.circular(26),
             boxShadow: selected ? const [BoxShadow(color: Color(0x14000000), blurRadius: 6, offset: Offset(0, 2))] : null,
           ),
@@ -281,7 +282,7 @@ class _Orb extends StatelessWidget {
           decoration: BoxDecoration(
             color: AP.amber,
             borderRadius: BorderRadius.circular(26),
-            border: onViScreen ? Border.all(color: Colors.white, width: 2) : null,
+            border: onViScreen ? Border.all(color: AP.card, width: 2) : null,
             boxShadow: const [BoxShadow(color: Color(0x44F5A30F), blurRadius: 10, offset: Offset(0, 3))],
           ),
           child: Column(
@@ -455,7 +456,7 @@ class _Rail extends StatelessWidget {
       left: Directionality.of(context) == TextDirection.ltr,
       child: Container(
         width: 88,
-        decoration: const BoxDecoration(border: BorderDirectional(end: BorderSide(color: AP.line))),
+        decoration: BoxDecoration(border: BorderDirectional(end: BorderSide(color: AP.line))),
         // Scrolls on a sideways phone, which is wide but short.
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(vertical: AP.s3),
@@ -478,7 +479,7 @@ class _RailItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final label = tab.label(context.l10n);
-    final color = selected ? AP.mid : AP.t3;
+    final color = selected ? AP.link : AP.t3;
     return Semantics(
       button: true,
       selected: selected,
@@ -543,7 +544,7 @@ class _Panel extends ConsumerWidget {
                   Expanded(
                     child: Text(
                       label,
-                      style: TextStyle(fontSize: 13.5, color: on ? AP.mid2 : AP.t2, fontWeight: on ? FontWeight.w600 : FontWeight.w500),
+                      style: TextStyle(fontSize: 13.5, color: on ? AP.link2 : AP.t2, fontWeight: on ? FontWeight.w600 : FontWeight.w500),
                     ),
                   ),
                 ],
@@ -556,7 +557,7 @@ class _Panel extends ConsumerWidget {
 
     return Container(
       width: 240,
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: AP.glass,
         border: BorderDirectional(end: BorderSide(color: AP.line)),
       ),
@@ -617,16 +618,17 @@ class _TopBar extends StatelessWidget {
     Widget round(String tip, IconData icon, VoidCallback onPressed) => IconButton(
       tooltip: tip,
       onPressed: onPressed,
-      style: IconButton.styleFrom(backgroundColor: Colors.white, foregroundColor: AP.mid2),
+      style: IconButton.styleFrom(backgroundColor: AP.card, foregroundColor: AP.link2),
       icon: Icon(icon, size: 20),
     );
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.dark,
+      value: AP.dark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark,
       child: Material(
         color: Colors.transparent,
         child: SafeArea(
           bottom: false,
-          child: SizedBox(
+          // A bar of fixed height: its text grows only so far, as the phone's own bars do.
+          child: MediaQuery.withClampedTextScaling(maxScaleFactor: 1.3, child: SizedBox(
             height: 64,
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: AP.s4),
@@ -646,8 +648,8 @@ class _TopBar extends StatelessWidget {
                               TextButton(
                                 onPressed: () => onTap(i),
                                 style: TextButton.styleFrom(
-                                  foregroundColor: current == i ? AP.mid2 : AP.t2,
-                                  backgroundColor: current == i ? Colors.white : null,
+                                  foregroundColor: current == i ? AP.link2 : AP.t2,
+                                  backgroundColor: current == i ? AP.card : null,
                                   shape: const StadiumBorder(),
                                 ),
                                 child: Text(appTabs[i].label(l)),
@@ -673,7 +675,7 @@ class _TopBar extends StatelessWidget {
                 ],
               ),
             ),
-          ),
+          )),
         ),
       ),
     );

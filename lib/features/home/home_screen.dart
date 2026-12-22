@@ -5,10 +5,13 @@ import '../../design/adaptive/breakpoints.dart';
 import '../../design/adaptive/page.dart';
 import '../../design/adaptive/states.dart';
 import '../../design/chrome.dart';
+import '../../design/wordmark.dart';
+import '../vi/vi_agents.dart';
 import '../../design/tokens.dart';
 import '../../design/widgets.dart';
 import '../../l10n/l10n.dart';
 import '../books/money.dart';
+import '../books/payroll_screens.dart' show monthText;
 import '../company/companies.dart';
 import '../company/company_widgets.dart';
 import '../workspace/labels.dart';
@@ -30,102 +33,139 @@ class HomeScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final phone = ScreenSize.of(context) == ScreenSize.phone;
-    final l = context.l10n;
     final content = RefreshIndicator(
       onRefresh: () async {
         ref.invalidate(remoteProvider(homePath(ref)));
         ref.invalidate(remoteProvider('/team/invitations'));
+        final id = ref.read(currentCompanyProvider)?.id;
+        if (id != null) ref.invalidate(remoteProvider('/payroll/$id'));
         ref.invalidate(companiesProvider);
         await ref.read(companiesProvider.future);
       },
       child: ListView(
-        padding: EdgeInsets.symmetric(horizontal: phone ? 0 : pageGutter(context), vertical: AP.s4),
-        children: const [
+        padding: EdgeInsets.only(left: phone ? 0 : pageGutter(context), right: phone ? 0 : pageGutter(context), bottom: AP.s4),
+        children: [
           Center(
             child: SizedBox(
               width: 1320,
-              child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [_Hero(), IncomingInvitations(padded: true), _Body(), FreeMonthCelebration()]),
-            ),
-          ),
-        ],
-      ),
-    );
-    if (!phone) return Scaffold(backgroundColor: AP.canvasApp, body: ApSheet(rounded: false, child: content));
-    return Scaffold(
-      backgroundColor: Colors.transparent,
-      body: SafeArea(
-        bottom: false,
-        child: Column(
-          children: [
-            PhoneHeader(title: l.navHome, root: true),
-            Expanded(child: ApSheet(child: content)),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-String _greeting(AppLocalizations l) {
-  final h = DateTime.now().hour;
-  return h < 12 ? l.handMorning : (h < 18 ? l.handAfternoon : l.handEvening);
-}
-
-class _Hero extends StatelessWidget {
-  const _Hero();
-  @override
-  Widget build(BuildContext context) {
-    final l = context.l10n;
-    return Padding(
-      padding: EdgeInsets.symmetric(horizontal: ScreenSize.of(context) == ScreenSize.phone ? AP.s4 : 0),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const SizedBox(height: 6),
-          ApHero(script: _greeting(l), title: l.homeTitle, size: 40),
-          const SizedBox(height: 18),
-          GestureDetector(
-            onTap: () => context.go('/vi'),
-            child: Container(
-              height: 60,
-              padding: const EdgeInsetsDirectional.fromSTEB(20, 0, 6, 0),
-              // Light, like the Vi chat box (owner, 2026-12-15).
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(30),
-                border: Border.all(color: AP.tint2),
-                boxShadow: const [BoxShadow(color: Color(0x140F172A), blurRadius: 18, offset: Offset(0, 6))],
-              ),
-              child: Row(
+              child: Stack(
+                clipBehavior: Clip.none,
                 children: [
-                  const Icon(TI.starFilled, size: 18, color: AP.amber),
-                  const SizedBox(width: AP.s3),
-                  Expanded(child: Text(l.askViHint, style: const TextStyle(color: AP.t2, fontSize: 15))),
-                  const CircleAvatar(radius: 24, backgroundColor: AP.amber, child: Icon(TI.arrowForward, color: AP.ink, size: 20)),
+                  if (phone) const RibbonCorner(),
+                  const Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [_Hero(), IncomingInvitations(padded: true), _Body(), FreeMonthCelebration()]),
                 ],
               ),
             ),
           ),
-          const SizedBox(height: AP.s2),
+        ],
+      ),
+    );
+    return Scaffold(backgroundColor: AP.canvasApp, body: SafeArea(bottom: false, child: ApSheet(rounded: false, child: content)));
+  }
+}
+
+/// Everything waiting on this person, from real records only: a payroll to approve and the nearest dates.
+class _Todo {
+  const _Todo(this.agent, this.title, this.note, this.open);
+  final ViAgent agent;
+  final String title;
+  final String note;
+  final String open;
+}
+
+List<_Todo> _todos(BuildContext context, WidgetRef ref, Json? home) {
+  final l = context.l10n;
+  final company = ref.watch(currentCompanyProvider);
+  final payroll = company == null ? null : ref.watch(remoteProvider('/payroll/${company.id}')).value;
+  return [
+    for (final r in rowsOf(payroll?['runs']).where((r) => r['status'] == 'calculated').take(1))
+      _Todo(ViAgent.raya, l.payrollToApprove(monthText(context, r['period'])), l.payrollReady(r['employees'] as int? ?? 0), '/books/payroll/runs/${r['id']}'),
+    for (final r in rowsOf(home?['attention']).where((r) => (r['days'] as num? ?? 999) <= 60))
+      _Todo(ViAgent.sarah, deadlineLabel(l, r['kind'], r['title']), '${r['companyName'] ?? ''} · ${_when(l, (r['days'] as num).toInt())}', '/company/compliance'),
+  ];
+}
+
+String _when(AppLocalizations l, int days) => days < 0 ? l.overdueDays(-days) : l.dueWithin(days);
+
+class _Hero extends ConsumerWidget {
+  const _Hero();
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
+    final phone = ScreenSize.of(context) == ScreenSize.phone;
+    final company = ref.watch(currentCompanyProvider);
+    final home = ref.watch(remoteProvider(homePath(ref))).value;
+    final name = '${ref.watch(remoteProvider('/profile')).value?['name'] ?? ''}'.trim().split(RegExp(r'\s+')).first;
+    final h = DateTime.now().hour;
+    final greeting = name.isEmpty
+        ? (h < 12 ? l.greetMorningAlone : (h < 18 ? l.greetAfternoonAlone : l.greetEveningAlone))
+        : '${h < 12 ? l.greetMorning : (h < 18 ? l.greetAfternoon : l.greetEvening)}\n$name.';
+    final count = _todos(context, ref, home).length;
+    return Padding(
+      padding: EdgeInsets.fromLTRB(phone ? AP.s5 : 0, AP.s3, phone ? AP.s5 : 0, AP.s2),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (phone)
+            Row(
+              children: [
+                const Wordmark(),
+                const Spacer(),
+                RoundBtn(icon: TI.search, tooltip: l.navSearch, onPressed: () => context.go('/home/search')),
+                const SizedBox(width: AP.s2),
+                RoundBtn(icon: TI.bell, tooltip: l.navNotifications, onPressed: () => context.go('/home/notifications'), dot: true),
+              ],
+            ),
+          if (company != null) ...[
+            const SizedBox(height: AP.s3),
+            Semantics(
+              button: true,
+              label: company.name,
+              excludeSemantics: true,
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () => pickCompany(context, ref),
+                child: Container(
+                  constraints: const BoxConstraints(minHeight: 48),
+                  padding: const EdgeInsetsDirectional.only(start: 16, end: 12),
+                  decoration: BoxDecoration(color: AP.surf2, borderRadius: BorderRadius.circular(999), border: Border.all(color: AP.line3)),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Flexible(child: Text(company.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600))),
+                      const SizedBox(width: 6),
+                      const Icon(TI.chevronDown, size: 14),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ],
+          const SizedBox(height: AP.s3),
+          HandText(l.handNeverMiss),
+          Text(greeting, style: const TextStyle(fontSize: 32, height: 1.15, fontWeight: FontWeight.w600, letterSpacing: -1)),
+          if (home != null) ...[
+            const SizedBox(height: AP.s2),
+            SizedBox(width: 260, child: Text(count == 0 ? l.homeQuiet : l.homeNeeds(count), style: TextStyle(color: AP.t2, fontSize: 14.5, height: 1.45))),
+          ],
         ],
       ),
     );
   }
 }
 
-/// The most urgent dates across every company.
+/// The first few things waiting, each with the teammate who looks after it.
 class _Attention extends ConsumerWidget {
   const _Attention();
-  static const _shown = 4;
+  static const _shown = 3;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
     final home = ref.watch(remoteProvider(homePath(ref)));
     final data = home.value;
-    final Widget body;
     if (data == null) {
-      body = home.hasError && !home.isLoading
+      return home.hasError && !home.isLoading
           ? ApCard(
               child: ApRow(
                 title: describeError(l, home.error!).$1,
@@ -135,117 +175,114 @@ class _Attention extends ConsumerWidget {
               ),
             )
           : const ApLoading();
-    } else {
-      final rows = rowsOf(data['attention']);
-      body = rows.isEmpty
-          // An unread company must not look like "all clear".
-          ? (data['partial'] == true
-              ? ApRow(title: l.partialData, icon: TI.error, amber: true)
-              : ApRow(title: l.allClear, subtitle: l.allClearBody, icon: TI.checkCircle))
-          : Column(children: [for (final r in rows.take(_shown)) ...[const Divider(height: 1, color: AP.line), DeadlineRow(r)]]);
     }
-    final first = data == null ? null : rowsOf(data['attention']).firstOrNull;
-    final days = first?['days'];
+    final todos = _todos(context, ref, data);
     return ApCard(
-      padding: const EdgeInsets.fromLTRB(18, 20, 18, 8),
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(l.needsAttention, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w500)),
-                    Text(l.soonestFirst, style: const TextStyle(fontSize: 13.5, color: AP.t3)),
-                  ],
-                ),
-              ),
-              GestureDetector(
-                behavior: HitTestBehavior.opaque,
-                onTap: () => context.go('/company/compliance'),
-                child: Container(
-                  constraints: const BoxConstraints(minHeight: 48, minWidth: 48),
-                  alignment: Alignment.center,
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
-                  decoration: BoxDecoration(color: AP.tint, borderRadius: BorderRadius.circular(999)),
-                  child: Text(l.seeAll, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AP.mid)),
-                ),
+              Expanded(child: Text(l.needsAttention, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600))),
+              TextButton(
+                onPressed: () => context.go('/company/compliance'),
+                style: TextButton.styleFrom(minimumSize: const Size(48, 48), foregroundColor: AP.link2),
+                child: Text(l.seeAll),
               ),
             ],
           ),
-          if (days is int && days >= 0) ...[
-            const SizedBox(height: 14),
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: [
-                Text('$days', style: const TextStyle(fontSize: 64, fontWeight: FontWeight.w300, letterSpacing: -2.5, height: .9)),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: Padding(
-                    padding: const EdgeInsets.only(bottom: 4),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(l.daysUntil, style: const TextStyle(fontSize: 13, color: AP.t3)),
-                        Text(deadlineLabel(l, first!['kind'], first['title']), maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500)),
-                      ],
-                    ),
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 16),
-            _Ruler(days: days),
+          // An unread company must not look like "all clear".
+          if (data['partial'] == true) ApRow(title: l.partialData, icon: TI.error, amber: true),
+          if (todos.isEmpty && data['partial'] != true) ApRow(title: l.allClear, subtitle: l.allClearBody, icon: TI.checkCircle),
+          for (final (i, t) in todos.take(_shown).indexed) ...[
+            Divider(height: 1, color: AP.line),
+            _TodoRow(t, first: i == 0),
           ],
-          const SizedBox(height: 10),
-          body,
         ],
       ),
     );
   }
 }
 
-/// A ruler of the next 60 days, with what has passed lit in amber.
-class _Ruler extends StatelessWidget {
-  const _Ruler({required this.days});
-  final int days;
+class _TodoRow extends StatelessWidget {
+  const _TodoRow(this.todo, {required this.first});
+  final _Todo todo;
+  final bool first;
   @override
-  Widget build(BuildContext context) => Column(
-    children: [
-      SizedBox(
-        height: 30,
-        child: CustomPaint(painter: _RulerPainter((days / 60).clamp(0, 1).toDouble()), size: const Size(double.infinity, 30)),
+  Widget build(BuildContext context) {
+    // On a small phone or with large text the button goes under the words.
+    final under = MediaQuery.sizeOf(context).width < 360 || MediaQuery.textScalerOf(context).scale(10) >= 13;
+    final button = ApButton(context.l10n.reviewLabel, block: false, kind: first ? BtnKind.primary : BtnKind.secondary, onPressed: () => context.go(todo.open));
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 12),
+      child: Row(
+        children: [
+          ViAgentFace(todo.agent, size: 42),
+          const SizedBox(width: AP.s3),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(todo.title, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
+                Text(todo.note, style: TextStyle(fontSize: 12.5, color: AP.t3)),
+                if (under) Padding(padding: const EdgeInsets.only(top: AP.s2), child: button),
+              ],
+            ),
+          ),
+          if (!under) ...[const SizedBox(width: AP.s2), button],
+        ],
       ),
-      const SizedBox(height: 6),
-      Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [for (final s in [context.l10n.today, '30', '60']) Text(s, style: const TextStyle(fontSize: 11.5, color: AP.t3))],
-      ),
-    ],
-  );
+    );
+  }
 }
 
-class _RulerPainter extends CustomPainter {
-  _RulerPainter(this.share);
-  final double share;
+/// The four daily jobs.
+class _Quick extends StatelessWidget {
+  const _Quick();
   @override
-  void paint(Canvas canvas, Size size) {
-    final grey = Paint()..color = const Color(0xFFD3D3CF)..strokeWidth = 1;
-    final amber = Paint()..color = AP.amber..strokeWidth = 1.5;
-    final lit = size.width * (1 - share).clamp(.05, .95) * .2;
-    for (double x = 0; x < size.width; x += 5) {
-      canvas.drawLine(Offset(x, 0), Offset(x, size.height), x < lit ? amber : grey);
-    }
-    final mark = Paint()..color = const Color(0xFF8A8A86);
-    canvas.drawLine(Offset(size.width * .84, -4), Offset(size.width * .84, size.height), mark..strokeWidth = 1.5);
-    canvas.drawCircle(Offset(size.width * .84, -4), 3.5, mark);
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: AP.s4),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          for (final (i, (label, icon, path)) in [
+            (l.quickInvoice, TI.invoices, '/books/invoices/new'),
+            (l.quickExpense, TI.expenses, '/books/expenses/new'),
+            (l.quickScan, TI.camera, '/books/expenses/new?scan=1'),
+            (l.navDocuments, TI.documents, '/company/documents'),
+          ].indexed) ...[
+            if (i > 0) const SizedBox(width: 10),
+            Expanded(
+              child: Semantics(
+                button: true,
+                label: label,
+                excludeSemantics: true,
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () => context.go(path),
+                  child: Column(
+                    children: [
+                      Container(
+                        height: 56,
+                        decoration: BoxDecoration(color: AP.surf, borderRadius: BorderRadius.circular(16), border: Border.all(color: AP.line2)),
+                        alignment: Alignment.center,
+                        child: Icon(icon, size: 22, color: AP.link),
+                      ),
+                      const SizedBox(height: 6),
+                      Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w600)),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
   }
-
-  @override
-  bool shouldRepaint(_RulerPainter old) => old.share != share;
 }
 
 class _Body extends ConsumerWidget {
@@ -266,7 +303,7 @@ class _Body extends ConsumerWidget {
     if (all.isEmpty) return const NewClientWelcome();
 
     Widget card(List<Widget> rows) => CardList(rows);
-    const attention = _Attention();
+    const attention = Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [_Attention(), _Quick()]);
     final yours = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -296,7 +333,7 @@ class _Body extends ConsumerWidget {
             child: Row(
               children: [
                 Expanded(
-                  child: Text(describeError(l, companies.error!).$1, style: const TextStyle(color: AP.warn)),
+                  child: Text(describeError(l, companies.error!).$1, style: TextStyle(color: AP.warn)),
                 ),
                 TextButton(onPressed: () => ref.invalidate(companiesProvider), child: Text(l.retry)),
               ],
@@ -314,13 +351,10 @@ class _Body extends ConsumerWidget {
                       Expanded(child: yours),
                     ],
                   )
-                : Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [attention, yours]),
+                : Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [attention, const _Money(), yours]),
           ),
         ),
-        Padding(
-          padding: EdgeInsets.symmetric(horizontal: ScreenSize.of(context) == ScreenSize.phone ? AP.s4 : 0),
-          child: const _Money(),
-        ),
+        if (ScreenSize.of(context) != ScreenSize.phone) const _Money(),
         const SizedBox(height: AP.s6),
       ],
     );
@@ -341,16 +375,13 @@ class _Money extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        ApSectionTitle(l.homeMoneyTitle),
         ApStats([
           (l.homeOwedToYou, figure(figures?['owedToYou'])),
           (l.homeYouOwe, figure(figures?['youOwe'])),
-          (l.homeCash, figure(figures?['cash'])),
-          (l.homeProfitYear, figure(figures?['profitThisYear'])),
         ]),
         Padding(
           padding: const EdgeInsets.fromLTRB(AP.s1, AP.s2, AP.s1, 0),
-          child: Text(figures == null ? l.homeMoneyEmpty : l.homeMoneyNote(company.name), style: const TextStyle(fontSize: 12.5, color: AP.t3)),
+          child: Text(figures == null ? l.homeMoneyEmpty : l.homeMoneyNote(company.name), style: TextStyle(fontSize: 12.5, color: AP.t3)),
         ),
       ],
     );

@@ -57,9 +57,9 @@ class CreditNotesScreen extends ConsumerWidget {
       title: '${n['number'] ?? l.creditNote} · ${money(n['total'])}',
       builder: (c) => SheetForm(
         children: [
-          if (n['reason'] != null) Text('${n['reason']}', style: const TextStyle(color: AP.t2)),
-          if (n['invoice'] != null) Text(l.salesAgainstInvoice('${n['invoice']}'), style: const TextStyle(color: AP.t2)),
-          if (!issued) Text(l.savedNotIssued, style: const TextStyle(color: AP.t2, fontSize: 13)),
+          if (n['reason'] != null) Text('${n['reason']}', style: TextStyle(color: AP.t2)),
+          if (n['invoice'] != null) Text(l.salesAgainstInvoice('${n['invoice']}'), style: TextStyle(color: AP.t2)),
+          if (!issued) Text(l.savedNotIssued, style: TextStyle(color: AP.t2, fontSize: 13)),
           SheetMenu([
             if (issued) ApRow(title: l.savePdfLabel, icon: TI.documents, onTap: () => Navigator.pop(c, 'pdf')),
             if (issued) ApRow(title: l.emailDocument, icon: TI.mail, onTap: () => Navigator.pop(c, 'email')),
@@ -313,7 +313,7 @@ class VendorCreditsScreen extends ConsumerWidget {
         final credits = rowsOf(data['credits']);
         final bills = rowsOf(data['bills']);
         return [
-          Text(l.salesSupplierCreditIntro, style: const TextStyle(color: AP.t2, fontSize: 13.5, height: 1.45)),
+          Text(l.salesSupplierCreditIntro, style: TextStyle(color: AP.t2, fontSize: 13.5, height: 1.45)),
           const SizedBox(height: AP.s3),
           if (data['canPost'] == true) ...[
             ApButton(

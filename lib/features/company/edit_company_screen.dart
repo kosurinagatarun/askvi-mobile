@@ -131,11 +131,11 @@ class _DeleteCompany extends ConsumerWidget {
           Text(l.deleteCompany, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
           const SizedBox(height: AP.s2),
           if (check['canDelete'] == true) ...[
-            Text(l.deleteCompanyIntro, style: const TextStyle(color: AP.t2, height: 1.45)),
+            Text(l.deleteCompanyIntro, style: TextStyle(color: AP.t2, height: 1.45)),
             const SizedBox(height: AP.s3),
             ApButton(l.deleteCompany, icon: TI.trash, kind: BtnKind.danger, onPressed: () => _delete(context, ref)),
           ] else
-            Text(l.deleteCompanyBlocked(blockers.join(', ')), style: const TextStyle(color: AP.t2, height: 1.45)),
+            Text(l.deleteCompanyBlocked(blockers.join(', ')), style: TextStyle(color: AP.t2, height: 1.45)),
         ],
       ),
     );
@@ -158,7 +158,7 @@ class _DeleteCompany extends ConsumerWidget {
             TextButton(onPressed: () => Navigator.of(c).pop(false), child: Text(l.cancel)),
             TextButton(
               onPressed: typed.text.trim().toLowerCase() == name.trim().toLowerCase() ? () => Navigator.of(c).pop(true) : null,
-              child: Text(l.deleteCompany, style: const TextStyle(color: AP.neg)),
+              child: Text(l.deleteCompany, style: TextStyle(color: AP.neg)),
             ),
           ],
         ),

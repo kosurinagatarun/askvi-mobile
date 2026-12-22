@@ -16,7 +16,7 @@ import 'money.dart';
 import 'payroll_screens.dart' show monthText;
 import 'sales_actions.dart' show fileSaverProvider;
 
-const _note = TextStyle(color: AP.t2, fontSize: 13);
+TextStyle get _note => TextStyle(color: AP.t2, fontSize: 13);
 
 /// The website's "Payslips and reports": one payroll's summary, the variance against another, and the CSV files.
 class PayrollReportsScreen extends StatelessWidget {
@@ -100,12 +100,12 @@ class _ReportsState extends ConsumerState<_Reports> {
       ),
       if (data['approved'] != true) ...[
         const SizedBox(height: AP.s3),
-        ApCard(padding: const EdgeInsets.all(AP.s4), child: Text(l.payRepDraftWarn, style: const TextStyle(color: AP.warn))),
+        ApCard(padding: const EdgeInsets.all(AP.s4), child: Text(l.payRepDraftWarn, style: TextStyle(color: AP.warn))),
       ],
       ApSectionTitle(l.payRepSummary),
       ApStats([
         (l.payRepEmployeesPaid, Text('${s['employees'] ?? 0}')),
-        (l.payRepNet, Money(s['net'] ?? 0, size: 24, weight: FontWeight.w300)),
+        (l.payRepNet, Money(s['net'] ?? 0, size: 24, weight: FontWeight.w600)),
       ]),
       const SizedBox(height: AP.s3),
       TotalsCard([
@@ -145,7 +145,7 @@ class _ReportsState extends ConsumerState<_Reports> {
                 : _exportSub(l, '${f['kind']}'),
             icon: TI.documents,
             trailing: f['available'] == true
-                ? (_downloading == f['kind'] ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2)) : Text(l.payRepCsv, style: const TextStyle(color: AP.mid, fontWeight: FontWeight.w600)))
+                ? (_downloading == f['kind'] ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2)) : Text(l.payRepCsv, style: TextStyle(color: AP.link, fontWeight: FontWeight.w600)))
                 : Text(f['note'] == 'Approve first' ? l.payRepApproveFirst : l.payRepNotYet, style: _note),
             onTap: f['available'] == true ? () => _export(data, '${f['kind']}') : null,
           ),

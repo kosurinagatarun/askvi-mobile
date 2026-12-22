@@ -326,10 +326,10 @@ class _ConfirmChangeState extends ConsumerState<ConfirmChange> {
           // The server's own sentence says what to do ("This request expired").
           final error = snap.error!;
           final said = error is ApiException && error.error == ApiError.rejected ? error.code : null;
-          return Text(said ?? describeError(l, error).$2, style: const TextStyle(color: AP.t2, height: 1.5));
+          return Text(said ?? describeError(l, error).$2, style: TextStyle(color: AP.t2, height: 1.5));
         }
         final data = snap.data;
-        if (data == null) return Text(l.loading, style: const TextStyle(color: AP.t2));
+        if (data == null) return Text(l.loading, style: TextStyle(color: AP.t2));
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -340,7 +340,7 @@ class _ConfirmChangeState extends ConsumerState<ConfirmChange> {
               child: Text(l.viConfirmPayroll(data['period'] as String? ?? ''), style: const TextStyle(fontWeight: FontWeight.w600)),
             ),
             const SizedBox(height: AP.s3),
-            Text(l.viConfirmNote, style: const TextStyle(fontSize: 13, color: AP.t2, height: 1.5)),
+            Text(l.viConfirmNote, style: TextStyle(fontSize: 13, color: AP.t2, height: 1.5)),
             const SizedBox(height: AP.s4),
             ApButton(l.viConfirmButton, loading: _saving, onPressed: _saving ? null : _confirm),
             const SizedBox(height: AP.s2),

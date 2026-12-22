@@ -17,7 +17,7 @@ import 'money.dart';
 import 'payroll_screens.dart' show monthText;
 import 'sales_actions.dart' show fileSaverProvider;
 
-const _note = TextStyle(color: AP.t2, fontSize: 13);
+TextStyle get _note => TextStyle(color: AP.t2, fontSize: 13);
 
 /// One run's payslips: open a person's to read it or keep it as a PDF.
 class PayslipsScreen extends StatelessWidget {
@@ -118,8 +118,8 @@ class _PayslipState extends ConsumerState<_Payslip> {
 
 Widget _slipAction(String label, IconData icon, VoidCallback? onTap, {bool loading = false}) => Expanded(
   child: Material(
-    color: Colors.white.withValues(alpha: 0.78),
-    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18), side: const BorderSide(color: AP.line2)),
+    color: AP.card.withValues(alpha: 0.78),
+    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18), side: BorderSide(color: AP.line2)),
     child: InkWell(
       borderRadius: BorderRadius.circular(18),
       onTap: onTap,
@@ -130,7 +130,7 @@ Widget _slipAction(String label, IconData icon, VoidCallback? onTap, {bool loadi
               ? const SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2))
               : Icon(icon, size: 22, color: onTap == null ? AP.t3 : AP.t1),
           const SizedBox(height: 4),
-          Text(label, maxLines: 1, overflow: TextOverflow.visible, textAlign: TextAlign.center, style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w500, color: AP.t1)),
+          Text(label, maxLines: 1, overflow: TextOverflow.visible, textAlign: TextAlign.center, style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w500, color: AP.t1)),
         ]),
       ),
     ),

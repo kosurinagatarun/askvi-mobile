@@ -544,7 +544,7 @@ class _EstimateState extends ConsumerState<_Estimate> {
     return SheetForm(
       children: [
         for (final line in rowsOf(widget.estimate['lines'])) Text('${line['quantity']} × ${line['description']}'),
-        if (discount is Map) Text('${l.discountLabel}: ${discount['type'] == 'percent' ? '${discount['value']}%' : 'AED ${discount['value']}'}', style: const TextStyle(color: AP.t2)),
+        if (discount is Map) Text('${l.discountLabel}: ${discount['type'] == 'percent' ? '${discount['value']}%' : 'AED ${discount['value']}'}', style: TextStyle(color: AP.t2)),
         if (total != null) Text('${l.totalAmount} ${money(total)}', style: const TextStyle(fontWeight: FontWeight.w600)),
         PdfActions(companyId: widget.companyId, documentId: '${widget.estimate['id']}', quote: true),
         if (_busy) const LinearProgressIndicator(minHeight: 2),

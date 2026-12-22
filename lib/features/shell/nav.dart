@@ -176,11 +176,11 @@ class AreaMenu extends StatelessWidget {
         child: Column(
           children: [
             for (var i = 0; i < pages.length; i++) ...[
-              if (i > 0) const Divider(height: 1, color: AP.line2),
+              if (i > 0) Divider(height: 1, color: AP.line2),
               ApRow(
                 title: pages[i].label(context.l10n),
                 icon: pages[i].icon,
-                trailing: const Icon(TI.chevronForward, color: AP.t3),
+                trailing: Icon(TI.chevronForward, color: AP.t3),
                 onTap: () => context.go(pages[i].path),
               ),
             ],

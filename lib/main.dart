@@ -10,6 +10,7 @@ import 'features/auth/auth_repository.dart';
 import 'features/referrals/install_referrer.dart';
 import 'core/router.dart';
 import 'design/theme.dart';
+import 'design/tokens.dart';
 import 'features/lock/lock_gate.dart';
 import 'l10n/l10n.dart';
 
@@ -35,10 +36,43 @@ Future<void> main() async {
   runApp(UncontrolledProviderScope(container: container, child: const AskViApp()));
 }
 
-class AskViApp extends ConsumerWidget {
+class AskViApp extends ConsumerStatefulWidget {
   const AskViApp({super.key});
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<AskViApp> createState() => _AskViAppState();
+}
+
+class _AskViAppState extends ConsumerState<AskViApp> with WidgetsBindingObserver {
+  static bool get _phoneIsDark => WidgetsBinding.instance.platformDispatcher.platformBrightness == Brightness.dark;
+
+  @override
+  void initState() {
+    super.initState();
+    AP.dark = _phoneIsDark;
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangePlatformBrightness() {
+    if (AP.dark == _phoneIsDark) return;
+    setState(() => AP.dark = _phoneIsDark);
+    // Colours are read while building, so every open screen builds again. Typed text and the page stay.
+    void again(Element e) {
+      e.markNeedsBuild();
+      e.visitChildren(again);
+    }
+
+    (context as Element).visitChildren(again);
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final prefs = ref.watch(appPrefsProvider);
     final router = ref.watch(routerProvider);
     return ListenableBuilder(

@@ -137,7 +137,7 @@ abstract class AppLocalizations {
   /// No description provided for @welcomeTitle.
   ///
   /// In en, this message translates to:
-  /// **'Your company, handled.'**
+  /// **'You run your business.'**
   String get welcomeTitle;
 
   /// No description provided for @welcomeBody.
@@ -12180,6 +12180,198 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'good evening'**
   String get handEvening;
+
+  /// No description provided for @welcomeTitleTeam.
+  ///
+  /// In en, this message translates to:
+  /// **'Your AI team handles the rest.'**
+  String get welcomeTitleTeam;
+
+  /// No description provided for @welcomeTeam.
+  ///
+  /// In en, this message translates to:
+  /// **'Compliance, accounting and payroll'**
+  String get welcomeTeam;
+
+  /// No description provided for @newToAskVi.
+  ///
+  /// In en, this message translates to:
+  /// **'New to AskVi?'**
+  String get newToAskVi;
+
+  /// No description provided for @handNeverMiss.
+  ///
+  /// In en, this message translates to:
+  /// **'Never miss a date'**
+  String get handNeverMiss;
+
+  /// No description provided for @greetMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning,'**
+  String get greetMorning;
+
+  /// No description provided for @greetAfternoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Good afternoon,'**
+  String get greetAfternoon;
+
+  /// No description provided for @greetEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Good evening,'**
+  String get greetEvening;
+
+  /// No description provided for @greetMorningAlone.
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning.'**
+  String get greetMorningAlone;
+
+  /// No description provided for @greetAfternoonAlone.
+  ///
+  /// In en, this message translates to:
+  /// **'Good afternoon.'**
+  String get greetAfternoonAlone;
+
+  /// No description provided for @greetEveningAlone.
+  ///
+  /// In en, this message translates to:
+  /// **'Good evening.'**
+  String get greetEveningAlone;
+
+  /// No description provided for @homeNeeds.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 thing needs your attention.} other{{count} things need your attention.}}'**
+  String homeNeeds(int count);
+
+  /// No description provided for @homeQuiet.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing needs you today.'**
+  String get homeQuiet;
+
+  /// No description provided for @reviewLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Review'**
+  String get reviewLabel;
+
+  /// No description provided for @quickInvoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice'**
+  String get quickInvoice;
+
+  /// No description provided for @quickExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense'**
+  String get quickExpense;
+
+  /// No description provided for @quickScan.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan'**
+  String get quickScan;
+
+  /// No description provided for @payrollToApprove.
+  ///
+  /// In en, this message translates to:
+  /// **'{month} payroll'**
+  String payrollToApprove(String month);
+
+  /// No description provided for @payrollReady.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 employee · ready to approve} other{{count} employees · ready to approve}}'**
+  String payrollReady(int count);
+
+  /// No description provided for @overdueDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, one{1 day overdue} other{{days} days overdue}}'**
+  String overdueDays(int days);
+
+  /// No description provided for @totalToPay.
+  ///
+  /// In en, this message translates to:
+  /// **'Total to pay'**
+  String get totalToPay;
+
+  /// No description provided for @nothingPaidYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is paid until you approve.'**
+  String get nothingPaidYet;
+
+  /// No description provided for @nextDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Next date to watch'**
+  String get nextDate;
+
+  /// No description provided for @seeDates.
+  ///
+  /// In en, this message translates to:
+  /// **'See all dates'**
+  String get seeDates;
+
+  /// No description provided for @scanHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a photo of the receipt and Vi fills in the form.'**
+  String get scanHint;
+
+  /// No description provided for @checkReading.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Akash read your receipt. Please check it.'**
+  String get checkReading;
+
+  /// No description provided for @dueWithin.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =0{Due today} one{Due in 1 day} other{Due in {days} days}}'**
+  String dueWithin(int days);
+
+  /// No description provided for @viStepWorking.
+  ///
+  /// In en, this message translates to:
+  /// **'Working'**
+  String get viStepWorking;
+
+  /// No description provided for @viStepWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting'**
+  String get viStepWaiting;
+
+  /// No description provided for @viStepDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get viStepDone;
+
+  /// No description provided for @viStepFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not done'**
+  String get viStepFailed;
+
+  /// No description provided for @viWriting.
+  ///
+  /// In en, this message translates to:
+  /// **'Writing your answer'**
+  String get viWriting;
+
+  /// No description provided for @viStepsDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 step done} other{{count} steps done}}'**
+  String viStepsDone(int count);
 }
 
 class _AppLocalizationsDelegate

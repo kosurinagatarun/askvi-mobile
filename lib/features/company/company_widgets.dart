@@ -51,7 +51,7 @@ Future<void> pickCompany(BuildContext context, WidgetRef ref) {
             title: company.name,
             subtitle: company.jurisdiction,
             icon: TI.company,
-            trailing: company.id == current ? const Icon(TI.check, color: AP.mid2) : null,
+            trailing: company.id == current ? Icon(TI.check, color: AP.link2) : null,
             onTap: () {
               select.select(company.id);
               Navigator.of(c).pop();
@@ -81,7 +81,7 @@ class CompanySwitcher extends ConsumerWidget {
       padding: const EdgeInsets.symmetric(horizontal: AP.s3, vertical: AP.s2),
       child: Row(
         children: [
-          Icon(TI.company, size: 20, color: dark ? AP.onBlue : AP.mid2),
+          Icon(TI.company, size: 20, color: dark ? AP.onBlue : AP.link2),
           const SizedBox(width: AP.s2),
           Expanded(
             child: Column(
@@ -95,7 +95,7 @@ class CompanySwitcher extends ConsumerWidget {
                   style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: dark ? AP.onBlue : null),
                 ),
                 if (!dark && company?.jurisdiction != null)
-                  Text(company!.jurisdiction!, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 12, color: AP.t2)),
+                  Text(company!.jurisdiction!, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12, color: AP.t2)),
               ],
             ),
           ),

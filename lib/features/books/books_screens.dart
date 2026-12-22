@@ -125,13 +125,13 @@ class BooksOverviewScreen extends StatelessWidget {
             ),
           if (ScreenSize.of(context) == ScreenSize.phone)
             ApStats([
-              (l.cashAndBank, Money(cash, size: 24, weight: FontWeight.w300)),
+              (l.cashAndBank, Money(cash, size: 24, weight: FontWeight.w600)),
               (
                 l.owedToYou,
                 Money(
                   (data['receivable'] as Map?)?['total'] ?? 0,
                   size: 24,
-                  weight: FontWeight.w300,
+                  weight: FontWeight.w600,
                 ),
               ),
               (
@@ -139,13 +139,13 @@ class BooksOverviewScreen extends StatelessWidget {
                 Money(
                   (data['payable'] as Map?)?['total'] ?? 0,
                   size: 24,
-                  weight: FontWeight.w300,
+                  weight: FontWeight.w600,
                 ),
               ),
               if (profit != null)
                 (
                   l.profitThisYear,
-                  Money(profit['net'], size: 24, weight: FontWeight.w300),
+                  Money(profit['net'], size: 24, weight: FontWeight.w600),
                 ),
             ])
           else
@@ -188,7 +188,7 @@ class _OverviewExtras extends ConsumerWidget {
     return Padding(
       padding: const EdgeInsets.only(top: AP.s3),
       child: phone
-          ? ApStats([for (final (label, value) in rows) (label, Money(value, size: 24, weight: FontWeight.w300))])
+          ? ApStats([for (final (label, value) in rows) (label, Money(value, size: 24, weight: FontWeight.w600))])
           : TotalsCard(rows),
     );
   }
@@ -224,7 +224,7 @@ class BankScreen extends StatelessWidget {
           if (phone) ...[
             ApHero(script: l.handBank, title: l.navBank),
             const SizedBox(height: AP.s3),
-            Text(l.bnkBookBalances, style: const TextStyle(color: AP.t2)),
+            Text(l.bnkBookBalances, style: TextStyle(color: AP.t2)),
             const SizedBox(height: AP.s3),
             Column(children: [
               for (final a in accounts)
@@ -249,7 +249,7 @@ class BankScreen extends StatelessWidget {
                 ),
             ]),
           const SizedBox(height: AP.s3),
-          Text(l.bnkNoFeeds, style: const TextStyle(color: AP.t3, fontSize: 13)),
+          Text(l.bnkNoFeeds, style: TextStyle(color: AP.t3, fontSize: 13)),
           if (canEdit) ...[const SizedBox(height: AP.s3), add],
         ];
       },
@@ -304,10 +304,10 @@ class StatementScreen extends StatelessWidget {
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 if (data['foreign'] is Map) ...[
                   // A EUR or USD account: its own currency first, the AED the books carry under it.
-                  Text('${(data['foreign'] as Map)['text']}', style: const TextStyle(fontSize: 40, fontWeight: FontWeight.w300)),
-                  Text(_aedInBooks(l, data), style: const TextStyle(fontSize: 13, color: AP.t3)),
+                  Text('${(data['foreign'] as Map)['text']}', style: const TextStyle(fontSize: 40, fontWeight: FontWeight.w600)),
+                  Text(_aedInBooks(l, data), style: TextStyle(fontSize: 13, color: AP.t3)),
                 ] else
-                  Money(data['balance'], size: 40, weight: FontWeight.w300),
+                  Money(data['balance'], size: 40, weight: FontWeight.w600),
                 const SizedBox(height: 4),
                 Consumer(
                   builder: (context, ref, _) {
@@ -315,7 +315,7 @@ class StatementScreen extends StatelessWidget {
                     final company = ref.watch(currentCompanyProvider)?.id;
                     final bank = rowsOf(ref.watch(remoteProvider('/books/$company')).value?['bank']);
                     final name = bank.where((a) => '${a['code']}' == code).firstOrNull?['name'];
-                    return Text(joined([name ?? l.balanceLabel, code]), style: const TextStyle(fontSize: 14.5, color: AP.t2));
+                    return Text(joined([name ?? l.balanceLabel, code]), style: TextStyle(fontSize: 14.5, color: AP.t2));
                   },
                 ),
               ]),
@@ -326,7 +326,7 @@ class StatementScreen extends StatelessWidget {
               (data['foreign'] is Map ? l.ledgerInBooksAed : l.balanceLabel, data['balance']),
             ]),
           if (data['foreign'] is Map && (data['foreign'] as Map)['partly'] == true)
-            Padding(padding: const EdgeInsets.only(top: AP.s2), child: Text(_aedInBooks(l, data), style: const TextStyle(fontSize: 13, color: AP.t3))),
+            Padding(padding: const EdgeInsets.only(top: AP.s2), child: Text(_aedInBooks(l, data), style: TextStyle(fontSize: 13, color: AP.t3))),
           actions,
           const SizedBox(height: AP.s3),
           if (entries.isEmpty)
@@ -407,15 +407,15 @@ class ReportsScreen extends StatelessWidget {
               ApStats([
                 (
                   l.incomeLabel,
-                  Money(profit['income'], size: 22, weight: FontWeight.w300),
+                  Money(profit['income'], size: 22, weight: FontWeight.w600),
                 ),
                 (
                   l.expensesLabel,
-                  Money(profit['expense'], size: 22, weight: FontWeight.w300),
+                  Money(profit['expense'], size: 22, weight: FontWeight.w600),
                 ),
                 (
                   l.profitLabel,
-                  Money(profit['net'], size: 22, weight: FontWeight.w300),
+                  Money(profit['net'], size: 22, weight: FontWeight.w600),
                 ),
                 if (((profit['income'] as num?) ?? 0) > 0)
                   (
@@ -441,7 +441,7 @@ class ReportsScreen extends StatelessWidget {
               ]),
             ),
             if (profit == null)
-              Text(l.nothingPosted, style: const TextStyle(color: AP.t2))
+              Text(l.nothingPosted, style: TextStyle(color: AP.t2))
             else
               TotalsCard([
                 (l.incomeLabel, profit['income']),
@@ -614,9 +614,9 @@ class _VatScreenState extends ConsumerState<VatScreen> {
           const SizedBox(height: AP.s3),
           if (phone)
             ApStats([
-              (l.vatOnSales, Money(report['box12DueMinor'] ?? 0, size: 22, weight: FontWeight.w300)),
-              (l.vatToRecover, Money(report['box13RecoverableMinor'] ?? 0, size: 22, weight: FontWeight.w300)),
-              (l.vatPayable, Money(report['box14PayableMinor'] ?? 0, size: 22, weight: FontWeight.w300)),
+              (l.vatOnSales, Money(report['box12DueMinor'] ?? 0, size: 22, weight: FontWeight.w600)),
+              (l.vatToRecover, Money(report['box13RecoverableMinor'] ?? 0, size: 22, weight: FontWeight.w600)),
+              (l.vatPayable, Money(report['box14PayableMinor'] ?? 0, size: 22, weight: FontWeight.w600)),
             ])
           else
             TotalsCard([
@@ -629,10 +629,10 @@ class _VatScreenState extends ConsumerState<VatScreen> {
           if ((report['unassignedCount'] as num? ?? 0) > 0)
             Padding(
               padding: const EdgeInsets.only(top: AP.s2),
-              child: Text(l.vatUnassignedNote((report['unassignedCount'] as num).toInt()), style: const TextStyle(color: AP.neg, fontSize: 12.5)),
+              child: Text(l.vatUnassignedNote((report['unassignedCount'] as num).toInt()), style: TextStyle(color: AP.neg, fontSize: 12.5)),
             ),
           const SizedBox(height: AP.s2),
-          Text(l.vatWorkingPaper((report['documentCount'] as num? ?? 0).toInt()), style: const TextStyle(color: AP.t3, fontSize: 12.5)),
+          Text(l.vatWorkingPaper((report['documentCount'] as num? ?? 0).toInt()), style: TextStyle(color: AP.t3, fontSize: 12.5)),
           const SizedBox(height: AP.s3),
           Row(children: [
             Expanded(child: ApButton(l.savePdfLabel, icon: TI.download, kind: BtnKind.secondary, loading: _busy, onPressed: () => _file(companyId, 'pdf'))),
@@ -707,10 +707,10 @@ class _VatRegistration extends ConsumerWidget {
                 if (next != null) ...[
                   const SizedBox(height: 4),
                   Wrap(spacing: AP.s2, crossAxisAlignment: WrapCrossAlignment.center, children: [
-                    Text('${l.nextReturn}: ${period(next)}', style: const TextStyle(color: AP.t2, fontSize: 13)),
+                    Text('${l.nextReturn}: ${period(next)}', style: TextStyle(color: AP.t2, fontSize: 13)),
                     if (next['dueDate'] != null)
                       ApBadge('${l.dueOn} ${dayText(context, next['dueDate'])}', kind: (next['days'] as num? ?? 99) < 0 ? BadgeKind.neg : BadgeKind.warn),
-                    if (next['days'] is num && (next['days'] as num) >= 0) Text(l.daysLeft(next['days'] as int), style: const TextStyle(color: AP.t2, fontSize: 13)),
+                    if (next['days'] is num && (next['days'] as num) >= 0) Text(l.daysLeft(next['days'] as int), style: TextStyle(color: AP.t2, fontSize: 13)),
                   ]),
                 ],
               ],

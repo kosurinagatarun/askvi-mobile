@@ -646,7 +646,7 @@ class DictationStrip extends StatelessWidget {
           const SizedBox(width: AP.s2),
           Semantics(
             label: mm,
-            child: Text(mm, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, fontFeatures: [FontFeature.tabularFigures()], color: AP.t1)),
+            child: Text(mm, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, fontFeatures: [FontFeature.tabularFigures()], color: AP.t1)),
           ),
           const SizedBox(width: AP.s2),
           if (recording)
@@ -658,7 +658,7 @@ class DictationStrip extends StatelessWidget {
                 alignment: Alignment.center,
                 padding: const EdgeInsets.symmetric(horizontal: AP.s2),
                 decoration: BoxDecoration(border: Border.all(color: AP.line), borderRadius: BorderRadius.circular(16)),
-                child: Text(d.languageLabel, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w500, color: AP.t2)),
+                child: Text(d.languageLabel, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w500, color: AP.t2)),
               ),
             ),
           TextButton(
@@ -692,7 +692,7 @@ class DictationStrip extends StatelessWidget {
               child: Row(mainAxisSize: MainAxisSize.min, children: [
                 Container(width: 8, height: 8, decoration: const BoxDecoration(color: Color(0xFFE5484D), shape: BoxShape.circle)),
                 const SizedBox(width: 8),
-                Flexible(child: Text(l.dictRecordingNoLive(d.languageLabel), style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w500, color: AP.t1))),
+                Flexible(child: Text(l.dictRecordingNoLive(d.languageLabel), style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w500, color: AP.t1))),
               ]),
             ),
           ),
@@ -700,7 +700,7 @@ class DictationStrip extends StatelessWidget {
           Align(alignment: AlignmentDirectional.centerStart, child: TextButton(onPressed: d.useLiveNow, child: Text(l.dictUseWords))),
         Padding(
           padding: const EdgeInsetsDirectional.only(start: 16, top: 2),
-          child: Text(d.byPhone ? '${l.dictByPhone}\n$hint' : hint, style: const TextStyle(fontSize: 12, color: AP.t3)),
+          child: Text(d.byPhone ? '${l.dictByPhone}\n$hint' : hint, style: TextStyle(fontSize: 12, color: AP.t3)),
         ),
       ]),
     );

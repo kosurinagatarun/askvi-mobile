@@ -15,7 +15,9 @@ final paths = [
   '/books/payroll/employees', '/books/bills/new', '/books/expenses/new', '/books/payroll/runs/run-1', '/books/payroll/runs/run-1/payments', '/books/payroll/employees/new', '/books/payroll/employees/emp-1', '/more/support/new', '/more/support/tkt-1',
 ];
 
-Future<void> open(WidgetTester t, {required Size size, double textScale = 1}) async {
+Future<void> open(WidgetTester t, {required Size size, double textScale = 1, bool dark = false}) async {
+  if (dark) t.platformDispatcher.platformBrightnessTestValue = Brightness.dark;
+  addTearDown(t.platformDispatcher.clearPlatformBrightnessTestValue);
   t.view.physicalSize = size;
   t.view.devicePixelRatio = 1;
   t.platformDispatcher.textScaleFactorTestValue = textScale;
@@ -32,9 +34,10 @@ Future<void> go(WidgetTester t, String path) async {
 
 void main() {
   for (final MapEntry(key: name, value: size) in const {'phone': Size(390, 844), 'desktop': Size(1440, 900)}.entries) {
-    testWidgets('$name: tap size, labels and contrast', (t) async {
+    for (final dark in [false, true])
+    testWidgets('$name${dark ? ' dark' : ''}: tap size, labels and contrast', (t) async {
       final handle = t.ensureSemantics();
-      await open(t, size: size);
+      await open(t, size: size, dark: dark);
       final problems = <String>[];
       Future<void> check(String where) async {
         for (final guideline in [if (name == 'phone') androidTapTargetGuideline, labeledTapTargetGuideline, textContrastGuideline]) {
@@ -57,9 +60,8 @@ void main() {
   testWidgets('small phone with text twice the size: nothing overflows', (t) async {
     await open(t, size: const Size(360, 640), textScale: 2);
     final problems = <String>[];
-    await t.ensureVisible(find.text('Sign in'));
     await signInDemo(t);
-    expect(find.text('Sign in'), findsNothing);
+    expect(find.text('Continue'), findsNothing);
     expect(find.byType(TextField), findsNothing, reason: 'signed in, so the pages below are really opened');
     for (final path in paths) {
       await go(t, path);

@@ -34,7 +34,7 @@ ApBadge runBadge(AppLocalizations l, Object? status) => switch (status) {
   _ => ApBadge(l.runDraft),
 };
 
-const _note = TextStyle(color: AP.t2, fontSize: 13);
+TextStyle get _note => TextStyle(color: AP.t2, fontSize: 13);
 
 class PayrollScreen extends ConsumerWidget {
   const PayrollScreen({super.key});
@@ -73,7 +73,7 @@ class PayrollScreen extends ConsumerWidget {
             Consumer(builder: (context, ref, _) => ApHero(script: l.handPayroll, title: l.navPayroll, sub: joined([ref.watch(currentCompanyProvider)?.name, l.activeCount(data['activeEmployees'] as int? ?? 0)]))),
           if (phone && runs.isNotEmpty)
             ApStats([
-              (l.latestRun, Money(runs.first['net'], size: 24, weight: FontWeight.w300)),
+              (l.latestRun, Money(runs.first['net'], size: 24, weight: FontWeight.w600)),
               (l.employeesTitle, Text('${data['activeEmployees'] ?? 0}')),
             ]),
           if (phone) const SizedBox(height: AP.s4),
@@ -83,7 +83,7 @@ class PayrollScreen extends ConsumerWidget {
                 title: l.employeesTitle,
                 subtitle: l.activeCount(data['activeEmployees'] as int? ?? 0),
                 icon: TI.customers,
-                trailing: const Icon(TI.chevronForward, size: 18, color: AP.t3),
+                trailing: Icon(TI.chevronForward, size: 18, color: AP.t3),
                 onTap: () => context.go('/books/payroll/employees'),
               ),
             ]),
@@ -205,9 +205,10 @@ class _RunScreenState extends ConsumerState<RunScreen> {
         return [
           ApHero(title: month, badge: runBadge(l, data['status']), sub: '${l.wagesDueOn} ${dayText(context, data['due'])}'),
           const SizedBox(height: AP.s3),
+          if (totals['net'] != null) ...[ApNavyTotal(l.totalToPay, money(totals['net'])), const SizedBox(height: AP.s3)],
           ApStats([
-            (l.grossPay, Money(((totals['grossRegular'] as num?) ?? 0) + ((totals['additions'] as num?) ?? 0), size: 24, weight: FontWeight.w300)),
-            (l.deductionsLabel, Money(totals['deductions'], size: 24, weight: FontWeight.w300)),
+            (l.grossPay, Money(((totals['grossRegular'] as num?) ?? 0) + ((totals['additions'] as num?) ?? 0), size: 24, weight: FontWeight.w600)),
+            (l.deductionsLabel, Money(totals['deductions'], size: 24, weight: FontWeight.w600)),
           ]),
           const SizedBox(height: AP.s3),
           for (final line in rowsOf(data['lines']))
@@ -216,7 +217,7 @@ class _RunScreenState extends ConsumerState<RunScreen> {
               fields: [
                 if (joined([line['number'], ...(line['warnings'] as List? ?? const [])]).isNotEmpty) (l.recNumber, Text(joined([line['number'], ...(line['warnings'] as List? ?? const [])]))),
                 for (final part in rowsOf(line['earnings'])) ('${part['label']}', Money(part['amount'])),
-                (l.netPay, Money(line['net'], size: 20, weight: FontWeight.w300)),
+                (l.netPay, Money(line['net'], size: 20, weight: FontWeight.w600)),
               ],
               onTap: data['canEditInputs'] == true ? () => _enter(companyId, line, month) : null,
             ),
@@ -237,6 +238,8 @@ class _RunScreenState extends ConsumerState<RunScreen> {
           if (data['canApprove'] == true) ...[
             const SizedBox(height: AP.s4),
             ApButton(l.approvePayroll, icon: TI.check, loading: _busy, onPressed: () => _approve(companyId, month, totals['net'])),
+            const SizedBox(height: AP.s2),
+            Text(l.nothingPaidYet, textAlign: TextAlign.center, style: _note),
           ],
           if (rowsOf(data['lines']).isNotEmpty) ...[
             const SizedBox(height: AP.s4),
@@ -248,7 +251,7 @@ class _RunScreenState extends ConsumerState<RunScreen> {
           ],
           if (data['correctionNote'] != null) ...[
             const SizedBox(height: AP.s3),
-            ApCard(child: Text('${l.correctionRequested}: ${data['correctionNote']}', style: const TextStyle(color: AP.t2))),
+            ApCard(child: Text('${l.correctionRequested}: ${data['correctionNote']}', style: TextStyle(color: AP.t2))),
           ],
           if (data['canCorrect'] == true) ...[
             const SizedBox(height: AP.s4),
@@ -298,7 +301,7 @@ class EmployeesScreen extends StatelessWidget {
                   (l.joinedOn, Text(dayText(context, e['joined']))),
                   if (e['paidBy'] != null) (l.payPaidBy, Text(joined([e['paidBy'], e['account']]))),
                   (l.monthlyPay, Money((e['salary'] as Map?)?['total'] ?? 0, bold: true)),
-                  if (e['blocked'] != null) (l.statusLabel, Text('${e['blocked']}', style: const TextStyle(color: AP.warn))),
+                  if (e['blocked'] != null) (l.statusLabel, Text('${e['blocked']}', style: TextStyle(color: AP.warn))),
                 ],
                 onTap: () => showApSheet<void>(
                   context,
@@ -318,8 +321,8 @@ class EmployeesScreen extends StatelessWidget {
                           return Padding(
                             padding: const EdgeInsets.only(bottom: AP.s3),
                             child: ApStats([
-                              (l.monthlyPay, Money(salary['total'] ?? 0, size: 22, weight: FontWeight.w300)),
-                              (l.gratuityToday, owed == null ? const Text('—', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w300)) : Money(owed, size: 22, weight: FontWeight.w300)),
+                              (l.monthlyPay, Money(salary['total'] ?? 0, size: 22, weight: FontWeight.w600)),
+                              (l.gratuityToday, owed == null ? const Text('—', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w600)) : Money(owed, size: 22, weight: FontWeight.w600)),
                             ]),
                           );
                         }),
@@ -383,8 +386,8 @@ class GratuityScreen extends StatelessWidget {
             ApHero(script: l.handGratuity, title: l.navGratuity, sub: l.gratuityRules),
             const SizedBox(height: AP.s3),
             ApStats([
-              (l.gratuityToday, Money(data['total'], size: 24, weight: FontWeight.w300)),
-              (l.setAsideLabel, data['setAside'] == null ? Text(l.notSetYet, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w300, color: AP.t3)) : Money(data['setAside'], size: 24, weight: FontWeight.w300)),
+              (l.gratuityToday, Money(data['total'], size: 24, weight: FontWeight.w600)),
+              (l.setAsideLabel, data['setAside'] == null ? Text(l.notSetYet, style: TextStyle(fontSize: 20, fontWeight: FontWeight.w600, color: AP.t3)) : Money(data['setAside'], size: 24, weight: FontWeight.w600)),
             ]),
           ] else
             TotalsCard([(l.gratuityToday, data['total'])]),
@@ -600,7 +603,7 @@ class _People extends ConsumerWidget {
                     },
                   ],
                 )
-              : const Icon(TI.download, size: 19, color: AP.t3),
+              : Icon(TI.download, size: 19, color: AP.t3),
           onTap: () => context.go(open),
         ),
     ]);

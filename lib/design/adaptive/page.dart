@@ -116,7 +116,7 @@ class RoundBtn extends StatelessWidget {
         child: Container(
           width: 48,
           height: 48,
-          decoration: const BoxDecoration(color: AP.surf, shape: BoxShape.circle),
+          decoration: BoxDecoration(color: AP.surf, shape: BoxShape.circle),
           child: Stack(
             alignment: Alignment.center,
             children: [
@@ -162,7 +162,7 @@ class PhoneHeader extends ConsumerWidget {
                 child: Container(
                   width: 48,
                   height: 48,
-                  decoration: const BoxDecoration(color: AP.surf, shape: BoxShape.circle),
+                  decoration: BoxDecoration(color: AP.surf, shape: BoxShape.circle),
                   alignment: Alignment.center,
                   child: Container(
                     width: 28,
@@ -192,8 +192,8 @@ class PhoneHeader extends ConsumerWidget {
                       if (company != null)
                         Row(
                           children: [
-                            Flexible(child: Text(company.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 12, color: AP.t3))),
-                            const Icon(TI.chevronDown, size: 12, color: AP.t3),
+                            Flexible(child: Text(company.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12, color: AP.t3))),
+                            Icon(TI.chevronDown, size: 12, color: AP.t3),
                           ],
                         ),
                     ],
@@ -239,10 +239,7 @@ class SubTabBar extends StatelessWidget {
     final l = context.l10n;
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
-      child: Container(
-        padding: const EdgeInsets.all(4),
-        decoration: BoxDecoration(color: const Color(0xFFE2E2DE), borderRadius: BorderRadius.circular(999)),
-        child: SingleChildScrollView(
+      child: SingleChildScrollView(
           scrollDirection: Axis.horizontal,
           child: Row(
             children: [
@@ -250,22 +247,22 @@ class SubTabBar extends StatelessWidget {
                 GestureDetector(
                   onTap: () => context.go(s.path),
                   child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
+                    margin: const EdgeInsetsDirectional.only(end: 8),
+                    padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
                     decoration: BoxDecoration(
-                      color: s.path == location ? Colors.white : Colors.transparent,
+                      color: s.path == location ? (AP.dark ? AP.mid : AP.ink) : AP.surf2,
                       borderRadius: BorderRadius.circular(999),
-                      boxShadow: s.path == location ? const [BoxShadow(color: Color(0x14000000), blurRadius: 3, offset: Offset(0, 1))] : null,
+                      border: Border.all(color: s.path == location ? (AP.dark ? AP.mid : AP.ink) : AP.line3),
                     ),
                     child: Text(
                       s.label(l),
-                      style: TextStyle(fontSize: 13.5, fontWeight: s.path == location ? FontWeight.w600 : FontWeight.w400, color: s.path == location ? AP.t1 : AP.t2),
+                      style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: s.path == location ? Colors.white : AP.t2),
                     ),
                   ),
                 ),
             ],
           ),
         ),
-      ),
     );
   }
 }

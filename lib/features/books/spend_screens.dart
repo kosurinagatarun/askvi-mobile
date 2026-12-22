@@ -1,3 +1,4 @@
+import '../vi/vi_agents.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -245,7 +246,10 @@ class _SpendLine {
 }
 
 class NewSpendScreen extends ConsumerStatefulWidget {
-  const NewSpendScreen(this.kind, {super.key, this.editId});
+  const NewSpendScreen(this.kind, {super.key, this.editId, this.scan = false});
+
+  /// Opened from Home's Scan button: go straight to the camera.
+  final bool scan;
   final String kind;
 
   /// The saved bill or expense being changed, or null for a new one.
@@ -310,6 +314,16 @@ class _NewSpendScreenState extends ConsumerState<NewSpendScreen> {
     if (due != null) _dueDays = DateTime.utc(due.year, due.month, due.day).difference(DateTime.utc(_date.year, _date.month, _date.day)).inDays;
     _account = payload['paymentAccount'] as String?;
     _attachmentName = payload['attachmentName'] as String?;
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    if (!widget.scan) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final company = ref.read(currentCompanyProvider);
+      if (mounted && company != null) _scan(company, ref.read(licencePickerProvider).camera);
+    });
   }
 
   @override
@@ -492,8 +506,8 @@ class _NewSpendScreenState extends ConsumerState<NewSpendScreen> {
                 icon: TI.documents,
                 onTap: () => openFile(context, ref, '$path?download=${f['id']}'),
                 trailing: canEdit
-                    ? IconButton(tooltip: l.delete, icon: const Icon(TI.trash, size: 18, color: AP.neg), onPressed: () => _detach(company.id, documentId, f))
-                    : const Icon(TI.eye, size: 18, color: AP.t3),
+                    ? IconButton(tooltip: l.delete, icon: Icon(TI.trash, size: 18, color: AP.neg), onPressed: () => _detach(company.id, documentId, f))
+                    : Icon(TI.eye, size: 18, color: AP.t3),
               ),
           ]),
         if (canEdit && files.length < 10) ...[
@@ -595,19 +609,30 @@ class _NewSpendScreenState extends ConsumerState<NewSpendScreen> {
         return ApScroll(
           maxWidth: 640,
           children: [
-            Row(
-              children: [
-                if (picker.hasCamera) ...[
-                  Expanded(child: ApButton(l.photographReceipt, icon: TI.camera, kind: BtnKind.secondary, onPressed: () => _scan(company, picker.camera))),
-                  const SizedBox(width: AP.s2),
+            Container(
+              padding: const EdgeInsets.all(18),
+              decoration: BoxDecoration(color: AP.ink, borderRadius: BorderRadius.circular(AP.rMoment)),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const Icon(TI.camera, size: 30, color: AP.amber),
+                  const SizedBox(height: AP.s2),
+                  Text(l.scanHint, textAlign: TextAlign.center, style: const TextStyle(color: Color(0xFFCBD5E1), fontSize: 13)),
+                  const SizedBox(height: AP.s3),
+                  if (picker.hasCamera) ...[
+                    ApButton(l.photographReceipt, icon: TI.camera, kind: BtnKind.glassLight, onPressed: () => _scan(company, picker.camera)),
+                    const SizedBox(height: AP.s2),
+                  ],
+                  ApButton(l.chooseReceipt, icon: TI.upload, kind: BtnKind.glassDark, onPressed: () => _scan(company, picker.file)),
                 ],
-                Expanded(child: ApButton(l.chooseReceipt, icon: TI.upload, kind: BtnKind.secondary, onPressed: () => _scan(company, picker.file))),
-              ],
+              ),
             ),
             if (_reading) ...[const SizedBox(height: AP.s3), const LinearProgressIndicator(), Text(l.readingReceipt)],
             if (_receipt != null && !_reading) ...[
               const SizedBox(height: AP.s2),
-              Text(l.checkWhatWasRead(_receipt!.name), style: const TextStyle(color: AP.t2, fontSize: 13)),
+              Row(children: [const ViAgentFace(ViAgent.akash, size: 28), const SizedBox(width: AP.s2), Expanded(child: Text(l.checkReading, style: TextStyle(fontSize: 12.5, color: AP.t2)))]),
+              const SizedBox(height: AP.s2),
+              Text(l.checkWhatWasRead(_receipt!.name), style: TextStyle(color: AP.t2, fontSize: 13)),
             ],
             const SizedBox(height: AP.s4),
             ApCard(
@@ -634,7 +659,7 @@ class _NewSpendScreenState extends ConsumerState<NewSpendScreen> {
             ApButton(l.addLine, icon: TI.plus, kind: BtnKind.ghost, onPressed: _lines.length >= 100 ? null : () => setState(() => _lines.add(_SpendLine()..category = _lines.last.category))),
             const SizedBox(height: AP.s2),
             TotalsCardLite([(l.netAmount, net), (l.vatLabel, tax), (l.totalAmount, net + tax)]),
-            if (_rate != 500) Text(l.spendRateKept('${_rate / 100}'), style: const TextStyle(color: AP.t2, fontSize: 13)),
+            if (_rate != 500) Text(l.spendRateKept('${_rate / 100}'), style: TextStyle(color: AP.t2, fontSize: 13)),
             if (widget.editId case final editing?) ...[const SizedBox(height: AP.s2), _files(l, company, editing, picker)],
             if (_error != null) ...[const SizedBox(height: AP.s3), FormError(_error!)],
             const SizedBox(height: AP.s4),
@@ -687,11 +712,16 @@ class TotalsCardLite extends StatelessWidget {
         for (final (label, value) in rows)
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 3),
-            child: Row(
-              children: [
-                Expanded(child: Text(label, style: const TextStyle(color: AP.t2))),
-                Money(value, bold: true),
-              ],
+            child: SizedBox(
+              width: double.infinity,
+              child: Wrap(
+                alignment: WrapAlignment.spaceBetween,
+                spacing: AP.s3,
+                children: [
+                  Text(label, style: TextStyle(color: AP.t2)),
+                  Money(value, bold: true),
+                ],
+              ),
             ),
           ),
       ],
@@ -856,7 +886,7 @@ class _BulkReceiptsState extends ConsumerState<_BulkReceipts> {
     final reading = _receipts.any((r) => r.reading);
     return SheetForm(
       children: [
-        Text(l.salesBulkIntro, style: const TextStyle(color: AP.t2, fontSize: 13.5, height: 1.45)),
+        Text(l.salesBulkIntro, style: TextStyle(color: AP.t2, fontSize: 13.5, height: 1.45)),
         PickField<String>(label: l.paidFrom, value: account, options: accounts, onChanged: (c) => setState(() => _account = c)),
         if (_receipts.isNotEmpty)
           CardList([

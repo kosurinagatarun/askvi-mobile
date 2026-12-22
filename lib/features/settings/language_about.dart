@@ -28,7 +28,7 @@ class LanguageScreen extends ConsumerWidget {
               for (final (code, name) in [(null, l.sameAsDevice), ('en', 'English'), ('ar', 'العربية')])
                 ApRow(
                   title: name,
-                  trailing: prefs.language == code ? const Icon(TI.check, color: AP.mid2) : null,
+                  trailing: prefs.language == code ? Icon(TI.check, color: AP.link2) : null,
                   onTap: () => prefs.useLanguage(code),
                 ),
             ]),

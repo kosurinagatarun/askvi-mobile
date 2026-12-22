@@ -21,7 +21,7 @@ class CardList extends StatelessWidget {
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        for (var i = 0; i < rows.length; i++) ...[if (i > 0) const Divider(height: 1, color: AP.line2), rows[i]],
+        for (var i = 0; i < rows.length; i++) ...[if (i > 0) Divider(height: 1, color: AP.line2), rows[i]],
       ],
     ),
   );

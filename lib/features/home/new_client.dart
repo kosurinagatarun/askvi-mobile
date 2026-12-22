@@ -45,9 +45,9 @@ class NewClientWelcome extends StatelessWidget {
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Icon(TI.starFilled, size: 16, color: AP.amberInk),
+                      Icon(TI.starFilled, size: 16, color: AP.amberInk),
                       const SizedBox(width: AP.s2),
-                      Expanded(child: Text(l.ncOffer, style: const TextStyle(color: AP.amberInk, fontSize: 14, height: 1.4, fontWeight: FontWeight.w500))),
+                      Expanded(child: Text(l.ncOffer, style: TextStyle(color: AP.amberInk, fontSize: 14, height: 1.4, fontWeight: FontWeight.w500))),
                     ],
                   ),
                 ),
@@ -68,14 +68,14 @@ class NewClientWelcome extends StatelessWidget {
                   for (final label in [l.ncCompanies, l.ncInvoices, l.ncEmployees])
                     Expanded(
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        Text(label, style: const TextStyle(color: AP.t2, fontSize: 12.5)),
+                        Text(label, style: TextStyle(color: AP.t2, fontSize: 12.5)),
                         const SizedBox(height: 2),
-                        const Text('0', style: TextStyle(color: AP.t4, fontSize: 24, fontWeight: FontWeight.w600)),
+                        Text('0', style: TextStyle(color: AP.t4, fontSize: 24, fontWeight: FontWeight.w600)),
                       ]),
                     ),
                 ]),
                 const SizedBox(height: AP.s3),
-                Text(l.ncNothingYet, style: const TextStyle(color: AP.t2, fontSize: 13)),
+                Text(l.ncNothingYet, style: TextStyle(color: AP.t2, fontSize: 13)),
               ],
             ),
           ),
@@ -126,10 +126,10 @@ class _Step extends StatelessWidget {
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text(title, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
                   const SizedBox(height: 4),
-                  Text(body, style: const TextStyle(color: AP.t2, fontSize: 14, height: 1.45)),
+                  Text(body, style: TextStyle(color: AP.t2, fontSize: 14, height: 1.45)),
                   if (action != null) ...[
                     const SizedBox(height: AP.s2),
-                    Text(action!, style: const TextStyle(color: AP.mid2, fontWeight: FontWeight.w600)),
+                    Text(action!, style: TextStyle(color: AP.link2, fontWeight: FontWeight.w600)),
                   ],
                 ]),
               ),
@@ -203,13 +203,13 @@ Future<void> showFreeMonthWelcome(BuildContext context, {required String company
               const SizedBox(height: AP.s3),
               Text(l.celebrateTitle, textAlign: TextAlign.center, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700, height: 1.2)),
               const SizedBox(height: AP.s3),
-              Text(l.celebrateBody(company, date), textAlign: TextAlign.center, style: const TextStyle(color: AP.t2, fontSize: 14.5, height: 1.5)),
+              Text(l.celebrateBody(company, date), textAlign: TextAlign.center, style: TextStyle(color: AP.t2, fontSize: 14.5, height: 1.5)),
               const SizedBox(height: AP.s4),
               for (final f in [l.celebrateF1, l.celebrateF2, l.celebrateF3, l.celebrateF4, l.celebrateF5])
                 Padding(
                   padding: const EdgeInsets.only(bottom: AP.s2),
                   child: Row(children: [
-                    const Icon(TI.check, size: 18, color: AP.pos),
+                    Icon(TI.check, size: 18, color: AP.pos),
                     const SizedBox(width: AP.s2),
                     Expanded(child: Text(f, style: const TextStyle(fontSize: 14.5))),
                   ]),

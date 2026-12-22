@@ -32,7 +32,7 @@ class InboxScreen extends ConsumerWidget {
             onRefresh: refresh,
             children: [
               ApHero(script: l.inboxHand, title: l.inboxTitle),
-              Text(l.inboxLede, style: const TextStyle(color: AP.t2, height: 1.5)),
+              Text(l.inboxLede, style: TextStyle(color: AP.t2, height: 1.5)),
               const SizedBox(height: AP.s4),
               if (data['allowed'] != true)
                 ApMessage(title: data['upgrade'] == true ? l.inboxUpgrade : '${data['message'] ?? ''}', body: data['upgrade'] == true ? '${data['message'] ?? ''}' : null, icon: TI.mail)
@@ -57,7 +57,7 @@ class InboxScreen extends ConsumerWidget {
                 if (connections.isNotEmpty && briefs.isEmpty) ApMessage(title: l.inboxFirstSoon, icon: TI.calendar),
                 for (final b in briefs) _Brief(brief: b, companyId: company.id),
                 const SizedBox(height: AP.s3),
-                Text(l.inboxSafety, style: const TextStyle(color: AP.t3, fontSize: 12.5, height: 1.5)),
+                Text(l.inboxSafety, style: TextStyle(color: AP.t3, fontSize: 12.5, height: 1.5)),
                 const SizedBox(height: AP.s6),
               ],
             ],
@@ -75,7 +75,7 @@ class InboxScreen extends ConsumerWidget {
         content: Text(l.inboxDisconnectConfirm('${c['email']}')),
         actions: [
           TextButton(onPressed: () => Navigator.of(d).pop(false), child: Text(l.cancel)),
-          TextButton(onPressed: () => Navigator.of(d).pop(true), child: Text(l.inboxDisconnect, style: const TextStyle(color: AP.neg))),
+          TextButton(onPressed: () => Navigator.of(d).pop(true), child: Text(l.inboxDisconnect, style: TextStyle(color: AP.neg))),
         ],
       ),
     );
@@ -216,7 +216,7 @@ class _ConnectFormState extends ConsumerState<_ConnectForm> {
           Container(
             padding: const EdgeInsets.all(AP.s3),
             decoration: BoxDecoration(color: AP.tint, borderRadius: BorderRadius.circular(AP.rSm)),
-            child: Text('${preset['help']}', style: const TextStyle(color: AP.mid2, fontSize: 13.5, height: 1.45)),
+            child: Text('${preset['help']}', style: TextStyle(color: AP.link2, fontSize: 13.5, height: 1.45)),
           ),
         ],
         const SizedBox(height: AP.s3),
@@ -225,7 +225,7 @@ class _ConnectFormState extends ConsumerState<_ConnectForm> {
           controlAffinity: ListTileControlAffinity.leading,
           value: _consent,
           onChanged: (v) => setState(() => _consent = v == true),
-          title: Text(l.inboxConsent, style: const TextStyle(fontSize: 13.5, color: AP.t2, height: 1.45)),
+          title: Text(l.inboxConsent, style: TextStyle(fontSize: 13.5, color: AP.t2, height: 1.45)),
         ),
         const SizedBox(height: AP.s2),
         ApButton(_busy ? l.inboxConnecting : l.inboxConnect, icon: TI.mail, loading: _busy, onPressed: _consent ? _connect : null),
@@ -264,7 +264,7 @@ class _Brief extends ConsumerWidget {
           children: [
             Wrap(spacing: AP.s2, runSpacing: 2, crossAxisAlignment: WrapCrossAlignment.center, children: [
               Text(isToday ? l.inboxToday : dayText(context, brief['date']), style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
-              Text(l.inboxEmailsRead((brief['mailCount'] as num?)?.toInt() ?? 0), style: const TextStyle(color: AP.t3, fontSize: 12.5)),
+              Text(l.inboxEmailsRead((brief['mailCount'] as num?)?.toInt() ?? 0), style: TextStyle(color: AP.t3, fontSize: 12.5)),
             ]),
             const SizedBox(height: AP.s3),
             Container(
@@ -276,11 +276,11 @@ class _Brief extends ConsumerWidget {
                 Expanded(child: Text('${brief['summary'] ?? ''}', style: const TextStyle(fontSize: 15, height: 1.45))),
               ]),
             ),
-            if (items.isEmpty) Padding(padding: const EdgeInsets.only(top: AP.s3), child: Text(l.inboxNothing, style: const TextStyle(color: AP.t2))),
+            if (items.isEmpty) Padding(padding: const EdgeInsets.only(top: AP.s3), child: Text(l.inboxNothing, style: TextStyle(color: AP.t2))),
             for (final cat in _order)
               if (items.any((i) => i['category'] == cat)) ...[
                 const SizedBox(height: AP.s4),
-                Text(catLabel(cat), style: const TextStyle(color: AP.t2, fontSize: 13, fontWeight: FontWeight.w600)),
+                Text(catLabel(cat), style: TextStyle(color: AP.t2, fontSize: 13, fontWeight: FontWeight.w600)),
                 for (final item in items.where((i) => i['category'] == cat)) _Item(item: item, companyId: companyId),
               ],
           ],
@@ -311,7 +311,7 @@ class _Item extends ConsumerWidget {
     return Container(
       margin: const EdgeInsets.only(top: AP.s2),
       padding: const EdgeInsets.only(top: AP.s2),
-      decoration: const BoxDecoration(border: Border(top: BorderSide(color: AP.line2))),
+      decoration: BoxDecoration(border: Border(top: BorderSide(color: AP.line2))),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -319,7 +319,7 @@ class _Item extends ConsumerWidget {
             if (item['urgent'] == true) ...[ApBadge(l.inboxUrgent, kind: BadgeKind.neg), const SizedBox(width: AP.s2)],
             Expanded(child: Text('${item['summary'] ?? ''}', style: const TextStyle(fontSize: 14.5, height: 1.45))),
           ]),
-          if (meta.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 2), child: Text(meta, style: const TextStyle(color: AP.t3, fontSize: 12.5))),
+          if (meta.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 2), child: Text(meta, style: TextStyle(color: AP.t3, fontSize: 12.5))),
           if (label != null) ...[
             const SizedBox(height: AP.s2),
             ApButton(label, kind: BtnKind.secondary, block: false, onPressed: run),

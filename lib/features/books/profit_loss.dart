@@ -42,20 +42,21 @@ class _ProfitLossScreenState extends ConsumerState<ProfitLossScreen> {
               if (data['available'] != true)
                 ApMessage(title: l.nothingPosted, icon: TI.reports)
               else ...[
+                for (final h in headline.where((h) => h['key'] == 'netProfit').take(1)) ...[ApBlueTotal(reportLabel(l, h), money(h['minor'])), const SizedBox(height: AP.s3)],
                 if (headline.isNotEmpty)
                   ApStats([
-                    for (final h in headline)
+                    for (final h in headline.where((h) => h['key'] != 'netProfit'))
                       (
                         reportLabel(l, h),
                         h['percent'] != null || h['key'] == 'netMargin'
                             ? Text(h['percent'] == null ? '—' : '${h['percent']}%')
-                            : Money(h['minor'], size: 22, weight: FontWeight.w300),
+                            : Money(h['minor'], size: 22, weight: FontWeight.w600),
                       ),
                   ]),
                 const SizedBox(height: AP.s3),
                 ReportLines(kind: 'profit-and-loss', lines: lines, linked: false),
                 const SizedBox(height: AP.s2),
-                Text(l.rptFootnote, style: const TextStyle(fontSize: 12.5, color: AP.t3)),
+                Text(l.rptFootnote, style: TextStyle(fontSize: 12.5, color: AP.t3)),
               ],
               const SizedBox(height: AP.s4),
               CardList([

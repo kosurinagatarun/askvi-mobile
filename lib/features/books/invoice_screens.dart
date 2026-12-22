@@ -41,31 +41,42 @@ class InvoicesScreen extends ConsumerWidget {
         '/books/${company.id}/invoices',
         builder: (data, refresh) {
           final invoices = rowsOf(data['invoices']);
-          return ApScroll(
-            maxWidth: 1000,
-            onRefresh: refresh,
+          final home = ref.watch(remoteProvider('/home?companyId=${company.id}')).value;
+          final owed = home?['money'] is Map ? (home!['money'] as Map)['owedToYou'] : null;
+          return Column(
             children: [
-              if (data['canDraft'] == true) ...[
-                ApButton(l.newInvoice, icon: TI.plus, onPressed: () => context.go('/books/invoices/new')),
-                const SizedBox(height: AP.s4),
-              ],
-              if (invoices.isEmpty)
-                ApMessage(title: l.noInvoices, body: l.noInvoicesBody, icon: TI.invoices)
-              else
-                Column(
+              Expanded(
+                child: ApScroll(
+                  maxWidth: 1000,
+                  onRefresh: refresh,
                   children: [
-                    for (final i in invoices)
-                      ApRecord(
-                        title: '${i['customer']}',
-                        fields: [
-                          (l.recNumber, Text('${i['number']}')),
-                          (l.recDate, Text(dayText(context, i['issueDate']))),
-                          (l.statusLabel, invoiceBadge(l, i['status'])),
-                          (l.recTotal, Money(i['total'], bold: true)),
-                        ],
-                        onTap: () => context.go('/books/invoices/${i['id']}'),
-                      ),
+                    if (owed is num && invoices.isNotEmpty) ...[ApBlueTotal(l.homeOwedToYou, money(owed)), const SizedBox(height: AP.s3)],
+                    if (invoices.isEmpty)
+                      ApMessage(title: l.noInvoices, body: l.noInvoicesBody, icon: TI.invoices)
+                    else
+                      CardList([
+                        for (final i in invoices)
+                          ApRow(
+                            title: '${i['customer']}',
+                            subtitle: joined(['${i['number'] ?? l.notIssued}', dayText(context, i['issueDate'])]),
+                            trailing: Column(
+                              crossAxisAlignment: CrossAxisAlignment.end,
+                              mainAxisSize: MainAxisSize.min,
+                              children: [Money(i['total'], bold: true), const SizedBox(height: 4), invoiceBadge(l, i['status'])],
+                            ),
+                            onTap: () => context.go('/books/invoices/${i['id']}'),
+                          ),
+                      ]),
                   ],
+                ),
+              ),
+              if (data['canDraft'] == true)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 1000),
+                    child: ApButton(l.newInvoice, icon: TI.plus, onPressed: () => context.go('/books/invoices/new')),
+                  ),
                 ),
             ],
           );
@@ -132,6 +143,7 @@ class _InvoiceScreenState extends ConsumerState<InvoiceScreen> {
               ]),
             ),
             const SizedBox(height: AP.s3),
+            if (i['status'] != 'saved' && (i['remaining'] as num? ?? 0) > 0) ...[ApNavyTotal(l.stillOwed, money(i['remaining'])), const SizedBox(height: AP.s3)],
             ApTable(
               columns: [
                 ApColumn(l.lineDescription, flex: 3),
@@ -152,19 +164,17 @@ class _InvoiceScreenState extends ConsumerState<InvoiceScreen> {
                     (l.vatLabel, _amountIn((i['foreign'] as Map)['tax'], i['currency'], bold: true)),
                     (l.totalAmount, _amountIn((i['foreign'] as Map)['total'], i['currency'], bold: true)),
                     (l.totalInDirham, i['total']),
-                    if (i['status'] != 'saved') (l.stillOwed, i['remaining']),
                   ]
                 : [
                     (l.netAmount, i['net']),
                     (l.vatLabel, i['tax']),
                     (l.totalAmount, i['total']),
-                    if (i['status'] != 'saved') (l.stillOwed, i['remaining']),
                   ]),
             if (i['foreign'] is Map) ...[
               const SizedBox(height: AP.s2),
-              Text(rateCaption(l, '${i['currency']}', i['foreign'] as Map), style: const TextStyle(color: AP.t3, fontSize: 12.5)),
+              Text(rateCaption(l, '${i['currency']}', i['foreign'] as Map), style: TextStyle(color: AP.t3, fontSize: 12.5)),
             ],
-            if (i['notes'] != null) ...[const SizedBox(height: AP.s3), Text('${i['notes']}', style: const TextStyle(color: AP.t2))],
+            if (i['notes'] != null) ...[const SizedBox(height: AP.s3), Text('${i['notes']}', style: TextStyle(color: AP.t2))],
             if (rowsOf(i['credits']).isNotEmpty) ...[
               ApSectionTitle(l.creditNote),
               CardList([
@@ -227,13 +237,13 @@ class _InvoiceScreenState extends ConsumerState<InvoiceScreen> {
               ApButton(l.editInvoice, icon: TI.pencil, kind: BtnKind.secondary, onPressed: () => context.go('/books/invoices/${widget.id}/edit')),
             ] else if (i['status'] == 'saved' && i['editable'] == false) ...[
               const SizedBox(height: AP.s4),
-              Text(i['canDraft'] == false ? l.salesCannotEdit : l.salesNoLinesToEdit, style: const TextStyle(color: AP.t2, fontSize: 13)),
+              Text(i['canDraft'] == false ? l.salesCannotEdit : l.salesNoLinesToEdit, style: TextStyle(color: AP.t2, fontSize: 13)),
             ],
             if (i['status'] == 'saved' && i['canPost'] == true) ...[
               const SizedBox(height: AP.s4),
               ApButton(l.issueInvoice, icon: TI.check, loading: _busy, onPressed: () => _issue(company.id)),
               const SizedBox(height: AP.s2),
-              Text(l.savedNotIssued, style: const TextStyle(color: AP.t2, fontSize: 13)),
+              Text(l.savedNotIssued, style: TextStyle(color: AP.t2, fontSize: 13)),
             ],
             if (i['status'] == 'saved' && i['canDraft'] != false) ...[
               const SizedBox(height: AP.s3),
@@ -269,7 +279,7 @@ class TotalsCard extends StatelessWidget {
                 alignment: WrapAlignment.spaceBetween,
                 spacing: AP.s2,
                 children: [
-                  Text(label, style: const TextStyle(color: AP.t2)),
+                  Text(label, style: TextStyle(color: AP.t2)),
                   value is Widget ? value : Money(value, bold: true),
                 ],
               ),
@@ -673,7 +683,7 @@ class _NewInvoiceScreenState extends ConsumerState<NewInvoiceScreen> {
               ApTextField(controller: _billTrn, onChanged: changed, keyboardType: TextInputType.number, decoration: InputDecoration(labelText: l.invTrn)),
               ApTextField(controller: _billAddress, onChanged: changed, maxLength: 160, decoration: InputDecoration(labelText: l.invAddress, counterText: '')),
               ApTextField(controller: _billRef, onChanged: changed, maxLength: 60, decoration: InputDecoration(labelText: l.invReference, counterText: '')),
-              Text(l.invBillToNote, style: const TextStyle(color: AP.t3, fontSize: 12.5)),
+              Text(l.invBillToNote, style: TextStyle(color: AP.t3, fontSize: 12.5)),
             ],
           ),
           // The company's industry fields: hidden when it has none.
@@ -694,8 +704,8 @@ class _NewInvoiceScreenState extends ConsumerState<NewInvoiceScreen> {
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Padding(padding: EdgeInsetsDirectional.only(top: 2, end: AP.s2), child: Icon(TI.star, size: 16, color: AP.t3)),
-                Expanded(child: Text(l.invPackHint(setup.suggestedPack!), style: const TextStyle(color: AP.t3, fontSize: 12.5))),
+                Padding(padding: EdgeInsetsDirectional.only(top: 2, end: AP.s2), child: Icon(TI.star, size: 16, color: AP.t3)),
+                Expanded(child: Text(l.invPackHint(setup.suggestedPack!), style: TextStyle(color: AP.t3, fontSize: 12.5))),
               ],
             ),
           ],
@@ -724,7 +734,7 @@ class _NewInvoiceScreenState extends ConsumerState<NewInvoiceScreen> {
           ],
           // With a discount, the amounts are worked out when it is saved, as on the website.
           if (_discountType != null)
-            Padding(padding: const EdgeInsets.only(top: AP.s2), child: Text(l.amountsOnSave(_currency), style: const TextStyle(color: AP.t2, fontSize: 13)))
+            Padding(padding: const EdgeInsets.only(top: AP.s2), child: Text(l.amountsOnSave(_currency), style: TextStyle(color: AP.t2, fontSize: 13)))
           else if (_currency == 'AED')
             TotalsCard([(l.netAmount, net), (l.vatLabel, vat), (l.totalAmount, net + vat)])
           else
@@ -735,7 +745,7 @@ class _NewInvoiceScreenState extends ConsumerState<NewInvoiceScreen> {
               (l.salesBooksAed, _LiveAed(companyId: company.id, currency: _currency, date: isoDay(_date), minor: net + vat)),
             ]),
           if (_currency != 'AED') _RateCaption(companyId: company.id, currency: _currency, date: isoDay(_date)),
-          if (_error != null) ...[const SizedBox(height: AP.s3), Text(_error!, style: const TextStyle(color: AP.neg))],
+          if (_error != null) ...[const SizedBox(height: AP.s3), Text(_error!, style: TextStyle(color: AP.neg))],
           const SizedBox(height: AP.s4),
           ApButton(l.lightSave, icon: TI.check, loading: _busy, onPressed: () => _save(company)),
           const SizedBox(height: AP.s2),
@@ -913,7 +923,7 @@ class _LiveAed extends ConsumerWidget {
     final rate = ref.watch(remoteProvider(_fxPath(companyId, currency, date)));
     return rate.when(
       data: (r) => r['rateUnscaled'] == null ? const Text('—') : Money(aedAtRate(minor, currency, '${r['rateUnscaled']}', (r['rateScale'] as num? ?? 8).toInt()), bold: true),
-      loading: () => Text(context.l10n.salesRateLoading, style: const TextStyle(color: AP.t3, fontSize: 13)),
+      loading: () => Text(context.l10n.salesRateLoading, style: TextStyle(color: AP.t3, fontSize: 13)),
       error: (_, _) => const Text('—'),
     );
   }
@@ -935,7 +945,7 @@ class _RateCaption extends ConsumerWidget {
             'asOf': rate['asOfDate'],
             'lastAvailable': rate['usedLastAvailable'] == true && rate['asOfDate'] != date,
           });
-    return Padding(padding: const EdgeInsets.only(top: AP.s2), child: Text(text, style: const TextStyle(color: AP.t3, fontSize: 12.5)));
+    return Padding(padding: const EdgeInsets.only(top: AP.s2), child: Text(text, style: TextStyle(color: AP.t3, fontSize: 12.5)));
   }
 }
 

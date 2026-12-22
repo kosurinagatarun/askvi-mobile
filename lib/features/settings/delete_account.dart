@@ -89,7 +89,7 @@ class _DeleteAccountState extends ConsumerState<_DeleteAccount> {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    const note = TextStyle(color: AP.t2, fontSize: 13, height: 1.5);
+    final note = TextStyle(color: AP.t2, fontSize: 13, height: 1.5);
     return Padding(
       padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
       child: ref

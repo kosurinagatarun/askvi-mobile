@@ -185,7 +185,7 @@ class _ImportsScreenState extends ConsumerState<ImportsScreen> {
     final credits = (data['credits'] as Map?) ?? const {};
     final hint = TextStyle(color: AP.t3, fontSize: 12.5);
     return [
-      Text(l.impIntro(company.name), style: const TextStyle(color: AP.t2)),
+      Text(l.impIntro(company.name), style: TextStyle(color: AP.t2)),
       const SizedBox(height: AP.s2),
       Text(l.impWhat, style: hint),
       // 1 · Where are you coming from?
@@ -199,7 +199,7 @@ class _ImportsScreenState extends ConsumerState<ImportsScreen> {
             onTap: running ? null : () => _act(id, {'op': 'source', 'source': s}),
           ),
       ]),
-      if (_note != null) ...[const SizedBox(height: AP.s2), Text(_note!, style: const TextStyle(color: AP.t2))],
+      if (_note != null) ...[const SizedBox(height: AP.s2), Text(_note!, style: TextStyle(color: AP.t2))],
       if (source == 'quickbooks' || source == 'zoho') ..._connection(context, id, source!, (providers[source] as Map?) ?? const {}, running),
       if (source == 'quickbooks' && (providers['quickbooks'] as Map?)?['connected'] == true) ...[
         const SizedBox(height: AP.s3),
@@ -212,7 +212,7 @@ class _ImportsScreenState extends ConsumerState<ImportsScreen> {
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(l.impHowTitle(importSourceName(l, source)), style: const TextStyle(fontWeight: FontWeight.w600)),
             const SizedBox(height: AP.s2),
-            for (final (n, step) in _how(l, source).indexed) Text('${n + 1}. $step', style: const TextStyle(color: AP.t2)),
+            for (final (n, step) in _how(l, source).indexed) Text('${n + 1}. $step', style: TextStyle(color: AP.t2)),
             const SizedBox(height: AP.s2),
             Text(l.impHowNote, style: hint),
           ]),
@@ -223,15 +223,15 @@ class _ImportsScreenState extends ConsumerState<ImportsScreen> {
           for (final kind in importFileKinds) _fileRow(context, id, kind, files[kind] as Map?, running),
         ]),
         if (((data['itemErrors'] as Map?)?['count'] as num? ?? 0) > 0)
-          Padding(padding: const EdgeInsets.only(top: AP.s2), child: Text(_skipped(l.impSkippedItems((data['itemErrors'] as Map)['count'] as int), (data['itemErrors'] as Map)['first']), style: const TextStyle(color: AP.neg, fontSize: 12.5))),
+          Padding(padding: const EdgeInsets.only(top: AP.s2), child: Text(_skipped(l.impSkippedItems((data['itemErrors'] as Map)['count'] as int), (data['itemErrors'] as Map)['first']), style: TextStyle(color: AP.neg, fontSize: 12.5))),
         if (((data['contactErrors'] as Map?)?['count'] as num? ?? 0) > 0)
-          Padding(padding: const EdgeInsets.only(top: AP.s2), child: Text(_skipped(l.impSkippedContacts((data['contactErrors'] as Map)['count'] as int), (data['contactErrors'] as Map)['first']), style: const TextStyle(color: AP.neg, fontSize: 12.5))),
+          Padding(padding: const EdgeInsets.only(top: AP.s2), child: Text(_skipped(l.impSkippedContacts((data['contactErrors'] as Map)['count'] as int), (data['contactErrors'] as Map)['first']), style: TextStyle(color: AP.neg, fontSize: 12.5))),
       ],
       // 3 · Check how each account is classified
       if (accounts.isNotEmpty) ...[
         ApSectionTitle(l.impStepAccounts),
         if ((data['missingKind'] as num? ?? 0) > 0)
-          Padding(padding: const EdgeInsets.only(bottom: AP.s2), child: Text(l.impChooseTypes((data['missingKind'] as num).toInt()), style: const TextStyle(color: AP.neg))),
+          Padding(padding: const EdgeInsets.only(bottom: AP.s2), child: Text(l.impChooseTypes((data['missingKind'] as num).toInt()), style: TextStyle(color: AP.neg))),
         CardList([
           for (final a in accounts)
             ApRow(
@@ -248,7 +248,7 @@ class _ImportsScreenState extends ConsumerState<ImportsScreen> {
               ]),
               icon: TI.books,
               amber: '${a['kind']}'.isEmpty && a['control'] == null,
-              trailing: a['control'] == null && a['bank'] != true ? const Icon(TI.selector, size: 18, color: AP.t3) : null,
+              trailing: a['control'] == null && a['bank'] != true ? Icon(TI.selector, size: 18, color: AP.t3) : null,
               onTap: a['control'] == null && a['bank'] != true && !running ? () => _pickKind(id, a) : null,
             ),
         ]),
@@ -303,9 +303,9 @@ class _ImportsScreenState extends ConsumerState<ImportsScreen> {
       if (data['hasAnything'] == true) ...[
         const SizedBox(height: AP.s4),
         ApButton(running ? l.impRunning : l.impRun, icon: TI.upload, loading: _busy || running, onPressed: data['canImport'] == true ? () => _act(id, {'op': 'run'}) : null),
-        if (running) ...[const SizedBox(height: AP.s2), Text('${job?['progress'] ?? ''}', style: const TextStyle(color: AP.t2))],
+        if (running) ...[const SizedBox(height: AP.s2), Text('${job?['progress'] ?? ''}', style: TextStyle(color: AP.t2))],
       ],
-      if (job?['state'] == 'failed') ...[const SizedBox(height: AP.s2), Text('${job?['error'] ?? l.impFailed}', style: const TextStyle(color: AP.neg))],
+      if (job?['state'] == 'failed') ...[const SizedBox(height: AP.s2), Text('${job?['error'] ?? l.impFailed}', style: TextStyle(color: AP.neg))],
       if (job?['result'] is Map) ..._result(context, job!['result'] as Map, files, docs, credits),
       if (source != null && !running) ...[
         const SizedBox(height: AP.s3),
@@ -336,9 +336,9 @@ class _ImportsScreenState extends ConsumerState<ImportsScreen> {
           Text(l.impConnectTitle(name), style: const TextStyle(fontWeight: FontWeight.w600)),
           const SizedBox(height: AP.s2),
           if (st['configured'] != true)
-            Text(l.impNotSwitchedOn(name), style: const TextStyle(color: AP.t3, fontSize: 12.5))
+            Text(l.impNotSwitchedOn(name), style: TextStyle(color: AP.t3, fontSize: 12.5))
           else if (st['connected'] == true) ...[
-            Text(st['name'] == null ? l.impConnected : l.impConnectedTo('${st['name']}'), style: const TextStyle(color: AP.pos)),
+            Text(st['name'] == null ? l.impConnected : l.impConnectedTo('${st['name']}'), style: TextStyle(color: AP.pos)),
             const SizedBox(height: AP.s2),
             ApButton(l.impLoadFrom(name), icon: TI.download, loading: _busy, onPressed: running ? null : () => _act(id, {'op': 'load', 'provider': source}, wait: const Duration(seconds: 120))),
             const SizedBox(height: AP.s2),
@@ -346,7 +346,7 @@ class _ImportsScreenState extends ConsumerState<ImportsScreen> {
           ] else ...[
             ApButton(l.impConnectButton(name), icon: TI.link, loading: _busy, onPressed: () => _connect(id, source)),
             const SizedBox(height: AP.s2),
-            Text(l.impConnectNote, style: const TextStyle(color: AP.t3, fontSize: 12.5)),
+            Text(l.impConnectNote, style: TextStyle(color: AP.t3, fontSize: 12.5)),
           ],
         ]),
       ),
@@ -362,7 +362,7 @@ class _ImportsScreenState extends ConsumerState<ImportsScreen> {
       subtitle: file == null ? hint : joined(['${file['name']}', l.impRows((file['count'] as num? ?? 0).toInt()), ...problems.take(2)]),
       icon: file == null ? TI.upload : (problems.isEmpty ? TI.checkCircle : TI.error),
       amber: problems.isNotEmpty,
-      trailing: const Icon(TI.selector, size: 18, color: AP.t3),
+      trailing: Icon(TI.selector, size: 18, color: AP.t3),
       onTap: running
           ? null
           : () async {
@@ -422,7 +422,7 @@ class _ImportsScreenState extends ConsumerState<ImportsScreen> {
           if (failed.isNotEmpty) ...[
             const SizedBox(height: AP.s2),
             Text(l.impNotAdded, style: const TextStyle(fontWeight: FontWeight.w600)),
-            for (final f in failed.take(40)) Text(f, style: const TextStyle(color: AP.t3, fontSize: 12.5)),
+            for (final f in failed.take(40)) Text(f, style: TextStyle(color: AP.t3, fontSize: 12.5)),
           ],
         ]),
       ),

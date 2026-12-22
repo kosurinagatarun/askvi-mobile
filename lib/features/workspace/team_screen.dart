@@ -108,9 +108,9 @@ class TeamScreen extends ConsumerWidget {
             return Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                badge,
+                Flexible(child: badge),
                 PopupMenuButton<int>(
-                  icon: const Icon(TI.more, size: 18, color: AP.t2),
+                  icon: Icon(TI.more, size: 18, color: AP.t2),
                   itemBuilder: (_) => [
                     for (var i = 0; i < actions.length; i++)
                       PopupMenuItem(
@@ -233,7 +233,7 @@ class _AccessFormState extends ConsumerState<_AccessForm> {
         children: [
           ApField(label: l.emailLabel, controller: _email, keyboard: TextInputType.emailAddress),
           const SizedBox(height: AP.s3),
-          Text(l.accessLabel, style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w500, color: AP.t2)),
+          Text(l.accessLabel, style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w500, color: AP.t2)),
           const SizedBox(height: AP.s1),
           Wrap(
             spacing: AP.s2,
@@ -243,9 +243,9 @@ class _AccessFormState extends ConsumerState<_AccessForm> {
             ],
           ),
           const SizedBox(height: AP.s2),
-          Text(_roleNote(l, _role), style: const TextStyle(color: AP.t2, fontSize: 13)),
+          Text(_roleNote(l, _role), style: TextStyle(color: AP.t2, fontSize: 13)),
           const SizedBox(height: AP.s2),
-          Text(l.lightRolesOnWeb, style: const TextStyle(color: AP.t3, fontSize: 12.5)),
+          Text(l.lightRolesOnWeb, style: TextStyle(color: AP.t3, fontSize: 12.5)),
           const SizedBox(height: AP.s4),
           ApButton(l.sendInvite, loading: _busy, onPressed: _send),
         ],

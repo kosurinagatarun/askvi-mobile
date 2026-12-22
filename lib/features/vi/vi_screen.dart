@@ -19,6 +19,7 @@ import '../workspace/parts.dart' show CardList;
 import '../workspace/workspace.dart';
 import '../legal/ai_consent.dart';
 import 'vi_chat.dart';
+import 'vi_steps.dart';
 import 'vi_cards.dart';
 import 'vi_links.dart';
 import 'vi_table.dart';
@@ -339,21 +340,31 @@ class _ViScreenState extends ConsumerState<ViScreen> {
                   padding: const EdgeInsets.fromLTRB(AP.s4, 0, AP.s4, AP.s2),
                   child: Align(
                     alignment: AlignmentDirectional.centerStart,
-                    child: Wrap(
-                      spacing: AP.s2,
-                      runSpacing: AP.s2,
-                      children: [
-                        for (final s in _suggestions(l))
-                          ActionChip(
+                    // With very large text, or on a short phone, the suggestions sit in one row that slides, to leave room.
+                    child: MediaQuery.textScalerOf(context).scale(10) >= 16 || MediaQuery.sizeOf(context).height < 640
+                        ? SingleChildScrollView(
+                            scrollDirection: Axis.horizontal,
+                            child: Row(spacing: AP.s2, children: [for (final s in _suggestions(l)) ActionChip(
                             label: Text(s),
                             backgroundColor: AP.surf,
                             side: BorderSide.none,
                             shape: const StadiumBorder(),
                             labelStyle: const TextStyle(fontSize: 13.5),
                             onPressed: () => _send(s),
+                          )]),
+                          )
+                        : Wrap(
+                            spacing: AP.s2,
+                            runSpacing: AP.s2,
+                            children: [for (final s in _suggestions(l)) ActionChip(
+                            label: Text(s),
+                            backgroundColor: AP.surf,
+                            side: BorderSide.none,
+                            shape: const StadiumBorder(),
+                            labelStyle: const TextStyle(fontSize: 13.5),
+                            onPressed: () => _send(s),
+                          )],
                           ),
-                      ],
-                    ),
                   ),
                 ),
               ),
@@ -367,8 +378,8 @@ class _ViScreenState extends ConsumerState<ViScreen> {
                     backgroundColor: AP.tint,
                     side: BorderSide.none,
                     shape: const StadiumBorder(),
-                    labelStyle: const TextStyle(
-                      color: AP.mid,
+                    labelStyle: TextStyle(
+                      color: AP.link,
                       fontWeight: FontWeight.w500,
                       fontSize: 13.5,
                     ),
@@ -413,7 +424,7 @@ class _ViScreenState extends ConsumerState<ViScreen> {
                   children: [
                     Container(
                       width: 272,
-                      decoration: const BoxDecoration(
+                      decoration: BoxDecoration(
                         border: BorderDirectional(
                           end: BorderSide(color: AP.line),
                         ),
@@ -488,7 +499,7 @@ class _ViScreenState extends ConsumerState<ViScreen> {
                 textAlign: TextAlign.center,
                 style: const TextStyle(
                   fontSize: 32,
-                  fontWeight: FontWeight.w300,
+                  fontWeight: FontWeight.w600,
                   letterSpacing: -.8,
                   height: 1.1,
                 ),
@@ -497,7 +508,7 @@ class _ViScreenState extends ConsumerState<ViScreen> {
               Text(
                 note,
                 textAlign: TextAlign.center,
-                style: const TextStyle(color: AP.t2),
+                style: TextStyle(color: AP.t2),
               ),
             ],
           ),
@@ -528,7 +539,27 @@ class _ViScreenState extends ConsumerState<ViScreen> {
           ],
         ),
       if (_chat.busy)
-        if (_chat.workingAgent case final agent?)
+        if (_chat.liveSteps.isNotEmpty)
+          Semantics(
+            liveRegion: true,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                if (_chat.workingAgent case final agent?) ...[
+                  Row(
+                    children: [
+                      ViAgentFace(agent, size: 28),
+                      const SizedBox(width: AP.s2),
+                      Text(agent.fullName, style: TextStyle(color: agent.colour, fontSize: 13, fontWeight: FontWeight.w700)),
+                    ],
+                  ),
+                  const SizedBox(height: AP.s2),
+                ],
+                ViStepsCard(_chat.liveSteps, working: true),
+              ],
+            ),
+          )
+        else if (_chat.workingAgent case final agent?)
           _AgentWorking(agent)
         else
         Semantics(
@@ -538,10 +569,10 @@ class _ViScreenState extends ConsumerState<ViScreen> {
             children: [
               Text(
                 l.viThinking,
-                style: const TextStyle(color: AP.t2, fontSize: 13),
+                style: TextStyle(color: AP.t2, fontSize: 13),
               ),
               if (!MediaQuery.disableAnimationsOf(context))
-                const Padding(
+                Padding(
                   padding: EdgeInsets.only(top: AP.s1),
                   child: SizedBox(
                     width: 120,
@@ -567,7 +598,7 @@ class _ViScreenState extends ConsumerState<ViScreen> {
               Expanded(
                 child: Text(
                   '${l.viNotSent} ${_reason(l, failure)}',
-                  style: const TextStyle(color: AP.warn, fontSize: 13),
+                  style: TextStyle(color: AP.warn, fontSize: 13),
                 ),
               ),
               if (_chat.canRetry)
@@ -622,7 +653,7 @@ class _ViScreenState extends ConsumerState<ViScreen> {
     final canAttach = ready && _chat.canAttach && _chat.scope != ViScope.all;
     // One look for the whole box: a roomy text area on top, the buttons in a row underneath (owner, 2026-12-15).
     // Light box (owner, 2026-12-15): white with a fine edge and soft shadow.
-    const icon = AP.t2;
+    final icon = AP.t2;
     // On a short screen (a phone held sideways) everything stays on one line.
     final screen = MediaQuery.sizeOf(context);
     final bigText = MediaQuery.textScalerOf(context).scale(10) > 15;
@@ -639,7 +670,7 @@ class _ViScreenState extends ConsumerState<ViScreen> {
         maxLines: 8,
         maxLength: viMaxLetters,
         textInputAction: TextInputAction.newline,
-        style: const TextStyle(color: AP.t1, fontSize: 16, height: 1.4),
+        style: TextStyle(color: AP.t1, fontSize: 16, height: 1.4),
         cursorColor: AP.amber,
         decoration: InputDecoration(
           hintText: l.viComposerHint,
@@ -654,7 +685,7 @@ class _ViScreenState extends ConsumerState<ViScreen> {
           border: InputBorder.none,
           enabledBorder: InputBorder.none,
           focusedBorder: InputBorder.none,
-          hintStyle: const TextStyle(color: AP.t3, fontSize: 16),
+          hintStyle: TextStyle(color: AP.t3, fontSize: 16),
         ),
       ),
     );
@@ -666,11 +697,11 @@ class _ViScreenState extends ConsumerState<ViScreen> {
         MenuAnchor(
           alignmentOffset: const Offset(0, 6),
           style: MenuStyle(
-            backgroundColor: const WidgetStatePropertyAll(Colors.white),
+            backgroundColor: WidgetStatePropertyAll(AP.card),
             shape: WidgetStatePropertyAll(
               RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(16),
-                side: const BorderSide(color: AP.tint2),
+                side: BorderSide(color: AP.tint2),
               ),
             ),
             elevation: const WidgetStatePropertyAll(3),
@@ -733,9 +764,9 @@ class _ViScreenState extends ConsumerState<ViScreen> {
         tooltip: l.viSend,
         style: IconButton.styleFrom(
           backgroundColor: AP.amber,
-          foregroundColor: AP.ink,
-          disabledBackgroundColor: const Color(0xFFF6E7C8),
-          disabledForegroundColor: const Color(0xFFB8A27A),
+          foregroundColor: AP.onAmber,
+          disabledBackgroundColor: AP.dark ? const Color(0xFF3D3420) : const Color(0xFFF6E7C8),
+          disabledForegroundColor: AP.dark ? const Color(0xFF8A7A55) : const Color(0xFFB8A27A),
           fixedSize: const Size(44, 44),
         ),
         icon: const Icon(TI.send),
@@ -762,7 +793,7 @@ class _ViScreenState extends ConsumerState<ViScreen> {
                   open ? AP.s2 : 2,
                 ),
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: AP.card,
                   borderRadius: BorderRadius.circular(26),
                   border: Border.all(color: AP.tint2),
                   boxShadow: const [
@@ -809,7 +840,7 @@ class _ViScreenState extends ConsumerState<ViScreen> {
                           padding: const EdgeInsets.only(bottom: 4),
                           child: Text(
                             _dict.error!,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 12,
                               color: AP.warn,
                             ),
@@ -820,7 +851,7 @@ class _ViScreenState extends ConsumerState<ViScreen> {
                           padding: const EdgeInsets.only(bottom: 4),
                           child: Text(
                             _dict.status!,
-                            style: const TextStyle(fontSize: 12, color: AP.t3),
+                            style: TextStyle(fontSize: 12, color: AP.t3),
                           ),
                         ),
                       if (short)
@@ -875,7 +906,7 @@ class _ViScreenState extends ConsumerState<ViScreen> {
             EdgeInsets.symmetric(horizontal: AP.s4),
           ),
         ),
-        child: Text(label, style: const TextStyle(fontSize: 15, color: AP.t1)),
+        child: Text(label, style: TextStyle(fontSize: 15, color: AP.t1)),
       );
 }
 
@@ -925,7 +956,7 @@ class _FileCard extends StatelessWidget {
                 : Icon(
                     image ? TI.image : TI.documents,
                     size: 18,
-                    color: AP.mid,
+                    color: AP.link,
                   ),
           ),
           const SizedBox(width: AP.s2),
@@ -934,7 +965,7 @@ class _FileCard extends StatelessWidget {
               name ?? '…',
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: const TextStyle(color: AP.t1, fontSize: 13),
+              style: TextStyle(color: AP.t1, fontSize: 13),
             ),
           ),
           if (onRemove != null)
@@ -969,7 +1000,7 @@ class _Bubble extends ConsumerWidget {
             horizontal: AP.s4,
             vertical: AP.s3,
           ),
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
             color: AP.ink,
             borderRadius: BorderRadiusDirectional.only(
               topStart: Radius.circular(22),
@@ -990,13 +1021,13 @@ class _Bubble extends ConsumerWidget {
         ),
       );
     }
-    const body = TextStyle(color: AP.t1, fontSize: 15, height: 1.45);
+    final body = TextStyle(color: AP.t1, fontSize: 15, height: 1.45);
     final head = body.copyWith(fontSize: 15, fontWeight: FontWeight.w700);
     // Same as the website: "Label: AED 1.00 · Label: AED 2.00" lines become figure tiles.
     final split = splitFigures(message.text);
     final bubble = Container(
       padding: const EdgeInsets.symmetric(horizontal: AP.s4, vertical: AP.s3),
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: AP.surf,
         borderRadius: BorderRadiusDirectional.only(
           topStart: Radius.circular(6),
@@ -1013,16 +1044,19 @@ class _Bubble extends ConsumerWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              // How many steps Vi ran for this answer, as the website shows above it.
-              if (message.steps > 0) ...[
+              // What Vi did for this answer; only a count from a server that does not say.
+              if (message.stepList.isNotEmpty) ...[
+                ViStepsDone(message.stepList),
+                const SizedBox(height: AP.s2),
+              ] else if (message.steps > 0) ...[
                 Row(
                   children: [
-                    const Icon(TI.checkCircle, size: 15, color: AP.t3),
+                    Icon(TI.checkCircle, size: 15, color: AP.t3),
                     const SizedBox(width: AP.s2),
                     Flexible(
                       child: Text(
                         context.l10n.viWorkedSteps(message.steps),
-                        style: const TextStyle(color: AP.t3, fontSize: 12.5),
+                        style: TextStyle(color: AP.t3, fontSize: 12.5),
                       ),
                     ),
                   ],
@@ -1049,8 +1083,8 @@ class _Bubble extends ConsumerWidget {
                         h3: head,
                         h4: head,
                         strong: const TextStyle(fontWeight: FontWeight.w700),
-                        a: const TextStyle(
-                          color: AP.mid,
+                        a: TextStyle(
+                          color: AP.link,
                           decoration: TextDecoration.underline,
                           decorationColor: AP.mid,
                           fontWeight: FontWeight.w600,
@@ -1168,7 +1202,7 @@ class _Labelled extends StatelessWidget {
             children: [
               Text(
                 label!,
-                style: const TextStyle(color: AP.t3, fontSize: 12, fontWeight: FontWeight.w700),
+                style: TextStyle(color: AP.t3, fontSize: 12, fontWeight: FontWeight.w700),
               ),
               const SizedBox(height: AP.s1),
               child,
@@ -1257,7 +1291,7 @@ class _History extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
-    const quiet = TextStyle(color: AP.t2, fontSize: 13);
+    final quiet = TextStyle(color: AP.t2, fontSize: 13);
     return ref
         .watch(remoteProvider('/chats'))
         .when(
@@ -1289,7 +1323,7 @@ class _History extends ConsumerWidget {
               ),
               selected: row['id'] == selected,
               selectedTileColor: AP.tint,
-              leading: const Icon(TI.chat, size: 19, color: AP.mid),
+              leading: Icon(TI.chat, size: 19, color: AP.link),
               title: Text(
                 row['title'] as String? ?? '',
                 maxLines: 1,
@@ -1314,7 +1348,7 @@ class _History extends ConsumerWidget {
               trailing: IconButton(
                 tooltip: l.viDeleteChat,
                 visualDensity: VisualDensity.compact,
-                icon: const Icon(TI.trash, size: 18, color: AP.t3),
+                icon: Icon(TI.trash, size: 18, color: AP.t3),
                 onPressed: () => _delete(context, ref, row),
               ),
             );

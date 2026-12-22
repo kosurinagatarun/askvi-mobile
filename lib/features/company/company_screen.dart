@@ -114,7 +114,7 @@ class CompanyScreen extends ConsumerWidget {
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Expanded(flex: 2, child: Text(label, style: const TextStyle(fontSize: 12.5, color: AP.t2))),
+                        Expanded(flex: 2, child: Text(label, style: TextStyle(fontSize: 12.5, color: AP.t2))),
                         const SizedBox(width: AP.s3),
                         Expanded(
                           flex: 3,

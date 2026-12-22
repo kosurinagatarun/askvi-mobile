@@ -26,9 +26,9 @@ class ApTable extends StatelessWidget {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            if (wide) _line([for (final c in columns) Text(c.label, style: const TextStyle(fontSize: 12, color: AP.t2))]),
+            if (wide) _line([for (final c in columns) Text(c.label, style: TextStyle(fontSize: 12, color: AP.t2))]),
             for (var r = 0; r < rows.length; r++) ...[
-              if (wide || r > 0) const Divider(height: 1, color: AP.line2),
+              if (wide || r > 0) Divider(height: 1, color: AP.line2),
               wide ? _line(rows[r]) : _stack(rows[r]),
             ],
           ],
@@ -65,14 +65,18 @@ class ApTable extends StatelessWidget {
         for (var i = 1; i < columns.length; i++)
           Padding(
             padding: const EdgeInsets.only(top: AP.s1),
-            child: Row(
-              children: [
-                Text(columns[i].label, style: const TextStyle(fontSize: 12, color: AP.t2)),
-                const SizedBox(width: AP.s3),
-                Expanded(
-                  child: Align(alignment: AlignmentDirectional.centerEnd, child: cells[i]),
-                ),
-              ],
+            // Side by side where it fits; the value moves under its name where it does not.
+            child: SizedBox(
+              width: double.infinity,
+              child: Wrap(
+                alignment: WrapAlignment.spaceBetween,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: AP.s3,
+                children: [
+                  Text(columns[i].label, style: TextStyle(fontSize: 12, color: AP.t2)),
+                  cells[i],
+                ],
+              ),
             ),
           ),
       ],

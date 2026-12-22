@@ -74,7 +74,7 @@ class _LockGateState extends ConsumerState<LockGate> {
       Offstage(offstage: covered, child: ExcludeFocus(excluding: covered, child: widget.child)),
       if (covered)
         _locked == null
-            ? const ColoredBox(color: AP.canvas, child: SizedBox.expand())
+            ? ColoredBox(color: AP.canvas, child: SizedBox.expand())
             : ArtPage(
                 ribbons: Ribbons.both,
                 hero: 'lock',
@@ -82,7 +82,7 @@ class _LockGateState extends ConsumerState<LockGate> {
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Text(context.l10n.lockedTitle, textAlign: TextAlign.center, style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w300, letterSpacing: -.6)),
+                    Text(context.l10n.lockedTitle, textAlign: TextAlign.center, style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w600, letterSpacing: -.6)),
                     const SizedBox(height: 24),
                     ApButton(context.l10n.unlock, icon: TI.lockOpen, onPressed: _unlock),
                     const SizedBox(height: 8),

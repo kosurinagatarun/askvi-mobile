@@ -104,7 +104,7 @@ class _HelpHomeScreenState extends ConsumerState<HelpHomeScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (stale) Padding(padding: const EdgeInsets.only(bottom: AP.s3), child: Text(l.helpOfflineShowing, style: const TextStyle(color: AP.t2, fontSize: 13))),
+        if (stale) Padding(padding: const EdgeInsets.only(bottom: AP.s3), child: Text(l.helpOfflineShowing, style: TextStyle(color: AP.t2, fontSize: 13))),
         if (_query.isNotEmpty) ...[
           if (results.isEmpty)
             Padding(
@@ -191,10 +191,10 @@ class HelpArticleScreen extends ConsumerWidget {
       maxWidth: 640,
       onRefresh: () => ref.refresh(helpArticleProvider('$id|${_lang(context)}').future),
       children: [
-        if (stale) Padding(padding: const EdgeInsets.only(bottom: AP.s3), child: Text(l.helpOfflineShowing, style: const TextStyle(color: AP.t2, fontSize: 13))),
+        if (stale) Padding(padding: const EdgeInsets.only(bottom: AP.s3), child: Text(l.helpOfflineShowing, style: TextStyle(color: AP.t2, fontSize: 13))),
         Text('${a['title']}', style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w600, letterSpacing: -.4, height: 1.2)),
         const SizedBox(height: AP.s2),
-        Text('${a['summary'] ?? ''}', style: const TextStyle(color: AP.t2, height: 1.5, fontSize: 15)),
+        Text('${a['summary'] ?? ''}', style: TextStyle(color: AP.t2, height: 1.5, fontSize: 15)),
         if (steps.isNotEmpty) ...[
           ApSectionTitle(l.helpStepsTitle),
           for (final (i, s) in steps.indexed) ...[
@@ -211,7 +211,7 @@ class HelpArticleScreen extends ConsumerWidget {
                         height: 28,
                         alignment: Alignment.center,
                         decoration: BoxDecoration(color: AP.tint, borderRadius: BorderRadius.circular(10)),
-                        child: Text('${i + 1}', style: const TextStyle(fontWeight: FontWeight.w700, color: AP.mid)),
+                        child: Text('${i + 1}', style: TextStyle(fontWeight: FontWeight.w700, color: AP.link)),
                       ),
                       const SizedBox(width: AP.s3),
                       Expanded(child: Text('${s['text']}', style: const TextStyle(height: 1.5))),
@@ -233,7 +233,7 @@ class HelpArticleScreen extends ConsumerWidget {
             padding: const EdgeInsets.all(AP.s4),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [for (final t in tips) Padding(padding: const EdgeInsets.symmetric(vertical: 3), child: Text(t, style: const TextStyle(color: AP.t2, height: 1.5)))],
+              children: [for (final t in tips) Padding(padding: const EdgeInsets.symmetric(vertical: 3), child: Text(t, style: TextStyle(color: AP.t2, height: 1.5)))],
             ),
           ),
         ],

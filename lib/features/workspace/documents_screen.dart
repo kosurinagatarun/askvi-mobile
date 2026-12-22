@@ -1,3 +1,5 @@
+import 'package:go_router/go_router.dart';
+import '../vi/vi_agents.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import '../books/forms.dart' show SheetForm, isoDay;
@@ -101,7 +103,7 @@ class _DocumentsState extends ConsumerState<DocumentsScreen> {
                 title: document!.name,
                 subtitle: l.fileSize(((document!.bytes.length / 1024 / 1024) * 10).round() / 10),
                 icon: TI.documents,
-                trailing: const Icon(TI.check, size: 18, color: AP.mid),
+                trailing: Icon(TI.check, size: 18, color: AP.link),
               ),
             ),
             ApDropdown<String>(
@@ -264,6 +266,7 @@ class _DocumentsState extends ConsumerState<DocumentsScreen> {
       maxWidth: 860,
       onRefresh: () async => _reload(company.id),
       children: [
+        _NextDate(company.id),
         if (canEdit) ...[
           ApButton(l.uploadDocument, icon: TI.upload, loading: _uploading, onPressed: () => _upload(company.id)),
           const SizedBox(height: AP.s4),
@@ -286,20 +289,73 @@ class _DocumentsState extends ConsumerState<DocumentsScreen> {
                 title: documentLabel(l, d['type']),
                 subtitle: joined([d['filename'], dayText(context, d['createdAt']), if (d['expiry'] != null) '${l.expiresOn} ${dayText(context, d['expiry'])}']),
                 icon: TI.documents,
-                trailing: const Icon(TI.more, size: 20, color: AP.t3),
+                trailing: Icon(TI.more, size: 20, color: AP.t3),
                 onTap: () => _choose(company.id, d, canEdit),
               ),
           ]),
         if (total != null && documents.isNotEmpty)
           Padding(
             padding: const EdgeInsets.only(top: AP.s3),
-            child: Text(l.docShowing(documents.length, total), style: const TextStyle(color: AP.t2, fontSize: 12.5)),
+            child: Text(l.docShowing(documents.length, total), style: TextStyle(color: AP.t2, fontSize: 12.5)),
           ),
         if (last.value?['hasMore'] == true || (loading && _pages > 1)) ...[
           const SizedBox(height: AP.s2),
           ApButton(l.docShowMore, icon: TI.chevronDown, kind: BtnKind.secondary, loading: loading, onPressed: () => setState(() => _pages++)),
         ],
       ],
+    );
+  }
+}
+
+/// The company's next date from real records, or nothing.
+class _NextDate extends ConsumerWidget {
+  const _NextDate(this.companyId);
+  final String companyId;
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
+    final home = ref.watch(remoteProvider('/home?companyId=$companyId')).value;
+    final next = rowsOf(home?['attention']).where((r) => r['companyId'] == companyId && r['days'] is num && (r['days'] as num) >= 0).firstOrNull;
+    if (next == null) return const SizedBox.shrink();
+    final days = (next['days'] as num).toInt();
+    return Padding(
+      padding: const EdgeInsets.only(bottom: AP.s3),
+      child: ApCard(
+        padding: const EdgeInsets.all(18),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                const ViAgentFace(ViAgent.sarah, size: 42),
+                const SizedBox(width: AP.s3),
+                Expanded(child: Text(l.nextDate, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600))),
+              ],
+            ),
+            const SizedBox(height: AP.s3),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                Text('$days', style: const TextStyle(fontSize: 46, height: 1, fontWeight: FontWeight.w600, letterSpacing: -2)),
+                const SizedBox(width: AP.s3),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(l.daysUntil, style: TextStyle(fontSize: 12.5, color: AP.t3)),
+                      Text(deadlineLabel(l, next['kind'], next['title']), style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: AP.s3),
+            ExcludeSemantics(child: LinearProgressIndicator(value: (1 - days / 60).clamp(.05, 1), minHeight: 6, color: AP.amber, backgroundColor: AP.surf3, borderRadius: BorderRadius.circular(6))),
+            const SizedBox(height: AP.s3),
+            ApButton(l.seeDates, kind: BtnKind.secondary, onPressed: () => context.go('/company/compliance')),
+          ],
+        ),
+      ),
     );
   }
 }
@@ -342,7 +398,7 @@ class _CompanyDocuments extends ConsumerWidget {
                 title: documentLabel(l, d['type']),
                 subtitle: joined([d['filename'], dayText(context, d['createdAt']), if (d['expiry'] != null) '${l.expiresOn} ${dayText(context, d['expiry'])}']),
                 icon: TI.documents,
-                trailing: const Icon(TI.more, size: 20, color: AP.t3),
+                trailing: Icon(TI.more, size: 20, color: AP.t3),
                 onTap: () => onChoose(d),
               ),
           ]),

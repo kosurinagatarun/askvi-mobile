@@ -10,7 +10,7 @@ import '../workspace/workspace.dart';
 import 'money.dart';
 import 'payroll_screens.dart' show monthText;
 
-const _note = TextStyle(color: AP.t2, fontSize: 13);
+TextStyle get _note => TextStyle(color: AP.t2, fontSize: 13);
 
 /// Date and time in UAE time, as the website writes it.
 String stampText(BuildContext context, Object? iso) {
@@ -54,10 +54,10 @@ List<Widget> payrollOverview(BuildContext context, Json data, String companyId) 
     if (cur != null) ...[
       ApSectionTitle(month),
       ApStats([
-        (l.payOvGrossRegular, Money(cur['grossRegular'], size: 22, weight: FontWeight.w300)),
-        (l.payOvAdditional, Money(cur['additions'], size: 22, weight: FontWeight.w300)),
-        (l.payOvDeductions, Money(cur['deductions'], size: 22, weight: FontWeight.w300)),
-        (l.payOvCost, Money(cur['cost'], size: 22, weight: FontWeight.w300)),
+        (l.payOvGrossRegular, Money(cur['grossRegular'], size: 22, weight: FontWeight.w600)),
+        (l.payOvAdditional, Money(cur['additions'], size: 22, weight: FontWeight.w600)),
+        (l.payOvDeductions, Money(cur['deductions'], size: 22, weight: FontWeight.w600)),
+        (l.payOvCost, Money(cur['cost'], size: 22, weight: FontWeight.w600)),
       ]),
     ],
     ApSectionTitle(l.payOvChartTitle),
@@ -158,7 +158,7 @@ class CostChart extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text('${p['label']}', style: const TextStyle(fontSize: 11.5, color: AP.t3)),
+                          Text('${p['label']}', style: TextStyle(fontSize: 11.5, color: AP.t3)),
                           Text(money(p['value'], '').trim(), style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
                         ],
                       ),
@@ -179,7 +179,7 @@ class CostChart extends StatelessWidget {
                     children: [
                       Container(width: 9, height: 9, decoration: BoxDecoration(color: kindColor(kind), shape: BoxShape.circle)),
                       const SizedBox(width: 6),
-                      Flexible(child: Text(label, style: const TextStyle(fontSize: 12, color: AP.t2))),
+                      Flexible(child: Text(label, style: TextStyle(fontSize: 12, color: AP.t2))),
                     ],
                   ),
               ],

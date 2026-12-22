@@ -50,7 +50,7 @@ void main() {
       expect(find.text(l.setupCameraTitle), findsOneWidget);
       await tap(t, l.notNow);
       await tap(t, l.goHome);
-      expect(find.text(l.homeTitle), findsOneWidget);
+      expect(find.text(l.handNeverMiss), findsOneWidget);
       expect(prefs.setup, isFalse);
       expect(t.takeException(), isNull);
     });

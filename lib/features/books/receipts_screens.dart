@@ -257,7 +257,7 @@ class _NewReceiptScreenState extends ConsumerState<NewReceiptScreen> {
                   PickField<String>(label: l.salesCurrency, value: _currency, options: {for (final c in bookCurrencies) c: c}, onChanged: (v) => setState(() => _currency = v)),
                   const SizedBox(height: AP.s3),
                   if (accounts.isEmpty && books != null)
-                    Text(l.rcptNoAccounts, style: const TextStyle(color: AP.t2, fontSize: 13))
+                    Text(l.rcptNoAccounts, style: TextStyle(color: AP.t2, fontSize: 13))
                   else
                     PickField<String>(label: l.paidInto, value: account, options: accounts, onChanged: (v) => setState(() => _account = v)),
                   const SizedBox(height: AP.s3),
@@ -276,7 +276,7 @@ class _NewReceiptScreenState extends ConsumerState<NewReceiptScreen> {
               (l.vatLabel, _in(vat)),
               (l.totalAmount, _in(net + vat)),
             ]),
-            if (_error != null) ...[const SizedBox(height: AP.s3), Text(_error!, style: const TextStyle(color: AP.neg))],
+            if (_error != null) ...[const SizedBox(height: AP.s3), Text(_error!, style: TextStyle(color: AP.neg))],
             const SizedBox(height: AP.s4),
             ApButton(l.rcptSaveSend, icon: TI.send, loading: _busy, onPressed: () => _save(company, account, send: true)),
             const SizedBox(height: AP.s2),

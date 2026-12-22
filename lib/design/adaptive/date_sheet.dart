@@ -38,7 +38,7 @@ class _CalendarState extends State<_Calendar> {
     final days = DateUtils.getDaysInMonth(_month.year, _month.month);
     final cells = <Widget>[
       for (var i = 0; i < 7; i++)
-        Center(child: Text(m.narrowWeekdays[(first + i) % 7], style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AP.t3))),
+        Center(child: Text(m.narrowWeekdays[(first + i) % 7], style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AP.t3))),
       for (var i = 0; i < blanks; i++) const SizedBox.shrink(),
       for (var d = 1; d <= days; d++) _day(DateTime(_month.year, _month.month, d)),
     ];

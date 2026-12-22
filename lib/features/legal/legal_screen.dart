@@ -64,7 +64,7 @@ class _LegalScreenState extends ConsumerState<LegalScreen> {
               listenable: prefs,
               builder: (context, _) => SwitchListTile(
                 title: Text(l.aiSharing, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
-                subtitle: Text(l.aiConsentBody, style: const TextStyle(fontSize: 12.5, color: AP.t2)),
+                subtitle: Text(l.aiConsentBody, style: TextStyle(fontSize: 12.5, color: AP.t2)),
                 value: prefs.aiAllowed.contains(_user),
                 onChanged: (on) => on ? prefs.allowAi(_user!) : prefs.withdrawAi(_user!),
               ),
@@ -73,7 +73,7 @@ class _LegalScreenState extends ConsumerState<LegalScreen> {
         const SizedBox(height: AP.s4),
         ApSectionTitle(l.legalHistory),
         if (history.isEmpty)
-          Text(l.legalNoHistory, style: const TextStyle(color: AP.t2))
+          Text(l.legalNoHistory, style: TextStyle(color: AP.t2))
         else
           CardList([
             for (final row in history)

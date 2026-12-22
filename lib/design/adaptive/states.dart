@@ -15,7 +15,7 @@ class ApLoading extends StatelessWidget {
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (!MediaQuery.disableAnimationsOf(context)) const LinearProgressIndicator(minHeight: 2, color: AP.mid, backgroundColor: AP.tint),
+        if (!MediaQuery.disableAnimationsOf(context)) LinearProgressIndicator(minHeight: 2, color: AP.mid, backgroundColor: AP.tint),
         for (var i = 0; i < 3; i++)
           Container(
             height: AP.row,
@@ -49,14 +49,14 @@ class ApMessage extends StatelessWidget {
             Text(
               title,
               textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w300, letterSpacing: -.6, height: 1.15),
+              style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w600, letterSpacing: -.6, height: 1.15),
             ),
             if (body != null) ...[
               const SizedBox(height: AP.s2),
               Text(
                 body!,
                 textAlign: TextAlign.center,
-                style: const TextStyle(color: AP.t2, height: 1.5, fontSize: 14.5),
+                style: TextStyle(color: AP.t2, height: 1.5, fontSize: 14.5),
               ),
             ],
             if (action != null) ...[
@@ -77,7 +77,7 @@ class _Tile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bad = icon == TI.error;
-    final tone = bad ? AP.negBg : Colors.white;
+    final tone = bad ? AP.negBg : AP.card;
     return SizedBox(
       width: 168,
       height: 168,
@@ -130,7 +130,7 @@ class ApAsync<T> extends StatelessWidget {
                 child: Row(
                   children: [
                     Expanded(
-                      child: Text(describeError(l, value.error!).$1, style: const TextStyle(color: AP.warn, fontSize: 13)),
+                      child: Text(describeError(l, value.error!).$1, style: TextStyle(color: AP.warn, fontSize: 13)),
                     ),
                     TextButton(onPressed: onRetry, child: Text(l.retry)),
                   ],

@@ -52,7 +52,7 @@ class _State<T> extends State<ApListDetail<T>> {
       final current = widget.items.where((i) => widget.idOf(i) == _selected).firstOrNull;
       final list = ListView.separated(
         itemCount: widget.items.length,
-        separatorBuilder: (_, _) => const Divider(height: 1, color: AP.line2),
+        separatorBuilder: (_, _) => Divider(height: 1, color: AP.line2),
         itemBuilder: (c, i) {
           final item = widget.items[i];
           final on = twoPane && widget.idOf(item) == _selected;
@@ -67,7 +67,7 @@ class _State<T> extends State<ApListDetail<T>> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           SizedBox(width: 340, child: list),
-          const VerticalDivider(width: 1, color: AP.line),
+          VerticalDivider(width: 1, color: AP.line),
           Expanded(
             child: current == null
                 ? ApMessage(icon: TI.pick, title: widget.pickHint)

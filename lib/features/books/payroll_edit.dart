@@ -14,7 +14,7 @@ import 'forms.dart';
 import 'invoice_screens.dart' show TotalsCard;
 import 'money.dart';
 
-const _note = TextStyle(color: AP.t2, fontSize: 13);
+TextStyle get _note => TextStyle(color: AP.t2, fontSize: 13);
 
 /// Adding an employee, or changing one. [id] is null for a new person.
 class EmployeeFormScreen extends StatelessWidget {
@@ -65,7 +65,7 @@ class _EmployeeView extends StatelessWidget {
             (l.joinedOn, Text(dayText(context, e['joined']))),
             (l.payPaidBy, Text(joined([e['paidBy'], e['account']]))),
             (l.payGrossMonthly, Money(e['gross'] ?? 0, bold: true)),
-            if (e['blocked'] != null) (l.statusLabel, Text('${e['blocked']}', style: const TextStyle(color: AP.warn))),
+            if (e['blocked'] != null) (l.statusLabel, Text('${e['blocked']}', style: TextStyle(color: AP.warn))),
           ],
         ),
         Text(l.payViewOnly, style: _note),
@@ -374,7 +374,7 @@ class _RunInputState extends ConsumerState<_RunInput> {
     final l = context.l10n;
     return SheetForm(
       children: [
-        if (widget.month != null) Text(widget.month!, style: const TextStyle(color: AP.t2, fontSize: 14)),
+        if (widget.month != null) Text(widget.month!, style: TextStyle(color: AP.t2, fontSize: 14)),
         SwitchListTile(contentPadding: EdgeInsets.zero, title: Text(l.includeInRun), value: _include, onChanged: (v) => setState(() => _include = v)),
         if (widget.person['overtimeEligible'] == true) ...[
           _number(_day, l.dayOvertime),
@@ -384,7 +384,7 @@ class _RunInputState extends ConsumerState<_RunInput> {
           _number(_basic, '${l.basicPay} (AED)'),
           _number(_housing, '${l.housingPay} (AED)'),
           _number(_transport, '${l.transportPay} (AED)'),
-          Text(l.payThisMonthOnly, style: const TextStyle(color: AP.t2, fontSize: 13)),
+          Text(l.payThisMonthOnly, style: TextStyle(color: AP.t2, fontSize: 13)),
         ],
         _number(_leave, l.unpaidDays),
         _number(_bonus, '${l.bonusLabel} (AED)'),

@@ -64,6 +64,7 @@ abstract final class TI {
   static const chevronForward = IconData(0xea61, fontFamily: _line, matchTextDirection: true); // chevron-right
   static const arrowLeft = IconData(0xea19, fontFamily: _line, matchTextDirection: true); // arrow-left
   static const chevronDown = IconData(0xea5f, fontFamily: _line); // chevron-down
+  static const chevronUp = IconData(0xea62, fontFamily: _line); // chevron-up
   static const arrowForward = IconData(0xea1f, fontFamily: _line, matchTextDirection: true); // arrow-right
   static const trash = IconData(0xeb41, fontFamily: _line); // trash
   static const send = IconData(0xeb1e, fontFamily: _line, matchTextDirection: true); // send

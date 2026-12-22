@@ -71,7 +71,7 @@ class _LedgerViewState extends ConsumerState<LedgerView> {
                   title: '${account['name'] ?? _account}',
                   subtitle: joined([account['code'], accountKindName(l, account['kind'])]),
                   icon: TI.books,
-                  trailing: const Icon(TI.selector, size: 18, color: AP.t3),
+                  trailing: Icon(TI.selector, size: 18, color: AP.t3),
                   onTap: () => _pickAccount(rowsOf(data['accounts'])),
                 ),
               ),
@@ -82,12 +82,12 @@ class _LedgerViewState extends ConsumerState<LedgerView> {
                 ApMessage(title: l.nothingPosted, icon: TI.books)
               else ...[
                 ApStats([
-                  (l.lgrOpening, Money(data['opening'], size: 22, weight: FontWeight.w300)),
-                  (l.lgrClosing, Money(data['closing'], size: 22, weight: FontWeight.w300)),
+                  (l.lgrOpening, Money(data['opening'], size: 22, weight: FontWeight.w600)),
+                  (l.lgrClosing, Money(data['closing'], size: 22, weight: FontWeight.w600)),
                 ]),
                 ApSectionTitle(l.lgrEntries(entries.length)),
                 if (entries.isEmpty)
-                  Text(l.lgrNoEntries, style: const TextStyle(color: AP.t2))
+                  Text(l.lgrNoEntries, style: TextStyle(color: AP.t2))
                 else
                   CardList([
                     for (final e in entries)
@@ -189,10 +189,10 @@ class _ChartViewState extends ConsumerState<ChartView> {
             onRefresh: refresh,
             children: [
               ApStats([
-                (l.assetsLabel, Money(identity['assets'], size: 22, weight: FontWeight.w300)),
-                (l.liabilitiesLabel, Money(identity['liabilities'], size: 22, weight: FontWeight.w300)),
-                (l.equityLabel, Money(identity['equity'], size: 22, weight: FontWeight.w300)),
-                (l.lgrEarningsThisYear, Money(identity['earnings'], size: 22, weight: FontWeight.w300)),
+                (l.assetsLabel, Money(identity['assets'], size: 22, weight: FontWeight.w600)),
+                (l.liabilitiesLabel, Money(identity['liabilities'], size: 22, weight: FontWeight.w600)),
+                (l.equityLabel, Money(identity['equity'], size: 22, weight: FontWeight.w600)),
+                (l.lgrEarningsThisYear, Money(identity['earnings'], size: 22, weight: FontWeight.w600)),
               ]),
               const SizedBox(height: AP.s2),
               Align(
@@ -283,7 +283,7 @@ class _AccountFormState extends ConsumerState<_AccountForm> {
   Widget build(BuildContext context) {
     final l = context.l10n;
     return SheetForm(children: [
-      if (widget.existing == null) Text(l.lgrAddNote, style: const TextStyle(color: AP.t2)) else Text(l.lgrRenameNote, style: const TextStyle(color: AP.t2)),
+      if (widget.existing == null) Text(l.lgrAddNote, style: TextStyle(color: AP.t2)) else Text(l.lgrRenameNote, style: TextStyle(color: AP.t2)),
       ApField(label: l.lgrAccountName, controller: _name, autofocus: true, onSubmitted: (_) => _save()),
       if (widget.existing == null)
         PickField<String>(label: l.lgrAccountType, value: _kind, options: {for (final k in _kinds) k: accountKindName(l, k)}, onChanged: (k) => setState(() => _kind = k)),

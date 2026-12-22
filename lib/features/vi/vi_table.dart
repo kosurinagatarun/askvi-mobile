@@ -266,9 +266,16 @@ class ViTableView extends StatelessWidget {
     final shape = classifyViTable(data);
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: AP.s2),
-      child: shape.layout == ViTableLayout.cards
-          ? _Cards(data, shape, onOpen)
-          : _Grid(data, shape, onOpen),
+      child: LayoutBuilder(
+        builder: (context, box) {
+          // On a phone a list never slides sideways: four or more columns, or too many to fit, become
+          // one card per row (owner, 2026-12-22).
+          final cols = data.heads.length;
+          final phone = MediaQuery.sizeOf(context).width < 600;
+          final cards = shape.layout == ViTableLayout.cards || (phone && data.rows.isNotEmpty && (cols >= 4 || cols * 76.0 > box.maxWidth));
+          return cards ? _Cards(data, shape, onOpen) : _Grid(data, shape, onOpen);
+        },
+      ),
     );
   }
 }
@@ -349,7 +356,7 @@ class _Cards extends StatelessWidget {
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Flexible(
+                          Expanded(
                             flex: 4,
                             child: Text(
                               label,
@@ -361,7 +368,7 @@ class _Cards extends StatelessWidget {
                             ),
                           ),
                           const SizedBox(width: AP.s3),
-                          Flexible(
+                          Expanded(
                             flex: 6,
                             child: Align(
                               alignment: AlignmentDirectional.centerEnd,

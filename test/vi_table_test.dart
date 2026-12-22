@@ -49,11 +49,11 @@ void main() {
     expect(opened, ['/app/documents/1']);
   });
 
-  testWidgets('compact table wraps long text and does not scroll sideways', (tester) async {
+  testWidgets('a short table stays a table and wraps long text', (tester) async {
     await pump(
       tester,
-      _t(['Invoice', 'Customer', 'Amount', 'Status'], [
-        ['INV-1002', 'Harrington Consulting Partners International', 'AED 3,150.50', 'Unpaid'],
+      _t(['Customer', 'Amount', 'Status'], [
+        ['Harrington Consulting Partners International', 'AED 3,150.50', 'Unpaid'],
       ]),
     );
     expect(tester.takeException(), isNull);
@@ -62,14 +62,21 @@ void main() {
     expect(find.text('Unpaid'), findsOneWidget);
   });
 
-  testWidgets('a table that cannot fit scrolls sideways', (tester) async {
+  testWidgets('on a phone a wide list becomes cards, never sliding sideways', (tester) async {
+    final opened = <String>[];
     await pump(
       tester,
       _t(['Invoice', 'Customer', 'Issued', 'Due', 'Net', 'VAT', 'Total', 'Status'], [
-        ['INV-1', 'Ashford', '2026-11-01', '2026-12-01', '11,809.52', '590.48', '12,400.00', 'Overdue'],
+        ['[INV-1](/app/invoices/1)', 'Ashford', '2026-11-01', '2026-12-01', '11,809.52', '590.48', '12,400.00', 'Overdue'],
       ]),
+      opened: opened,
     );
     expect(tester.takeException(), isNull);
-    expect(find.byType(SingleChildScrollView).evaluate().length, 2);
+    expect(find.byType(Table), findsNothing);
+    expect(find.byType(SingleChildScrollView).evaluate().length, 1); // only the test's own
+    expect(find.text('12,400.00'), findsOneWidget);
+    expect(find.text('Overdue'), findsOneWidget);
+    await tester.tap(find.text('INV-1'));
+    expect(opened, ['/app/invoices/1']);
   });
 }

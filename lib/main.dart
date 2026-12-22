@@ -9,6 +9,7 @@ import 'core/push.dart';
 import 'features/auth/auth_repository.dart';
 import 'features/referrals/install_referrer.dart';
 import 'core/router.dart';
+import 'design/text_size.dart';
 import 'design/theme.dart';
 import 'design/tokens.dart';
 import 'features/lock/lock_gate.dart';
@@ -87,7 +88,12 @@ class _AskViAppState extends ConsumerState<AskViApp> with WidgetsBindingObserver
         supportedLocales: AppLocalizations.supportedLocales,
         routerConfig: router,
         scaffoldMessengerKey: messengerKey,
-        builder: (_, child) => StatusGate(child: PushGate(child: ReferrerGate(child: LockGate(child: child!)))),
+        builder: (context, child) {
+          final app = StatusGate(child: PushGate(child: ReferrerGate(child: LockGate(child: child!))));
+          if (Localizations.localeOf(context).languageCode == 'ar') return app;
+          final media = MediaQuery.of(context);
+          return MediaQuery(data: media.copyWith(textScaler: SoraSize(media.textScaler)), child: app);
+        },
       ),
     );
   }

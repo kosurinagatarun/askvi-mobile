@@ -20,10 +20,19 @@ class ApPage extends StatelessWidget {
   final List<Widget> actions;
   final bool showSearch;
 
+  /// Empty for a screen opened over a page rather than by the router: it has no tabs.
+  static String _ownLocation(BuildContext context) {
+    // Only a screen the router put there is a Page; one pushed by hand has no address of its own.
+    if (GoRouter.maybeOf(context) == null || ModalRoute.of(context)?.settings is! Page) return '';
+    return GoRouterState.of(context).matchedLocation;
+  }
+
   @override
   Widget build(BuildContext context) {
     if (ScreenSize.of(context) == ScreenSize.phone) {
-      final location = GoRouter.maybeOf(context)?.routeInformationProvider.value.uri.path ?? '';
+      // This page's own address, not the app's current one: a page kept underneath (opened before
+      // the one on top) would otherwise highlight the tab of the page above it.
+      final location = _ownLocation(context);
       final tabs = subTabsFor(location);
       return Scaffold(
         backgroundColor: Colors.transparent,

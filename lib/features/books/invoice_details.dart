@@ -15,6 +15,7 @@ import 'books_screens.dart' show showCustomerForm;
 import 'forms.dart' show PickField, isoDay;
 import 'ledger_screens.dart' show showProductForm;
 import 'money.dart';
+import 'sales_more.dart' show showSupplierForm;
 
 // What the website's invoice editor has beyond amounts, for the app: the saved product of a line, the customer's
 // details, and the company's industry / custom invoice fields (invoice level and per line).
@@ -445,6 +446,32 @@ Future<Json?> showCustomerPicker(BuildContext context, String companyId, {bool t
         return added;
       },
       byHand: typed ? (text) => text.isEmpty ? null : (l.saleUse(text), null, {'legalName': text}) : null,
+      row: (c, onTap) => ApRow(title: '${c['legalName']}', subtitle: '${c['email'] ?? ''}'.isEmpty ? null : '${c['email']}', trailing: const SizedBox.shrink(), onTap: onTap),
+    );
+  },
+);
+
+/// The saved suppliers on a full page. A name can also be used as written: it comes back without an id.
+Future<Json?> showSupplierPicker(BuildContext context, String companyId) => showApForm<Json>(
+  context,
+  title: context.l10n.salesAddSupplier,
+  builder: (context) {
+    final l = context.l10n;
+    return _PickPage(
+      path: sharedBooks(companyId, 'contacts?role=supplier&limit=200'),
+      rows: 'contacts',
+      where: (c) => c['status'] != 'archived' && c['roles'] != 'customer',
+      text: (c) => '${c['legalName']} ${c['email']} ${c['phone']} ${c['trn']}',
+      hint: l.saleTypeName,
+      heading: l.navSuppliers,
+      none: l.salesNoSuppliers,
+      addLabel: l.spendNewSupplier,
+      onAdd: (context) async {
+        Json? added;
+        await showSupplierForm(context, companyId, onSaved: (contact) => added = contact);
+        return added;
+      },
+      byHand: (text) => text.length < 2 ? null : (l.saleUse(text), null, {'legalName': text}),
       row: (c, onTap) => ApRow(title: '${c['legalName']}', subtitle: '${c['email'] ?? ''}'.isEmpty ? null : '${c['email']}', trailing: const SizedBox.shrink(), onTap: onTap),
     );
   },

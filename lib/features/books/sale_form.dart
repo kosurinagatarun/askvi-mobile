@@ -359,15 +359,18 @@ class _CardHead extends StatelessWidget {
 
 /// The customer of the document: "Add customer +" until one is chosen, then the name and details.
 class CustomerCard extends StatelessWidget {
-  const CustomerCard({super.key, required this.name, this.record, required this.onTap});
+  const CustomerCard({super.key, required this.name, this.record, this.supplier = false, required this.onTap});
+
+  /// The same card for the supplier of a bill or expense.
+  final bool supplier;
   final String name;
   final Json? record;
   final VoidCallback onTap;
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    if (name.trim().isEmpty) return AddCard(l.addCustomer, onTap: onTap);
-    return SaleCard(icon: TI.customers, title: l.saleCustomer, value: name, more: record == null ? null : CustomerSummary(customer: record!), onTap: onTap);
+    if (name.trim().isEmpty) return AddCard(supplier ? l.salesAddSupplier : l.addCustomer, onTap: onTap);
+    return SaleCard(icon: TI.customers, title: supplier ? l.supplierName : l.saleCustomer, value: name, more: record == null ? null : CustomerSummary(customer: record!), onTap: onTap);
   }
 }
 
@@ -383,15 +386,69 @@ class ItemsCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    if (lines.isEmpty) return AddCard(l.addProduct, onTap: onAdd);
+    return RowsCard(
+      title: l.saleItemsCount(lines.length),
+      addFirst: l.addProduct,
+      addMore: l.saleAnother,
+      onAdd: onAdd,
+      totals: totals,
+      rows: [for (final line in lines) _row(l, line)],
+    );
+  }
+
+  Widget _row(AppLocalizations l, SaleLine line) {
+    final description = line.description.text.trim();
+    final title = line.productName ?? description;
+    return itemRow(
+      key: ObjectKey(line),
+      title: title.isEmpty ? l.invProduct : title,
+      under: [
+        if (description.isNotEmpty && description != title) description,
+        line.ready ? '${line.quantity.text.trim()} × ${money(filsOf(line.amount!), currency)}, ${vatName(l, line.vat)}' : l.saleItemNeeds,
+      ],
+      amount: line.ready ? saleAmount(line.net, currency) : null,
+      onTap: () => onOpen(line),
+    );
+  }
+}
+
+/// One item: its name, the working under it, its amount, and a tap to change it.
+Widget itemRow({Key? key, required String title, required List<String> under, Widget? amount, required VoidCallback onTap}) => ApRow(
+  key: key,
+  title: title,
+  subtitle: under.join('\n'),
+  trailing: Row(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      if (amount != null) Flexible(child: FittedBox(fit: BoxFit.scaleDown, alignment: AlignmentDirectional.centerStart, child: amount)),
+      const SizedBox(width: 6),
+      Icon(TI.chevronForward, size: 18, color: AP.t3),
+    ],
+  ),
+  onTap: onTap,
+);
+
+/// The items of any document: "Add ... +" until there is one, then the rows, "Add another", and the amounts under them.
+class RowsCard extends StatelessWidget {
+  const RowsCard({super.key, required this.title, required this.addFirst, required this.addMore, required this.rows, required this.onAdd, this.totals = const []});
+  final String title;
+  final String addFirst;
+  final String addMore;
+  final List<Widget> rows;
+  final VoidCallback? onAdd;
+  final List<(String, Widget)> totals;
+
+  @override
+  Widget build(BuildContext context) {
+    if (rows.isEmpty) return AddCard(addFirst, onTap: onAdd);
     final divider = Divider(height: 1, thickness: 1, color: AP.line);
     return OutlineCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          _CardHead(l.saleItemsCount(lines.length), icon: TI.invoices),
-          for (final line in lines) ...[_row(l, line), divider],
-          _AddRow(l.saleAnother, onTap: onAdd),
+          _CardHead(title, icon: TI.invoices),
+          for (final row in rows) ...[row, divider],
+          _AddRow(addMore, onTap: onAdd),
           if (totals.isNotEmpty) ...[
             divider,
             Padding(
@@ -413,24 +470,6 @@ class ItemsCard extends StatelessWidget {
           ],
         ],
       ),
-    );
-  }
-
-  Widget _row(AppLocalizations l, SaleLine line) {
-    final description = line.description.text.trim();
-    final title = line.productName ?? description;
-    return ApRow(
-      key: ObjectKey(line),
-      title: title.isEmpty ? l.invProduct : title,
-      subtitle: [
-        if (description.isNotEmpty && description != title) description,
-        line.ready ? '${line.quantity.text.trim()} × ${money(filsOf(line.amount!), currency)}, ${vatName(l, line.vat)}' : l.saleItemNeeds,
-      ].join('\n'),
-      trailing: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [if (line.ready) Flexible(child: FittedBox(fit: BoxFit.scaleDown, alignment: AlignmentDirectional.centerStart, child: saleAmount(line.net, currency))), const SizedBox(width: 6), Icon(TI.chevronForward, size: 18, color: AP.t3)],
-      ),
-      onTap: () => onOpen(line),
     );
   }
 }

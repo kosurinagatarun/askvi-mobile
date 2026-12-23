@@ -144,8 +144,8 @@ class PaymentsListScreen extends ConsumerWidget {
   }
 }
 
-Future<bool?> showSupplierForm(BuildContext context, String companyId) =>
-    showApForm<bool>(context, title: context.l10n.salesAddSupplier, builder: (_) => _SupplierForm(companyId));
+Future<bool?> showSupplierForm(BuildContext context, String companyId, {ValueChanged<Json>? onSaved}) =>
+    showApForm<bool>(context, title: context.l10n.salesAddSupplier, builder: (_) => _SupplierForm(companyId, onSaved: onSaved));
 
 /// Purchases → Suppliers: the company's supplier contacts, as Customers does for customers.
 class SuppliersScreen extends ConsumerWidget {
@@ -217,7 +217,10 @@ class SuppliersScreen extends ConsumerWidget {
 }
 
 class _SupplierForm extends ConsumerStatefulWidget {
-  const _SupplierForm(this.companyId, {this.existing});
+  const _SupplierForm(this.companyId, {this.existing, this.onSaved});
+
+  /// The supplier as saved, with the id the server gave it.
+  final ValueChanged<Json>? onSaved;
   final String companyId;
   final Json? existing;
   @override
@@ -289,13 +292,18 @@ class _SupplierFormState extends ConsumerState<_SupplierForm> {
       'trn': _trn.text.trim(),
     };
     final body = {'apiVersion': 'v1', 'contact': contact};
-    final done = await attempt(context, () {
+    Json? saved;
+    final done = await attempt(context, () async {
       final workspace = ref.read(workspaceProvider);
-      return old == null
+      saved = await (old == null
           ? workspace.post(sharedBooks(widget.companyId, 'contacts'), body)
-          : workspace.patch(sharedBooks(widget.companyId, 'contacts/${old['id']}'), body);
+          : workspace.patch(sharedBooks(widget.companyId, 'contacts/${old['id']}'), body));
     });
     if (!mounted) return;
+    if (done) {
+      final record = saved?['contact'];
+      widget.onSaved?.call({...contact, 'id': record is Map ? record['id'] : null});
+    }
     if (done) return Navigator.of(context).pop(true);
     setState(() => _busy = false);
   }

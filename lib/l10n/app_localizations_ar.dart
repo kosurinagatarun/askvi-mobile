@@ -7218,4 +7218,55 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get saleAdd => 'إضافة';
+
+  @override
+  String get spendFor => 'لأي غرض كان؟';
+
+  @override
+  String get spendItem => 'بند';
+
+  @override
+  String get spendAddItem => 'إضافة بند';
+
+  @override
+  String get spendAnother => 'إضافة بند آخر';
+
+  @override
+  String spendItemsCount(int count) {
+    return 'البنود ($count)';
+  }
+
+  @override
+  String get spendNewSupplier => 'إضافة مورد جديد';
+
+  @override
+  String get spendNeedSupplier => 'أضف موردًا أولًا.';
+
+  @override
+  String get spendNeedItem => 'أضف بندًا أولًا.';
+
+  @override
+  String get spendBillDetails => 'تفاصيل فاتورة المورد';
+
+  @override
+  String get spendExpenseDetails => 'تفاصيل المصروف';
+
+  @override
+  String get spendAddNumber => 'أضف رقم الفاتورة أو الإيصال';
+
+  @override
+  String spendNumber(String number) {
+    return 'رقم $number';
+  }
+
+  @override
+  String spendFrom(String account) {
+    return 'مدفوع من $account';
+  }
+
+  @override
+  String get spendVatIn => 'شامل ضريبة 5%';
+
+  @override
+  String get spendVatAdded => 'تضاف ضريبة 5%';
 }

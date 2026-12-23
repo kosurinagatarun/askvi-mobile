@@ -3859,5 +3859,41 @@
   "saleNeedCustomer": "Add a customer first.",
   "saleNeedItem": "Add a product or service first.",
   "saleItemNeeds": "Enter a description, a quantity and a price.",
-  "saleAdd": "Add"
+  "saleAdd": "Add",
+  "spendFor": "What was it for?",
+  "spendItem": "Item",
+  "spendAddItem": "Add item",
+  "spendAnother": "Add another item",
+  "spendItemsCount": "Items ({count})",
+  "@spendItemsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "spendNewSupplier": "Add new supplier",
+  "spendNeedSupplier": "Add a supplier first.",
+  "spendNeedItem": "Add an item first.",
+  "spendBillDetails": "Bill details",
+  "spendExpenseDetails": "Expense details",
+  "spendAddNumber": "Add their invoice or receipt number",
+  "spendNumber": "No. {number}",
+  "@spendNumber": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "spendFrom": "Paid from {account}",
+  "@spendFrom": {
+    "placeholders": {
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "spendVatIn": "5% VAT included",
+  "spendVatAdded": "5% VAT added"
 }

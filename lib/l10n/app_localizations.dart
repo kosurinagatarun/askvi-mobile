@@ -12954,6 +12954,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add'**
   String get saleAdd;
+
+  /// No description provided for @spendFor.
+  ///
+  /// In en, this message translates to:
+  /// **'What was it for?'**
+  String get spendFor;
+
+  /// No description provided for @spendItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Item'**
+  String get spendItem;
+
+  /// No description provided for @spendAddItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Add item'**
+  String get spendAddItem;
+
+  /// No description provided for @spendAnother.
+  ///
+  /// In en, this message translates to:
+  /// **'Add another item'**
+  String get spendAnother;
+
+  /// No description provided for @spendItemsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Items ({count})'**
+  String spendItemsCount(int count);
+
+  /// No description provided for @spendNewSupplier.
+  ///
+  /// In en, this message translates to:
+  /// **'Add new supplier'**
+  String get spendNewSupplier;
+
+  /// No description provided for @spendNeedSupplier.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a supplier first.'**
+  String get spendNeedSupplier;
+
+  /// No description provided for @spendNeedItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an item first.'**
+  String get spendNeedItem;
+
+  /// No description provided for @spendBillDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Bill details'**
+  String get spendBillDetails;
+
+  /// No description provided for @spendExpenseDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense details'**
+  String get spendExpenseDetails;
+
+  /// No description provided for @spendAddNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Add their invoice or receipt number'**
+  String get spendAddNumber;
+
+  /// No description provided for @spendNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'No. {number}'**
+  String spendNumber(String number);
+
+  /// No description provided for @spendFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid from {account}'**
+  String spendFrom(String account);
+
+  /// No description provided for @spendVatIn.
+  ///
+  /// In en, this message translates to:
+  /// **'5% VAT included'**
+  String get spendVatIn;
+
+  /// No description provided for @spendVatAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'5% VAT added'**
+  String get spendVatAdded;
 }
 
 class _AppLocalizationsDelegate

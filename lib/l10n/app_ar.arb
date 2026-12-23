@@ -2179,5 +2179,20 @@
   "saleNeedCustomer": "أضف عميلًا أولًا.",
   "saleNeedItem": "أضف منتجًا أو خدمة أولًا.",
   "saleItemNeeds": "أدخل الوصف والكمية والسعر.",
-  "saleAdd": "إضافة"
+  "saleAdd": "إضافة",
+  "spendFor": "لأي غرض كان؟",
+  "spendItem": "بند",
+  "spendAddItem": "إضافة بند",
+  "spendAnother": "إضافة بند آخر",
+  "spendItemsCount": "البنود ({count})",
+  "spendNewSupplier": "إضافة مورد جديد",
+  "spendNeedSupplier": "أضف موردًا أولًا.",
+  "spendNeedItem": "أضف بندًا أولًا.",
+  "spendBillDetails": "تفاصيل فاتورة المورد",
+  "spendExpenseDetails": "تفاصيل المصروف",
+  "spendAddNumber": "أضف رقم الفاتورة أو الإيصال",
+  "spendNumber": "رقم {number}",
+  "spendFrom": "مدفوع من {account}",
+  "spendVatIn": "شامل ضريبة 5%",
+  "spendVatAdded": "تضاف ضريبة 5%"
 }

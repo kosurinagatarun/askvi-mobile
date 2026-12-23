@@ -17,8 +17,11 @@ import '../workspace/parts.dart';
 import '../workspace/workspace.dart';
 import 'books_screens.dart';
 import 'forms.dart';
+import 'invoice_details.dart' show showSupplierPicker;
 import 'money.dart';
 import 'open_period.dart';
+import 'sale_form.dart';
+import 'spend_form.dart';
 import 'sales_actions.dart';
 import '../legal/ai_consent.dart';
 
@@ -246,34 +249,6 @@ Future<void> _severalReceipts(BuildContext context, WidgetRef ref, String compan
   }
 }
 
-/// One line of a bill or expense, as the website's editor has them.
-class _SpendLine {
-  _SpendLine();
-  final description = TextEditingController();
-  final quantity = TextEditingController(text: '1');
-  final price = TextEditingController();
-  String category = 'Other';
-  String vat = 'standard';
-  bool inclusive = true;
-
-  /// Whole quantities only: the books refuse 1.5 on a bill, as the website does.
-  int? get count {
-    final typed = cleanPrice(quantity.text);
-    final n = typed == null ? null : num.parse(typed);
-    return n != null && n == n.roundToDouble() && n >= 1 && n <= 1000000 ? n.toInt() : null;
-  }
-
-  String? get amount => cleanPrice(price.text);
-  bool get ready => description.text.trim().isNotEmpty && count != null && amount != null && filsOf(amount!) > 0;
-  (int, int) amounts(int rate) => ready ? spendLineAmounts(count!, filsOf(amount!), vat, inclusive, rate) : (0, 0);
-
-  void dispose() {
-    description.dispose();
-    quantity.dispose();
-    price.dispose();
-  }
-}
-
 class NewSpendScreen extends ConsumerStatefulWidget {
   const NewSpendScreen(this.kind, {super.key, this.editId, this.scan = false});
 
@@ -288,9 +263,12 @@ class NewSpendScreen extends ConsumerStatefulWidget {
 }
 
 class _NewSpendScreenState extends ConsumerState<NewSpendScreen> {
-  final _supplier = TextEditingController();
-  final _reference = TextEditingController();
-  final _lines = [_SpendLine()];
+  String _supplier = '';
+
+  /// The saved supplier that was chosen; null for a name typed or read from a receipt.
+  Json? _supplierRecord;
+  String _reference = '';
+  final _lines = <SpendLine>[];
   final _once = OnceKey();
   DateTime _date = DateTime.now();
   int _dueDays = 30;
@@ -327,8 +305,8 @@ class _NewSpendScreenState extends ConsumerState<NewSpendScreen> {
     _revision = revision;
     _rate = (payload['standardRateBasisPoints'] as num?)?.toInt() ?? 500;
     _opening = payload['opening'];
-    _supplier.text = '${payload['supplierName'] ?? ''}';
-    _reference.text = '${payload['supplierInvoiceNumber'] ?? ''}';
+    _supplier = '${payload['supplierName'] ?? ''}';
+    _reference = '${payload['supplierInvoiceNumber'] ?? ''}';
     final lines = rowsOf(payload['lines']);
     if (lines.isNotEmpty) {
       for (final line in _lines) {
@@ -338,7 +316,7 @@ class _NewSpendScreenState extends ConsumerState<NewSpendScreen> {
         ..clear()
         ..addAll([
           for (final row in lines)
-            _SpendLine()
+            SpendLine()
               ..description.text = '${row['description'] ?? ''}'
               ..quantity.text = '${row['quantity'] ?? 1}'
               ..price.text = plainAmount((row['unitMinor'] as num?) ?? 0)
@@ -366,8 +344,6 @@ class _NewSpendScreenState extends ConsumerState<NewSpendScreen> {
 
   @override
   void dispose() {
-    _supplier.dispose();
-    _reference.dispose();
     for (final line in _lines) {
       line.dispose();
     }
@@ -394,12 +370,16 @@ class _NewSpendScreenState extends ConsumerState<NewSpendScreen> {
       final found = (answer['extraction'] as Map?) ?? const {};
       Object? value(String field) => (found[field] as Map?)?['value'];
       if (!mounted) return;
-      final line = _lines.first;
       setState(() {
-        if (value('supplierName') case final String name) _supplier.text = name;
-        if (value('invoiceNumber') case final String number) _reference.text = cleanReference(number);
-        if (value('lineDescription') case final String text) line.description.text = text;
-        if (value('grossMinor') case final num gross when gross > 0) {
+        if (value('supplierName') case final String name) {
+          _supplier = name;
+          _supplierRecord = null;
+        }
+        if (value('invoiceNumber') case final String number) _reference = cleanReference(number);
+        if (_lines.isEmpty && (value('lineDescription') is String || value('grossMinor') is num)) _lines.add(SpendLine());
+        final line = _lines.firstOrNull;
+        if (value('lineDescription') case final String text) line?.description.text = text;
+        if (value('grossMinor') case final num gross when gross > 0 && line != null) {
           line.price.text = plainAmount(gross);
           line.quantity.text = '1';
           line.inclusive = true;
@@ -409,7 +389,7 @@ class _NewSpendScreenState extends ConsumerState<NewSpendScreen> {
         final currency = found['documentCurrency'];
         _foreign = currency is String && currency != 'AED' ? currency : null;
         if (value('issueDate') case final String day) _date = DateTime.tryParse(day) ?? _date;
-        if (found['category'] case final String category when expenseCategories.contains(category)) line.category = category;
+        if (found['category'] case final String category when expenseCategories.contains(category)) line?.category = category;
       });
     });
     if (mounted) setState(() => _reading = false);
@@ -421,11 +401,11 @@ class _NewSpendScreenState extends ConsumerState<NewSpendScreen> {
   Future<void> _save(Company company, String? account) async {
     if (_busy) return;
     final l = context.l10n;
-    final supplier = _supplier.text.trim();
-    final reference = _reference.text.trim();
-    if (supplier.length < 2 || _lines.any((line) => !line.ready)) {
-      return setState(() => _error = _lines.any((line) => line.amount != null && line.count == null) ? l.spendWholeQuantity : l.spendIncomplete);
-    }
+    final supplier = _supplier.trim();
+    final reference = _reference.trim();
+    if (supplier.length < 2) return setState(() => _error = l.spendNeedSupplier);
+    if (_lines.isEmpty) return setState(() => _error = l.spendNeedItem);
+    if (_lines.any((line) => !line.ready)) return setState(() => _error = _lines.any((line) => line.badQuantity) ? l.spendWholeQuantity : l.spendIncomplete);
     if (!RegExp(r'^[A-Za-z0-9-]{2,30}$').hasMatch(reference)) return setState(() => _error = l.referenceRule);
     if (!_bill && account == null) return setState(() => _error = l.chooseAccount);
     var net = 0, tax = 0;
@@ -472,7 +452,8 @@ class _NewSpendScreenState extends ConsumerState<NewSpendScreen> {
     final workspace = ref.read(workspaceProvider);
     String? id;
     await attempt(context, () async {
-      final partyId = await _supplierId(workspace, company.id, supplier, _lines.first.category);
+      // Chosen from the list: that very supplier. Otherwise the one with this name, or a new one.
+      final partyId = _supplierRecord?['id'] as String? ?? await _supplierId(workspace, company.id, supplier, _lines.first.category);
       if (widget.editId case final editing?) {
         await workspace.patch(sharedBooks(company.id, 'spend/$editing/draft'), {
           'apiVersion': 'v1',
@@ -568,68 +549,43 @@ class _NewSpendScreenState extends ConsumerState<NewSpendScreen> {
     );
   }
 
-  Widget _lineCard(AppLocalizations l, _SpendLine line, ValueChanged<String> changed) => OutlineCard(
-    key: ObjectKey(line),
-    padding: const EdgeInsets.all(14),
-    child: Column(
-      children: [
-        ApTextField(controller: line.description, onChanged: changed, maxLength: 500, decoration: InputDecoration(labelText: l.lineDescription, counterText: '')),
-        const SizedBox(height: AP.s2),
-        PickField<String>(
-          label: l.categoryLabel,
-          value: line.category,
-          options: {for (final c in expenseCategories) c: c},
-          onChanged: (c) => setState(() => line.category = c),
-        ),
-        Row(
-          children: [
-            SizedBox(
-              width: 88,
-              child: ApTextField(controller: line.quantity, onChanged: changed, keyboardType: TextInputType.number, decoration: InputDecoration(labelText: l.lineQuantity)),
-            ),
-            const SizedBox(width: AP.s2),
-            Expanded(
-              child: ApTextField(
-                controller: line.price,
-                onChanged: changed,
-                keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                decoration: InputDecoration(labelText: '${l.linePrice} (AED)'),
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: AP.s2),
-        Row(
-          children: [
-            Expanded(
-              child: PickField<String>(
-                label: l.vatLabel,
-                value: line.vat,
-                options: {'standard': l.vatStandard, 'zero_rated': l.vatZero, 'exempt': l.vatExempt, 'out_of_scope': l.vatOutOfScope},
-                onChanged: (v) => setState(() => line.vat = v),
-              ),
-            ),
-            if (_lines.length > 1)
-              IconButton(
-                tooltip: l.removeLine,
-                icon: const Icon(TI.trash),
-                onPressed: () {
-                  setState(() => _lines.remove(line));
-                  WidgetsBinding.instance.addPostFrameCallback((_) => line.dispose());
-                },
-              ),
-          ],
-        ),
-        if (line.vat == 'standard')
-          SwitchListTile(
-            contentPadding: EdgeInsets.zero,
-            title: Text(l.amountIncludesVat),
-            value: line.inclusive,
-            onChanged: (v) => setState(() => line.inclusive = v),
-          ),
+  /// An item was added, changed or removed: the amounts follow.
+  Future<void> _changed(Future<bool> work) async {
+    if (await work && mounted) setState(() => _error = null);
+  }
+
+  /// Their number, the date, and when it is due or where it was paid from, on a page of their own.
+  Future<void> _details(Map<String, String> accounts, String? current) async {
+    final l = context.l10n;
+    var date = _date, due = _dueDays, reference = _reference;
+    var account = current;
+    final save = await showSaleDetails(
+      context,
+      title: _bill ? l.spendBillDetails : l.spendExpenseDetails,
+      fields: (context, set) => [
+        _TextOnce(label: l.supplierReference, value: reference, onChanged: (v) => reference = v),
+        DateField(label: l.dateLabel, value: date, onChanged: (d) => set(() => date = d)),
+        if (_bill)
+          PickField<int>(
+            label: l.paymentDue,
+            value: due,
+            options: {0: l.dueOnReceipt, 7: l.inDays(7), 14: l.inDays(14), 30: l.inDays(30), if (![0, 7, 14, 30].contains(due)) due: l.inDays(due)},
+            onChanged: (d) => set(() => due = d),
+          )
+        else
+          PickField<String>(label: l.paidFrom, value: account, options: accounts, onChanged: (c) => set(() => account = c)),
       ],
-    ),
-  );
+    );
+    if (!save || !mounted) return;
+    setState(() {
+      _date = date;
+      _dueDays = due;
+      _reference = reference.trim();
+      // Left alone, the first account stays only a suggestion, as before.
+      if (account != current) _account = account;
+      _error = null;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -641,7 +597,6 @@ class _NewSpendScreenState extends ConsumerState<NewSpendScreen> {
       net += n;
       tax += t;
     }
-    void changed(String _) => setState(() => _error = null);
     Widget form(Company company) {
         final books = ref.watch(remoteProvider('/books/${company.id}')).value;
         final accounts = {for (final a in rowsOf(books?['bank'])) '${a['code']}': '${a['name']}'};
@@ -649,9 +604,12 @@ class _NewSpendScreenState extends ConsumerState<NewSpendScreen> {
         // An account named on the website is kept as a choice.
         if (_account case final kept? when !accounts.containsKey(kept)) accounts[kept] = kept;
         final read = _receipt != null && !_reading && !_notRead;
+        // One step at a time: the supplier first, then the items and the rest.
+        final started = _supplier.trim().isNotEmpty || _lines.isNotEmpty;
         return FormFrame(
           foot: FormFoot(
             error: _error,
+            total: _lines.isEmpty ? null : FootTotal(l.totalWithVat, saleAmount(net + tax, 'AED', foot: true)),
             onCancel: () => context.go('/books/${_bill ? 'bills' : 'expenses'}'),
             main: ApButton(
               widget.editId != null ? l.saveChanges : _bill ? l.saveBill : l.saveExpense,
@@ -724,41 +682,41 @@ class _NewSpendScreenState extends ConsumerState<NewSpendScreen> {
               const SizedBox(height: AP.s3),
               ApCard(child: ApRow(title: l.receiptForeign(currency), icon: TI.help)),
             ],
-            const SizedBox(height: AP.s4),
-            Column(
-              children: [
-                Text(l.totalAmount, style: TextStyle(fontSize: 13, color: AP.t3)),
-                const SizedBox(height: 2),
-                Money(net + tax, size: 30, weight: FontWeight.w600),
-                const SizedBox(height: 2),
-                Text(l.includesVat(money(tax)), style: TextStyle(fontSize: 12.5, color: AP.t3)),
-              ],
+            const SizedBox(height: AP.s3),
+            CustomerCard(
+              supplier: true,
+              name: _supplier,
+              record: _supplierRecord,
+              onTap: () async {
+                final picked = await showSupplierPicker(context, company.id);
+                if (picked == null || !mounted) return;
+                setState(() {
+                  _supplier = '${picked['legalName']}';
+                  _supplierRecord = picked;
+                  _error = null;
+                });
+              },
             ),
-            const SizedBox(height: AP.s4),
-            OutlineCard(
-              padding: const EdgeInsets.all(14),
-              child: SheetForm(
-                children: [
-                  ApTextField(controller: _supplier, onChanged: changed, decoration: InputDecoration(labelText: l.supplierName)),
-                  ApTextField(controller: _reference, onChanged: changed, decoration: InputDecoration(labelText: l.supplierReference)),
-                  DateField(label: l.dateLabel, value: _date, onChanged: (d) => setState(() => _date = d)),
-                  if (_bill)
-                    PickField<int>(
-                      label: l.paymentDue,
-                      value: _dueDays,
-                      options: {0: l.dueOnReceipt, 7: l.inDays(7), 14: l.inDays(14), 30: l.inDays(30), if (![0, 7, 14, 30].contains(_dueDays)) _dueDays: l.inDays(_dueDays)},
-                      onChanged: (d) => setState(() => _dueDays = d),
-                    )
-                  else
-                    PickField<String>(label: l.paidFrom, value: account, options: accounts, onChanged: (c) => setState(() => _account = c)),
-                ],
+            if (started) ...[
+              const SizedBox(height: AP.s3),
+              SpendItemsCard(
+                lines: _lines,
+                rate: _rate,
+                onAdd: _lines.length >= 100 ? null : () => _changed(addSpendLine(context, _lines, rate: _rate)),
+                onOpen: (line) => _changed(editSpendLine(context, _lines, line, rate: _rate)),
+                totals: [(l.netAmount, saleAmount(net, 'AED')), (l.vatLabel, saleAmount(tax, 'AED'))],
               ),
-            ),
-            for (final line in _lines) ...[const SizedBox(height: AP.s3), _lineCard(l, line, changed)],
-            const SizedBox(height: AP.s2),
-            if (_lines.length < 100) Align(alignment: AlignmentDirectional.centerStart, child: AddChip(l.splitLines, onTap: () => setState(() => _lines.add(_SpendLine()..category = _lines.last.category)))),
-            // With one line the figures at the top say it all.
-            if (_lines.length > 1) ...[const SizedBox(height: AP.s2), TotalsCardLite([(l.netAmount, net), (l.vatLabel, tax), (l.totalAmount, net + tax)])],
+              const SizedBox(height: AP.s3),
+              SaleCard(
+                title: _bill ? l.spendBillDetails : l.spendExpenseDetails,
+                value: _reference.isEmpty ? l.spendAddNumber : l.spendNumber(_reference),
+                under: [
+                  l.saleDated(dayText(context, isoDay(_date))),
+                  if (_bill) l.saleDue(dayText(context, isoDay(_date.add(Duration(days: _dueDays < 0 ? 0 : _dueDays))))) else if (accounts[account] case final name?) l.spendFrom(name),
+                ],
+                onTap: () => _details(accounts, account),
+              ),
+            ],
             if (_rate != 500) Text(l.spendRateKept('${_rate / 100}'), style: TextStyle(color: AP.t2, fontSize: 13)),
             if (widget.editId case final editing?) ...[const SizedBox(height: AP.s2), _files(l, company, editing, picker)],
           ],
@@ -805,6 +763,28 @@ class _NewSpendScreenState extends ConsumerState<NewSpendScreen> {
   }
 }
 
+/// A text box that starts with [value] and looks after its own typing.
+class _TextOnce extends StatefulWidget {
+  const _TextOnce({required this.label, required this.value, required this.onChanged});
+  final String label;
+  final String value;
+  final ValueChanged<String> onChanged;
+  @override
+  State<_TextOnce> createState() => _TextOnceState();
+}
+
+class _TextOnceState extends State<_TextOnce> {
+  late final _text = TextEditingController(text: widget.value);
+  @override
+  void dispose() {
+    _text.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => ApTextField(controller: _text, onChanged: widget.onChanged, decoration: InputDecoration(labelText: widget.label));
+}
+
 /// Two choices in one light bar, the current one raised.
 class _Segments extends StatelessWidget {
   const _Segments({required this.labels, required this.selected, required this.onChanged});
@@ -813,7 +793,7 @@ class _Segments extends StatelessWidget {
   final ValueChanged<int> onChanged;
   @override
   Widget build(BuildContext context) => Container(
-    decoration: BoxDecoration(color: AP.surf3, borderRadius: BorderRadius.circular(14)),
+    decoration: BoxDecoration(color: AP.tint2, borderRadius: BorderRadius.circular(14)),
     child: Row(
       children: [
         for (final (i, (icon, label)) in labels.indexed)
@@ -874,35 +854,6 @@ class _ScanWay extends StatelessWidget {
           Text(label, textAlign: TextAlign.center, style: const TextStyle(fontSize: 12.5, height: 1.2, fontWeight: FontWeight.w500)),
         ],
       ),
-    ),
-  );
-}
-
-/// Net, VAT and total under the lines.
-class TotalsCardLite extends StatelessWidget {
-  const TotalsCardLite(this.rows, {super.key});
-  final List<(String, int)> rows;
-  @override
-  Widget build(BuildContext context) => ApCard(
-    padding: const EdgeInsets.all(AP.s4),
-    child: Column(
-      children: [
-        for (final (label, value) in rows)
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 3),
-            child: SizedBox(
-              width: double.infinity,
-              child: Wrap(
-                alignment: WrapAlignment.spaceBetween,
-                spacing: AP.s3,
-                children: [
-                  Text(label, style: TextStyle(color: AP.t2)),
-                  Money(value, bold: true),
-                ],
-              ),
-            ),
-          ),
-      ],
     ),
   );
 }

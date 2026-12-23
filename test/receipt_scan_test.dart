@@ -82,7 +82,7 @@ void main() {
         await ws.tap(t, find.text(label));
         expect(phone.used, [how]);
         expect(find.text('Harrington Stationery LLC'), findsOneWidget);
-        expect(find.text('HS-2026-0418'), findsOneWidget);
+        expect(find.text(l.spendNumber('HS-2026-0418')), findsOneWidget);
         expect(find.text(l.receiptNotRead), findsNothing);
       }, variant: TargetPlatformVariant.only(platform));
     }

@@ -7281,4 +7281,55 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get saleAdd => 'Add';
+
+  @override
+  String get spendFor => 'What was it for?';
+
+  @override
+  String get spendItem => 'Item';
+
+  @override
+  String get spendAddItem => 'Add item';
+
+  @override
+  String get spendAnother => 'Add another item';
+
+  @override
+  String spendItemsCount(int count) {
+    return 'Items ($count)';
+  }
+
+  @override
+  String get spendNewSupplier => 'Add new supplier';
+
+  @override
+  String get spendNeedSupplier => 'Add a supplier first.';
+
+  @override
+  String get spendNeedItem => 'Add an item first.';
+
+  @override
+  String get spendBillDetails => 'Bill details';
+
+  @override
+  String get spendExpenseDetails => 'Expense details';
+
+  @override
+  String get spendAddNumber => 'Add their invoice or receipt number';
+
+  @override
+  String spendNumber(String number) {
+    return 'No. $number';
+  }
+
+  @override
+  String spendFrom(String account) {
+    return 'Paid from $account';
+  }
+
+  @override
+  String get spendVatIn => '5% VAT included';
+
+  @override
+  String get spendVatAdded => '5% VAT added';
 }

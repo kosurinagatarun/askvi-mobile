@@ -92,8 +92,10 @@ void main() {
     final fake = await ws.start(t, '/books/bills', fake: Editing()) as Editing;
     await ws.tap(t, find.text('Marina Print House'));
     await ws.tap(t, find.text(l.editLabel));
-    // The bill editor has lines now: the one line's price, VAT included.
+    // The item opens on its own page: its price, VAT included.
+    await ws.tap(t, find.textContaining('1 ×'));
     await t.enterText(field('${l.linePrice} (AED)'), '630');
+    await ws.tap(t, find.widgetWithText(ApButton, l.lightSave));
     await ws.tap(t, find.text(l.saveChanges));
     final (path, body) = fake.patches.single;
     expect(path, endsWith('/spend/b-2/draft'));

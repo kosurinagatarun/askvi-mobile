@@ -14,20 +14,11 @@ import '../workspace/parts.dart';
 import '../workspace/workspace.dart';
 import 'books_screens.dart';
 import 'forms.dart';
-import 'invoice_details.dart' show ProductPickField, productFill;
+import 'invoice_details.dart' show showCustomerPicker;
 import 'money.dart';
+import 'sale_form.dart';
 import '../company/companies.dart';
 import 'sales_actions.dart' show PdfActions, showEmailSheet;
-
-/// A quantity in thousandths, as the website reads it (up to three decimals), or null.
-int? _quantityMilli(Object? quantity) {
-  const arabic = '٠١٢٣٤٥٦٧٨٩';
-  final text = '${quantity ?? ''}'.trim().split('').map((c) => arabic.contains(c) ? '${arabic.indexOf(c)}' : (c == '٫' ? '.' : c)).join();
-  if (!RegExp(r'^(?:0|[1-9]\d{0,6})(?:\.\d{1,3})?$').hasMatch(text)) return null;
-  final parts = text.split('.');
-  final milli = int.parse(parts[0]) * 1000 + (parts.length > 1 ? int.parse(parts[1].padRight(3, '0')) : 0);
-  return milli == 0 || milli > 1000000000 ? null : milli;
-}
 
 /// The website's invoice discount (invoice-discount.ts), spread over the lines in fils. Null when it is not valid.
 Map<int, int>? _spreadDiscount(List<(int base, int milli)> lines, Map discount) {
@@ -68,7 +59,7 @@ int? estimateTotal(Json estimate) {
   final rate = (estimate['standardRateBasisPoints'] as num?)?.toInt() ?? 500;
   final priced = <(Json, int, int)>[];
   for (final line in rowsOf(estimate['lines'])) {
-    final milli = _quantityMilli(line['quantity']);
+    final milli = quantityMilli(line['quantity']);
     final price = cleanPrice('${line['unitPrice']}');
     if ('${line['description'] ?? ''}'.trim().isEmpty || milli == null || price == null) continue;
     priced.add((line, milli, (milli * filsOf(price) + 500) ~/ 1000));
@@ -210,27 +201,6 @@ class EstimatesScreen extends ConsumerWidget {
   }
 }
 
-class _EstLine {
-  _EstLine({this.id, this.productId});
-  final String? id;
-
-  /// The saved product or service this line is linked to (its name is shown).
-  Object? productId;
-  String? productName;
-  final description = TextEditingController();
-  final quantity = TextEditingController(text: '1');
-  final price = TextEditingController();
-  String vat = 'standard';
-
-  bool get ready => description.text.trim().isNotEmpty && _quantityMilli(quantity.text.trim()) != null && cleanPrice(price.text) != null;
-
-  void dispose() {
-    description.dispose();
-    quantity.dispose();
-    price.dispose();
-  }
-}
-
 /// New estimate, or changes to one, with every line and a discount, as the website's estimate editor.
 class EstimateEditor extends ConsumerStatefulWidget {
   const EstimateEditor({super.key, required this.companyId, required this.customers, required this.number, this.estimate, this.emails = const {}});
@@ -257,9 +227,12 @@ class _EstimateEditorState extends ConsumerState<EstimateEditor> {
   late final _notes = TextEditingController(text: '${_old?['notes'] ?? ''}');
   late String? _discountType = (_old?['discount'] as Map?)?['type'] as String?;
   late final _discountValue = TextEditingController(text: '${(_old?['discount'] as Map?)?['value'] ?? ''}');
-  late final List<_EstLine> _lines = [
+  late String _customerName = _customer == null ? '' : widget.customers[_customer] ?? '';
+  late String _customerEmail = widget.emails[_customer] ?? '';
+  late final List<SaleLine> _lines = [
     for (final line in rowsOf(_old?['lines']))
-      _EstLine(id: line['id'] as String?, productId: line['productId'])
+      SaleLine(id: line['id'] as String?, fractions: true)
+        ..productId = line['productId'] as String?
         ..description.text = '${line['description'] ?? ''}'
         ..quantity.text = '${line['quantity'] ?? '1'}'
         ..price.text = '${line['unitPrice'] ?? ''}'
@@ -268,12 +241,6 @@ class _EstimateEditorState extends ConsumerState<EstimateEditor> {
   late bool _showNotes = _notes.text.isNotEmpty;
   bool _busy = false;
   String? _error;
-
-  @override
-  void initState() {
-    super.initState();
-    if (_lines.isEmpty) _lines.add(_EstLine());
-  }
 
   @override
   void dispose() {
@@ -326,7 +293,9 @@ class _EstimateEditorState extends ConsumerState<EstimateEditor> {
   Future<void> _save({bool send = false}) async {
     if (_busy) return;
     final l = context.l10n;
-    if (_customer == null || _lines.any((line) => !line.ready)) return setState(() => _error = l.invoiceIncomplete);
+    if (_customer == null) return setState(() => _error = l.saleNeedCustomer);
+    if (_lines.isEmpty) return setState(() => _error = l.saleNeedItem);
+    if (_lines.any((line) => !line.ready)) return setState(() => _error = l.invoiceIncomplete);
     if (_expiry.isBefore(_issue)) return setState(() => _error = l.estExpiryRule);
     final estimate = _estimate();
     if (_discountType != null && _discountValue.text.trim().isNotEmpty && cleanPrice(_discountValue.text) == null) return setState(() => _error = l.numbersOnly);
@@ -339,7 +308,7 @@ class _EstimateEditorState extends ConsumerState<EstimateEditor> {
     if (!mounted) return;
     if (!done) return setState(() => _busy = false);
     if (send) {
-      final email = widget.emails[_customer] ?? '';
+      final email = _customerEmail;
       await showEmailSheet(
         context,
         companyId: widget.companyId,
@@ -354,88 +323,45 @@ class _EstimateEditorState extends ConsumerState<EstimateEditor> {
     Navigator.of(context).pop(true);
   }
 
-  Widget _lineCard(AppLocalizations l, _EstLine line, ValueChanged<String> changed) => OutlineCard(
-    key: ObjectKey(line),
-    padding: const EdgeInsets.all(14),
-    child: Column(
-      children: [
-        ProductPickField(
-          companyId: widget.companyId,
-          name: line.productId == null ? null : (line.productName ?? l.invProduct),
-          onPicked: (item) {
-            final fill = productFill(item);
-            setState(() {
-              line.productId = fill.productId;
-              line.productName = fill.name;
-              line.description.text = fill.description;
-              if (fill.price.isNotEmpty) line.price.text = fill.price;
-              line.vat = fill.vat;
-              _error = null;
-            });
-          },
-          onClear: () => setState(() {
-            line.productId = null;
-            line.productName = null;
-          }),
-        ),
-        const SizedBox(height: AP.s2),
-        ApTextField(controller: line.description, onChanged: changed, maxLength: 500, decoration: InputDecoration(labelText: l.lineDescription, counterText: '')),
-        const SizedBox(height: AP.s2),
-        Row(
-          children: [
-            SizedBox(
-              width: 88,
-              child: ApTextField(
-                controller: line.quantity,
-                onChanged: changed,
-                keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                decoration: InputDecoration(labelText: l.lineQuantity),
-              ),
-            ),
-            const SizedBox(width: AP.s2),
-            Expanded(
-              child: ApTextField(
-                controller: line.price,
-                onChanged: changed,
-                keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                decoration: InputDecoration(labelText: '${l.linePrice} (AED)'),
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: AP.s2),
-        Row(
-          children: [
-            Expanded(
-              child: PickField<String>(
-                label: l.vatLabel,
-                value: line.vat,
-                options: {'standard': l.vatStandard, 'zero_rated': l.vatZero, 'exempt': l.vatExempt},
-                onChanged: (v) => setState(() => line.vat = v),
-              ),
-            ),
-            if (_lines.length > 1)
-              IconButton(
-                tooltip: l.removeLine,
-                icon: const Icon(TI.trash),
-                onPressed: () {
-                  setState(() => _lines.remove(line));
-                  WidgetsBinding.instance.addPostFrameCallback((_) => line.dispose());
-                },
-              ),
-          ],
-        ),
+  /// An item was added, changed or removed: the amounts follow.
+  Future<void> _changed(Future<bool> work) async {
+    if (await work && mounted) setState(() => _error = null);
+  }
+
+  /// The dates and terms, on a page of their own.
+  Future<void> _details() async {
+    final l = context.l10n;
+    var issue = _issue, expiry = _expiry, terms = _paymentTerms;
+    final save = await showSaleDetails(
+      context,
+      title: l.saleEstimateDetails,
+      fields: (context, set) => [
+        DateField(label: l.dateLabel, value: issue, onChanged: (d) => set(() => issue = d)),
+        DateField(label: l.estValidUntil, value: expiry, onChanged: (d) => set(() => expiry = d)),
+        PickField<String>(label: l.estPaymentTerms, value: terms, options: {for (final t in _terms.keys) t: _termsName(l, t)}, onChanged: (t) => set(() => terms = t)),
       ],
-    ),
-  );
+    );
+    if (!save || !mounted) return;
+    setState(() {
+      _issue = issue;
+      _expiry = expiry;
+      _paymentTerms = terms;
+      _error = null;
+    });
+  }
+
+  String _termsName(AppLocalizations l, String terms) => _terms[terms] == 0 ? l.dueOnReceipt : l.inDays(_terms[terms]!);
 
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    if (widget.customers.isEmpty) return SheetForm(children: [Text(l.addCustomerFirst)]);
+    nameLines(_lines, rowsOf(ref.watch(remoteProvider(sharedBooks(widget.companyId, 'items?limit=200'))).value?['items']));
     void changed(String _) => setState(() => _error = null);
     final total = estimateTotal(_estimate());
-    final customers = {...widget.customers, if (_customer != null && !widget.customers.containsKey(_customer)) _customer!: _customer!};
+    final net = _lines.fold(0, (sum, line) => sum + line.net);
+    final vat = _lines.fold(0, (sum, line) => sum + vatOf(line.net, line.vat));
+    // One step at a time: the customer first, then the products and the rest.
+    final started = _customer != null || _lines.isNotEmpty;
     return SheetForm(
       card: false,
       foot: FormFoot(
@@ -445,32 +371,36 @@ class _EstimateEditorState extends ConsumerState<EstimateEditor> {
         main: ApButton(l.lightSaveSendEstimate, loading: _busy, onPressed: () => _save(send: true)),
       ),
       children: [
-        OutlineCard(
-          padding: const EdgeInsets.all(14),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              PickField<String>(label: l.customerName, value: _customer, options: customers, onChanged: (c) => setState(() => _customer = c)),
-              const SizedBox(height: AP.s3),
-              DateField(label: l.dateLabel, value: _issue, onChanged: (d) => setState(() => _issue = d)),
-              const SizedBox(height: AP.s3),
-              DateField(label: l.estValidUntil, value: _expiry, onChanged: (d) => setState(() => _expiry = d)),
-              const SizedBox(height: AP.s3),
-              PickField<String>(
-                label: l.estPaymentTerms,
-                value: _paymentTerms,
-                options: {for (final entry in _terms.entries) entry.key: entry.value == 0 ? l.dueOnReceipt : l.inDays(entry.value)},
-                onChanged: (t) => setState(() => _paymentTerms = t),
-              ),
+        CustomerCard(
+          name: _customer == null ? '' : (_customerName.isEmpty ? l.saleCustomer : _customerName),
+          onTap: () async {
+            final picked = await showCustomerPicker(context, widget.companyId);
+            if (picked == null || !mounted) return;
+            setState(() {
+              _customer = picked['id'] as String?;
+              _customerName = '${picked['legalName']}';
+              _customerEmail = '${picked['email'] ?? ''}';
+              _error = null;
+            });
+          },
+        ),
+        if (started) ...[
+          ItemsCard(
+            lines: _lines,
+            currency: 'AED',
+            onAdd: _lines.length >= 200 ? null : () => _changed(addSaleLine(context, _lines, companyId: widget.companyId, fractions: true)),
+            onOpen: (line) => _changed(editSaleLine(context, _lines, line, companyId: widget.companyId)),
+            totals: [
+              if (_discountType == null) ...[(l.netAmount, saleAmount(net, 'AED')), (l.vatLabel, saleAmount(vat, 'AED'))],
             ],
           ),
-        ),
-        ApSectionTitle(l.productsAndServices),
-        for (final line in _lines) _lineCard(l, line, changed),
-        Align(
-          alignment: AlignmentDirectional.centerStart,
-          child: ApButton(l.addLine, icon: TI.plus, kind: BtnKind.ghost, block: false, onPressed: _lines.length >= 200 ? null : () => setState(() => _lines.add(_EstLine()))),
-        ),
+          SaleCard(
+            title: l.saleEstimateDetails,
+            value: l.saleValid(dayText(context, isoDay(_expiry))),
+            under: [l.saleDated(dayText(context, isoDay(_issue))), '${l.estPaymentTerms}: ${_termsName(l, _paymentTerms)}'],
+            onTap: _details,
+          ),
+        ],
         if (_discountType != null) ...[
           PickField<String>(
             label: l.discountLabel,
@@ -486,7 +416,7 @@ class _EstimateEditorState extends ConsumerState<EstimateEditor> {
           ),
         ],
         if (_showNotes) ApTextField(controller: _notes, minLines: 2, maxLines: 4, maxLength: 1000, decoration: InputDecoration(labelText: l.invoiceNotes, counterText: '')),
-        if (!_showNotes || _discountType == null) ...[
+        if (started && (!_showNotes || _discountType == null)) ...[
           ApSectionTitle(l.addIfNeeded),
           Wrap(
             spacing: AP.s2,

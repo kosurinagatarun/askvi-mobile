@@ -18,9 +18,10 @@ import '../vi/vi_chat.dart' show newViId;
 import '../workspace/parts.dart';
 import '../workspace/workspace.dart';
 import 'forms.dart' show DateField, PickField, isoDay;
-import 'invoice_details.dart' show ProductPickField, productFill;
+import 'invoice_details.dart' show showCustomerPicker;
 import 'invoice_screens.dart' show TotalsCard;
 import 'money.dart';
+import 'sale_form.dart';
 import 'sales_actions.dart' show fileSaverProvider, fileSharerProvider, pdfWait, showEmailSheet;
 
 const _methods = ['cash', 'card', 'bank_transfer', 'cheque'];
@@ -97,37 +98,6 @@ class ReceiptsScreen extends ConsumerWidget {
   }
 }
 
-class _Line {
-  final description = TextEditingController();
-  final quantity = TextEditingController(text: '1');
-  final price = TextEditingController();
-  String vat = 'standard';
-
-  /// The saved product or service picked for this line (shown by name; the receipt keeps the description and price).
-  String? productName;
-
-  num? get typedQuantity {
-    final text = cleanPrice(quantity.text);
-    return text == null ? null : num.parse(text);
-  }
-
-  int? get count {
-    final typed = typedQuantity;
-    return typed != null && typed == typed.roundToDouble() ? typed.toInt() : null;
-  }
-
-  bool get fractional => typedQuantity != null && count == null;
-  String? get amount => cleanPrice(price.text);
-  bool get ready => description.text.trim().isNotEmpty && (count ?? 0) > 0 && amount != null;
-  int get net => ready ? count! * filsOf(amount!) : 0;
-
-  void dispose() {
-    description.dispose();
-    quantity.dispose();
-    price.dispose();
-  }
-}
-
 class NewReceiptScreen extends ConsumerStatefulWidget {
   const NewReceiptScreen({super.key});
   @override
@@ -135,9 +105,10 @@ class NewReceiptScreen extends ConsumerStatefulWidget {
 }
 
 class _NewReceiptScreenState extends ConsumerState<NewReceiptScreen> {
-  final _customer = TextEditingController();
+  String _customer = '';
+  Json? _customerRecord;
   final _notes = TextEditingController();
-  final _lines = [_Line()];
+  final _lines = <SaleLine>[];
   DateTime _date = DateTime.now();
   String _currency = 'AED';
   String _method = 'cash';
@@ -152,7 +123,6 @@ class _NewReceiptScreenState extends ConsumerState<NewReceiptScreen> {
 
   @override
   void dispose() {
-    _customer.dispose();
     _notes.dispose();
     for (final line in _lines) {
       line.dispose();
@@ -164,10 +134,12 @@ class _NewReceiptScreenState extends ConsumerState<NewReceiptScreen> {
     if (_busy) return;
     final l = context.l10n;
     if (_lines.any((line) => line.fractional)) return setState(() => _error = l.salesWholeQuantity);
-    if (_customer.text.trim().isEmpty || !_lines.every((line) => line.ready)) return setState(() => _error = l.invoiceIncomplete);
+    if (_customer.trim().isEmpty) return setState(() => _error = l.saleNeedCustomer);
+    if (_lines.isEmpty) return setState(() => _error = l.saleNeedItem);
+    if (!_lines.every((line) => line.ready)) return setState(() => _error = l.invoiceIncomplete);
     if (account == null) return setState(() => _error = l.rcptNoAccount);
     final body = <String, dynamic>{
-      'customerName': _customer.text.trim(),
+      'customerName': _customer.trim(),
       'date': isoDay(_date),
       'paidInto': account,
       'method': _method,
@@ -204,58 +176,55 @@ class _NewReceiptScreenState extends ConsumerState<NewReceiptScreen> {
     final l = context.l10n;
     final net = _lines.fold(0, (sum, line) => sum + line.net);
     final vat = _lines.fold(0, (sum, line) => sum + vatOf(line.net, line.vat));
-    void changed(String _) => setState(() => _error = null);
     return CompanyPage(
       title: l.rcptNew,
       body: (company) {
         final books = ref.watch(remoteProvider('/books/${company.id}')).value;
         final accounts = {for (final a in rowsOf(books?['bank'])) '${a['code']}': '${a['name']}'};
         final account = accounts.containsKey(_account) ? _account : accounts.keys.firstOrNull;
+        // One step at a time: the customer first, then the products and the rest.
+        final started = _customer.isNotEmpty || _lines.isNotEmpty;
         return FormFrame(
           foot: FormFoot(
             error: _error,
-            total: FootTotal(l.totalWithVat, _in(net + vat)),
+            total: _lines.isEmpty ? null : FootTotal(l.totalWithVat, saleAmount(net + vat, _currency, foot: true)),
             second: ApButton(l.lightSave, kind: BtnKind.secondary, onPressed: _busy ? null : () => _save(company, account, send: false)),
             main: ApButton(l.lightSaveSendEstimate, loading: _busy, onPressed: () => _save(company, account, send: true)),
           ),
           children: [
-            OutlineCard(
-              padding: const EdgeInsets.all(14),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  ApTextField(controller: _customer, onChanged: changed, decoration: InputDecoration(labelText: l.customerName)),
-                  Consumer(
-                    builder: (context, ref, _) {
-                      final saved = ref.watch(remoteProvider(sharedBooks(company.id, 'contacts?role=customer&limit=100'))).value;
-                      final typed = _customer.text.trim().toLowerCase();
-                      final matches = rowsOf(saved?['contacts'])
-                          .where((c) => c['status'] != 'archived')
-                          .map((c) => '${c['legalName']}')
-                          .where((name) => name.toLowerCase().contains(typed) && name.toLowerCase() != typed)
-                          .take(4);
-                      return Wrap(spacing: AP.s2, children: [for (final name in matches) ActionChip(label: Text(name), onPressed: () => setState(() => _customer.text = name))]);
-                    },
-                  ),
-                  const SizedBox(height: AP.s3),
-                  DateField(label: l.dateLabel, value: _date, onChanged: (d) => setState(() => _date = d)),
-                  const SizedBox(height: AP.s3),
-                  if (accounts.isEmpty && books != null)
-                    Text(l.rcptNoAccounts, style: TextStyle(color: AP.t2, fontSize: 13))
-                  else
-                    PickField<String>(label: l.paidInto, value: account, options: accounts, onChanged: (v) => setState(() => _account = v)),
-                  const SizedBox(height: AP.s3),
-                  PickField<String>(label: l.rcptMethod, value: _method, options: {for (final m in _methods) m: _methodName(l, m)}, onChanged: (v) => setState(() => _method = v)),
-                ],
+            CustomerCard(
+              name: _customer,
+              record: _customerRecord,
+              onTap: () async {
+                final picked = await showCustomerPicker(context, company.id, typed: true);
+                if (picked == null || !mounted) return;
+                setState(() {
+                  _customer = '${picked['legalName']}';
+                  _customerRecord = picked;
+                  _error = null;
+                });
+              },
+            ),
+            if (started) ...[
+              const SizedBox(height: AP.s3),
+              ItemsCard(
+                lines: _lines,
+                currency: _currency,
+                onAdd: () => _changed(addSaleLine(context, _lines, companyId: company.id, currency: _currency)),
+                onOpen: (line) => _changed(editSaleLine(context, _lines, line, companyId: company.id, currency: _currency)),
+                totals: [(l.netAmount, saleAmount(net, _currency)), (l.vatLabel, saleAmount(vat, _currency))],
               ),
-            ),
-            ApSectionTitle(l.productsAndServices),
-            for (final (n, line) in _lines.indexed) ...[if (n > 0) const SizedBox(height: AP.s2), _lineCard(l, line, changed)],
-            Align(
-              alignment: AlignmentDirectional.centerStart,
-              child: ApButton(l.addLine, icon: TI.plus, kind: BtnKind.ghost, block: false, onPressed: () => setState(() => _lines.add(_Line()))),
-            ),
-            TotalsCard([(l.netAmount, _in(net)), (l.vatLabel, _in(vat))]),
+              const SizedBox(height: AP.s3),
+              SaleCard(
+                title: l.saleReceiptDetails,
+                value: l.saleReceived(dayText(context, isoDay(_date))),
+                under: [
+                  _methodName(l, _method),
+                  if (account != null) l.saleInto(accounts[account]!) else if (books != null) l.rcptNoAccounts,
+                ],
+                onTap: () => _details(accounts, account),
+              ),
+            ],
             if (_currency != 'AED' || _showCurrency) ...[
               const SizedBox(height: AP.s3),
               PickField<String>(label: l.salesCurrency, value: _currency, options: {for (final c in bookCurrencies) c: c}, onChanged: (v) => setState(() => _currency = v)),
@@ -264,7 +233,7 @@ class _NewReceiptScreenState extends ConsumerState<NewReceiptScreen> {
               const SizedBox(height: AP.s3),
               ApTextField(controller: _notes, minLines: 2, maxLines: 4, maxLength: 1000, decoration: InputDecoration(labelText: l.invoiceNotes, counterText: '')),
             ],
-            if (!_showNotes || (_currency == 'AED' && !_showCurrency)) ...[
+            if (started && (!_showNotes || (_currency == 'AED' && !_showCurrency))) ...[
               ApSectionTitle(l.addIfNeeded),
               Wrap(
                 spacing: AP.s2,
@@ -280,74 +249,36 @@ class _NewReceiptScreenState extends ConsumerState<NewReceiptScreen> {
     );
   }
 
-  Widget _in(int fils) => _currency == 'AED' ? Money(fils, bold: true) : Text(money(fils, _currency), textDirection: TextDirection.ltr, style: const TextStyle(fontWeight: FontWeight.w700));
+  /// An item was added, changed or removed: the amounts follow.
+  Future<void> _changed(Future<bool> work) async {
+    if (await work && mounted) setState(() => _error = null);
+  }
 
-  Widget _lineCard(AppLocalizations l, _Line line, ValueChanged<String> changed) => OutlineCard(
-    key: ObjectKey(line),
-    padding: const EdgeInsets.all(14),
-    child: Column(
-      children: [
-        ProductPickField(
-          companyId: ref.read(currentCompanyProvider)!.id,
-          name: line.productName,
-          onPicked: (item) {
-            final fill = productFill(item);
-            setState(() {
-              line.productName = fill.name;
-              line.description.text = fill.description;
-              if (fill.price.isNotEmpty) line.price.text = fill.price;
-              line.vat = fill.vat;
-              _error = null;
-            });
-          },
-          onClear: () => setState(() => line.productName = null),
-        ),
-        const SizedBox(height: AP.s2),
-        ApTextField(controller: line.description, onChanged: changed, maxLength: 500, decoration: InputDecoration(labelText: l.lineDescription, counterText: '')),
-        const SizedBox(height: AP.s2),
-        Row(
-          children: [
-            SizedBox(
-              width: 88,
-              child: ApTextField(controller: line.quantity, onChanged: changed, keyboardType: const TextInputType.numberWithOptions(decimal: true), decoration: InputDecoration(labelText: l.lineQuantity)),
-            ),
-            const SizedBox(width: AP.s2),
-            Expanded(
-              child: ApTextField(controller: line.price, onChanged: changed, keyboardType: const TextInputType.numberWithOptions(decimal: true), decoration: InputDecoration(labelText: '${l.linePrice} ($_currency)')),
-            ),
-          ],
-        ),
-        const SizedBox(height: AP.s2),
-        Row(
-          children: [
-            Expanded(
-              child: ApDropdown<String>(
-                initialValue: line.vat,
-                isExpanded: true,
-                icon: const Icon(TI.selector, size: 18),
-                decoration: InputDecoration(labelText: l.vatLabel),
-                items: [
-                  DropdownMenuItem(value: 'standard', child: Text(l.vatStandard)),
-                  DropdownMenuItem(value: 'zero_rated', child: Text(l.vatZero)),
-                  DropdownMenuItem(value: 'exempt', child: Text(l.vatExempt)),
-                ],
-                onChanged: (value) => setState(() => line.vat = value ?? line.vat),
-              ),
-            ),
-            if (_lines.length > 1)
-              IconButton(
-                tooltip: l.removeLine,
-                icon: const Icon(TI.trash),
-                onPressed: () {
-                  setState(() => _lines.remove(line));
-                  WidgetsBinding.instance.addPostFrameCallback((_) => line.dispose());
-                },
-              ),
-          ],
-        ),
+  /// The date, how it was paid and into which account, on a page of their own.
+  Future<void> _details(Map<String, String> accounts, String? current) async {
+    final l = context.l10n;
+    var date = _date, method = _method;
+    var account = current;
+    final save = await showSaleDetails(
+      context,
+      title: l.saleReceiptDetails,
+      fields: (context, set) => [
+        DateField(label: l.dateLabel, value: date, onChanged: (d) => set(() => date = d)),
+        PickField<String>(label: l.rcptMethod, value: method, options: {for (final m in _methods) m: _methodName(l, m)}, onChanged: (v) => set(() => method = v)),
+        if (accounts.isEmpty)
+          Text(l.rcptNoAccounts, style: TextStyle(color: AP.t2, fontSize: 13))
+        else
+          PickField<String>(label: l.paidInto, value: account, options: accounts, onChanged: (v) => set(() => account = v)),
       ],
-    ),
-  );
+    );
+    if (!save || !mounted) return;
+    setState(() {
+      _date = date;
+      _method = method;
+      _account = account;
+      _error = null;
+    });
+  }
 }
 
 enum _PdfUse { preview, download, share }

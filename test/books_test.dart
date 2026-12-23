@@ -6,6 +6,7 @@ import 'package:askvi_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'sale_steps.dart';
 import 'workspace_test.dart' as ws show Fake, start, tap;
 
 final l = lookupAppLocalizations(const Locale('en'));
@@ -27,15 +28,14 @@ void main() {
   testWidgets('a new invoice is checked, totalled and sent once with its key', (t) async {
     final fake = await ws.start(t, '/books/invoices/new');
     await ws.tap(t, find.widgetWithText(ApButton, l.issueInvoice));
-    expect(find.text(l.invoiceIncomplete), findsOneWidget);
+    expect(find.text(l.saleNeedCustomer), findsOneWidget);
+    expect(find.text(l.addProduct), findsNothing); // the customer comes first
+    await typeCustomer(t, l, 'Gulf Star Trading');
+    await ws.tap(t, find.widgetWithText(ApButton, l.issueInvoice));
+    expect(find.text(l.saleNeedItem), findsOneWidget);
     expect(fake.posts, isEmpty);
 
-    Finder field(String label) => find.descendant(of: find.ancestor(of: find.text(label), matching: find.byType(Column)).first, matching: find.byType(TextField)).first;
-    await t.enterText(field(l.customerName), 'Gulf Star Supplies LLC');
-    await t.enterText(field(l.lineDescription), 'Consulting');
-    await t.enterText(field(l.lineQuantity), '2');
-    await t.enterText(field('${l.linePrice} (AED)'), '1,000');
-    await t.pumpAndSettle();
+    await addOneTime(t, l, 'Consulting', quantity: '2', price: '1,000');
     expect(find.text('AED 2,100.00'), findsOneWidget);
 
     await ws.tap(t, find.widgetWithText(ApButton, l.issueInvoice));

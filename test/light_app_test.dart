@@ -10,6 +10,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
 import 'app_helpers.dart';
+import 'sale_steps.dart';
 import 'workspace_test.dart' as ws show Fake;
 
 /// The LIGHT app (owner decision 2026-12-16): daily actions only; reading and set-up live on the website.
@@ -181,10 +182,8 @@ void main() {
     expect(find.widgetWithText(ApButton, l.issueInvoice), findsOneWidget);
     expect(find.text(l.lightSaveSend), findsOneWidget);
     // Save & send: saved, issued, then the email sheet opens.
-    await t.enterText(field(l.customerName), 'Gulf Star Supplies LLC');
-    await t.enterText(field(l.lineDescription), 'Consulting');
-    await t.enterText(field(l.lineQuantity), '2');
-    await t.enterText(field('${l.linePrice} (AED)'), '1000');
+    await typeCustomer(t, l, 'Gulf Star Trading');
+    await addOneTime(t, l, 'Consulting', quantity: '2', price: '1000');
     await t.pumpAndSettle();
     await t.ensureVisible(find.text(l.lightSaveSend));
     await t.pumpAndSettle();
@@ -275,12 +274,10 @@ void main() {
     await tap(t, find.text(l.rcptNew));
     noProblems(t, 'new receipt');
     await tap(t, find.widgetWithText(ApButton, l.lightSave));
-    expect(find.text(l.invoiceIncomplete), findsOneWidget);
+    expect(find.text(l.saleNeedCustomer), findsOneWidget);
     expect(fake.posts.where((p) => p.$1.endsWith('/receipts')), isEmpty);
-    await t.enterText(field(l.customerName), 'Marina Cafe');
-    await t.enterText(field(l.lineDescription), 'Coffee beans');
-    await t.enterText(field(l.lineQuantity), '2');
-    await t.enterText(field('${l.linePrice} (AED)'), '50');
+    await typeCustomer(t, l, 'Marina Cafe');
+    await addOneTime(t, l, 'Coffee beans', quantity: '2', price: '50');
     await t.pumpAndSettle();
     await tap(t, find.widgetWithText(ApButton, l.lightSave));
     final body = fake.posts.singleWhere((p) => p.$1.endsWith('/receipts')).$2;

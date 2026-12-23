@@ -6550,7 +6550,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get invEmailBad => 'تحقق من البريد الإلكتروني.';
 
   @override
-  String get invDetails => 'التفاصيل';
+  String get invDetails => 'تفاصيل إضافية';
 
   @override
   String get invLineDetails => 'تفاصيل البند';
@@ -7141,4 +7141,81 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get listMoneyOut => 'الصادر';
+
+  @override
+  String get saleAnother => 'إضافة منتج أو خدمة أخرى';
+
+  @override
+  String saleItemsCount(int count) {
+    return 'المنتجات والخدمات ($count)';
+  }
+
+  @override
+  String get saleOneTime => 'بند لمرة واحدة';
+
+  @override
+  String get saleOneTimeBody => 'على هذا المستند فقط، ولا يُحفظ في قائمتك';
+
+  @override
+  String saleUse(String text) {
+    return 'استخدام \"$text\"';
+  }
+
+  @override
+  String get saleCustomer => 'العميل';
+
+  @override
+  String get saleNewCustomer => 'إضافة عميل جديد';
+
+  @override
+  String get saleNewProduct => 'إضافة منتج أو خدمة جديدة';
+
+  @override
+  String get saleTypeName => 'ابحث أو اكتب اسمًا';
+
+  @override
+  String get saleInvoiceDetails => 'تفاصيل الفاتورة';
+
+  @override
+  String get saleEstimateDetails => 'تفاصيل عرض السعر';
+
+  @override
+  String get saleReceiptDetails => 'تفاصيل الإيصال';
+
+  @override
+  String saleDue(String date) {
+    return 'الاستحقاق $date';
+  }
+
+  @override
+  String saleValid(String date) {
+    return 'صالح حتى $date';
+  }
+
+  @override
+  String saleReceived(String date) {
+    return 'تم الاستلام $date';
+  }
+
+  @override
+  String saleDated(String date) {
+    return 'بتاريخ $date';
+  }
+
+  @override
+  String saleInto(String account) {
+    return 'مدفوع إلى $account';
+  }
+
+  @override
+  String get saleNeedCustomer => 'أضف عميلًا أولًا.';
+
+  @override
+  String get saleNeedItem => 'أضف منتجًا أو خدمة أولًا.';
+
+  @override
+  String get saleItemNeeds => 'أدخل الوصف والكمية والسعر.';
+
+  @override
+  String get saleAdd => 'إضافة';
 }

@@ -67,12 +67,14 @@ class ProductsScreen extends ConsumerWidget {
 }
 
 /// The add / edit product form as a pop-up, for the screens that pick a product (invoice, estimate, sales receipt lines).
-Future<bool?> showProductForm(BuildContext context, String companyId, {Json? existing, ValueChanged<String>? onSaved}) =>
+Future<bool?> showProductForm(BuildContext context, String companyId, {Json? existing, ValueChanged<Json>? onSaved}) =>
     showApForm<bool>(context, title: existing == null ? context.l10n.addProduct : context.l10n.editProduct, builder: (_) => _NewProduct(companyId, existing: existing, onSaved: onSaved));
 
 class _NewProduct extends ConsumerStatefulWidget {
   const _NewProduct(this.companyId, {this.existing, this.onSaved});
-  final ValueChanged<String>? onSaved;
+
+  /// The product as saved, with the id the server gave it.
+  final ValueChanged<Json>? onSaved;
   final String companyId;
   final Json? existing;
   @override
@@ -151,9 +153,10 @@ class _NewProductState extends ConsumerState<_NewProduct> {
         'unit': '${old?['unit'] ?? 'Each'}',
       },
     };
+    Json saved;
     try {
       final workspace = ref.read(workspaceProvider);
-      await (old == null
+      saved = await (old == null
           ? workspace.post(sharedBooks(widget.companyId, 'items'), body)
           : workspace.patch(sharedBooks(widget.companyId, 'items/${old['id']}'), body));
     } catch (e) {
@@ -165,7 +168,8 @@ class _NewProductState extends ConsumerState<_NewProduct> {
       });
     }
     if (!mounted) return;
-    widget.onSaved?.call(sku);
+    final record = saved['item'];
+    widget.onSaved?.call({...body['item']! as Json, 'id': record is Map ? record['id'] : null});
     Navigator.of(context).pop(true);
   }
 

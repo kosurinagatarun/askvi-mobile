@@ -10,6 +10,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
 import 'app_helpers.dart';
+import 'sale_steps.dart';
 import 'workspace_test.dart' as ws show Fake;
 
 const _freightItem = '5a6b7c8d-9e0f-4a1b-8c2d-3e4f5a6b7c8d';
@@ -40,6 +41,32 @@ class Details extends ws.Fake {
   Future<Json> put(String path, Json body) {
     puts.add((path, body));
     return super.put(path, body);
+  }
+}
+
+/// Answers a new customer and a new product with their ids, as the server does.
+class Creates extends Details {
+  @override
+  Future<Json> post(String path, Json body, {Duration? wait}) async {
+    final answer = await super.post(path, body, wait: wait);
+    if (path.endsWith('/contacts')) return {'contact': {'id': 'contact-9'}};
+    if (path.endsWith('/items')) return {'item': {'id': 'item-9'}};
+    return answer;
+  }
+}
+
+/// 200 products in the first answer; the one looked for is only found by asking for it.
+class Many extends Details {
+  @override
+  Future<Json> get(String path) async {
+    if (path.contains('/items?')) {
+      return {
+        'items': path.contains('q=zebra')
+            ? [{'id': 'z', 'name': 'Zebra crossing paint', 'sku': 'Z', 'description': '', 'sellingPrice': '10.00', 'status': 'active'}]
+            : [for (var i = 0; i < 200; i++) {'id': 'p$i', 'name': 'Part $i', 'sku': 'P$i', 'description': '', 'sellingPrice': '1.00', 'status': 'active'}],
+      };
+    }
+    return super.get(path);
   }
 }
 
@@ -79,26 +106,31 @@ void main() {
     final fake = await boot(t, '/books/invoices/new');
     noProblems(t, 'new invoice');
 
-    // Product or service: saved items, active only; picking fills description, price and VAT.
-    await tap(t, find.text(l.invProductHint));
-    expect(find.text('Old storage rate'), findsNothing);
-    await t.enterText(field(l.invProductSearch), 'freight');
-    await t.pumpAndSettle();
-    expect(find.text('Consulting day'), findsNothing);
-    await tap(t, find.text('Ocean freight, 20ft container'));
-    expect(find.text('Ocean freight, 20ft container'), findsOneWidget); // the linked item, shown on the line
-    expect(find.text('Ocean freight Jebel Ali, 20ft container'), findsOneWidget); // the description it filled
-    expect(find.text('2500.00'), findsOneWidget);
-    expect(find.text('AED 2,500.00'), findsWidgets); // zero-rated: no VAT on top
-    expect(find.text(l.vatZero), findsOneWidget);
-
-    // A saved customer: its email, TRN, phone and address under the name, and the details for this invoice filled.
-    await tap(t, find.byTooltip(l.invCustomerPick));
-    await tap(t, find.text('Gulf Freight Services LLC').last); // the row in the sheet (a quick chip sits behind it)
+    // The customer comes first, from a full page: its email, TRN, phone and address show under the name.
+    await tap(t, find.text(l.addCustomer));
+    await tap(t, find.text('Gulf Freight Services LLC'));
     expect(find.byType(CustomerSummary), findsOneWidget);
     for (final text in ['ops@gulffreight.example', '100234567890123', 'Jebel Ali Free Zone, Dubai']) {
       expect(find.textContaining(text, findRichText: true), findsWidgets, reason: text);
     }
+
+    // Product or service: saved items, active only; picking fills description, price and VAT.
+    await tap(t, find.text(l.addProduct));
+    expect(find.text('Old storage rate'), findsNothing);
+    await t.enterText(find.widgetWithText(TextField, l.invProductSearch), 'freight');
+    await t.pumpAndSettle();
+    expect(find.text('Consulting day'), findsNothing);
+    await tap(t, find.text('Ocean freight, 20ft container'));
+    expect(find.text('Ocean freight, 20ft container'), findsOneWidget); // the linked item
+    expect(find.text('Ocean freight Jebel Ali, 20ft container'), findsOneWidget); // the description it filled
+    expect(find.text('2500.00'), findsOneWidget);
+    expect(find.text('AED 2,500.00'), findsWidgets); // zero-rated: no VAT on top
+    expect(find.text(l.vatZero), findsOneWidget);
+    await tap(t, find.text(l.invLineDetails));
+    await tap(t, find.text(l.invFieldNone));
+    await tap(t, find.text('Freight').last);
+    await tap(t, find.widgetWithText(ApButton, l.saleAdd));
+    expect(find.text(l.saleItemsCount(1)), findsOneWidget);
     await tap(t, find.widgetWithText(AddChip, l.invReference));
     await t.enterText(field(l.invReference), 'PO-778');
 
@@ -107,9 +139,6 @@ void main() {
     expect(find.text('Vessel / flight'), findsNothing); // switched off in the setup
     await t.enterText(field('B/L or AWB no.'), 'MSCU778899');
     await t.enterText(field('Container no.'), 'MSCU1234567');
-    await tap(t, find.text(l.invLineDetails));
-    await tap(t, find.text(l.invFieldNone));
-    await tap(t, find.text('Freight').last);
     noProblems(t, 'filled in');
 
     await tap(t, find.widgetWithText(ApButton, l.issueInvoice));
@@ -138,9 +167,8 @@ void main() {
   testWidgets('a typed customer with details is sent by name; free typing without a product still works', (t) async {
     final l = _l('en');
     final fake = await boot(t, '/books/invoices/new');
-    await t.enterText(field(l.customerName), 'Brand New Shipping Co');
-    await t.enterText(field(l.lineDescription), 'Handling');
-    await t.enterText(field('${l.linePrice} (AED)'), '300');
+    await typeCustomer(t, l, 'Brand New Shipping Co');
+    await addOneTime(t, l, 'Handling', price: '300');
     await tap(t, find.text(l.invBillTo));
     await t.enterText(field(l.invTrn), '123');
     await tap(t, find.widgetWithText(ApButton, l.issueInvoice));
@@ -166,7 +194,9 @@ void main() {
     expect(find.text('MSCU778899'), findsOneWidget); // invoice field, already open
     expect(find.text('MSCU1234567'), findsWidgets); // (the box's example hint is the same text)
     expect(find.text('PO-778'), findsOneWidget);
+    await tap(t, find.text('Ocean freight, 20ft container'));
     expect(find.text('Freight'), findsOneWidget); // line field, already open
+    await tap(t, find.byTooltip('Close'));
     await t.enterText(field('Container no.'), 'MSCU7654321');
     await tap(t, find.widgetWithText(ApButton, l.issueInvoice));
     final (path, body) = fake.puts.single;
@@ -188,6 +218,7 @@ void main() {
   testWidgets('a company with no invoice fields has no details section; a clear business gets a one-line hint', (t) async {
     final l = _l('en');
     await boot(t, '/books/invoices/new', fake: Details(fields: [], suggested: 'Shipping and logistics'));
+    await typeCustomer(t, l, 'Harrington Shipping');
     expect(find.text(l.invDetails), findsNothing);
     expect(find.text(l.invLineDetails), findsNothing);
     expect(find.text(l.invPackHint('Shipping and logistics')), findsOneWidget);
@@ -198,33 +229,165 @@ void main() {
   testWidgets('no pack suggestion, no fields: nothing extra at all', (t) async {
     final l = _l('en');
     await boot(t, '/books/invoices/new', fake: Details(fields: []));
+    await typeCustomer(t, l, 'Harrington Shipping');
     expect(find.text(l.invDetails), findsNothing);
     expect(find.textContaining(l.invPackHint('x').split('x').first), findsNothing);
   });
 
-  testWidgets('the product picker is on quotes and sales receipts too', (t) async {
+  testWidgets('a sales receipt adds saved products the same way; an item can be opened, changed, left alone and removed', (t) async {
     final l = _l('en');
     final fake = await boot(t, '/books/receipts/new');
-    await tap(t, find.text(l.invProductHint));
+    await typeCustomer(t, l, 'Marina Cafe');
+    await tap(t, find.text(l.addProduct));
     await tap(t, find.text('Consulting day'));
     expect(find.text('Consulting, per day'), findsOneWidget);
     expect(find.text('1000.00'), findsOneWidget);
+    // Nothing is on the receipt until Add.
+    await tap(t, find.widgetWithText(ApButton, l.cancel));
+    expect(find.text(l.addProduct), findsOneWidget);
+    await tap(t, find.text(l.addProduct));
+    await tap(t, find.text('Consulting day'));
+    await t.enterText(field(l.lineQuantity), '1.5');
+    await tap(t, find.widgetWithText(ApButton, l.saleAdd));
+    expect(find.text(l.salesWholeQuantity), findsOneWidget);
+    await t.enterText(field(l.lineQuantity), '3');
+    await tap(t, find.widgetWithText(ApButton, l.saleAdd));
+    expect(find.text('AED 3,000.00'), findsWidgets);
+    expect(find.text('AED 3,150.00'), findsOneWidget);
+    await addOneTime(t, l, 'Delivery', price: '100');
+    expect(find.text(l.saleItemsCount(2)), findsOneWidget);
+    expect(find.text('AED 3,255.00'), findsOneWidget);
+    // Opened and closed without Save: as it was.
+    await tap(t, find.text('Delivery'));
+    await t.enterText(field('${l.linePrice} (AED)'), '900');
+    await tap(t, find.byTooltip('Close'));
+    expect(find.text('AED 3,255.00'), findsOneWidget);
+    await tap(t, find.text('Delivery'));
+    await t.enterText(field('${l.linePrice} (AED)'), '200');
+    await tap(t, find.widgetWithText(ApButton, l.lightSave));
+    expect(find.text('AED 3,360.00'), findsOneWidget);
+    await tap(t, find.text('Delivery'));
+    await tap(t, find.widgetWithText(ApButton, l.removeLabel));
+    expect(find.text('AED 3,150.00'), findsOneWidget);
     noProblems(t, 'receipt');
     expect(fake.posts, isEmpty);
+  });
+
+  testWidgets('the dates and terms change only on Save, and the invoice carries them', (t) async {
+    final l = _l('en');
+    final fake = await boot(t, '/books/invoices/new');
+    await typeCustomer(t, l, 'Harrington Shipping');
+    await addOneTime(t, l, 'Handling', price: '300');
+    for (final (days, save) in [(7, false), (14, true)]) {
+      await tap(t, find.text(l.saleInvoiceDetails));
+      await tap(t, find.byType(DropdownButton<int>));
+      await tap(t, find.text(l.dueInDays(days)).last);
+      await tap(t, save ? find.widgetWithText(ApButton, l.lightSave) : find.widgetWithText(ApButton, l.cancel));
+    }
+    await tap(t, find.widgetWithText(ApButton, l.saveDraft));
+    expect(fake.posts.first.$2['termsDays'], 14);
+    noProblems(t, 'terms');
+  });
+
+  testWidgets('a new customer and a new product made on the way go straight on the invoice', (t) async {
+    final l = _l('en');
+    final fake = await boot(t, '/books/invoices/new', fake: Creates());
+    await tap(t, find.text(l.addCustomer));
+    await tap(t, find.widgetWithText(ApButton, l.saleNewCustomer));
+    await t.enterText(field(l.customerName), 'Ashford Interiors');
+    await t.enterText(field(l.addressLabel), 'Business Bay, Dubai');
+    await tap(t, find.widgetWithText(ApButton, l.save));
+    expect(find.text('Ashford Interiors'), findsOneWidget);
+    await tap(t, find.text(l.addProduct));
+    await tap(t, find.widgetWithText(ApButton, l.saleNewProduct));
+    await t.enterText(field(l.productName), 'Site visit');
+    await t.enterText(find.byType(TextField).at(1), '450');
+    await tap(t, find.widgetWithText(ApButton, l.save));
+    await tap(t, find.widgetWithText(ApButton, l.saleAdd));
+    expect(find.text('Site visit'), findsOneWidget);
+    await tap(t, find.widgetWithText(ApButton, l.saveDraft));
+    final body = fake.posts.last.$2;
+    expect(body['customerId'], 'contact-9');
+    expect(body['customer'], 'Ashford Interiors');
+    final line = (body['lines'] as List).single as Map;
+    expect((line['productId'], line['description'], line['price']), ('item-9', 'Site visit', '450'));
+    noProblems(t, 'created');
+  });
+
+  testWidgets('an estimate takes a saved customer, a product and half a day', (t) async {
+    final l = _l('en');
+    final fake = await boot(t, '/books/estimates');
+    await tap(t, find.widgetWithText(ApButton, l.newEstimate));
+    await tap(t, find.text(l.addCustomer));
+    await tap(t, find.text('Gulf Freight Services LLC').last);
+    await tap(t, find.text(l.addProduct));
+    await tap(t, find.text('Consulting day'));
+    await t.enterText(field(l.lineQuantity), '1.5');
+    await tap(t, find.widgetWithText(ApButton, l.saleAdd));
+    expect(find.text('AED 1,575.00'), findsOneWidget);
+    await tap(t, find.widgetWithText(ApButton, l.lightSave));
+    final (path, body) = fake.puts.single;
+    expect(path, endsWith('/estimates'));
+    expect(body['customerId'], _freightCustomer);
+    final line = (body['lines'] as List).single as Map;
+    expect((line['quantity'], line['unitPrice'], line['description']), ('1.5', '1000.00', 'Consulting, per day'));
+    noProblems(t, 'estimate');
+  });
+
+  testWidgets('a company with more products than one answer holds is searched on the server', (t) async {
+    final l = _l('en');
+    final fake = Many();
+    await boot(t, '/books/invoices/new', fake: fake);
+    await typeCustomer(t, l, 'Harrington Shipping');
+    await tap(t, find.text(l.addProduct));
+    await t.enterText(find.widgetWithText(TextField, l.invProductSearch), 'zebra');
+    await t.pumpAndSettle(const Duration(milliseconds: 400));
+    expect(find.text('Zebra crossing paint'), findsOneWidget);
+    noProblems(t, 'many');
   });
 
   testWidgets('Arabic, right to left: the new invoice form with its details fits the phone', (t) async {
     final l = _l('ar');
     await boot(t, '/books/invoices/new', locale: 'ar');
     noProblems(t, 'arabic');
-    expect(find.text(l.invProductHint), findsOneWidget);
+    await typeCustomer(t, l, 'هارينغتون');
+    noProblems(t, 'arabic customer');
+    expect(find.text(l.addProduct), findsOneWidget);
     expect(find.text(l.invBillTo), findsOneWidget);
     expect(find.text(l.invDetails), findsOneWidget);
     expect(Directionality.of(t.element(find.text(l.invBillTo))), TextDirection.rtl);
     await tap(t, find.text(l.invBillTo));
     await tap(t, find.text(l.invDetails));
+    await addOneTime(t, l, 'نقل', price: '300');
+    await tap(t, find.text('نقل'));
     await tap(t, find.text(l.invLineDetails));
     noProblems(t, 'arabic open');
     expect(find.byType(ApButton), findsWidgets);
   });
+
+  for (final code in ['en', 'ar']) {
+    testWidgets('$code: every step fits a small phone with text twice the size', (t) async {
+      final l = _l(code);
+      await boot(t, '/books/invoices/new', locale: code);
+      t.view.physicalSize = const Size(320, 640);
+      t.platformDispatcher.textScaleFactorTestValue = 2;
+      addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
+      await t.pumpAndSettle();
+      Future<void> go(Finder f, String where) async {
+        await t.scrollUntilVisible(f.first, 120, scrollable: find.byType(Scrollable).last);
+        await t.ensureVisible(f.first);
+        await t.pumpAndSettle();
+        await t.tap(f.first);
+        await t.pumpAndSettle();
+        noProblems(t, '$code $where');
+      }
+
+      await go(find.text(l.addCustomer), 'customers');
+      await go(find.text('Gulf Freight Services LLC'), 'customer on');
+      await go(find.text(l.addProduct), 'products');
+      await go(find.text('Ocean freight, 20ft container'), 'item');
+      await go(find.widgetWithText(ApButton, l.saleAdd), 'item on');
+      await go(find.text(l.saleInvoiceDetails), 'dates');
+    });
+  }
 }

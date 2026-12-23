@@ -52,7 +52,11 @@ void main() {
     // The detail shows the invoice's own currency.
     expect(find.textContaining('USD 1,800.00'), findsWidgets);
     await ws.tap(t, find.text(l.editInvoice));
+    // The item opens with its price as typed, in the invoice's own currency; leaving it changes nothing.
+    await ws.tap(t, find.text('Consulting'));
     expect(find.text('${l.linePrice} (USD)'), findsOneWidget);
+    expect(find.text('1000.00'), findsOneWidget);
+    await ws.tap(t, find.widgetWithText(ApButton, l.lightSave));
     await t.enterText(field('${l.discountLabel} (%)'), '15');
     await t.drag(find.byType(Scrollable).last, const Offset(0, -1500));
     await t.pumpAndSettle();
@@ -68,17 +72,19 @@ void main() {
     final fake = await ws.start(t, '/books/invoices/inv-1', fake: Editing()) as Editing;
     await ws.tap(t, find.text(l.editInvoice));
     expect(find.text('Consulting, November'), findsOneWidget);
-    await t.enterText(find.byType(TextField).first, 'Gulf Star Trading LLC');
+    await ws.tap(t, find.text('Consulting, November'));
+    await t.enterText(field(l.lineQuantity), '6');
     await t.pumpAndSettle();
     // Typing does not rebuild the form from scratch.
     expect(t.testTextInput.isVisible, isTrue);
+    await ws.tap(t, find.widgetWithText(ApButton, l.lightSave));
     await ws.tap(t, find.widgetWithText(ApButton, l.issueInvoice));
     final (path, body) = fake.puts.single;
     expect(path, endsWith('/invoices/inv-1'));
     expect(body['revision'], 3);
     expect(body['termsDays'], 14);
     expect(body['lines'], [
-      {'description': 'Consulting, November', 'quantity': 5, 'price': '1000.00', 'vat': 'standard'},
+      {'description': 'Consulting, November', 'quantity': 6, 'price': '1000.00', 'vat': 'standard'},
     ]);
   });
 

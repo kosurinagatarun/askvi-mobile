@@ -156,8 +156,8 @@ Future<void> newScreens(WidgetTester t, AppLocalizations l, {bool all = true}) a
   await open(t, '/books/estimates');
   shows(t, l.navEstimates, 'estimates');
   await tap(t, find.widgetWithText(ApButton, l.newEstimate));
-  shows(t, l.estValidUntil, 'estimate editor');
-  await close(t, find.text(l.estValidUntil));
+  shows(t, l.addCustomer, 'estimate editor');
+  await close(t, find.text(l.addCustomer));
 
   // A saved bill: its lines, and the files kept with it.
   await open(t, '/books/bills/b-2');

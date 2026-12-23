@@ -6620,7 +6620,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get invEmailBad => 'Check the email address.';
 
   @override
-  String get invDetails => 'Details';
+  String get invDetails => 'Extra details';
 
   @override
   String get invLineDetails => 'Line details';
@@ -7204,4 +7204,81 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get listMoneyOut => 'Money out';
+
+  @override
+  String get saleAnother => 'Add another product or service';
+
+  @override
+  String saleItemsCount(int count) {
+    return 'Products and services ($count)';
+  }
+
+  @override
+  String get saleOneTime => 'One-time item';
+
+  @override
+  String get saleOneTimeBody => 'Only on this document, not saved to your list';
+
+  @override
+  String saleUse(String text) {
+    return 'Use \"$text\"';
+  }
+
+  @override
+  String get saleCustomer => 'Customer';
+
+  @override
+  String get saleNewCustomer => 'Add new customer';
+
+  @override
+  String get saleNewProduct => 'Add new product or service';
+
+  @override
+  String get saleTypeName => 'Search or type a name';
+
+  @override
+  String get saleInvoiceDetails => 'Invoice details';
+
+  @override
+  String get saleEstimateDetails => 'Estimate details';
+
+  @override
+  String get saleReceiptDetails => 'Receipt details';
+
+  @override
+  String saleDue(String date) {
+    return 'Due $date';
+  }
+
+  @override
+  String saleValid(String date) {
+    return 'Valid until $date';
+  }
+
+  @override
+  String saleReceived(String date) {
+    return 'Received $date';
+  }
+
+  @override
+  String saleDated(String date) {
+    return 'Dated $date';
+  }
+
+  @override
+  String saleInto(String account) {
+    return 'Paid into $account';
+  }
+
+  @override
+  String get saleNeedCustomer => 'Add a customer first.';
+
+  @override
+  String get saleNeedItem => 'Add a product or service first.';
+
+  @override
+  String get saleItemNeeds => 'Enter a description, a quantity and a price.';
+
+  @override
+  String get saleAdd => 'Add';
 }

@@ -11830,7 +11830,7 @@ abstract class AppLocalizations {
   /// No description provided for @invDetails.
   ///
   /// In en, this message translates to:
-  /// **'Details'**
+  /// **'Extra details'**
   String get invDetails;
 
   /// No description provided for @invLineDetails.
@@ -12828,6 +12828,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Money out'**
   String get listMoneyOut;
+
+  /// No description provided for @saleAnother.
+  ///
+  /// In en, this message translates to:
+  /// **'Add another product or service'**
+  String get saleAnother;
+
+  /// No description provided for @saleItemsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Products and services ({count})'**
+  String saleItemsCount(int count);
+
+  /// No description provided for @saleOneTime.
+  ///
+  /// In en, this message translates to:
+  /// **'One-time item'**
+  String get saleOneTime;
+
+  /// No description provided for @saleOneTimeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Only on this document, not saved to your list'**
+  String get saleOneTimeBody;
+
+  /// No description provided for @saleUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Use \"{text}\"'**
+  String saleUse(String text);
+
+  /// No description provided for @saleCustomer.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer'**
+  String get saleCustomer;
+
+  /// No description provided for @saleNewCustomer.
+  ///
+  /// In en, this message translates to:
+  /// **'Add new customer'**
+  String get saleNewCustomer;
+
+  /// No description provided for @saleNewProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Add new product or service'**
+  String get saleNewProduct;
+
+  /// No description provided for @saleTypeName.
+  ///
+  /// In en, this message translates to:
+  /// **'Search or type a name'**
+  String get saleTypeName;
+
+  /// No description provided for @saleInvoiceDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice details'**
+  String get saleInvoiceDetails;
+
+  /// No description provided for @saleEstimateDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimate details'**
+  String get saleEstimateDetails;
+
+  /// No description provided for @saleReceiptDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt details'**
+  String get saleReceiptDetails;
+
+  /// No description provided for @saleDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Due {date}'**
+  String saleDue(String date);
+
+  /// No description provided for @saleValid.
+  ///
+  /// In en, this message translates to:
+  /// **'Valid until {date}'**
+  String saleValid(String date);
+
+  /// No description provided for @saleReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Received {date}'**
+  String saleReceived(String date);
+
+  /// No description provided for @saleDated.
+  ///
+  /// In en, this message translates to:
+  /// **'Dated {date}'**
+  String saleDated(String date);
+
+  /// No description provided for @saleInto.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid into {account}'**
+  String saleInto(String account);
+
+  /// No description provided for @saleNeedCustomer.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a customer first.'**
+  String get saleNeedCustomer;
+
+  /// No description provided for @saleNeedItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a product or service first.'**
+  String get saleNeedItem;
+
+  /// No description provided for @saleItemNeeds.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a description, a quantity and a price.'**
+  String get saleItemNeeds;
+
+  /// No description provided for @saleAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get saleAdd;
 }
 
 class _AppLocalizationsDelegate

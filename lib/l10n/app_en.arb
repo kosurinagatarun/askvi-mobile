@@ -3511,7 +3511,7 @@
   "invReference": "PO / reference",
   "invTrnBad": "A TRN has 15 digits.",
   "invEmailBad": "Check the email address.",
-  "invDetails": "Details",
+  "invDetails": "Extra details",
   "invLineDetails": "Line details",
   "invFilled": "{count} filled",
   "@invFilled": {
@@ -3789,5 +3789,75 @@
     }
   },
   "listMoneyIn": "Money in",
-  "listMoneyOut": "Money out"
+  "listMoneyOut": "Money out",
+  "saleAnother": "Add another product or service",
+  "saleItemsCount": "Products and services ({count})",
+  "@saleItemsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "saleOneTime": "One-time item",
+  "saleOneTimeBody": "Only on this document, not saved to your list",
+  "saleUse": "Use \"{text}\"",
+  "@saleUse": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "saleCustomer": "Customer",
+  "saleNewCustomer": "Add new customer",
+  "saleNewProduct": "Add new product or service",
+  "saleTypeName": "Search or type a name",
+  "saleInvoiceDetails": "Invoice details",
+  "saleEstimateDetails": "Estimate details",
+  "saleReceiptDetails": "Receipt details",
+  "saleDue": "Due {date}",
+  "@saleDue": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "saleValid": "Valid until {date}",
+  "@saleValid": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "saleReceived": "Received {date}",
+  "@saleReceived": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "saleDated": "Dated {date}",
+  "@saleDated": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "saleInto": "Paid into {account}",
+  "@saleInto": {
+    "placeholders": {
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "saleNeedCustomer": "Add a customer first.",
+  "saleNeedItem": "Add a product or service first.",
+  "saleItemNeeds": "Enter a description, a quantity and a price.",
+  "saleAdd": "Add"
 }

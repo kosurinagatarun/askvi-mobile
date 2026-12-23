@@ -1,6 +1,5 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
-import '../../design/adaptive/date_sheet.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../design/adaptive/page.dart';
@@ -21,6 +20,7 @@ import '../workspace/workspace.dart';
 import 'forms.dart' show DateField, PickField, confirmFirst, isoDay, plainAmount;
 import 'invoice_details.dart';
 import 'money.dart';
+import 'sale_form.dart';
 import 'sales_actions.dart';
 
 ApBadge invoiceBadge(AppLocalizations l, Object? status) => switch (status) {
@@ -305,45 +305,6 @@ class TotalsCard extends StatelessWidget {
   );
 }
 
-class _Line {
-  final description = TextEditingController();
-  final quantity = TextEditingController(text: '1');
-  final price = TextEditingController();
-  String vat = 'standard';
-
-  /// The saved product or service this line is linked to (its name is shown), and this line's industry field values.
-  String? productId;
-  String? productName;
-  bool hadProduct = false;
-  final fields = FieldValues();
-  List<Map> savedFields = const [];
-
-  /// The quantity as typed ("1.5" and Arabic digits are read), or null.
-  num? get typedQuantity {
-    final text = cleanPrice(quantity.text);
-    return text == null ? null : num.parse(text);
-  }
-
-  /// A whole quantity, which is all the books keep (the website refuses 1.5 too).
-  int? get count {
-    final typed = typedQuantity;
-    return typed != null && typed == typed.roundToDouble() ? typed.toInt() : null;
-  }
-
-  /// Typed with a fraction: said plainly rather than "incomplete".
-  bool get fractional => typedQuantity != null && count == null;
-  String? get amount => cleanPrice(price.text);
-  bool get ready => description.text.trim().isNotEmpty && (count ?? 0) > 0 && amount != null;
-  int get net => ready ? count! * filsOf(amount!) : 0;
-
-  void dispose() {
-    description.dispose();
-    quantity.dispose();
-    price.dispose();
-    fields.dispose();
-  }
-}
-
 class NewInvoiceScreen extends ConsumerStatefulWidget {
   const NewInvoiceScreen({super.key, this.editId});
 
@@ -356,7 +317,7 @@ class NewInvoiceScreen extends ConsumerStatefulWidget {
 class _NewInvoiceScreenState extends ConsumerState<NewInvoiceScreen> {
   final _customer = TextEditingController();
   final _notes = TextEditingController();
-  final _lines = [_Line()];
+  final _lines = <SaleLine>[];
 
   /// The saved customer picked (its record is shown read-only under the name), and the details for this invoice.
   String? _customerId;
@@ -389,9 +350,6 @@ class _NewInvoiceScreenState extends ConsumerState<NewInvoiceScreen> {
 
   /// The optional parts opened from "Add if needed".
   final _shown = <String>{};
-
-  /// The item being typed; the others show as one line each.
-  late _Line? _editing = _lines.first;
 
   void _fill(Json saved) {
     if (_revision != null) return;
@@ -436,7 +394,7 @@ class _NewInvoiceScreenState extends ConsumerState<NewInvoiceScreen> {
       ..clear()
       ..addAll([
         for (final saved in lines)
-          _Line()
+          SaleLine()
             ..description.text = '${saved['description']}'
             ..quantity.text = '${saved['quantity']}'
             // The price as it was typed: before any discount, in the invoice's own currency.
@@ -447,7 +405,6 @@ class _NewInvoiceScreenState extends ConsumerState<NewInvoiceScreen> {
             ..savedFields = [for (final f in (saved['fields'] as List? ?? const [])) if (f is Map) f]
             ..fields.load([for (final f in (saved['fields'] as List? ?? const [])) if (f is Map) f]),
       ]);
-    _editing = _lines.length == 1 ? _lines.first : null;
   }
 
   @override
@@ -472,15 +429,15 @@ class _NewInvoiceScreenState extends ConsumerState<NewInvoiceScreen> {
     if (_busy) return;
     final l = context.l10n;
     if (_lines.any((line) => line.fractional)) return setState(() => _error = l.salesWholeQuantity);
-    if (_customer.text.trim().isEmpty || !_lines.every((line) => line.ready)) {
-      return setState(() => _error = l.invoiceIncomplete);
-    }
+    if (_customer.text.trim().isEmpty) return setState(() => _error = l.saleNeedCustomer);
+    if (_lines.isEmpty) return setState(() => _error = l.saleNeedItem);
+    if (!_lines.every((line) => line.ready)) return setState(() => _error = l.invoiceIncomplete);
     final setup = _setup(company);
     final headDefs = withStray(setup.invoice, _savedHead, 'invoice');
     final email = _billEmail.text.trim();
     final trn = _billTrn.text.replaceAll(RegExp(r'[\s-]'), '');
-    if (email.isNotEmpty && !RegExp(r'^[^\s@]+@[^\s@]+\.[^\s@]+$').hasMatch(email)) return setState(() => _error = l.invEmailBad);
-    if (trn.isNotEmpty && !RegExp(r'^\d{15}$').hasMatch(trn)) return setState(() => _error = l.invTrnBad);
+    if (email.isNotEmpty && !RegExp(r'^[^\s@]+@[^\s@]+\.[^\s@]+$').hasMatch(email)) return _billWrong(l.invEmailBad);
+    if (trn.isNotEmpty && !RegExp(r'^\d{15}$').hasMatch(trn)) return _billWrong(l.invTrnBad);
     final badHead = _head.firstBad(headDefs);
     if (badHead != null) return setState(() => _error = l.invFieldBad(badHead.label));
     for (final line in _lines) {
@@ -589,12 +546,16 @@ class _NewInvoiceScreenState extends ConsumerState<NewInvoiceScreen> {
       final setup = invSetupOf(ref.watch(remoteProvider(sharedBooks(company.id, 'invoice-fields'))).value);
       final items = rowsOf(ref.watch(remoteProvider(sharedBooks(company.id, 'items?limit=200'))).value?['items']);
       final billFilled = [_billEmail, _billPhone, _billTrn, _billAddress].any((c) => c.text.trim().isNotEmpty);
-      final billShown = _shown.contains('bill') || billFilled;
+      // A saved customer's details already show on its card; they open here only to be changed.
+      final billShown = _shown.contains('bill') || (billFilled && _customerRecord == null);
       final refShown = _shown.contains('ref') || _billRef.text.isNotEmpty || _savedRef;
       final currencyShown = _shown.contains('currency') || _currency != 'AED';
       final notesShown = _shown.contains('notes') || _notes.text.isNotEmpty;
       void show(String part) => setState(() => _shown.add(part));
       final total = _currency == 'AED' ? Money(net + vat, size: 20, weight: FontWeight.w600) : Text(money(net + vat, _currency), textDirection: TextDirection.ltr);
+      nameLines(_lines, items);
+      // One step at a time: the customer first, then the products and the rest.
+      final started = _customer.text.trim().isNotEmpty || _lines.isNotEmpty || widget.editId != null;
       return FormFrame(
         foot: Column(
           mainAxisSize: MainAxisSize.min,
@@ -602,7 +563,7 @@ class _NewInvoiceScreenState extends ConsumerState<NewInvoiceScreen> {
           children: [
             if (_error != null) Padding(padding: const EdgeInsets.only(bottom: 10), child: Text(_error!, style: TextStyle(color: AP.neg, fontSize: 13))),
             // With a discount, the total is worked out when it is saved, as on the website.
-            if (_discountType == null) FootTotal(l.totalWithVat, total),
+            if (_discountType == null && _lines.isNotEmpty) FootTotal(l.totalWithVat, total),
             Row(
               children: [
                 Expanded(child: ApButton(l.saveDraft, kind: BtnKind.secondary, onPressed: _busy ? null : () => _save(company, draft: true))),
@@ -613,100 +574,38 @@ class _NewInvoiceScreenState extends ConsumerState<NewInvoiceScreen> {
           ],
         ),
         children: [
-          OutlineCard(
-            padding: const EdgeInsets.all(14),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-          ApTextField(
-            controller: _customer,
-            onChanged: (text) {
-              changed(text);
-              // Typing another name leaves the saved customer; the details typed for this invoice stay.
-              if (_customerId != null && text.trim() != '${_customerRecord?['legalName'] ?? ''}'.trim()) {
-                setState(() {
-                  _customerId = null;
-                  _customerRecord = null;
-                });
-              }
-            },
-            decoration: InputDecoration(
-              labelText: l.customerName,
-              suffixIcon: IconButton(
-                tooltip: l.invCustomerPick,
-                icon: const Icon(TI.search, size: 20),
-                onPressed: () async {
-                  final picked = await showCustomerPicker(context, company.id);
-                  if (picked != null) _pickCustomer(picked);
-                },
-              ),
-            ),
-          ),
-          // Names already on file, to pick rather than retype.
-          Consumer(
-            builder: (context, ref, _) {
-              final saved = ref.watch(remoteProvider(customersPath(company.id))).value;
-              final typed = _customer.text.trim().toLowerCase();
-              final matches = rowsOf(saved?['contacts'])
-                  .where((c) => c['status'] != 'archived' && c['roles'] != 'supplier')
-                  .where((c) => '${c['legalName']}'.toLowerCase().contains(typed) && '${c['legalName']}'.toLowerCase() != typed)
-                  .take(4);
-              return Wrap(
-                spacing: AP.s2,
-                children: [
-                  for (final c in matches) ActionChip(label: Text('${c['legalName']}'), onPressed: () => _pickCustomer(c)),
-                ],
-              );
+          CustomerCard(
+            name: _customer.text,
+            record: _customerRecord,
+            onTap: () async {
+              final picked = await showCustomerPicker(context, company.id, typed: true);
+              if (picked != null && mounted) _pickCustomer(picked);
             },
           ),
-          if (_customerRecord != null) CustomerSummary(customer: _customerRecord!),
-          const SizedBox(height: AP.s3),
-          Row(
-            children: [
-              Expanded(
-                child: ApButton(
-                  dayText(context, _date.toIso8601String()),
-                  icon: TI.calendar,
-                  kind: BtnKind.secondary,
-                  onPressed: () async {
-                    final now = DateTime.now();
-                    final picked = await showApDatePicker(
-                      context: context,
-                      initialDate: _date,
-                      firstDate: DateTime(now.year - 1),
-                      lastDate: DateTime(now.year + 1),
-                    );
-                    if (picked != null) setState(() => _date = picked);
-                  },
-                ),
-              ),
-              const SizedBox(width: AP.s3),
-              Expanded(
-                child: ApDropdown<int>(
-                  initialValue: _terms,
-                  isExpanded: true,
-                  icon: const Icon(TI.selector, size: 18),
-                  decoration: InputDecoration(labelText: l.paymentDue),
-                  items: [
-                    DropdownMenuItem(value: 0, child: Text(l.dueOnReceipt)),
-                    for (final days in [7, 14, 30]) DropdownMenuItem(value: days, child: Text(l.dueInDays(days))),
-                    DropdownMenuItem(value: -1, child: Text(l.salesDueCustom)),
-                  ],
-                  onChanged: (value) => setState(() {
-                    _terms = value ?? _terms;
-                    if (_terms == -1) _due ??= _date.add(const Duration(days: 30));
-                  }),
-                ),
-              ),
-            ],
-          ),
-          if (_terms == -1) ...[
+          if (started) ...[
             const SizedBox(height: AP.s3),
-            DateField(label: l.salesDueDate, value: _due ?? _date, onChanged: (d) => setState(() => _due = d.isBefore(_date) ? _date : d)),
-          ],
+            ItemsCard(
+              lines: _lines,
+              currency: _currency,
+              onAdd: () => _changed(addSaleLine(context, _lines, companyId: company.id, currency: _currency, defs: setup.line)),
+              onOpen: (line) => _changed(editSaleLine(context, _lines, line, companyId: company.id, currency: _currency, defs: setup.line)),
+              totals: [
+                if (_discountType == null) ...[
+                  (l.netAmount, saleAmount(net, _currency)),
+                  (l.vatLabel, saleAmount(vat, _currency)),
+                  if (_currency != 'AED') (l.salesBooksAed, _LiveAed(companyId: company.id, currency: _currency, date: isoDay(_date), minor: net + vat)),
+                ],
               ],
             ),
-          ),
+            if (_currency != 'AED') _RateCaption(companyId: company.id, currency: _currency, date: isoDay(_date)),
+            const SizedBox(height: AP.s3),
+            SaleCard(
+              title: l.saleInvoiceDetails,
+              value: l.saleDue(dayText(context, isoDay(_terms == -1 ? _due ?? _date : _date.add(Duration(days: _terms))))),
+              under: [l.saleDated(dayText(context, isoDay(_date)))],
+              onTap: _details,
+            ),
+          ],
           if (billShown) ...[
             const SizedBox(height: AP.s3),
             InvFold(
@@ -726,25 +625,8 @@ class _NewInvoiceScreenState extends ConsumerState<NewInvoiceScreen> {
               ],
             ),
           ],
-          ApSectionTitle(l.productsAndServices),
-          for (final (n, line) in _lines.indexed) ...[
-            if (n > 0) const SizedBox(height: AP.s2),
-            if (line == _editing || !line.ready) _lineCard(l, company, setup, items, line, changed) else _lineRow(l, line),
-          ],
-          Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: ApButton(
-              l.addProduct,
-              icon: TI.plus,
-              kind: BtnKind.ghost,
-              block: false,
-              onPressed: () => setState(() {
-                _editing = _Line();
-                _lines.add(_editing!);
-              }),
-            ),
-          ),
           if (_discountType != null) ...[
+            const SizedBox(height: AP.s3),
             PickField<String>(label: l.discountLabel, value: _discountType, options: {'percent': l.discountPercent, 'amount': l.discountAmount}, onChanged: (v) => setState(() => _discountType = v)),
             ApTextField(
               controller: _discountValue,
@@ -753,17 +635,9 @@ class _NewInvoiceScreenState extends ConsumerState<NewInvoiceScreen> {
               decoration: InputDecoration(labelText: _discountType == 'percent' ? '${l.discountLabel} (%)' : '${l.discountLabel} ($_currency)'),
             ),
             Padding(padding: const EdgeInsets.symmetric(vertical: AP.s2), child: Text(l.amountsOnSave(_currency), style: TextStyle(color: AP.t2, fontSize: 13))),
-          ] else if (_currency == 'AED')
-            TotalsCard([(l.netAmount, net), (l.vatLabel, vat)])
-          else
-            TotalsCard([
-              (l.netAmount, _amountIn(net, _currency, bold: true)),
-              (l.vatLabel, _amountIn(vat, _currency, bold: true)),
-              (l.salesBooksAed, _LiveAed(companyId: company.id, currency: _currency, date: isoDay(_date), minor: net + vat)),
-            ]),
-          if (_currency != 'AED') _RateCaption(companyId: company.id, currency: _currency, date: isoDay(_date)),
+          ],
           // The company's industry fields: hidden when it has none.
-          if (setup.invoice.isNotEmpty || _savedHead.isNotEmpty) ...[
+          if (started && (setup.invoice.isNotEmpty || _savedHead.isNotEmpty)) ...[
             const SizedBox(height: AP.s3),
             Builder(builder: (context) {
               final defs = withStray(setup.invoice, _savedHead, 'invoice');
@@ -775,7 +649,7 @@ class _NewInvoiceScreenState extends ConsumerState<NewInvoiceScreen> {
                 children: [for (final f in defs) InvFieldInput(field: f, controller: _head.of(f.key), onChanged: () => setState(() => _error = null))],
               );
             }),
-          ] else if (setup.suggestedPack != null) ...[
+          ] else if (started && setup.suggestedPack != null) ...[
             const SizedBox(height: AP.s2),
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -806,7 +680,7 @@ class _NewInvoiceScreenState extends ConsumerState<NewInvoiceScreen> {
             const SizedBox(height: AP.s3),
             ApTextField(controller: _notes, onChanged: changed, minLines: 2, maxLines: 4, maxLength: 1000, decoration: InputDecoration(labelText: l.invoiceNotes, counterText: '')),
           ],
-          if (!billShown || !refShown || !currencyShown || !notesShown || _discountType == null) ...[
+          if (started && (!billShown || !refShown || !currencyShown || !notesShown || _discountType == null)) ...[
             ApSectionTitle(l.addIfNeeded),
             Wrap(
               spacing: AP.s2,
@@ -847,142 +721,70 @@ class _NewInvoiceScreenState extends ConsumerState<NewInvoiceScreen> {
     );
   }
 
-  /// A saved customer picked: its name and details fill the form (the reference stays as typed).
-  void _pickCustomer(Json c) {
-    setState(() {
-      _customerId = c['id'] as String?;
-      _customerRecord = c;
-      _customer.text = '${c['legalName']}';
-      _billEmail.text = '${c['email'] ?? ''}';
-      _billPhone.text = '${c['phone'] ?? ''}';
-      _billTrn.text = c['trn'] == null ? '' : '${c['trn']}';
-      _billAddress.text = '${c['addressLine'] ?? ''}';
-      _error = null;
-    });
+  /// An item was added, changed or removed: the amounts follow.
+  Future<void> _changed(Future<bool> work) async {
+    if (await work && mounted) setState(() => _error = null);
   }
 
-  /// A saved product or service picked for a line: description, price, VAT (and item code / unit) are filled, as on the website.
-  void _pickProduct(_Line line, InvSetup setup, Json item) {
-    final fill = productFill(item, setup.line);
-    setState(() {
-      line.productId = fill.productId;
-      line.productName = fill.name;
-      line.description.text = fill.description;
-      if (fill.price.isNotEmpty) line.price.text = fill.price;
-      line.vat = fill.vat;
-      fill.fields.forEach(line.fields.set);
-      _error = null;
-    });
-  }
+  /// Says what is wrong and opens the customer's details, where it is put right.
+  void _billWrong(String error) => setState(() {
+    _shown.add('bill');
+    _error = error;
+  });
 
-  /// A finished item on one line; a tap opens it again.
-  Widget _lineRow(AppLocalizations l, _Line line) {
-    final vat = switch (line.vat) { 'zero_rated' => l.vatZero, 'exempt' => l.vatExempt, _ => l.vatStandard };
-    return OutlineCard(
-      key: ObjectKey(line),
-      child: ApRow(
-        title: line.description.text.trim(),
-        subtitle: '${line.count} × ${money(filsOf(line.amount!), _currency)}, $vat',
-        trailing: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [_amountIn(line.net, _currency == 'AED' ? null : _currency), const SizedBox(width: 6), Icon(TI.chevronForward, size: 18, color: AP.t3)],
-        ),
-        onTap: () => setState(() => _editing = line),
-      ),
-    );
-  }
-
-  Widget _lineCard(AppLocalizations l, Company company, InvSetup setup, List<Json> items, _Line line, ValueChanged<String> changed) => OutlineCard(
-    key: ObjectKey(line),
-    padding: const EdgeInsets.all(14),
-    child: Column(
-      children: [
-        ProductPickField(
-          companyId: company.id,
-          name: line.productId == null ? null : (line.productName ?? items.where((i) => i['id'] == line.productId).map((i) => '${i['name']}').firstOrNull ?? l.invProduct),
-          onPicked: (item) => _pickProduct(line, setup, item),
-          onClear: () => setState(() {
-            line.productId = null;
-            line.productName = null;
+  /// The dates and terms, on a page of their own.
+  Future<void> _details() async {
+    final l = context.l10n;
+    var date = _date, terms = _terms, due = _due;
+    final save = await showSaleDetails(
+      context,
+      title: l.saleInvoiceDetails,
+      fields: (context, set) => [
+        DateField(label: l.dateLabel, value: date, onChanged: (d) => set(() => date = d)),
+        PickField<int>(
+          label: l.paymentDue,
+          value: terms,
+          options: {
+            0: l.dueOnReceipt,
+            for (final days in {7, 14, 30, if (terms > 0) terms}.toList()..sort()) days: l.dueInDays(days),
+            -1: l.salesDueCustom,
+          },
+          onChanged: (v) => set(() {
+            terms = v;
+            if (v == -1) due ??= date.add(const Duration(days: 30));
           }),
         ),
-        const SizedBox(height: AP.s2),
-        ApTextField(
-          controller: line.description,
-          onChanged: changed,
-          maxLength: 500,
-          decoration: InputDecoration(labelText: l.lineDescription, counterText: ''),
-        ),
-        const SizedBox(height: AP.s2),
-        Row(
-          children: [
-            SizedBox(
-              width: 88,
-              child: ApTextField(
-                controller: line.quantity,
-                onChanged: changed,
-                keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                decoration: InputDecoration(labelText: l.lineQuantity),
-              ),
-            ),
-            const SizedBox(width: AP.s2),
-            Expanded(
-              child: ApTextField(
-                controller: line.price,
-                onChanged: changed,
-                keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                decoration: InputDecoration(labelText: '${l.linePrice} ($_currency)'),
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: AP.s2),
-        Row(
-          children: [
-            Expanded(
-              child: ApDropdown<String>(
-                initialValue: line.vat,
-                isExpanded: true,
-                icon: const Icon(TI.selector, size: 18),
-                decoration: InputDecoration(labelText: l.vatLabel),
-                items: [
-                  DropdownMenuItem(value: 'standard', child: Text(l.vatStandard)),
-                  DropdownMenuItem(value: 'zero_rated', child: Text(l.vatZero)),
-                  DropdownMenuItem(value: 'exempt', child: Text(l.vatExempt)),
-                ],
-                onChanged: (value) => setState(() => line.vat = value ?? line.vat),
-              ),
-            ),
-            if (_lines.length > 1)
-              IconButton(
-                tooltip: l.removeLine,
-                icon: const Icon(TI.trash),
-                onPressed: () {
-                  setState(() => _lines.remove(line));
-                  WidgetsBinding.instance.addPostFrameCallback((_) => line.dispose());
-                },
-              ),
-          ],
-        ),
-        // The company's per-line fields (chassis no., unit, charge type...), folded away until wanted.
-        Builder(builder: (context) {
-          final defs = withStray(setup.line, line.savedFields, 'line');
-          if (defs.isEmpty) return const SizedBox.shrink();
-          final filled = line.fields.filled(defs);
-          return Padding(
-            padding: const EdgeInsets.only(top: AP.s2),
-            child: InvFold(
-              card: false,
-              title: l.invLineDetails,
-              summary: filled == 0 ? null : l.invFilled(filled),
-              initiallyOpen: filled > 0,
-              children: [for (final f in defs) InvFieldInput(field: f, controller: line.fields.of(f.key), onChanged: () => setState(() => _error = null))],
-            ),
-          );
-        }),
+        if (terms == -1) DateField(label: l.salesDueDate, value: due ?? date, onChanged: (d) => set(() => due = d.isBefore(date) ? date : d)),
       ],
-    ),
-  );
+    );
+    if (!save || !mounted) return;
+    setState(() {
+      _date = date;
+      _terms = terms;
+      // Never due before the invoice's own date.
+      _due = due != null && due!.isBefore(date) ? date : due;
+      _error = null;
+    });
+  }
+
+  /// A customer chosen: its name and details fill the form (the reference stays as typed). A name used as written has
+  /// no details of its own, so those of a saved customer chosen before it are taken off.
+  void _pickCustomer(Json c) {
+    setState(() {
+      final saved = c.containsKey('addressLine') || c['id'] != null;
+      final had = _customerId != null;
+      _customerId = c['id'] as String?;
+      _customerRecord = saved ? c : null;
+      _customer.text = '${c['legalName']}';
+      if (saved || had) {
+        _billEmail.text = '${c['email'] ?? ''}';
+        _billPhone.text = '${c['phone'] ?? ''}';
+        _billTrn.text = '${c['trn'] ?? ''}';
+        _billAddress.text = '${c['addressLine'] ?? ''}';
+      }
+      _error = null;
+    });
+  }
 }
 
 /// "1 EUR = 4.0123 AED · CBUAE · 2026-12-14", as the website prints the rate under the totals.

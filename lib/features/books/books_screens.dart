@@ -847,8 +847,8 @@ class _VatRegistration extends ConsumerWidget {
   }
 }
 
-Future<bool?> showCustomerForm(BuildContext context, String companyId) =>
-    showApForm<bool>(context, title: context.l10n.addCustomer, builder: (_) => _NewCustomer(companyId));
+Future<bool?> showCustomerForm(BuildContext context, String companyId, {ValueChanged<Json>? onSaved}) =>
+    showApForm<bool>(context, title: context.l10n.addCustomer, builder: (_) => _NewCustomer(companyId, onSaved: onSaved));
 
 class CustomersScreen extends ConsumerWidget {
   const CustomersScreen({super.key});
@@ -935,7 +935,10 @@ Widget _customerRow(BuildContext context, WidgetRef ref, String companyId, Json 
 }
 
 class _NewCustomer extends ConsumerStatefulWidget {
-  const _NewCustomer(this.companyId, {this.existing});
+  const _NewCustomer(this.companyId, {this.existing, this.onSaved});
+
+  /// The customer as saved, with the id the server gave it.
+  final ValueChanged<Json>? onSaved;
   final String companyId;
   final Json? existing;
   @override
@@ -1010,16 +1013,21 @@ class _NewCustomerState extends ConsumerState<_NewCustomer> {
       'trn': _trn.text.trim(),
     };
     final body = {'apiVersion': 'v1', 'contact': contact};
-    final done = await attempt(context, () {
+    Json? saved;
+    final done = await attempt(context, () async {
       final workspace = ref.read(workspaceProvider);
-      return old == null
+      saved = await (old == null
           ? workspace.post(sharedBooks(widget.companyId, 'contacts'), body)
           : workspace.patch(
               sharedBooks(widget.companyId, 'contacts/${old['id']}'),
               body,
-            );
+            ));
     });
     if (!mounted) return;
+    if (done) {
+      final record = saved?['contact'];
+      widget.onSaved?.call({...contact, 'id': record is Map ? record['id'] : null});
+    }
     if (done) return Navigator.of(context).pop(true);
     setState(() => _busy = false);
   }

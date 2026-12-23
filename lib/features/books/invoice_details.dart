@@ -1,14 +1,18 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../design/adaptive/date_sheet.dart';
-import '../../design/adaptive/sheet.dart';
+import '../../design/adaptive/page.dart';
+import '../../design/adaptive/states.dart';
+import '../../design/form_frame.dart';
 import '../../design/icons.dart';
 import '../../design/tokens.dart';
 import '../../design/widgets.dart';
 import '../../l10n/l10n.dart';
 import '../workspace/parts.dart';
 import '../workspace/workspace.dart';
-import 'forms.dart' show PickField, SheetForm, isoDay;
+import 'books_screens.dart' show showCustomerForm;
+import 'forms.dart' show PickField, isoDay;
 import 'ledger_screens.dart' show showProductForm;
 import 'money.dart';
 
@@ -84,6 +88,8 @@ class FieldValues {
       set('${row['k']}', '${row['v']}');
     }
   }
+
+  void copyFrom(FieldValues other) => other._controllers.forEach((key, c) => set(key, c.text));
 
   int filled(Iterable<InvField> defs) => defs.where((f) => value(f.key).isNotEmpty).length;
 
@@ -195,7 +201,7 @@ class _InvFoldState extends State<InvFold> {
           ),
       ],
     );
-    return widget.card ? ApCard(child: body) : body;
+    return widget.card ? OutlineCard(child: body) : body;
   }
 }
 
@@ -230,69 +236,154 @@ class ProductPickField extends ConsumerWidget {
   }
 }
 
-/// The saved products and services (active only), to pick one for a line.
-Future<Json?> showProductPicker(BuildContext context, String companyId) => showApSheet<Json>(context, title: context.l10n.invProduct, builder: (_) => _ProductList(companyId));
+/// The saved products and services (active only) on a full page: search, add a new one, or tap one.
+/// With [oneTime] a line can also be written by hand: it comes back without an id.
+Future<Json?> showProductPicker(BuildContext context, String companyId, {bool oneTime = false}) => showApForm<Json>(
+  context,
+  title: context.l10n.invProduct,
+  builder: (context) {
+    final l = context.l10n;
+    return _PickPage(
+      path: sharedBooks(companyId, 'items?limit=200'),
+      rows: 'items',
+      where: (i) => i['status'] != 'archived',
+      text: (i) => '${i['name']} ${i['sku']} ${i['description']}',
+      hint: l.invProductSearch,
+      heading: l.productsAndServices,
+      none: l.invProductNone,
+      addLabel: l.saleNewProduct,
+      onAdd: (context) async {
+        Json? added;
+        await showProductForm(context, companyId, onSaved: (item) => added = item);
+        return added;
+      },
+      byHand: oneTime ? (typed) => (typed.isEmpty ? l.saleOneTime : l.saleUse(typed), l.saleOneTimeBody, {'name': typed}) : null,
+      row: (i, onTap) {
+        final name = '${i['name']}', about = '${i['description'] ?? ''}'.trim();
+        final price = cleanPrice('${i['sellingPrice'] ?? ''}');
+        return ApRow(
+          title: name,
+          subtitle: about.isEmpty || about == name ? null : about,
+          trailing: price == null ? const SizedBox.shrink() : Padding(padding: const EdgeInsetsDirectional.only(start: AP.s2), child: Money(filsOf(price))),
+          onTap: onTap,
+        );
+      },
+    );
+  },
+);
 
-class _ProductList extends ConsumerStatefulWidget {
-  const _ProductList(this.companyId);
-  final String companyId;
+/// A full page to choose one saved record from: the search stays on top, then "Add new", then the list.
+class _PickPage extends ConsumerStatefulWidget {
+  const _PickPage({required this.path, required this.rows, required this.where, required this.text, required this.hint, required this.heading, required this.none, required this.addLabel, required this.onAdd, required this.row, this.byHand});
+  final String path;
+
+  /// The name of the list in the server's answer.
+  final String rows;
+  final bool Function(Json row) where;
+  final String Function(Json row) text;
+  final String hint;
+  final String heading;
+  final String none;
+  final String addLabel;
+
+  /// Opens the form for a new record and gives back what was saved, which is then the choice.
+  final Future<Json?> Function(BuildContext context) onAdd;
+  final Widget Function(Json row, VoidCallback onTap) row;
+
+  /// The choice that is not a saved record: its title, what it means, and what comes back. Null when there is none for this text.
+  final (String, String?, Json)? Function(String typed)? byHand;
   @override
-  ConsumerState<_ProductList> createState() => _ProductListState();
+  ConsumerState<_PickPage> createState() => _PickPageState();
 }
 
-class _ProductListState extends ConsumerState<_ProductList> {
+class _PickPageState extends ConsumerState<_PickPage> {
   final _query = TextEditingController();
+  Timer? _wait;
+
+  /// What the server is asked to look for, when there are more records than one answer holds.
+  String _asked = '';
+
   @override
   void dispose() {
+    _wait?.cancel();
     _query.dispose();
     super.dispose();
+  }
+
+  void _typed(String _) {
+    setState(() {});
+    _wait?.cancel();
+    _wait = Timer(const Duration(milliseconds: 350), () {
+      if (mounted) setState(() => _asked = _query.text.trim());
+    });
   }
 
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    final data = ref.watch(remoteProvider(sharedBooks(widget.companyId, 'items?limit=200')));
-    final typed = _query.text.trim().toLowerCase();
-    final items = rowsOf(data.value?['items']).where((i) => i['status'] != 'archived').where((i) => typed.isEmpty || '${i['name']} ${i['sku']} ${i['description']}'.toLowerCase().contains(typed)).take(50).toList();
-    return SheetForm(
+    final data = ref.watch(remoteProvider(widget.path));
+    final loaded = rowsOf(data.value?[widget.rows]);
+    final typed = _query.text.trim();
+    final words = typed.toLowerCase().split(RegExp(r'\s+')).where((w) => w.isNotEmpty).toList();
+    final found = loaded.where(widget.where).where((r) => words.every(widget.text(r).toLowerCase().contains)).toList();
+    if (loaded.length >= 200 && _asked.length >= 2 && _asked == typed) {
+      final more = rowsOf(ref.watch(remoteProvider('${widget.path}&q=${Uri.encodeQueryComponent(_asked)}')).value?[widget.rows]);
+      final have = {for (final r in found) r['id']};
+      found.addAll(more.where(widget.where).where((r) => !have.contains(r['id'])));
+    }
+    void choose(Json row) => Navigator.of(context).pop(row);
+    final byHand = widget.byHand?.call(typed);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        ApTextField(controller: _query, onChanged: (_) => setState(() {}), decoration: InputDecoration(labelText: l.invProductSearch, prefixIcon: const Icon(TI.search, size: 20))),
-        if (data.isLoading && !data.hasValue)
-          const Center(child: Padding(padding: EdgeInsets.all(AP.s4), child: CircularProgressIndicator()))
-        else if (items.isEmpty)
-          Text(l.invProductNone, style: TextStyle(color: AP.t2))
-        else
-          ApCard(
-            child: Column(
-              children: [
-                for (final item in items)
-                  ApRow(
-                    title: '${item['name']}',
-                    subtitle: [if ('${item['sku'] ?? ''}'.isNotEmpty) '${item['sku']}', if (item['sellingPrice'] != null) 'AED ${item['sellingPrice']}'].join(' · '),
-                    onTap: () => Navigator.of(context).pop(item),
-                  ),
-              ],
+        Padding(
+          padding: EdgeInsets.fromLTRB(pageGutter(context), AP.s1, pageGutter(context), AP.s3),
+          child: ApTextField(
+            controller: _query,
+            onChanged: _typed,
+            textInputAction: TextInputAction.search,
+            decoration: InputDecoration(
+              hintText: widget.hint,
+              prefixIcon: const Icon(TI.search, size: 20),
+              suffixIcon: typed.isEmpty ? null : IconButton(tooltip: l.clear, icon: const Icon(TI.close, size: 18), onPressed: () => setState(_query.clear)),
             ),
           ),
-        ApButton(
-          l.invProductAdd,
-          icon: TI.plus,
-          kind: BtnKind.ghost,
-          onPressed: () async {
-            String? code;
-            final added = await showProductForm(context, widget.companyId, onSaved: (sku) => code = sku);
-            if (added != true || !mounted) return;
-            final list = remoteProvider(sharedBooks(widget.companyId, 'items?limit=200'));
-            ref.invalidate(list);
-            // Put the new one straight on the line, without hunting for it in the list.
-            try {
-              final fresh = await ref.read(list.future);
-              final item = rowsOf(fresh['items']).where((i) => i['sku'] == code).firstOrNull;
-              if (item != null && context.mounted) Navigator.of(context).pop(item);
-            } catch (_) {
-              // The list shows its own error.
-            }
-          },
+        ),
+        Expanded(
+          child: ApScroll(
+            maxWidth: 640,
+            children: [
+              ApButton(
+                widget.addLabel,
+                icon: TI.plus,
+                onPressed: () async {
+                  final added = await widget.onAdd(context);
+                  if (added == null) return;
+                  ref.invalidate(remoteProvider(widget.path));
+                  if (context.mounted) choose(added);
+                },
+              ),
+              if (byHand case (final title, final about, final row)?) ...[
+                const SizedBox(height: AP.s3),
+                OutlineCard(child: ApRow(title: title, subtitle: about, trailing: Icon(TI.chevronForward, size: 18, color: AP.t3), onTap: () => choose(row))),
+              ],
+              ApSectionTitle(widget.heading),
+              if (data.isLoading && !data.hasValue)
+                const Center(child: Padding(padding: EdgeInsets.all(AP.s4), child: CircularProgressIndicator()))
+              else if (data.hasError && !data.hasValue)
+                ApMessage(title: describeError(l, data.error!).$1, icon: TI.help, action: l.retry, onAction: () => ref.invalidate(remoteProvider(widget.path)))
+              else if (found.isEmpty)
+                Text(widget.none, style: TextStyle(color: AP.t2))
+              else
+                OutlineCard(
+                  child: Column(
+                    children: [
+                      for (final (i, r) in found.indexed) ...[if (i > 0) Divider(height: 1, thickness: 1, color: AP.line), widget.row(r, () => choose(r))],
+                    ],
+                  ),
+                ),
+            ],
+          ),
         ),
       ],
     );
@@ -329,50 +420,32 @@ ProductFill productFill(Json item, [Iterable<InvField> lineFields = const []]) {
   return ProductFill(item['id'] as String?, '${item['name']}', description.isEmpty ? '${item['name']}' : description, '${item['sellingPrice'] ?? ''}', vat, fields);
 }
 
-/// A saved customer picked from the list.
-Future<Json?> showCustomerPicker(BuildContext context, String companyId) => showApSheet<Json>(context, title: context.l10n.invCustomerPick, builder: (_) => _CustomerList(companyId));
-
-class _CustomerList extends ConsumerStatefulWidget {
-  const _CustomerList(this.companyId);
-  final String companyId;
-  @override
-  ConsumerState<_CustomerList> createState() => _CustomerListState();
-}
-
-class _CustomerListState extends ConsumerState<_CustomerList> {
-  final _query = TextEditingController();
-  @override
-  void dispose() {
-    _query.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
+/// The saved customers on a full page: search, add a new one, or tap one.
+/// With [typed] a name can also be used as written: it comes back without an id.
+Future<Json?> showCustomerPicker(BuildContext context, String companyId, {bool typed = false}) => showApForm<Json>(
+  context,
+  title: context.l10n.addCustomer,
+  builder: (context) {
     final l = context.l10n;
-    final data = ref.watch(remoteProvider(customersPath(widget.companyId)));
-    final typed = _query.text.trim().toLowerCase();
-    final rows = rowsOf(data.value?['contacts']).where((c) => c['status'] != 'archived' && c['roles'] != 'supplier').where((c) => typed.isEmpty || '${c['legalName']} ${c['email']} ${c['phone']} ${c['trn']}'.toLowerCase().contains(typed)).take(50).toList();
-    return SheetForm(
-      children: [
-        ApTextField(controller: _query, onChanged: (_) => setState(() {}), decoration: InputDecoration(labelText: l.invCustomerSearch, prefixIcon: const Icon(TI.search, size: 20))),
-        if (data.isLoading && !data.hasValue)
-          const Center(child: Padding(padding: EdgeInsets.all(AP.s4), child: CircularProgressIndicator()))
-        else if (rows.isEmpty)
-          Text(l.invCustomerNone, style: TextStyle(color: AP.t2))
-        else
-          ApCard(
-            child: Column(
-              children: [
-                for (final c in rows)
-                  ApRow(title: '${c['legalName']}', subtitle: [if ('${c['email'] ?? ''}'.isNotEmpty) '${c['email']}', if ('${c['trn'] ?? ''}'.isNotEmpty) 'TRN ${c['trn']}'].join(' · '), onTap: () => Navigator.of(context).pop(c)),
-              ],
-            ),
-          ),
-      ],
+    return _PickPage(
+      path: customersPath(companyId),
+      rows: 'contacts',
+      where: (c) => c['status'] != 'archived' && c['roles'] != 'supplier',
+      text: (c) => '${c['legalName']} ${c['email']} ${c['phone']} ${c['trn']}',
+      hint: typed ? l.saleTypeName : l.invCustomerSearch,
+      heading: l.navCustomers,
+      none: l.invCustomerNone,
+      addLabel: l.saleNewCustomer,
+      onAdd: (context) async {
+        Json? added;
+        await showCustomerForm(context, companyId, onSaved: (contact) => added = contact);
+        return added;
+      },
+      byHand: typed ? (text) => text.isEmpty ? null : (l.saleUse(text), null, {'legalName': text}) : null,
+      row: (c, onTap) => ApRow(title: '${c['legalName']}', subtitle: '${c['email'] ?? ''}'.isEmpty ? null : '${c['email']}', trailing: const SizedBox.shrink(), onTap: onTap),
     );
-  }
-}
+  },
+);
 
 /// The saved customers, as the invoice form lists them.
 String customersPath(String companyId) => sharedBooks(companyId, 'contacts?role=customer&limit=200');

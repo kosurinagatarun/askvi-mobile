@@ -30,6 +30,10 @@ ThemeData buildTheme() {
       error: AP.neg,
       outline: AP.line,
     ),
+    chipTheme: ChipThemeData(
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AP.chipRadius)),
+      side: BorderSide(color: AP.t1),
+    ),
     scaffoldBackgroundColor: AP.canvasApp,
     pageTransitionsTheme: const PageTransitionsTheme(builders: {
       TargetPlatform.iOS: _OpaqueCupertino(),

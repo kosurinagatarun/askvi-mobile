@@ -107,7 +107,7 @@ class _FilterPill extends StatelessWidget {
     child: GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: onTap,
-      // A finger-sized target around a small pill.
+      // A finger-sized target around a small chip.
       child: ConstrainedBox(
         constraints: const BoxConstraints(minHeight: 48, minWidth: 48),
         child: Align(
@@ -115,12 +115,8 @@ class _FilterPill extends StatelessWidget {
           heightFactor: 1,
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-            decoration: BoxDecoration(
-              color: selected ? AP.mid : AP.surf2,
-              borderRadius: BorderRadius.circular(999),
-              border: Border.all(color: selected ? AP.mid : AP.line3),
-            ),
-            child: Text(label, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w500, color: selected ? AP.onBlue : AP.t2)),
+            decoration: AP.chipBox(selected: selected),
+            child: Text(label, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: selected ? AP.onBlue : AP.t1)),
           ),
         ),
       ),

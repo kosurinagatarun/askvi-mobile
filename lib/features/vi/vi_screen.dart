@@ -347,10 +347,8 @@ class _ViScreenState extends ConsumerState<ViScreen> {
                             scrollDirection: Axis.horizontal,
                             child: Row(spacing: AP.s2, children: [for (final s in _suggestions(l)) ActionChip(
                             label: Text(s),
-                            backgroundColor: AP.surf,
-                            side: BorderSide.none,
-                            shape: const StadiumBorder(),
-                            labelStyle: const TextStyle(fontSize: 13.5),
+                            backgroundColor: AP.surf2,
+                            labelStyle: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AP.t1),
                             onPressed: () => _send(s),
                           )]),
                           )
@@ -359,10 +357,8 @@ class _ViScreenState extends ConsumerState<ViScreen> {
                             runSpacing: AP.s2,
                             children: [for (final s in _suggestions(l)) ActionChip(
                             label: Text(s),
-                            backgroundColor: AP.surf,
-                            side: BorderSide.none,
-                            shape: const StadiumBorder(),
-                            labelStyle: const TextStyle(fontSize: 13.5),
+                            backgroundColor: AP.surf2,
+                            labelStyle: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AP.t1),
                             onPressed: () => _send(s),
                           )],
                           ),
@@ -376,13 +372,11 @@ class _ViScreenState extends ConsumerState<ViScreen> {
                   alignment: AlignmentDirectional.centerStart,
                   child: ActionChip(
                     label: Text(scopeName, overflow: TextOverflow.ellipsis),
-                    backgroundColor: AP.tint,
-                    side: BorderSide.none,
-                    shape: const StadiumBorder(),
+                    backgroundColor: AP.surf2,
                     labelStyle: TextStyle(
-                      color: AP.link,
-                      fontWeight: FontWeight.w500,
-                      fontSize: 13.5,
+                      color: AP.t1,
+                      fontWeight: FontWeight.w600,
+                      fontSize: 13,
                     ),
                     onPressed: () => _chooseScope(companies),
                   ),

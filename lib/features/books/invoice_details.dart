@@ -333,11 +333,13 @@ class _PickPageState extends ConsumerState<_PickPage> {
     }
     void choose(Json row) => Navigator.of(context).pop(row);
     final byHand = widget.byHand?.call(typed);
-    return Column(
+    return ColoredBox(
+      color: AP.formGround,
+      child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Padding(
-          padding: EdgeInsets.fromLTRB(pageGutter(context), AP.s1, pageGutter(context), AP.s3),
+          padding: EdgeInsets.fromLTRB(pageGutter(context), AP.s3, pageGutter(context), AP.s3),
           child: ApTextField(
             controller: _query,
             onChanged: _typed,
@@ -386,6 +388,7 @@ class _PickPageState extends ConsumerState<_PickPage> {
           ),
         ),
       ],
+      ),
     );
   }
 }

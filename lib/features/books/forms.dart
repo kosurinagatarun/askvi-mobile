@@ -168,7 +168,7 @@ class SheetForm extends StatelessWidget {
       final body = !card || foot == null
           ? spaced
           : [OutlineCard(padding: const EdgeInsets.all(14), child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: spaced))];
-      return foot == null ? ApScroll(children: body) : FormFrame(foot: foot!, children: body);
+      return foot == null ? ColoredBox(color: AP.formGround, child: ApScroll(children: body)) : FormFrame(foot: foot!, children: body);
     }
     return Padding(
       padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),

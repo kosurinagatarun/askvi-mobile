@@ -260,6 +260,18 @@ class AddCard extends StatelessWidget {
   Widget build(BuildContext context) => OutlineCard(child: _AddRow(label, onTap: onTap));
 }
 
+/// The plus of "Add customer" and "Add product": a small orange square (owner, 2026-12-23).
+class PlusSquare extends StatelessWidget {
+  const PlusSquare({super.key});
+  @override
+  Widget build(BuildContext context) => Container(
+    width: 30,
+    height: 30,
+    decoration: BoxDecoration(color: AP.amber, borderRadius: BorderRadius.circular(9)),
+    child: const Icon(TI.plus, size: 18, color: AP.onAmber),
+  );
+}
+
 class _AddRow extends StatelessWidget {
   const _AddRow(this.label, {required this.onTap});
   final String label;
@@ -275,9 +287,9 @@ class _AddRow extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: AP.s4, vertical: AP.s2),
           child: Row(
             children: [
-              Expanded(child: Text(label, style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: AP.link))),
+              Expanded(child: Text(label, style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: AP.t1))),
               const SizedBox(width: AP.s2),
-              Icon(TI.plus, size: 20, color: AP.link),
+              const PlusSquare(),
             ],
           ),
         ),
@@ -288,7 +300,8 @@ class _AddRow extends StatelessWidget {
 
 /// A part of the document that is filled in: its name, what was chosen, and a tap to change it.
 class SaleCard extends StatelessWidget {
-  const SaleCard({super.key, required this.title, required this.value, this.under = const [], this.more, required this.onTap});
+  const SaleCard({super.key, required this.title, required this.value, this.under = const [], this.more, this.icon = TI.calendar, required this.onTap});
+  final IconData icon;
   final String title;
   final String value;
   final List<String> under;
@@ -301,7 +314,7 @@ class SaleCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          _CardHead(title, trailing: Icon(TI.chevronForward, size: 18, color: AP.t3)),
+          _CardHead(title, icon: icon, trailing: Icon(TI.chevronForward, size: 18, color: AP.t3)),
           Padding(
             padding: const EdgeInsets.fromLTRB(AP.s4, 12, AP.s4, 14),
             child: Column(
@@ -320,7 +333,8 @@ class SaleCard extends StatelessWidget {
 }
 
 class _CardHead extends StatelessWidget {
-  const _CardHead(this.title, {this.trailing});
+  const _CardHead(this.title, {required this.icon, this.trailing});
+  final IconData icon;
   final String title;
   final Widget? trailing;
   @override
@@ -329,6 +343,13 @@ class _CardHead extends StatelessWidget {
     decoration: BoxDecoration(border: Border(bottom: BorderSide(color: AP.line))),
     child: Row(
       children: [
+        Container(
+          width: 30,
+          height: 30,
+          decoration: BoxDecoration(color: AP.tint, borderRadius: BorderRadius.circular(9)),
+          child: Icon(icon, size: 17, color: AP.link),
+        ),
+        const SizedBox(width: 10),
         Expanded(child: Text(title, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w500, color: AP.t3))),
         ?trailing,
       ],
@@ -346,7 +367,7 @@ class CustomerCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.l10n;
     if (name.trim().isEmpty) return AddCard(l.addCustomer, onTap: onTap);
-    return SaleCard(title: l.saleCustomer, value: name, more: record == null ? null : CustomerSummary(customer: record!), onTap: onTap);
+    return SaleCard(icon: TI.customers, title: l.saleCustomer, value: name, more: record == null ? null : CustomerSummary(customer: record!), onTap: onTap);
   }
 }
 
@@ -368,7 +389,7 @@ class ItemsCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          _CardHead(l.saleItemsCount(lines.length)),
+          _CardHead(l.saleItemsCount(lines.length), icon: TI.invoices),
           for (final line in lines) ...[_row(l, line), divider],
           _AddRow(l.saleAnother, onTap: onAdd),
           if (totals.isNotEmpty) ...[

@@ -36,6 +36,16 @@ class AP {
   static const onBlue2 = Color(0xFFDDE6FB);
   static const onBlue3 = Color(0xFFBFDBFE);
   static Color get canvas => _c(0xFFFFFFFF, 0xFF0B1120);
+  /// Behind the white cards of a form: very light blue, so they stand out (owner, 2026-12-23).
+  static Color get formGround => _c(0xFFEFF4FF, 0xFF0B1120);
+
+  /// Small tappable chips: the outline button's look, one size down (owner, 2026-12-23).
+  static const chipRadius = 10.0;
+  static BoxDecoration chipBox({bool selected = false}) => BoxDecoration(
+    color: selected ? mid : surf2,
+    borderRadius: BorderRadius.circular(chipRadius),
+    border: Border.all(color: selected ? mid : t1),
+  );
   static Color get canvasApp => _c(0xFFFFFFFF, 0xFF0B1120);
   static Color get surf => _c(0xFFF8F8F6, 0xFF121A2C);
   static Color get surf2 => _c(0xFFFFFFFF, 0xFF17213A);

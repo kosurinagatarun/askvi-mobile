@@ -24,10 +24,13 @@ class FormFrame extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Expanded(
-            child: MediaQuery.removePadding(
-              context: context,
-              removeBottom: pinned,
-              child: ApScroll(maxWidth: maxWidth, children: [...children, if (!pinned) Padding(padding: const EdgeInsets.only(top: AP.s4), child: foot)]),
+            child: ColoredBox(
+              color: AP.formGround,
+              child: MediaQuery.removePadding(
+                context: context,
+                removeBottom: pinned,
+                child: ApScroll(maxWidth: maxWidth, children: [...children, if (!pinned) Padding(padding: const EdgeInsets.only(top: AP.s4), child: foot)]),
+              ),
             ),
           ),
           if (pinned)
@@ -158,7 +161,7 @@ class AddChip extends StatelessWidget {
     child: GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: onTap,
-      // A finger-sized target around a small pill.
+      // A finger-sized target around a small chip.
       child: ConstrainedBox(
         constraints: const BoxConstraints(minHeight: 48, minWidth: 48),
         child: Align(
@@ -166,13 +169,13 @@ class AddChip extends StatelessWidget {
           heightFactor: 1,
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-            decoration: BoxDecoration(color: AP.surf2, borderRadius: BorderRadius.circular(999), border: Border.all(color: AP.line3)),
+            decoration: AP.chipBox(),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Flexible(child: Text(label, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w500, color: AP.t2))),
+                Flexible(child: Text(label, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AP.t1))),
                 const SizedBox(width: 6),
-                Icon(TI.plus, size: 15, color: AP.link),
+                Icon(TI.plus, size: 15, color: AP.t1),
               ],
             ),
           ),

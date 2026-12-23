@@ -255,12 +255,12 @@ class SubTabBar extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
                     decoration: BoxDecoration(
                       color: s.path == location ? (AP.dark ? AP.mid : AP.ink) : AP.surf2,
-                      borderRadius: BorderRadius.circular(999),
-                      border: Border.all(color: s.path == location ? (AP.dark ? AP.mid : AP.ink) : AP.line3),
+                      borderRadius: BorderRadius.circular(AP.chipRadius),
+                      border: Border.all(color: s.path == location ? (AP.dark ? AP.mid : AP.ink) : AP.t1),
                     ),
                     child: Text(
                       s.label(l),
-                      style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: s.path == location ? Colors.white : AP.t2),
+                      style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: s.path == location ? Colors.white : AP.t1),
                     ),
                   ),
                 ),

@@ -20,7 +20,8 @@ AppLocalizations _l(String code) => lookupAppLocalizations(Locale(code));
 
 /// Records what the app sends, and can answer with a company that has no invoice fields.
 class Details extends ws.Fake {
-  Details({this.fields, this.suggested});
+  Details({this.fields, this.suggested, this.hasTrn});
+  final bool? hasTrn;
   final List<Map<String, dynamic>>? fields;
   final String? suggested;
   final puts = <(String, Json)>[];
@@ -32,6 +33,7 @@ class Details extends ws.Fake {
         'canEdit': true,
         'setup': {'version': 1, 'pack': null, 'fields': fields},
         'suggestedPack': suggested == null ? null : {'id': 'logistics', 'name': suggested},
+        'hasVatTrn': ?hasTrn,
       };
     }
     return super.get(path);
@@ -301,6 +303,36 @@ void main() {
     await tap(t, find.widgetWithText(ApButton, l.saveDraft));
     expect(fake.posts.first.$2['termsDays'], 14);
     noProblems(t, 'terms');
+  });
+
+  for (final lang in ['en', 'ar']) {
+    testWidgets('a company with no TRN starts with Invoice; Tax invoice warns and still saves: $lang', (t) async {
+      final l = _l(lang);
+      final fake = await boot(t, '/books/invoices/new', fake: Details(fields: const [], hasTrn: false), locale: lang);
+      await typeCustomer(t, l, 'Harrington Shipping');
+      await addOneTime(t, l, 'Handling', price: '300');
+      expect(find.text(l.invTitleNoTrn), findsNothing);
+      await tap(t, find.text(l.invTitleTax));
+      expect(find.text(l.invTitleNoTrn), findsOneWidget);
+      await tap(t, find.widgetWithText(ApButton, l.saveDraft));
+      expect(fake.posts.first.$2['title'], 'Tax Invoice');
+      noProblems(t, 'title $lang');
+    });
+  }
+
+  testWidgets('the title follows the TRN until it is chosen', (t) async {
+    final l = _l('en');
+    for (final (has, chosen, sent) in [(false, null, 'Invoice'), (true, null, 'Tax Invoice'), (true, 'Invoice', 'Invoice'), (null, null, null)]) {
+      final fake = await boot(t, '/books/invoices/new', fake: Details(fields: const [], hasTrn: has));
+      await typeCustomer(t, l, 'Harrington Shipping');
+      await addOneTime(t, l, 'Handling', price: '300');
+      if (chosen != null) await tap(t, find.text(l.invTitlePlain));
+      expect(find.text(l.invTitleNoTrn), findsNothing);
+      await tap(t, find.widgetWithText(ApButton, l.saveDraft));
+      expect(fake.posts.first.$2['title'], sent);
+      await t.pumpWidget(const SizedBox());
+    }
+    noProblems(t, 'default title');
   });
 
   testWidgets('a new customer and a new product made on the way go straight on the invoice', (t) async {

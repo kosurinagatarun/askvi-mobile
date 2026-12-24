@@ -7343,7 +7343,7 @@ abstract class AppLocalizations {
   /// No description provided for @compAskHelp.
   ///
   /// In en, this message translates to:
-  /// **'Ask our team for help'**
+  /// **'Ask your provider for a quote'**
   String get compAskHelp;
 
   /// No description provided for @remTitle.
@@ -13104,6 +13104,456 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Opens on the website'**
   String get myProvidersSub;
+
+  /// No description provided for @provTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My providers'**
+  String get provTitle;
+
+  /// No description provided for @provTitleOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Provider'**
+  String get provTitleOne;
+
+  /// No description provided for @provAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add provider'**
+  String get provAdd;
+
+  /// No description provided for @provEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Change provider'**
+  String get provEdit;
+
+  /// No description provided for @provSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save provider'**
+  String get provSave;
+
+  /// No description provided for @provRenewals.
+  ///
+  /// In en, this message translates to:
+  /// **'Licence and visa renewals'**
+  String get provRenewals;
+
+  /// No description provided for @provAccounting.
+  ///
+  /// In en, this message translates to:
+  /// **'Accounting'**
+  String get provAccounting;
+
+  /// No description provided for @provVat.
+  ///
+  /// In en, this message translates to:
+  /// **'VAT'**
+  String get provVat;
+
+  /// No description provided for @provCorporateTax.
+  ///
+  /// In en, this message translates to:
+  /// **'Corporate tax'**
+  String get provCorporateTax;
+
+  /// No description provided for @provAudit.
+  ///
+  /// In en, this message translates to:
+  /// **'Audit'**
+  String get provAudit;
+
+  /// No description provided for @provCompany.
+  ///
+  /// In en, this message translates to:
+  /// **'Company name'**
+  String get provCompany;
+
+  /// No description provided for @provMobile.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile number'**
+  String get provMobile;
+
+  /// No description provided for @provDoes.
+  ///
+  /// In en, this message translates to:
+  /// **'What do they do for you?'**
+  String get provDoes;
+
+  /// No description provided for @provFormHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'The company you already use. Vi emails them for quotes, only when you ask.'**
+  String get provFormHelp;
+
+  /// No description provided for @provNeedName.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the provider\'s company name.'**
+  String get provNeedName;
+
+  /// No description provided for @provNeedEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email address.'**
+  String get provNeedEmail;
+
+  /// No description provided for @provNeedArea.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose what this provider does for you.'**
+  String get provNeedArea;
+
+  /// No description provided for @provFirstTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your provider first'**
+  String get provFirstTitle;
+
+  /// No description provided for @provFirstBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your request goes to the company that renews your licence and visas. Add them once with their name, email and mobile number. Vi then asks them for a quote.'**
+  String get provFirstBody;
+
+  /// No description provided for @provEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Who renews your licence and visas?'**
+  String get provEmptyTitle;
+
+  /// No description provided for @provEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your provider once. Vi asks them for a quote and the documents they need, and you see the answer here.'**
+  String get provEmptyBody;
+
+  /// No description provided for @provAskTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask for a quote'**
+  String get provAskTitle;
+
+  /// No description provided for @provAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Send to provider'**
+  String get provAsk;
+
+  /// No description provided for @provAskWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'What do you need?'**
+  String get provAskWhat;
+
+  /// No description provided for @provAskBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Vi emails {name} for a price and the documents they need.'**
+  String provAskBody(String name);
+
+  /// No description provided for @provAskShares.
+  ///
+  /// In en, this message translates to:
+  /// **'The email shows your company name, licence number, authority, the date, and your name and email. No documents. You decide on the quote.'**
+  String get provAskShares;
+
+  /// No description provided for @provVisa.
+  ///
+  /// In en, this message translates to:
+  /// **'Visa renewal'**
+  String get provVisa;
+
+  /// No description provided for @provCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Establishment card renewal'**
+  String get provCard;
+
+  /// No description provided for @provOwnerOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Only an owner of the company can do this.'**
+  String get provOwnerOnly;
+
+  /// No description provided for @provQuotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Quotes from your provider'**
+  String get provQuotes;
+
+  /// No description provided for @provReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Quote to check'**
+  String get provReady;
+
+  /// No description provided for @provAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted'**
+  String get provAccepted;
+
+  /// No description provided for @provDeclined.
+  ///
+  /// In en, this message translates to:
+  /// **'Declined'**
+  String get provDeclined;
+
+  /// No description provided for @provNoAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'No answer'**
+  String get provNoAnswer;
+
+  /// No description provided for @provExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Quote out of date'**
+  String get provExpired;
+
+  /// No description provided for @provFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Email failed'**
+  String get provFailed;
+
+  /// No description provided for @provClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get provClosed;
+
+  /// No description provided for @provWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for quote'**
+  String get provWaiting;
+
+  /// No description provided for @provAccept.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept quote'**
+  String get provAccept;
+
+  /// No description provided for @provDecline.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline'**
+  String get provDecline;
+
+  /// No description provided for @provStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop this request'**
+  String get provStop;
+
+  /// No description provided for @provValid.
+  ///
+  /// In en, this message translates to:
+  /// **'Valid until'**
+  String get provValid;
+
+  /// No description provided for @provDocuments.
+  ///
+  /// In en, this message translates to:
+  /// **'Documents they need'**
+  String get provDocuments;
+
+  /// No description provided for @provNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Their note'**
+  String get provNote;
+
+  /// No description provided for @provCallThem.
+  ///
+  /// In en, this message translates to:
+  /// **'Please call them. You still get the quote here if they answer.'**
+  String get provCallThem;
+
+  /// No description provided for @tplGroupAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get tplGroupAll;
+
+  /// No description provided for @tplGroupBoxes.
+  ///
+  /// In en, this message translates to:
+  /// **'Boxes and lines'**
+  String get tplGroupBoxes;
+
+  /// No description provided for @tplGroupStatement.
+  ///
+  /// In en, this message translates to:
+  /// **'Statement'**
+  String get tplGroupStatement;
+
+  /// No description provided for @tplGroupSimple.
+  ///
+  /// In en, this message translates to:
+  /// **'Simple'**
+  String get tplGroupSimple;
+
+  /// No description provided for @tplGroupColour.
+  ///
+  /// In en, this message translates to:
+  /// **'Colour'**
+  String get tplGroupColour;
+
+  /// No description provided for @tplGroupTrade.
+  ///
+  /// In en, this message translates to:
+  /// **'By business'**
+  String get tplGroupTrade;
+
+  /// No description provided for @tplBoxed.
+  ///
+  /// In en, this message translates to:
+  /// **'Boxed'**
+  String get tplBoxed;
+
+  /// No description provided for @tplGrid.
+  ///
+  /// In en, this message translates to:
+  /// **'Full grid'**
+  String get tplGrid;
+
+  /// No description provided for @tplProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Project'**
+  String get tplProject;
+
+  /// No description provided for @tplStatement.
+  ///
+  /// In en, this message translates to:
+  /// **'Summary'**
+  String get tplStatement;
+
+  /// No description provided for @tplCorporate.
+  ///
+  /// In en, this message translates to:
+  /// **'Corporate'**
+  String get tplCorporate;
+
+  /// No description provided for @tplLines.
+  ///
+  /// In en, this message translates to:
+  /// **'Clean lines'**
+  String get tplLines;
+
+  /// No description provided for @tplMinimal.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimal'**
+  String get tplMinimal;
+
+  /// No description provided for @tplLetter.
+  ///
+  /// In en, this message translates to:
+  /// **'Letterhead'**
+  String get tplLetter;
+
+  /// No description provided for @tplCompact.
+  ///
+  /// In en, this message translates to:
+  /// **'Compact'**
+  String get tplCompact;
+
+  /// No description provided for @tplClassic.
+  ///
+  /// In en, this message translates to:
+  /// **'Classic'**
+  String get tplClassic;
+
+  /// No description provided for @tplEditorial.
+  ///
+  /// In en, this message translates to:
+  /// **'Editorial'**
+  String get tplEditorial;
+
+  /// No description provided for @tplSidebar.
+  ///
+  /// In en, this message translates to:
+  /// **'Side panel'**
+  String get tplSidebar;
+
+  /// No description provided for @tplBold.
+  ///
+  /// In en, this message translates to:
+  /// **'Bold'**
+  String get tplBold;
+
+  /// No description provided for @tplModern.
+  ///
+  /// In en, this message translates to:
+  /// **'Modern'**
+  String get tplModern;
+
+  /// No description provided for @tplLuxe.
+  ///
+  /// In en, this message translates to:
+  /// **'Luxe'**
+  String get tplLuxe;
+
+  /// No description provided for @tplServices.
+  ///
+  /// In en, this message translates to:
+  /// **'Services'**
+  String get tplServices;
+
+  /// No description provided for @tplRetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop'**
+  String get tplRetail;
+
+  /// No description provided for @tplFreight.
+  ///
+  /// In en, this message translates to:
+  /// **'Trade and freight'**
+  String get tplFreight;
+
+  /// No description provided for @tplSamplePage.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} on an A4 page, with sample details'**
+  String tplSamplePage(String name);
+
+  /// No description provided for @tplOpenPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the sample page'**
+  String get tplOpenPage;
+
+  /// No description provided for @invTitleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Document title'**
+  String get invTitleLabel;
+
+  /// No description provided for @invTitleTax.
+  ///
+  /// In en, this message translates to:
+  /// **'Tax invoice'**
+  String get invTitleTax;
+
+  /// No description provided for @invTitlePlain.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice'**
+  String get invTitlePlain;
+
+  /// No description provided for @invTitleNoTrn.
+  ///
+  /// In en, this message translates to:
+  /// **'A tax invoice needs your TRN, and your company has none saved. Add it on your company page at askvi.ae, or choose Invoice. You can still save it as it is.'**
+  String get invTitleNoTrn;
 }
 
 class _AppLocalizationsDelegate

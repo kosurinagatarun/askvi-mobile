@@ -107,6 +107,7 @@ String? appRouteFor(Uri uri) {
     '/app/payroll/payslips': '/books/payroll/payslips',
     '/app/payroll/gratuity': '/books/gratuity',
     '/app/requests': '/company/requests',
+    '/app/providers': '/company/requests',
     '/app/reminders': '/more/reminders',
     '/app/payroll/reports': '/books/payroll/reports',
     '/app/payroll/settings': '/books/payroll/settings',

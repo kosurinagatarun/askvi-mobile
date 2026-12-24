@@ -3908,7 +3908,7 @@ class AppLocalizationsAr extends AppLocalizations {
       'تتوقف التذكيرات لهذا التاريخ حتى يتحقق فريقنا. ارفع المستند الجديد ليتم تحديث التاريخ.';
 
   @override
-  String get compAskHelp => 'اطلب المساعدة من فريقنا';
+  String get compAskHelp => 'اطلب عرض سعر من مزوّدك';
 
   @override
   String get remTitle => 'تذكيرات قبل انتهاء أي شيء.';
@@ -7302,4 +7302,238 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get myProvidersSub => 'يفتح على الموقع';
+
+  @override
+  String get provTitle => 'مزوّدو الخدمة';
+
+  @override
+  String get provTitleOne => 'مزوّد الخدمة';
+
+  @override
+  String get provAdd => 'إضافة مزوّد';
+
+  @override
+  String get provEdit => 'تعديل المزوّد';
+
+  @override
+  String get provSave => 'حفظ المزوّد';
+
+  @override
+  String get provRenewals => 'تجديد الرخصة والتأشيرات';
+
+  @override
+  String get provAccounting => 'المحاسبة';
+
+  @override
+  String get provVat => 'ضريبة القيمة المضافة';
+
+  @override
+  String get provCorporateTax => 'ضريبة الشركات';
+
+  @override
+  String get provAudit => 'التدقيق';
+
+  @override
+  String get provCompany => 'اسم الشركة';
+
+  @override
+  String get provMobile => 'رقم الجوال';
+
+  @override
+  String get provDoes => 'ماذا يقدّم لك؟';
+
+  @override
+  String get provFormHelp =>
+      'الشركة التي تتعامل معها. يراسلها Vi لطلب عروض الأسعار عندما تطلب ذلك فقط.';
+
+  @override
+  String get provNeedName => 'أدخل اسم شركة المزوّد.';
+
+  @override
+  String get provNeedEmail => 'أدخل بريداً إلكترونياً صحيحاً.';
+
+  @override
+  String get provNeedArea => 'اختر ما يقدّمه لك هذا المزوّد.';
+
+  @override
+  String get provFirstTitle => 'أضف مزوّد الخدمة أولاً';
+
+  @override
+  String get provFirstBody =>
+      'يصل طلبك إلى الشركة التي تجدّد رخصتك وتأشيراتك. أضفها مرة واحدة بالاسم والبريد الإلكتروني ورقم الجوال، ثم يطلب Vi منها عرض سعر.';
+
+  @override
+  String get provEmptyTitle => 'من يجدّد رخصتك وتأشيراتك؟';
+
+  @override
+  String get provEmptyBody =>
+      'أضف مزوّدك مرة واحدة. يطلب Vi منه عرض سعر والمستندات المطلوبة، ويظهر الرد هنا.';
+
+  @override
+  String get provAskTitle => 'طلب عرض سعر';
+
+  @override
+  String get provAsk => 'إرسال إلى المزوّد';
+
+  @override
+  String get provAskWhat => 'ماذا تحتاج؟';
+
+  @override
+  String provAskBody(String name) {
+    return 'يراسل Vi $name لمعرفة السعر والمستندات المطلوبة.';
+  }
+
+  @override
+  String get provAskShares =>
+      'تتضمن الرسالة اسم شركتك ورقم الرخصة والجهة والتاريخ واسمك وبريدك الإلكتروني. لا تُرسل أي مستندات. القرار بشأن العرض لك.';
+
+  @override
+  String get provVisa => 'تجديد التأشيرة';
+
+  @override
+  String get provCard => 'تجديد بطاقة المنشأة';
+
+  @override
+  String get provOwnerOnly => 'هذا متاح لمالك الشركة فقط.';
+
+  @override
+  String get provQuotes => 'عروض الأسعار من مزوّدك';
+
+  @override
+  String get provReady => 'عرض للمراجعة';
+
+  @override
+  String get provAccepted => 'مقبول';
+
+  @override
+  String get provDeclined => 'مرفوض';
+
+  @override
+  String get provNoAnswer => 'لا يوجد رد';
+
+  @override
+  String get provExpired => 'انتهت صلاحية العرض';
+
+  @override
+  String get provFailed => 'تعذّر إرسال البريد';
+
+  @override
+  String get provClosed => 'مغلق';
+
+  @override
+  String get provWaiting => 'بانتظار العرض';
+
+  @override
+  String get provAccept => 'قبول العرض';
+
+  @override
+  String get provDecline => 'رفض';
+
+  @override
+  String get provStop => 'إيقاف هذا الطلب';
+
+  @override
+  String get provValid => 'صالح حتى';
+
+  @override
+  String get provDocuments => 'المستندات المطلوبة';
+
+  @override
+  String get provNote => 'ملاحظتهم';
+
+  @override
+  String get provCallThem => 'يرجى الاتصال بهم. سيظهر العرض هنا إذا أجابوا.';
+
+  @override
+  String get tplGroupAll => 'الكل';
+
+  @override
+  String get tplGroupBoxes => 'مربعات وخطوط';
+
+  @override
+  String get tplGroupStatement => 'كشف';
+
+  @override
+  String get tplGroupSimple => 'بسيط';
+
+  @override
+  String get tplGroupColour => 'ملوّن';
+
+  @override
+  String get tplGroupTrade => 'حسب النشاط';
+
+  @override
+  String get tplBoxed => 'مربعات';
+
+  @override
+  String get tplGrid => 'شبكة كاملة';
+
+  @override
+  String get tplProject => 'مشروع';
+
+  @override
+  String get tplStatement => 'ملخص';
+
+  @override
+  String get tplCorporate => 'شركات';
+
+  @override
+  String get tplLines => 'خطوط واضحة';
+
+  @override
+  String get tplMinimal => 'بسيط جدًا';
+
+  @override
+  String get tplLetter => 'ترويسة رسمية';
+
+  @override
+  String get tplCompact => 'مضغوط';
+
+  @override
+  String get tplClassic => 'كلاسيكي';
+
+  @override
+  String get tplEditorial => 'ترويسة ملونة';
+
+  @override
+  String get tplSidebar => 'لوحة جانبية';
+
+  @override
+  String get tplBold => 'بارز';
+
+  @override
+  String get tplModern => 'عصري';
+
+  @override
+  String get tplLuxe => 'فاخر';
+
+  @override
+  String get tplServices => 'خدمات';
+
+  @override
+  String get tplRetail => 'متجر';
+
+  @override
+  String get tplFreight => 'تجارة وشحن';
+
+  @override
+  String tplSamplePage(String name) {
+    return 'قالب $name على صفحة A4 ببيانات تجريبية';
+  }
+
+  @override
+  String get tplOpenPage => 'فتح الصفحة التجريبية';
+
+  @override
+  String get invTitleLabel => 'عنوان المستند';
+
+  @override
+  String get invTitleTax => 'فاتورة ضريبية';
+
+  @override
+  String get invTitlePlain => 'فاتورة';
+
+  @override
+  String get invTitleNoTrn =>
+      'تحتاج الفاتورة الضريبية إلى رقم التسجيل الضريبي، ولا يوجد رقم محفوظ لشركتك. أضفه في صفحة شركتك على askvi.ae، أو اختر «فاتورة». ويمكنك حفظها كما هي.';
 }

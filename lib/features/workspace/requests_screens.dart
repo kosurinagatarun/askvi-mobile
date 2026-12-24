@@ -13,23 +13,25 @@ import '../../l10n/l10n.dart';
 import '../company/companies.dart';
 import 'labels.dart';
 import 'parts.dart';
+import 'providers.dart';
 import 'workspace.dart';
+
+/// A request to the firm that looks after this company on AskVi. Everyone else: startRequest.
+Future<void> showNewRequest(BuildContext context, WidgetRef ref, Company company) async {
+  final id = await showApSheet<String>(context, title: context.l10n.newRequest, builder: (_) => _NewRequest(company));
+  if (id == null || !context.mounted) return;
+  ref.invalidate(remoteProvider('/requests'));
+  context.go('/company/requests/$id');
+}
 
 class RequestsScreen extends ConsumerWidget {
   const RequestsScreen({super.key});
-
-  Future<void> _new(BuildContext context, WidgetRef ref, Company company) async {
-    final l = context.l10n;
-    final id = await showApSheet<String>(context, title: l.newRequest, builder: (_) => _NewRequest(company));
-    if (id == null || !context.mounted) return;
-    ref.invalidate(remoteProvider('/requests'));
-    context.go('/company/requests/$id');
-  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
     final company = ref.watch(currentCompanyProvider);
+    final quotes = company == null ? const <Json>[] : rowsOf(ref.watch(remoteProvider(providersPath(company.id))).value?['requests']);
     return ApPage(
       title: l.navRequests,
       child: Remote(
@@ -38,13 +40,20 @@ class RequestsScreen extends ConsumerWidget {
           final requests = rowsOf(data['requests']);
           return ApScroll(
             maxWidth: 860,
-            onRefresh: refresh,
+            onRefresh: () async {
+              ref.invalidate(remoteProvider);
+              await refresh();
+            },
             children: [
               if (company != null) ...[
-                ApButton(l.newRequest, icon: TI.plus, onPressed: () => _new(context, ref, company)),
+                ApButton(l.newRequest, icon: TI.plus, onPressed: () => startRequest(context, ref, company)),
                 const SizedBox(height: AP.s4),
+                if (quotes.isNotEmpty) ProviderQuotes(company, quotes),
+                if (quotes.isNotEmpty && requests.isNotEmpty) const SizedBox(height: AP.s4),
               ],
-              if (requests.isEmpty)
+              if (requests.isEmpty && quotes.isNotEmpty)
+                const SizedBox.shrink()
+              else if (requests.isEmpty)
                 ApMessage(title: l.noRequests, body: l.noRequestsBody, icon: TI.requests)
               else
                 SearchList(

@@ -24,6 +24,7 @@ import '../workspace/labels.dart';
 import '../workspace/parts.dart';
 import '../workspace/workspace.dart';
 import 'logo_picker.dart';
+import 'invoice_templates.dart';
 
 /// One GET inside a scrolling page: loading rows, a retry row, or [builder].
 class _Part extends ConsumerWidget {
@@ -197,7 +198,6 @@ class _RemindersState extends ConsumerState<RemindersSettingsScreen> {
 
 const _terms = ['Due on receipt', 'Net 7 days', 'Net 14 days', 'Net 30 days'];
 const _emirates = ['Abu Dhabi', 'Dubai', 'Sharjah', 'Ajman', 'Umm Al Quwain', 'Ras Al Khaimah', 'Fujairah'];
-const _templates = ['classic', 'editorial', 'minimal', 'bold', 'luxe', 'modern', 'compact', 'services'];
 const _accents = ['#2563EB', '#2458AD', '#047D76', '#27805D', '#77917B', '#242936', '#742F46', '#6545A5', '#A45C43', '#A57620', '#B68E4A', '#64748B'];
 
 String _termLabel(AppLocalizations l, String term) => switch (term) {
@@ -489,17 +489,10 @@ class _DesignState extends ConsumerState<_Design> {
             children: [
               Text(l.bsetTemplate, style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w500, color: AP.t2)),
               const SizedBox(height: AP.s2),
-              Wrap(
-                spacing: AP.s2,
-                runSpacing: AP.s2,
-                children: [
-                  for (final t in _templates)
-                    ChoiceChip(
-                      label: Text('${t[0].toUpperCase()}${t.substring(1)}'),
-                      selected: template == t,
-                      onSelected: canEdit ? (_) => setState(() => _design['template'] = t) : null,
-                    ),
-                ],
+              TemplatePicker(
+                template: template,
+                colour: _hex(accent),
+                onPick: canEdit ? (t) => setState(() => _design['template'] = t) : null,
               ),
               const SizedBox(height: AP.s4),
               Text(l.bsetColour, style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w500, color: AP.t2)),

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import '../../design/adaptive/breakpoints.dart';
 import '../../design/adaptive/page.dart';
 import '../../design/adaptive/states.dart';
@@ -12,6 +11,7 @@ import '../../l10n/l10n.dart';
 import '../books/forms.dart' show confirmFirst;
 import '../company/companies.dart';
 import 'parts.dart';
+import 'providers.dart';
 import 'workspace.dart';
 
 /// Recorded deadlines across every company, the urgent ones first.
@@ -33,6 +33,7 @@ class ComplianceScreen extends ConsumerWidget {
       );
     }
 
+    final company = ref.watch(currentCompanyProvider);
     final phone = ScreenSize.of(context) == ScreenSize.phone;
     Widget list(List<Widget> rows) => phone
         ? OutlineCard(
@@ -54,11 +55,10 @@ class ComplianceScreen extends ConsumerWidget {
           final later = rows.where((r) => r['band'] == 'upcoming' || r['band'] == 'next').toList();
           final now = rows.where((r) => !later.contains(r)).toList();
           final partial = data['partial'] == true;
-          if (rows.isEmpty && !partial) return ApMessage(title: l.allClear, body: l.allClearBody, icon: TI.checkCircle);
           return ApScroll(
             maxWidth: 860,
             onRefresh: () async {
-              ref.invalidate(remoteProvider('/reminders'));
+              ref.invalidate(remoteProvider);
               await refresh();
             },
             children: [
@@ -66,8 +66,10 @@ class ComplianceScreen extends ConsumerWidget {
               if (!phone) ApHero(script: l.handCompliance, title: l.navCompliance, sub: l.compSub),
               const SizedBox(height: AP.s2),
               if (partial) Text(l.partialData, style: TextStyle(color: AP.warn)),
+              if (rows.isEmpty && !partial) ApMessage(title: l.allClear, body: l.allClearBody, icon: TI.checkCircle),
               if (now.isNotEmpty) ...[ApSectionTitle(l.needsAction), list([for (final r in now) row(r)])],
               if (later.isNotEmpty) ...[ApSectionTitle(l.upcoming), list([for (final r in later) row(r)])],
+              if (company != null) MyProviders(company),
               // Room for the + over the end of the page.
               if (phone) const SizedBox(height: 56),
             ],
@@ -84,7 +86,7 @@ class ReminderActions extends ConsumerStatefulWidget {
   const ReminderActions(this.item, {super.key, this.showHelp = false});
   final Json item;
 
-  /// Also offer "Ask our team for help", as the website's Reminders page does.
+  /// Also offer "Ask your provider for a quote".
   final bool showHelp;
   @override
   ConsumerState<ReminderActions> createState() => _ReminderActionsState();
@@ -133,7 +135,8 @@ class _ReminderActionsState extends ConsumerState<ReminderActions> {
               block: false,
               onPressed: () {
                 ref.read(selectedCompanyIdProvider.notifier).select('${item['companyId']}');
-                context.go('/company/requests');
+                final company = ref.read(currentCompanyProvider);
+                if (company != null) startRequest(context, ref, company);
               },
             ),
         ],

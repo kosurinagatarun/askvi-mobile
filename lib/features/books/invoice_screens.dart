@@ -348,6 +348,9 @@ class _NewInvoiceScreenState extends ConsumerState<NewInvoiceScreen> {
   /// The revision being changed. Null until the saved invoice has been read.
   Object? _revision;
 
+  /// "Tax Invoice" or "Invoice" as chosen; null follows the company's TRN.
+  String? _title;
+
   /// The optional parts opened from "Add if needed".
   final _shown = <String>{};
 
@@ -357,6 +360,7 @@ class _NewInvoiceScreenState extends ConsumerState<NewInvoiceScreen> {
     _customer.text = '${saved['customer'] ?? ''}';
     _notes.text = '${saved['notes'] ?? ''}';
     _customerId = saved['customerId'] as String?;
+    _title = saved['title'] as String? ?? InvoiceTitleChoice.tax;
     final billTo = saved['billTo'];
     if (billTo is Map) {
       _billEmail.text = '${billTo['email'] ?? ''}';
@@ -457,6 +461,7 @@ class _NewInvoiceScreenState extends ConsumerState<NewInvoiceScreen> {
       // Details for the customer record and the invoice's reference (sent empty when the saved reference was cleared).
       if (bill.isNotEmpty || _savedRef) 'billTo': bill,
       if (headDefs.isNotEmpty && (head.isNotEmpty || _savedHead.isNotEmpty)) 'fields': head,
+      if (_title != null || setup.hasTrn != null) 'title': _title ?? InvoiceTitleChoice.usual(setup.hasTrn),
       'customer': _customer.text.trim(),
       'issueDate': _date.toIso8601String().substring(0, 10),
       'termsDays': _terms == -1 ? null : _terms,
@@ -604,6 +609,12 @@ class _NewInvoiceScreenState extends ConsumerState<NewInvoiceScreen> {
               value: l.saleDue(dayText(context, isoDay(_terms == -1 ? _due ?? _date : _date.add(Duration(days: _terms))))),
               under: [l.saleDated(dayText(context, isoDay(_date)))],
               onTap: _details,
+            ),
+            const SizedBox(height: AP.s3),
+            InvoiceTitleChoice(
+              title: _title ?? InvoiceTitleChoice.usual(setup.hasTrn),
+              hasTrn: setup.hasTrn,
+              onChanged: (v) => setState(() => _title = v),
             ),
           ],
           if (billShown) ...[

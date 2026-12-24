@@ -12,6 +12,7 @@ import '../books/ledger_screens.dart' show showProductForm;
 import '../books/payroll_screens.dart' show startPayroll;
 import '../books/sales_more.dart' show showSupplierForm;
 import '../company/companies.dart';
+import '../workspace/providers.dart';
 import '../workspace/workspace.dart';
 
 typedef _Act = (String label, void Function() run);
@@ -46,7 +47,7 @@ class SectionAdd extends ConsumerWidget {
       child: GestureDetector(
         onTap: () {
           HapticFeedback.selectionClick();
-          _open(context, ref, title, company.id, payroll);
+          _open(context, ref, title, company, payroll);
         },
         child: Container(
           width: 52,
@@ -62,8 +63,9 @@ class SectionAdd extends ConsumerWidget {
     );
   }
 
-  void _open(BuildContext context, WidgetRef ref, String title, String id, Json? payroll) {
+  void _open(BuildContext context, WidgetRef ref, String title, Company company, Json? payroll) {
     final l = context.l10n;
+    final id = company.id;
     void Function() go(String path) => () => context.go(path);
     Future<void> form(Future<bool?> Function() show) async {
       if (await show() == true) ref.invalidate(remoteProvider);
@@ -104,11 +106,12 @@ class SectionAdd extends ConsumerWidget {
           (l.actLicence, go('/company/edit')),
           (l.actVisa, go('/company/people')),
           (l.uploadDocument, go('/company/documents')),
-          (l.navRequests, go('/company/requests')),
+          (l.provAdd, () => form(() => showProviderForm(context, id))),
+          (l.navRequests, () => startRequest(context, ref, company)),
         ]),
     ];
     // These make something new, so they carry a plus; the others open a list to choose from.
-    final creating = {l.actInvoice, l.actEstimate, l.actReceipt, l.actExpense, l.actBill, l.addCustomer, l.salesAddSupplier, l.addProduct, l.startPayroll, l.addEmployee, l.actVisa, l.uploadDocument};
+    final creating = {l.actInvoice, l.actEstimate, l.actReceipt, l.actExpense, l.actBill, l.addCustomer, l.salesAddSupplier, l.addProduct, l.startPayroll, l.addEmployee, l.actVisa, l.uploadDocument, l.provAdd};
     showApSheet<void>(
       context,
       title: title,

@@ -4,6 +4,7 @@ import 'package:askvi_app/core/api_client.dart';
 import 'package:askvi_app/design/widgets.dart';
 import 'package:askvi_app/features/company/intake.dart';
 import 'package:askvi_app/features/workspace/demo_workspace.dart';
+import 'package:askvi_app/features/shell/section_add.dart';
 import 'package:askvi_app/features/workspace/workspace.dart';
 import 'package:askvi_app/l10n/app_localizations.dart';
 import 'package:askvi_app/main.dart';
@@ -22,9 +23,13 @@ class Fake extends DemoWorkspace {
   ApiException? failWrites;
   Json? home;
 
+  /// The firm on AskVi that looks after the company; null: the customer uses their own provider.
+  String? firm = 'Bright Harbour Services';
+
   @override
   Future<Json> get(String path) async {
     gets.add(path);
+    if (path.startsWith('/providers')) return {...await super.get(path), 'firm': firm};
     if ((path == '/home' || path.startsWith('/home?')) && home != null) return home!;
     if (path.contains('/documents/')) return {'url': 'https://console.askvi.ae/api/files/token'};
     return super.get(path);
@@ -147,6 +152,52 @@ void main() {
     await tap(t, find.widgetWithText(ApButton, l.sendRequest));
     expect(find.text('Keep these words'), findsOneWidget);
     expect(find.text(l.offlineTitle), findsOneWidget);
+  });
+
+  testWidgets('no provider yet: a request asks for one first, then goes to them', (t) async {
+    final workspace = await start(t, '/company/requests', fake: Fake()..firm = null);
+    await tap(t, find.widgetWithText(ApButton, l.newRequest));
+    expect(find.text(l.provFirstTitle), findsOneWidget);
+    await tap(t, find.widgetWithText(ApButton, l.provAdd));
+    await tap(t, find.widgetWithText(ApButton, l.provSave));
+    expect(find.text(l.provNeedName), findsOneWidget);
+    expect(find.text(l.provNeedEmail), findsOneWidget);
+    expect(workspace.posts, isEmpty);
+    await t.enterText(find.byType(TextField).at(0), 'Harrington Business Setup');
+    await t.enterText(find.byType(TextField).at(1), 'claire@harrington.example');
+    await t.enterText(find.byType(TextField).at(2), '+971 50 000 0000');
+    await tap(t, find.widgetWithText(ApButton, l.provSave));
+    expect(workspace.posts.single.$2, {
+      'companyId': 'demo-1', 'do': 'save', 'name': 'Harrington Business Setup', 'email': 'claire@harrington.example',
+      'mobile': '+971 50 000 0000', 'contact': '', 'areas': ['renewals'],
+    });
+    expect(find.text(l.provAskBody('Harrington Business Setup')), findsOneWidget);
+    await tap(t, find.widgetWithText(ApButton, l.provAsk));
+    expect(workspace.posts.last.$2, {'companyId': 'demo-1', 'do': 'ask', 'about': 'date-1'});
+    expect(find.text(l.provQuotes), findsOneWidget);
+    expect(find.text(l.provWaiting), findsOneWidget);
+  });
+
+  testWidgets('compliance: the plus adds a provider, and Requests asks for one first', (t) async {
+    final workspace = await start(t, '/company/compliance', fake: Fake()..firm = null);
+    await tap(t, find.byType(SectionAdd));
+    await tap(t, find.widgetWithText(ActionButton, l.navRequests));
+    expect(find.text(l.provFirstTitle), findsOneWidget);
+    await t.tapAt(const Offset(20, 20));
+    await t.pumpAndSettle();
+    await tap(t, find.byType(SectionAdd));
+    await tap(t, find.widgetWithText(ActionButton, l.provAdd));
+    await t.enterText(find.byType(TextField).at(0), 'Harrington Business Setup');
+    await t.enterText(find.byType(TextField).at(1), 'claire@harrington.example');
+    await tap(t, find.widgetWithText(ApButton, l.provSave));
+    expect(workspace.posts.single.$2['do'], 'save');
+    await t.scrollUntilVisible(find.text('Harrington Business Setup'), 200, scrollable: find.byType(Scrollable).first);
+    expect(find.text('Harrington Business Setup'), findsOneWidget);
+  });
+
+  testWidgets('a company looked after by its firm is not asked for a provider', (t) async {
+    await start(t, '/company/compliance');
+    expect(find.text(l.provTitle), findsNothing);
   });
 
   testWidgets('notifications: opening one marks it read and goes to the request', (t) async {

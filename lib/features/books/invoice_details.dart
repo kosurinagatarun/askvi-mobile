@@ -35,10 +35,13 @@ class InvField {
 
 /// The company's invoice fields: the ones turned on, and the pack its business looks like when none is set.
 class InvSetup {
-  const InvSetup({this.invoice = const [], this.line = const [], this.suggestedPack});
+  const InvSetup({this.invoice = const [], this.line = const [], this.suggestedPack, this.hasTrn});
   final List<InvField> invoice;
   final List<InvField> line;
   final String? suggestedPack;
+
+  /// Whether the company's own VAT TRN is saved; null when the server did not say.
+  final bool? hasTrn;
   bool get hasFields => invoice.isNotEmpty || line.isNotEmpty;
 }
 
@@ -64,6 +67,7 @@ InvSetup invSetupOf(Json? data) {
   return InvSetup(
     invoice: fields.where((f) => f.scope == 'invoice').toList(),
     line: fields.where((f) => f.scope == 'line').toList(),
+    hasTrn: data?['hasVatTrn'] as bool?,
     suggestedPack: fields.isEmpty && suggested is Map ? '${suggested['name']}' : null,
   );
 }
@@ -116,6 +120,46 @@ class FieldValues {
     for (final c in _controllers.values) {
       c.dispose();
     }
+  }
+}
+
+/// "Tax Invoice" or "Invoice" at the top of the invoice, with a warning when a tax invoice has no TRN to show.
+class InvoiceTitleChoice extends StatelessWidget {
+  const InvoiceTitleChoice({super.key, required this.title, required this.hasTrn, required this.onChanged});
+  static const tax = 'Tax Invoice', plain = 'Invoice';
+
+  /// What a new invoice starts with: a company known to have no TRN starts with a plain invoice.
+  static String usual(bool? hasTrn) => hasTrn == false ? plain : tax;
+  final String title;
+  final bool? hasTrn;
+  final ValueChanged<String> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(l.invTitleLabel, style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w500, color: AP.t2)),
+        Wrap(
+          spacing: AP.s2,
+          children: [
+            for (final (value, name) in [(tax, l.invTitleTax), (plain, l.invTitlePlain)])
+              PickChip(name, selected: value == title, onTap: () => onChanged(value)),
+          ],
+        ),
+        if (title == tax && hasTrn == false)
+          Semantics(
+            liveRegion: true,
+            child: Container(
+              margin: const EdgeInsets.only(top: AP.s1),
+              padding: const EdgeInsets.all(AP.s3),
+              decoration: BoxDecoration(color: AP.warnBg, borderRadius: BorderRadius.circular(10)),
+              child: Text(l.invTitleNoTrn, style: TextStyle(fontSize: 13, height: 1.45, color: AP.warn)),
+            ),
+          ),
+      ],
+    );
   }
 }
 

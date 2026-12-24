@@ -184,3 +184,35 @@ class AddChip extends StatelessWidget {
     ),
   );
 }
+
+/// A small chip that is on or off, in a finger-sized target.
+class PickChip extends StatelessWidget {
+  const PickChip(this.label, {super.key, required this.selected, required this.onTap});
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+  @override
+  Widget build(BuildContext context) => Semantics(
+    button: true,
+    selected: selected,
+    label: label,
+    excludeSemantics: true,
+    onTap: onTap,
+    child: GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: onTap,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 48, minWidth: 48),
+        child: Align(
+          widthFactor: 1,
+          heightFactor: 1,
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+            decoration: AP.chipBox(selected: selected),
+            child: Text(label, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: selected ? AP.onBlue : AP.t1)),
+          ),
+        ),
+      ),
+    ),
+  );
+}

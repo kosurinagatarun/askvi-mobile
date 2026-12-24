@@ -12,6 +12,9 @@ class DemoWorkspace implements Workspace {
     {'id': 'doc-1', 'type': 'trade_licence', 'filename': 'trade-licence.pdf', 'size': 214000, 'createdAt': _in(-40)},
     {'id': 'doc-2', 'type': 'moa_aoa', 'filename': 'memorandum.pdf', 'size': 881000, 'createdAt': _in(-90)},
   ];
+  final _providers = <Json>[];
+  final _quotes = <Json>[];
+
   final _requests = <Json>[
     {
       'id': 'req-1',
@@ -436,6 +439,17 @@ class DemoWorkspace implements Workspace {
         final page = all.skip(offset).take(50).toList();
         final more = offset + page.length < all.length;
         return {'documents': page, 'total': all.length, 'hasMore': more, if (more) 'nextOffset': offset + page.length};
+      case 'providers':
+        return {
+          'owner': true,
+          'firm': null,
+          'automatic': false,
+          'providers': _providers,
+          'requests': _quotes,
+          'dates': [
+            {'id': 'date-1', 'kind': 'licence_expiry', 'dueDate': _in(39)},
+          ],
+        };
       case 'requests' when parts.length == 1:
         return {'requests': _requests};
       case 'requests' when parts.length == 2:
@@ -724,6 +738,7 @@ class DemoWorkspace implements Workspace {
           ],
         },
         'suggestedPack': null,
+        'hasVatTrn': true,
       };
     }
     final invoice = {'id': 'inv-1', 'number': 'INV-0007', 'customer': 'Gulf Star Supplies LLC', 'issueDate': _in(-12), 'dueDate': _in(18), 'total': 525000, 'remaining': 525000, 'status': 'unpaid', 'currency': null, 'currencyTotal': null};
@@ -2227,6 +2242,19 @@ class DemoWorkspace implements Workspace {
       return {'answer': 'This is a **demo answer**. Sign in to a real account to ask Vi about your records.', 'conversationId': 'demo-chat'};
     }
     if (path == '/notifications') _unread = false;
+    if (path == '/providers') {
+      switch (body['do']) {
+        case 'save':
+          _providers.removeWhere((p) => p['id'] == body['id']);
+          _providers.add({...body, 'id': body['id'] ?? 'prov-${_providers.length + 1}'});
+        case 'remove':
+          _providers.removeWhere((p) => p['id'] == body['id']);
+        case 'ask':
+          _quotes.insert(0, {'id': 'quote-${_quotes.length + 1}', 'kind': 'licence_expiry', 'provider': _providers.first['name'], 'status': 'sent', 'createdAt': _in(0)});
+          return {'message': 'Vi will write to ${_providers.first['name']} in a few minutes.'};
+      }
+      return {'message': 'Saved.'};
+    }
     if (path == '/requests') {
       _requests.insert(0, {
         'id': 'req-${_requests.length + 1}',

@@ -3959,7 +3959,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Reminders for this date stop while our team checks. Upload the new document so the date can be updated.';
 
   @override
-  String get compAskHelp => 'Ask our team for help';
+  String get compAskHelp => 'Ask your provider for a quote';
 
   @override
   String get remTitle => 'Reminders before anything expires.';
@@ -7365,4 +7365,239 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get myProvidersSub => 'Opens on the website';
+
+  @override
+  String get provTitle => 'My providers';
+
+  @override
+  String get provTitleOne => 'Provider';
+
+  @override
+  String get provAdd => 'Add provider';
+
+  @override
+  String get provEdit => 'Change provider';
+
+  @override
+  String get provSave => 'Save provider';
+
+  @override
+  String get provRenewals => 'Licence and visa renewals';
+
+  @override
+  String get provAccounting => 'Accounting';
+
+  @override
+  String get provVat => 'VAT';
+
+  @override
+  String get provCorporateTax => 'Corporate tax';
+
+  @override
+  String get provAudit => 'Audit';
+
+  @override
+  String get provCompany => 'Company name';
+
+  @override
+  String get provMobile => 'Mobile number';
+
+  @override
+  String get provDoes => 'What do they do for you?';
+
+  @override
+  String get provFormHelp =>
+      'The company you already use. Vi emails them for quotes, only when you ask.';
+
+  @override
+  String get provNeedName => 'Enter the provider\'s company name.';
+
+  @override
+  String get provNeedEmail => 'Enter a valid email address.';
+
+  @override
+  String get provNeedArea => 'Choose what this provider does for you.';
+
+  @override
+  String get provFirstTitle => 'Add your provider first';
+
+  @override
+  String get provFirstBody =>
+      'Your request goes to the company that renews your licence and visas. Add them once with their name, email and mobile number. Vi then asks them for a quote.';
+
+  @override
+  String get provEmptyTitle => 'Who renews your licence and visas?';
+
+  @override
+  String get provEmptyBody =>
+      'Add your provider once. Vi asks them for a quote and the documents they need, and you see the answer here.';
+
+  @override
+  String get provAskTitle => 'Ask for a quote';
+
+  @override
+  String get provAsk => 'Send to provider';
+
+  @override
+  String get provAskWhat => 'What do you need?';
+
+  @override
+  String provAskBody(String name) {
+    return 'Vi emails $name for a price and the documents they need.';
+  }
+
+  @override
+  String get provAskShares =>
+      'The email shows your company name, licence number, authority, the date, and your name and email. No documents. You decide on the quote.';
+
+  @override
+  String get provVisa => 'Visa renewal';
+
+  @override
+  String get provCard => 'Establishment card renewal';
+
+  @override
+  String get provOwnerOnly => 'Only an owner of the company can do this.';
+
+  @override
+  String get provQuotes => 'Quotes from your provider';
+
+  @override
+  String get provReady => 'Quote to check';
+
+  @override
+  String get provAccepted => 'Accepted';
+
+  @override
+  String get provDeclined => 'Declined';
+
+  @override
+  String get provNoAnswer => 'No answer';
+
+  @override
+  String get provExpired => 'Quote out of date';
+
+  @override
+  String get provFailed => 'Email failed';
+
+  @override
+  String get provClosed => 'Closed';
+
+  @override
+  String get provWaiting => 'Waiting for quote';
+
+  @override
+  String get provAccept => 'Accept quote';
+
+  @override
+  String get provDecline => 'Decline';
+
+  @override
+  String get provStop => 'Stop this request';
+
+  @override
+  String get provValid => 'Valid until';
+
+  @override
+  String get provDocuments => 'Documents they need';
+
+  @override
+  String get provNote => 'Their note';
+
+  @override
+  String get provCallThem =>
+      'Please call them. You still get the quote here if they answer.';
+
+  @override
+  String get tplGroupAll => 'All';
+
+  @override
+  String get tplGroupBoxes => 'Boxes and lines';
+
+  @override
+  String get tplGroupStatement => 'Statement';
+
+  @override
+  String get tplGroupSimple => 'Simple';
+
+  @override
+  String get tplGroupColour => 'Colour';
+
+  @override
+  String get tplGroupTrade => 'By business';
+
+  @override
+  String get tplBoxed => 'Boxed';
+
+  @override
+  String get tplGrid => 'Full grid';
+
+  @override
+  String get tplProject => 'Project';
+
+  @override
+  String get tplStatement => 'Summary';
+
+  @override
+  String get tplCorporate => 'Corporate';
+
+  @override
+  String get tplLines => 'Clean lines';
+
+  @override
+  String get tplMinimal => 'Minimal';
+
+  @override
+  String get tplLetter => 'Letterhead';
+
+  @override
+  String get tplCompact => 'Compact';
+
+  @override
+  String get tplClassic => 'Classic';
+
+  @override
+  String get tplEditorial => 'Editorial';
+
+  @override
+  String get tplSidebar => 'Side panel';
+
+  @override
+  String get tplBold => 'Bold';
+
+  @override
+  String get tplModern => 'Modern';
+
+  @override
+  String get tplLuxe => 'Luxe';
+
+  @override
+  String get tplServices => 'Services';
+
+  @override
+  String get tplRetail => 'Shop';
+
+  @override
+  String get tplFreight => 'Trade and freight';
+
+  @override
+  String tplSamplePage(String name) {
+    return '$name on an A4 page, with sample details';
+  }
+
+  @override
+  String get tplOpenPage => 'Open the sample page';
+
+  @override
+  String get invTitleLabel => 'Document title';
+
+  @override
+  String get invTitleTax => 'Tax invoice';
+
+  @override
+  String get invTitlePlain => 'Invoice';
+
+  @override
+  String get invTitleNoTrn =>
+      'A tax invoice needs your TRN, and your company has none saved. Add it on your company page at askvi.ae, or choose Invoice. You can still save it as it is.';
 }

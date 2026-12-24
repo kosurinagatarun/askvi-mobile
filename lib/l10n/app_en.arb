@@ -988,8 +988,8 @@
   "noticeRequestsNote": "When your specialist needs something or finishes",
   "noticeTickets": "Support tickets",
   "noticeTicketsNote": "Replies and status changes",
-  "updateNeededTitle": "Update needed",
-  "updateNeededBody": "This version of AskVi is too old. Install the newest one to carry on.",
+  "updateNeededTitle": "Update AskVi",
+  "updateNeededBody": "A new version of AskVi is ready. Update now to carry on.",
   "maintenanceTitle": "Under maintenance",
   "maintenanceBody": "AskVi is being worked on. Please try again shortly.",
   "openAReport": "Open a report",
@@ -1407,6 +1407,17 @@
   "@aiResetsTop": {
     "placeholders": {
       "date": {
+        "type": "String"
+      }
+    }
+  },
+  "firmPlanTitle": "Your firm's plan",
+  "firmPlanYourFirm": "Your firm",
+  "firmPlanPaused": "Paused",
+  "firmPlanNote": "{firm} looks after your AskVi plan. Ask them if you need more.",
+  "@firmPlanNote": {
+    "placeholders": {
+      "firm": {
         "type": "String"
       }
     }
@@ -3895,5 +3906,11 @@
     }
   },
   "spendVatIn": "5% VAT included",
-  "spendVatAdded": "5% VAT added"
+  "spendVatAdded": "5% VAT added",
+  "updateNow": "Update AskVi",
+  "updateReadyTitle": "A new version is ready",
+  "updateReadyBody": "Update AskVi to get the newest features and fixes. It only takes a moment.",
+  "updateLater": "Later",
+  "myProviders": "My providers",
+  "myProvidersSub": "Opens on the website"
 }

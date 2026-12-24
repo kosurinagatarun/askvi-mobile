@@ -532,7 +532,7 @@ class _Panel extends ConsumerWidget {
                 child: ListView(
                   padding: EdgeInsets.zero,
                   children: [
-                    if (area.pages.isNotEmpty) ...[item(area.path, l.navOverview, TI.overview), for (final p in area.pages) item(p.path, p.label(l), p.icon)],
+                    if (area.pages.isNotEmpty) ...[item(area.path, l.navOverview, TI.overview), for (final p in area.pages) if (p.path != '/more/refer' || offersReferrals(ref)) item(p.path, p.label(l), p.icon)],
                   ],
                 ),
               ),

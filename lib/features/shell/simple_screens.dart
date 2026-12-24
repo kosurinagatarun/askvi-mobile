@@ -1,3 +1,5 @@
+import '../../core/web_link.dart';
+import '../company/companies.dart';
 import '../workspace/workspace.dart';
 import 'package:flutter/material.dart';
 import '../books/forms.dart' show confirmFirst;
@@ -59,8 +61,10 @@ class MoreScreen extends ConsumerWidget {
             (TI.settings, l.menuCompany, l.menuCompanySub, '/more/company-settings'),
             (TI.help, l.menuHelp, l.menuHelpSub, '/more/help-support'),
           ]),
-          const SizedBox(height: AP.s3),
-          _MenuCard([(TI.gift, l.navRefer, l.moreRefer, '/more/refer')]),
+          if (offersReferrals(ref)) ...[
+            const SizedBox(height: AP.s3),
+            _MenuCard([(TI.gift, l.navRefer, l.moreRefer, '/more/refer')]),
+          ],
         ] else if (ScreenSize.of(context) == ScreenSize.tablet) ...[const AreaMenu('/more'), const SizedBox(height: 16)],
         // On a phone, sign out is with your profile, at the top.
         if (!phone) ApButton(context.l10n.signOut, icon: TI.signOut, kind: BtnKind.secondary, onPressed: () async { if (await confirmFirst(context, title: context.l10n.signOutAsk, body: context.l10n.signOutBody, action: context.l10n.signOut, icon: TI.signOut)) { ref.read(authRepositoryProvider).signOut(); } }),
@@ -103,11 +107,14 @@ class _Me extends ConsumerWidget {
 
 /// The phone's Menu rows: a small icon tile, the name and a line about what is inside.
 class _MenuCard extends StatelessWidget {
-  const _MenuCard(this.rows, {this.push = false});
+  const _MenuCard(this.rows, {this.push = false, this.onOpen});
   final List<(IconData, String, String?, String)> rows;
 
   /// Pages of this same tab open over this page, so going back returns here.
   final bool push;
+
+  /// Website pages: opens the path instead of an app screen, and the arrow says it leaves the app.
+  final void Function(String path)? onOpen;
   @override
   Widget build(BuildContext context) => OutlineCard(
     child: Column(
@@ -115,7 +122,7 @@ class _MenuCard extends StatelessWidget {
         for (final (i, (icon, title, sub, path)) in rows.indexed) ...[
           if (i > 0) Divider(height: 1, indent: 58, color: AP.line),
           InkWell(
-            onTap: () => push && (path.startsWith('/more/') || path == '/legal') ? context.push(path) : context.go(path),
+            onTap: () => onOpen != null ? onOpen!(path) : push && (path.startsWith('/more/') || path == '/legal') ? context.push(path) : context.go(path),
             child: ConstrainedBox(
               constraints: const BoxConstraints(minHeight: 56),
               child: Padding(
@@ -134,7 +141,7 @@ class _MenuCard extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(width: AP.s2),
-                    Icon(TI.chevronForward, size: 18, color: AP.t3),
+                    Icon(onOpen != null ? TI.externalLink : TI.chevronForward, size: 18, color: AP.t3),
                   ],
                 ),
               ),
@@ -147,10 +154,10 @@ class _MenuCard extends StatelessWidget {
 }
 
 /// Menu, Company settings: everything about the company itself.
-class CompanySettingsScreen extends StatelessWidget {
+class CompanySettingsScreen extends ConsumerWidget {
   const CompanySettingsScreen({super.key});
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
     return ApPage(
       title: l.menuCompany,
@@ -170,6 +177,15 @@ class CompanySettingsScreen extends StatelessWidget {
             ])
               path == '/books/payroll/settings' ? (TI.payroll, l.payrollSettings, sub, path) : (pageAt(path).icon, pageAt(path).label(l), sub, path),
           ]),
+          // Their own licence, visa and tax companies are kept on the website; this opens it signed in.
+          const SizedBox(height: AP.s3),
+          _MenuCard(
+            [(TI.people, l.myProviders, l.myProvidersSub, '/app/providers')],
+            onOpen: (path) {
+              final id = ref.read(currentCompanyProvider)?.id;
+              openWebPage(context, ref, id == null ? path : '$path?company=$id');
+            },
+          ),
         ],
       ),
     );

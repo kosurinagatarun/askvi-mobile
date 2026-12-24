@@ -195,6 +195,7 @@ bool isWebOnlyPage(Uri uri) {
     '/app/payroll/settings',
     '/app/settings/api-keys',
     '/app/upgrade',
+    '/app/providers',
   ];
   return prefixes.any((x) => p == x || p.startsWith('$x/'));
 }

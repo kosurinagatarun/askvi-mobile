@@ -16,6 +16,11 @@ final l = lookupAppLocalizations(const Locale('en'));
 
 Finder field(String label) => find.descendant(of: find.ancestor(of: find.text(label), matching: find.byType(Column)).first, matching: find.byType(TextField)).first;
 
+class _FirmRun extends ws.Fake {
+  @override
+  Future<Json> get(String path) async => path == '/profile' ? {...await super.get(path), 'referrals': false} : super.get(path);
+}
+
 void main() {
   test('the code is read from the Play Store referrer', () {
     expect(referralCodeIn('utm_source=referral&utm_medium=askvi&askvi_ref=AB12CD'), 'AB12CD');
@@ -29,6 +34,12 @@ void main() {
     await ws.start(t, '/more');
     await ws.tap(t, find.text(l.navRefer).last);
     expect(find.text(l.referJoin), findsOneWidget);
+  });
+
+  testWidgets('an account a firm looks after has no Refer and earn', (t) async {
+    await ws.start(t, '/more', fake: _FirmRun());
+    expect(find.text(l.navRefer), findsNothing);
+    expect(find.text(l.menuHelp), findsWidgets);
   });
 
   testWidgets('join needs a name and the terms, then shows the link, stats and people', (t) async {

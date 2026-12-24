@@ -98,7 +98,7 @@ List<String> moreMenu(AppLocalizations l) => [l.navDocuments, l.navSettings, l.l
 void main() {
   testWidgets('(a) phone: the menus hold exactly the light items and none of the website-only ones', (t) async {
     final l = _l(const Locale('en'));
-    await boot(t);
+    final fake = await boot(t);
     List<String> labels(String area) => [for (final p in navAreas.firstWhere((a) => a.path == area).pages) p.label(l)];
     expect(labels('/books'), booksMenu(l));
     expect(labels('/more'), moreMenu(l));
@@ -135,6 +135,9 @@ void main() {
     for (final label in [l.navCompany, l.navPeople, l.navTeam, l.lightSubscription, l.navBooksSettings, l.payrollSettings, l.navApiKeys]) {
       expect(find.text(label), findsWidgets, reason: 'company settings shows $label');
     }
+    await tap(t, find.text(l.myProviders));
+    expect(fake.posts.where((p) => p.$1 == '/links/web').last.$2['path'], '/app/providers?company=demo-1');
+    noProblems(t, 'my providers');
     await open(t, '/more/help-support');
     for (final label in [l.navHelp, l.navSupport, l.navRequests, l.legalTitle, l.navAbout]) {
       expect(find.text(label), findsWidgets, reason: 'help shows $label');

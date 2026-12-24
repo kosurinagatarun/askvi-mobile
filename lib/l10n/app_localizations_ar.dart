@@ -2375,11 +2375,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String get noticeTicketsNote => 'الردود وتغيّر الحالة';
 
   @override
-  String get updateNeededTitle => 'يلزم التحديث';
+  String get updateNeededTitle => 'حدّث AskVi';
 
   @override
   String get updateNeededBody =>
-      'هذا الإصدار من AskVi قديم. ثبّت أحدث إصدار للمتابعة.';
+      'يتوفر إصدار جديد من AskVi. حدّث الآن للمتابعة.';
 
   @override
   String get maintenanceTitle => 'تحت الصيانة';
@@ -3117,6 +3117,20 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String aiResetsTop(String date) {
     return 'يتجدد الذكاء الاصطناعي في $date.';
+  }
+
+  @override
+  String get firmPlanTitle => 'باقة شركتك المحاسبية';
+
+  @override
+  String get firmPlanYourFirm => 'شركتك المحاسبية';
+
+  @override
+  String get firmPlanPaused => 'متوقفة مؤقتًا';
+
+  @override
+  String firmPlanNote(String firm) {
+    return 'تتولى $firm باقتك في AskVi. تواصل معهم إذا احتجت إلى المزيد.';
   }
 
   @override
@@ -7269,4 +7283,23 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get spendVatAdded => 'تضاف ضريبة 5%';
+
+  @override
+  String get updateNow => 'تحديث AskVi';
+
+  @override
+  String get updateReadyTitle => 'يتوفر إصدار جديد';
+
+  @override
+  String get updateReadyBody =>
+      'حدّث AskVi للحصول على أحدث الميزات والإصلاحات. لن يستغرق ذلك سوى لحظات.';
+
+  @override
+  String get updateLater => 'لاحقًا';
+
+  @override
+  String get myProviders => 'مقدمو الخدمات';
+
+  @override
+  String get myProvidersSub => 'يفتح على الموقع';
 }

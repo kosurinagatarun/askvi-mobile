@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../design/tokens.dart';
 import '../../design/widgets.dart';
 import '../../l10n/l10n.dart';
 import '../../design/icons.dart';
+import '../workspace/workspace.dart';
 
 typedef Label = String Function(AppLocalizations);
 
@@ -186,12 +188,19 @@ List<SubTab>? subTabsFor(String location) {
 }
 
 /// An area's pages as rows, for screens without the side panel.
-class AreaMenu extends StatelessWidget {
+/// Refer and earn is not shown when a firm looks after the whole account. The server says so in the profile.
+bool offersReferrals(WidgetRef ref) {
+  final profile = ref.watch(remoteProvider('/profile'));
+  return !profile.isLoading && profile.value?['referrals'] != false;
+}
+
+class AreaMenu extends ConsumerWidget {
   const AreaMenu(this.areaPath, {super.key});
   final String areaPath;
   @override
-  Widget build(BuildContext context) {
-    final pages = navAreas.firstWhere((a) => a.path == areaPath).pages;
+  Widget build(BuildContext context, WidgetRef ref) {
+    final refer = areaPath != '/more' || offersReferrals(ref);
+    final pages = [for (final p in navAreas.firstWhere((a) => a.path == areaPath).pages) if (refer || p.path != '/more/refer') p];
     return Padding(
       padding: const EdgeInsets.only(top: AP.s4),
       child: ApCard(

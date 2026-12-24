@@ -29,7 +29,7 @@ void main() {
 
   testWidgets('maintenance covers the app until a retry says it is over', (t) async {
     var block = AppBlock.maintenance;
-    await t.pumpWidget(ProviderScope(overrides: [appStatusProvider.overrideWithValue(() async => block)], child: const AskViApp()));
+    await t.pumpWidget(ProviderScope(overrides: [appStatusProvider.overrideWithValue(() async => AppCheck(block))], child: const AskViApp()));
     await t.pumpAndSettle();
     expect(find.text(ws.l.maintenanceTitle), findsOneWidget);
     block = AppBlock.none;

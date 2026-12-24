@@ -44,6 +44,20 @@ class Details extends ws.Fake {
   }
 }
 
+const _cif = [
+  {'k': 'incoterm', 'l': 'Delivery terms (Incoterm)', 'v': 'CIF'},
+];
+
+/// An estimate saved on the website with delivery terms.
+class Quoted extends Details {
+  @override
+  Future<Json> get(String path) async {
+    final answer = await super.get(path);
+    if (!path.contains('estimates')) return answer;
+    return {...answer, 'estimates': [for (final e in answer['estimates'] as List) {...e as Map<String, dynamic>, 'fields': _cif}]};
+  }
+}
+
 /// Answers a new customer and a new product with their ids, as the server does.
 class Creates extends Details {
   @override
@@ -332,6 +346,54 @@ void main() {
     final line = (body['lines'] as List).single as Map;
     expect((line['quantity'], line['unitPrice'], line['description']), ('1.5', '1000.00', 'Consulting, per day'));
     noProblems(t, 'estimate');
+  });
+
+  const terms = [
+    {'scope': 'invoice', 'key': 'incoterm', 'label': 'Delivery terms (Incoterm)', 'type': 'list', 'options': ['EXW', 'CIF'], 'enabled': true},
+    {'scope': 'invoice', 'key': 'incoterm_place', 'label': 'Named place', 'type': 'text', 'enabled': true},
+    {'scope': 'invoice', 'key': 'project', 'label': 'Project', 'type': 'text', 'enabled': true},
+  ];
+
+  testWidgets('delivery terms on an estimate: only when switched on, the place after a term, and saved', (t) async {
+    final l = _l('en');
+    final fake = await boot(t, '/books/estimates', fake: Details(fields: terms));
+    await tap(t, find.widgetWithText(ApButton, l.newEstimate));
+    await tap(t, find.text(l.addCustomer));
+    await tap(t, find.text('Gulf Freight Services LLC').last);
+    await tap(t, find.text(l.addProduct));
+    await tap(t, find.text('Consulting day'));
+    await tap(t, find.widgetWithText(ApButton, l.saleAdd));
+    await tap(t, find.text(l.saleEstimateDetails));
+    expect(find.text('Delivery terms (Incoterm)'), findsWidgets);
+    expect(find.text('Named place'), findsNothing);
+    expect(find.text('Project'), findsNothing, reason: 'other fields are for invoices');
+    await tap(t, find.text(l.invFieldNone).last);
+    await tap(t, find.text('CIF').last);
+    await t.enterText(field('Named place'), 'Hamburg port');
+    noProblems(t, 'details');
+    await tap(t, find.widgetWithText(ApButton, l.lightSave).last);
+    await tap(t, find.widgetWithText(ApButton, l.lightSave));
+    expect(fake.puts.single.$2['fields'], [
+      {'k': 'incoterm', 'l': 'Delivery terms (Incoterm)', 'v': 'CIF'},
+      {'k': 'incoterm_place', 'l': 'Named place', 'v': 'Hamburg port'},
+    ]);
+  });
+
+  testWidgets('an estimate made into an invoice keeps its delivery terms', (t) async {
+    final l = _l('en');
+    final fake = await boot(t, '/books/estimates', fake: Quoted());
+    await tap(t, find.text('EST-1001'));
+    await tap(t, find.text(l.makeInvoice));
+    final body = fake.posts.firstWhere((p) => p.$1.endsWith('/invoices')).$2;
+    expect(body['fields'], _cif);
+  });
+
+  testWidgets('delivery terms show on the new invoice form when the company uses them', (t) async {
+    final l = _l('en');
+    await boot(t, '/books/invoices/new', fake: Details(fields: terms));
+    await typeCustomer(t, l, 'Harrington Shipping');
+    await tap(t, find.byType(InvFold).first);
+    expect(find.text('Delivery terms (Incoterm)'), findsWidgets);
   });
 
   testWidgets('a company with more products than one answer holds is searched on the server', (t) async {

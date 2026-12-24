@@ -114,13 +114,17 @@ class BillingScreen extends ConsumerWidget {
     final plan = company['plan'] as Map?;
     final usage = company['usage'] as Map?;
     final store = plan == null ? null : plan['store'];
+    // Paid by the company's firm: nothing to buy, upgrade or renew here, only who to ask.
+    final firm = store == 'firm' ? '${plan!['firm'] ?? ''}'.trim() : null;
     final planEnd = plan == null ? null : plan['periodEnd'];
     final trialEnd = company['trialEndsAt'] ?? (store == 'trial' ? planEnd : null);
     final planTier = plan == null ? null : plan['tier'];
     final onTrial = store == 'trial' || (trialEnd != null && planTier == 'starter');
     final paidActive = plan != null && plan['active'] == true;
     final tier = onTrial ? 'business' : (paidActive ? planTier : (usage == null ? null : usage['plan']));
-    final badge = onTrial
+    final badge = firm != null
+        ? ApBadge(plan!['state'] == 'paid' ? l.planActive : l.firmPlanPaused, kind: plan['state'] == 'paid' ? BadgeKind.pos : BadgeKind.warn)
+        : onTrial
         ? ApBadge(l.freeMonthBadge(daysLeft(trialEnd)), kind: BadgeKind.pos)
         : switch (plan?['state']) {
             null => ApBadge(l.noPaidPlan),
@@ -136,7 +140,7 @@ class BillingScreen extends ConsumerWidget {
     final over = plan != null && !onTrial && (plan['state'] == 'canceled' || plan['state'] == 'lapsed');
     // Staff are not stopped by plan limits; the server says so.
     final staff = company['staff'] == true;
-    final name = 'AskVi ${planName(l, tier)}';
+    final name = firm != null ? l.firmPlanTitle : 'AskVi ${planName(l, tier)}';
     return ApCard(
       padding: const EdgeInsets.all(AP.s4),
       child: SizedBox(
@@ -152,7 +156,10 @@ class BillingScreen extends ConsumerWidget {
               runSpacing: AP.s1,
               children: [Text(name, style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w600)), badge],
             ),
-            if (onTrial && trialEnd != null) ...[
+            if (firm != null) ...[
+              const SizedBox(height: AP.s2),
+              Text(l.firmPlanNote(firm.isEmpty ? l.firmPlanYourFirm : firm), style: TextStyle(color: AP.t2, fontSize: 13, height: 1.45)),
+            ] else if (onTrial && trialEnd != null) ...[
               const SizedBox(height: AP.s2),
               Text(l.lightFreeMonthNote(dayText(context, trialEnd)), style: TextStyle(color: AP.t2, fontSize: 13, height: 1.45)),
             ] else if (over) ...[
@@ -179,9 +186,9 @@ class BillingScreen extends ConsumerWidget {
               if (staff)
                 Text(l.usageStaffNote, style: TextStyle(color: AP.t2, fontSize: 13, height: 1.45))
               else if (_reached(usage) && usage['periodEnd'] != null)
-                _limitNote(context, usage, top: tier == 'premium'),
+                _limitNote(context, usage, top: firm != null || tier == 'premium'),
             ],
-            if (tier != 'premium') ...[
+            if (firm == null && tier != 'premium') ...[
               const SizedBox(height: AP.s4),
               ApButton(l.upgradePlan, kind: BtnKind.amber, onPressed: () => showUpgrade(context)),
             ],

@@ -4589,13 +4589,13 @@ abstract class AppLocalizations {
   /// No description provided for @updateNeededTitle.
   ///
   /// In en, this message translates to:
-  /// **'Update needed'**
+  /// **'Update AskVi'**
   String get updateNeededTitle;
 
   /// No description provided for @updateNeededBody.
   ///
   /// In en, this message translates to:
-  /// **'This version of AskVi is too old. Install the newest one to carry on.'**
+  /// **'A new version of AskVi is ready. Update now to carry on.'**
   String get updateNeededBody;
 
   /// No description provided for @maintenanceTitle.
@@ -5911,6 +5911,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'AI resets on {date}.'**
   String aiResetsTop(String date);
+
+  /// No description provided for @firmPlanTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your firm\'s plan'**
+  String get firmPlanTitle;
+
+  /// No description provided for @firmPlanYourFirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Your firm'**
+  String get firmPlanYourFirm;
+
+  /// No description provided for @firmPlanPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get firmPlanPaused;
+
+  /// No description provided for @firmPlanNote.
+  ///
+  /// In en, this message translates to:
+  /// **'{firm} looks after your AskVi plan. Ask them if you need more.'**
+  String firmPlanNote(String firm);
 
   /// No description provided for @upgradePlan.
   ///
@@ -13044,6 +13068,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'5% VAT added'**
   String get spendVatAdded;
+
+  /// No description provided for @updateNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Update AskVi'**
+  String get updateNow;
+
+  /// No description provided for @updateReadyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A new version is ready'**
+  String get updateReadyTitle;
+
+  /// No description provided for @updateReadyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Update AskVi to get the newest features and fixes. It only takes a moment.'**
+  String get updateReadyBody;
+
+  /// No description provided for @updateLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get updateLater;
+
+  /// No description provided for @myProviders.
+  ///
+  /// In en, this message translates to:
+  /// **'My providers'**
+  String get myProviders;
+
+  /// No description provided for @myProvidersSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens on the website'**
+  String get myProvidersSub;
 }
 
 class _AppLocalizationsDelegate

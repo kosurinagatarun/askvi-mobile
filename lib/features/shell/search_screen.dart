@@ -39,6 +39,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
+    final refer = offersReferrals(ref);
     final typed = _words.text.trim();
     final needle = typed.toLowerCase();
     bool matches(String name) => name.toLowerCase().contains(needle);
@@ -49,7 +50,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
       for (final area in navAreas) ...[
         if (area.path != '/home' && matches(area.label(l))) (area.path, area.label(l), area.icon),
         for (final page in area.pages)
-          if (page.path != '/home/search' && matches(page.label(l))) (page.path, page.label(l), page.icon),
+          if (page.path != '/home/search' && (refer || page.path != '/more/refer') && matches(page.label(l))) (page.path, page.label(l), page.icon),
       ],
     ];
     return ApPage(

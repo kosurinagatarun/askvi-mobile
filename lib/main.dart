@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'core/env.dart';
 import 'core/app_status.dart';
 import 'core/crash.dart';
 import 'core/onboarding.dart';
@@ -89,7 +90,7 @@ class _AskViAppState extends ConsumerState<AskViApp> with WidgetsBindingObserver
         routerConfig: router,
         scaffoldMessengerKey: messengerKey,
         builder: (context, child) {
-          final app = StatusGate(child: PushGate(child: ReferrerGate(child: LockGate(child: child!))));
+          final app = TestServerMark(child: StatusGate(child: PushGate(child: ReferrerGate(child: LockGate(child: child!)))));
           if (Localizations.localeOf(context).languageCode == 'ar') return app;
           final media = MediaQuery.of(context);
           return MediaQuery(data: media.copyWith(textScaler: SoraSize(media.textScaler)), child: app);
@@ -97,6 +98,17 @@ class _AskViAppState extends ConsumerState<AskViApp> with WidgetsBindingObserver
       ),
     );
   }
+}
+
+/// A corner TEST ribbon on any build that does not talk to the live server, so a review build is never taken for the real app.
+class TestServerMark extends StatelessWidget {
+  const TestServerMark({super.key, required this.child, this.apiBase = Env.apiBase});
+  final Widget child;
+  final String apiBase;
+  @override
+  Widget build(BuildContext context) => apiBase == '' || apiBase == Env.live
+      ? child
+      : Banner(message: 'TEST', location: BannerLocation.bottomStart, color: const Color(0xFFB45309), child: child);
 }
 
 /// Screens stay put (owner, 2026-12-17): no stretch or bounce past the top or bottom.

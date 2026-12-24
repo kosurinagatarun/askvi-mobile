@@ -2405,11 +2405,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noticeTicketsNote => 'Replies and status changes';
 
   @override
-  String get updateNeededTitle => 'Update needed';
+  String get updateNeededTitle => 'Update AskVi';
 
   @override
   String get updateNeededBody =>
-      'This version of AskVi is too old. Install the newest one to carry on.';
+      'A new version of AskVi is ready. Update now to carry on.';
 
   @override
   String get maintenanceTitle => 'Under maintenance';
@@ -3164,6 +3164,20 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String aiResetsTop(String date) {
     return 'AI resets on $date.';
+  }
+
+  @override
+  String get firmPlanTitle => 'Your firm\'s plan';
+
+  @override
+  String get firmPlanYourFirm => 'Your firm';
+
+  @override
+  String get firmPlanPaused => 'Paused';
+
+  @override
+  String firmPlanNote(String firm) {
+    return '$firm looks after your AskVi plan. Ask them if you need more.';
   }
 
   @override
@@ -7332,4 +7346,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get spendVatAdded => '5% VAT added';
+
+  @override
+  String get updateNow => 'Update AskVi';
+
+  @override
+  String get updateReadyTitle => 'A new version is ready';
+
+  @override
+  String get updateReadyBody =>
+      'Update AskVi to get the newest features and fixes. It only takes a moment.';
+
+  @override
+  String get updateLater => 'Later';
+
+  @override
+  String get myProviders => 'My providers';
+
+  @override
+  String get myProvidersSub => 'Opens on the website';
 }

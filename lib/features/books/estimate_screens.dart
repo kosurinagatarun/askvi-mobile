@@ -14,7 +14,7 @@ import '../workspace/parts.dart';
 import '../workspace/workspace.dart';
 import 'books_screens.dart';
 import 'forms.dart';
-import 'invoice_details.dart' show showCustomerPicker;
+import 'invoice_details.dart';
 import 'money.dart';
 import 'sale_form.dart';
 import '../company/companies.dart';
@@ -246,11 +246,21 @@ class _EstimateEditorState extends ConsumerState<EstimateEditor> {
   void dispose() {
     _notes.dispose();
     _discountValue.dispose();
+    _fields.dispose();
     for (final line in _lines) {
       line.dispose();
     }
     super.dispose();
   }
+
+  // Delivery terms, when the company uses them (or this estimate already has them): the only field of its own a quote shows, as on the website.
+  InvSetup get _setup => invSetupOf(ref.read(remoteProvider(sharedBooks(widget.companyId, 'invoice-fields'))).value);
+  late final List<Map> _savedFields = [for (final f in (_old?['fields'] as List? ?? const [])) if (f is Map) f];
+  late final FieldValues _fields = FieldValues()..load(_savedFields);
+  List<InvField> _fieldDefs(InvSetup setup) => [
+    for (final f in withStray(setup.invoice, _savedFields, 'invoice'))
+      if (f.key == 'incoterm' || f.key == 'incoterm_place') f,
+  ];
 
   /// The estimate as it would be saved (also worked out live for the total).
   Json _estimate() {
@@ -272,6 +282,7 @@ class _EstimateEditorState extends ConsumerState<EstimateEditor> {
       'convertedInvoiceId': old['convertedInvoiceId'],
       'convertedInvoiceNumber': old['convertedInvoiceNumber'],
       'standardRateBasisPoints': old['standardRateBasisPoints'] ?? 500,
+      'fields': _fields.toJson(_fieldDefs(_setup)),
       'lines': [
         for (var i = 0; i < _lines.length; i++)
           if (_lines[i].ready)
@@ -332,6 +343,7 @@ class _EstimateEditorState extends ConsumerState<EstimateEditor> {
   Future<void> _details() async {
     final l = context.l10n;
     var issue = _issue, expiry = _expiry, terms = _paymentTerms;
+    final defs = _fieldDefs(_setup), typed = FieldValues()..copyFrom(_fields);
     final save = await showSaleDetails(
       context,
       title: l.saleEstimateDetails,
@@ -339,6 +351,8 @@ class _EstimateEditorState extends ConsumerState<EstimateEditor> {
         DateField(label: l.dateLabel, value: issue, onChanged: (d) => set(() => issue = d)),
         DateField(label: l.estValidUntil, value: expiry, onChanged: (d) => set(() => expiry = d)),
         PickField<String>(label: l.estPaymentTerms, value: terms, options: {for (final t in _terms.keys) t: _termsName(l, t)}, onChanged: (t) => set(() => terms = t)),
+        for (final f in defs)
+          if (f.key == 'incoterm' || defs.length == 1 || typed.value('incoterm').isNotEmpty) InvFieldInput(field: f, controller: typed.of(f.key), onChanged: () => set(() {})),
       ],
     );
     if (!save || !mounted) return;
@@ -346,6 +360,8 @@ class _EstimateEditorState extends ConsumerState<EstimateEditor> {
       _issue = issue;
       _expiry = expiry;
       _paymentTerms = terms;
+      _fields.copyFrom(typed);
+      if (_fields.value('incoterm').isEmpty) _fields.set('incoterm_place', '');
       _error = null;
     });
   }
@@ -356,6 +372,7 @@ class _EstimateEditorState extends ConsumerState<EstimateEditor> {
   Widget build(BuildContext context) {
     final l = context.l10n;
     nameLines(_lines, rowsOf(ref.watch(remoteProvider(sharedBooks(widget.companyId, 'items?limit=200'))).value?['items']));
+    ref.watch(remoteProvider(sharedBooks(widget.companyId, 'invoice-fields')));
     void changed(String _) => setState(() => _error = null);
     final total = estimateTotal(_estimate());
     final net = _lines.fold(0, (sum, line) => sum + line.net);
@@ -397,7 +414,7 @@ class _EstimateEditorState extends ConsumerState<EstimateEditor> {
           SaleCard(
             title: l.saleEstimateDetails,
             value: l.saleValid(dayText(context, isoDay(_expiry))),
-            under: [l.saleDated(dayText(context, isoDay(_issue))), '${l.estPaymentTerms}: ${_termsName(l, _paymentTerms)}'],
+            under: [l.saleDated(dayText(context, isoDay(_issue))), '${l.estPaymentTerms}: ${_termsName(l, _paymentTerms)}', if (_fields.value('incoterm').isNotEmpty) '${_fields.value('incoterm')} ${_fields.value('incoterm_place')}'.trim()],
             onTap: _details,
           ),
         ],
@@ -506,6 +523,7 @@ class _EstimateState extends ConsumerState<_Estimate> {
         'termsDays': null,
         'dueDate': e['expiryDate'],
         'notes': notes.isEmpty ? from : '$notes\n\n$from',
+        if (e['fields'] case final List fields when fields.isNotEmpty) 'fields': fields,
         'lines': [
           for (final line in rowsOf(e['lines']))
             {

@@ -87,6 +87,30 @@ void main() {
     expect(find.textContaining('Upgrade for more AI.'), findsNothing);
   });
 
+  for (final state in ['paid', 'payment_retrying']) {
+    testWidgets('a company its firm pays for sees who to ask, and nothing to buy ($state)', (t) async {
+      final row = company(plan: {'tier': 'business', 'store': 'firm', 'firm': 'Ashford Advisory', 'active': true, 'state': state, 'cycle': null, 'periodEnd': null, 'paymentFailed': false}, on: 'business', used: 300, limit: 300);
+      await ws.start(t, '/more/billing', fake: Billing({...row, 'trialEndsAt': '2027-01-18T14:01:09Z'}));
+      expect(find.text(l.firmPlanTitle), findsOneWidget);
+      expect(find.text(l.firmPlanNote('Ashford Advisory')), findsOneWidget);
+      expect(find.text(state == 'paid' ? l.planActive : l.firmPlanPaused), findsOneWidget);
+      expect(find.text(l.upgradePlan), findsNothing);
+      for (final word in ['pgrade', 'AED', 'ubscribe', 'rice', 'Free month', 'renews']) {
+        expect(find.textContaining(word), findsNothing, reason: word);
+      }
+    });
+  }
+
+  testWidgets('at the limit, Vi sends a firm\'s customer to the firm, not to an upgrade', (t) async {
+    await ws.start(t, '/vi', fake: Limited('You have used all 300 AI requests for this month. They reset on 22 January. Ashford Advisory looks after your plan. Ask them if you need more.'));
+    await t.enterText(find.byType(TextField).last, 'How much VAT do I owe?');
+    await t.pumpAndSettle();
+    await t.tap(find.byTooltip(l.viSend).last);
+    await t.pumpAndSettle();
+    expect(find.textContaining('Ashford Advisory looks after your plan.'), findsOneWidget);
+    expect(find.text(l.upgradePlan), findsNothing);
+  });
+
   testWidgets('Vi chat stops at the limit and offers Upgrade', (t) async {
     await ws.start(t, '/vi', fake: Limited());
     await t.enterText(find.byType(TextField).last, 'How much VAT do I owe?');

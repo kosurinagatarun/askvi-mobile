@@ -10,7 +10,7 @@ import 'package:path_provider/path_provider.dart';
 /// A new [AppPrefs] has nothing pending, which is what tests and demo runs want;
 /// [load] turns the first-run screens on for a new install.
 class AppPrefs extends ChangeNotifier {
-  AppPrefs({this.intro = false, this.setup = false, this.referrer = false, this.language, Set<String>? freeMonthSeen, Set<String>? aiAllowed, File? file})
+  AppPrefs({this.intro = false, this.setup = false, this.referrer = false, this.language, this.updateSeen, Set<String>? freeMonthSeen, Set<String>? aiAllowed, File? file})
       : freeMonthSeen = freeMonthSeen ?? <String>{},
         aiAllowed = aiAllowed ?? <String>{},
         _file = file;
@@ -32,6 +32,9 @@ class AppPrefs extends ChangeNotifier {
 
   /// 'en', 'ar', or null for the same language as the device.
   String? language;
+
+  /// The build last offered as an update and the day, as '50@2026-12-24'.
+  String? updateSeen;
   final File? _file;
 
   static Future<AppPrefs> load({required bool signedIn}) async {
@@ -44,6 +47,7 @@ class AppPrefs extends ChangeNotifier {
         setup: !signedIn && !lines.contains('setup'),
         referrer: !signedIn && !lines.contains('referrer'),
         language: lines.where((l) => l.startsWith('language=')).map((l) => l.substring(9)).firstOrNull,
+        updateSeen: lines.where((l) => l.startsWith('update=')).map((l) => l.substring(7)).firstOrNull,
         freeMonthSeen: lines.where((l) => l.startsWith('freemonth=')).map((l) => l.substring(10)).toSet(),
         aiAllowed: lines.where((l) => l.startsWith('ai=')).map((l) => l.substring(3)).toSet(),
         file: file,
@@ -62,6 +66,12 @@ class AppPrefs extends ChangeNotifier {
   void useLanguage(String? code) => _change(() => language = code);
   void freeMonthShown(String companyId) => _change(() => freeMonthSeen.add(companyId));
 
+  static String _offer(int build, DateTime now) => '$build@${now.toIso8601String().substring(0, 10)}';
+
+  /// Once a day for each new version.
+  bool mayOfferUpdate(int build, DateTime now) => updateSeen != _offer(build, now);
+  void updateOffered(int build, DateTime now) => _change(() => updateSeen = _offer(build, now));
+
   void allowAi(String user) => _change(() => aiAllowed.add(user));
   void withdrawAi(String user) => _change(() => aiAllowed.remove(user));
 
@@ -73,7 +83,7 @@ class AppPrefs extends ChangeNotifier {
 
   Future<void> _save() async {
     try {
-      await _file?.writeAsString([if (!intro) 'intro', if (!setup) 'setup', if (!referrer) 'referrer', if (language != null) 'language=$language', for (final id in freeMonthSeen) 'freemonth=$id', for (final user in aiAllowed) 'ai=$user'].join('\n'));
+      await _file?.writeAsString([if (!intro) 'intro', if (!setup) 'setup', if (!referrer) 'referrer', if (language != null) 'language=$language', if (updateSeen != null) 'update=$updateSeen', for (final id in freeMonthSeen) 'freemonth=$id', for (final user in aiAllowed) 'ai=$user'].join('\n'));
     } catch (_) {} // Asked again next time, nothing worse.
   }
 }

@@ -11,6 +11,7 @@ import '../../design/search_list.dart';
 import '../../design/tokens.dart';
 import '../../design/widgets.dart';
 import '../../l10n/l10n.dart';
+import '../company/firm_access.dart';
 import '../company/companies.dart';
 import '../company/intake.dart';
 import '../workspace/parts.dart';
@@ -99,13 +100,15 @@ class SpendScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
     final bills = kind == 'bill';
+    final firm = firmOf(ref);
+    final make = canMake(firm, bills ? 'bills' : 'expenses');
     return BooksPage(
       title: bills ? l.navBills : l.navExpenses,
       path: (id) => '/books/$id/spend',
       build_: (context, data, companyId) {
         final rows = rowsOf(data['documents']).where((d) => d['kind'] == kind).toList();
         return [
-          if (data['canDraft'] == true) ...[
+          if (make && data['canDraft'] == true) ...[
             ApButton(
               bills ? l.addBill : l.addExpense,
               icon: TI.plus,
@@ -155,8 +158,8 @@ class SpendScreen extends ConsumerWidget {
                   // Only what can still be acted on opens.
                   onTap: switch (d['status']) {
                     'paid' => null,
-                    'unpaid' => data['canPost'] == true ? () => _pay(context, ref, companyId, d) : null,
-                    _ => data['canPost'] == true || data['canDraft'] == true
+                    'unpaid' => data['canPost'] == true && canMake(firm, 'payments') ? () => _pay(context, ref, companyId, d) : null,
+                    _ => make && (data['canPost'] == true || data['canDraft'] == true)
                         ? () => _saved(context, ref, companyId, d, post: data['canPost'] == true, draft: data['canDraft'] == true)
                         : null,
                   },

@@ -3938,7 +3938,13 @@
   "provAsk": "Send to provider",
   "provAskWhat": "What do you need?",
   "provAskBody": "Vi emails {name} for a price and the documents they need.",
-  "@provAskBody": {"placeholders": {"name": {"type": "String"}}},
+  "@provAskBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "provAskShares": "The email shows your company name, licence number, authority, the date, and your name and email. No documents. You decide on the quote.",
   "provVisa": "Visa renewal",
   "provCard": "Establishment card renewal",
@@ -3984,10 +3990,34 @@
   "tplRetail": "Shop",
   "tplFreight": "Trade and freight",
   "tplSamplePage": "{name} on an A4 page, with sample details",
-  "@tplSamplePage": {"placeholders": {"name": {"type": "String"}}},
+  "@tplSamplePage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "tplOpenPage": "Open the sample page",
   "invTitleLabel": "Document title",
   "invTitleTax": "Tax invoice",
   "invTitlePlain": "Invoice",
-  "invTitleNoTrn": "A tax invoice needs your TRN, and your company has none saved. Add it on your company page at askvi.ae, or choose Invoice. You can still save it as it is."
+  "invTitleNoTrn": "A tax invoice needs your TRN, and your company has none saved. Add it on your company page at askvi.ae, or choose Invoice. You can still save it as it is.",
+  "firmClosedTitle": "{firm} looks after this for you",
+  "@firmClosedTitle": {
+    "placeholders": {
+      "firm": {
+        "type": "String"
+      }
+    }
+  },
+  "firmClosedBody": "This part is not open for {company}. Contact your firm if you need it.",
+  "@firmClosedBody": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "firmContact": "Contact your firm",
+  "firmRequest": "Send a request"
 }

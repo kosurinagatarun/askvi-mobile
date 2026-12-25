@@ -12,6 +12,7 @@ import '../books/ledger_screens.dart' show showProductForm;
 import '../books/payroll_screens.dart' show startPayroll;
 import '../books/sales_more.dart' show showSupplierForm;
 import '../company/companies.dart';
+import '../company/firm_access.dart';
 import '../workspace/providers.dart';
 import '../workspace/workspace.dart';
 
@@ -29,15 +30,18 @@ class SectionAdd extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
     final company = ref.watch(currentCompanyProvider);
-    if (company == null) return const SizedBox.shrink();
+    if (company == null || !pathOpen(company.firm, location)) return const SizedBox.shrink();
     final title = switch (location) {
       '/books' => l.addToBooks,
       '/books/payroll' => l.addToPayroll,
       _ => l.addToCompliance,
     };
     // Someone who may only read the books is not offered what they cannot save.
-    final books = location == '/books' ? ref.watch(remoteProvider('/books/${company.id}/invoices')).value : null;
-    if (location == '/books' && books?['canDraft'] != true) return const SizedBox.shrink();
+    // With a firm that opened some parts, those parts decide.
+    final limited = company.firm?.books != null;
+    if (location == '/books' && limited && !const ['invoices', 'estimates', 'expenses', 'bills', 'payments'].any((w) => canMake(company.firm, w))) return const SizedBox.shrink();
+    final books = location == '/books' && !limited ? ref.watch(remoteProvider('/books/${company.id}/invoices')).value : null;
+    if (location == '/books' && !limited && books?['canDraft'] != true) return const SizedBox.shrink();
     final payroll = location == '/books/payroll' ? ref.watch(remoteProvider('/payroll/${company.id}')).value : null;
     if (location == '/books/payroll' && payroll == null) return const SizedBox.shrink();
     return Semantics(
@@ -66,6 +70,7 @@ class SectionAdd extends ConsumerWidget {
   void _open(BuildContext context, WidgetRef ref, String title, Company company, Json? payroll) {
     final l = context.l10n;
     final id = company.id;
+    bool may(String what) => canMake(company.firm, what);
     void Function() go(String path) => () => context.go(path);
     Future<void> form(Future<bool?> Function() show) async {
       if (await show() == true) ref.invalidate(remoteProvider);
@@ -75,21 +80,21 @@ class SectionAdd extends ConsumerWidget {
     final groups = <(String?, List<_Act>)>[
       if (location == '/books') ...[
         (l.groupSales, [
-          (l.actInvoice, go('/books/invoices/new')),
-          (l.actEstimate, () => showNewEstimate(context, ref, id)),
-          (l.actReceipt, go('/books/receipts/new')),
+          if (may('invoices')) (l.actInvoice, go('/books/invoices/new')),
+          if (may('estimates')) (l.actEstimate, () => showNewEstimate(context, ref, id)),
+          if (may('receipts')) (l.actReceipt, go('/books/receipts/new')),
           // A payment is recorded on its invoice or bill.
-          (l.actReceivePayment, go('/books/invoices')),
+          if (may('payments')) (l.actReceivePayment, go('/books/invoices')),
         ]),
         (l.groupPurchases, [
-          (l.actExpense, go('/books/expenses/new')),
-          (l.actBill, go('/books/bills/new')),
-          (l.actPaySupplier, go('/books/bills')),
+          if (may('expenses')) (l.actExpense, go('/books/expenses/new')),
+          if (may('bills')) (l.actBill, go('/books/bills/new')),
+          if (may('payments')) (l.actPaySupplier, go('/books/bills')),
         ]),
         (l.groupContacts, [
-          (l.addCustomer, () => form(() => showCustomerForm(context, id))),
-          (l.salesAddSupplier, () => form(() => showSupplierForm(context, id))),
-          (l.addProduct, () => form(() => showProductForm(context, id))),
+          if (may('customers')) (l.addCustomer, () => form(() => showCustomerForm(context, id))),
+          if (may('suppliers')) (l.salesAddSupplier, () => form(() => showSupplierForm(context, id))),
+          if (may('products')) (l.addProduct, () => form(() => showProductForm(context, id))),
         ]),
       ] else if (location == '/books/payroll') ...[
         (l.groupPay, [
@@ -110,6 +115,7 @@ class SectionAdd extends ConsumerWidget {
           (l.navRequests, () => startRequest(context, ref, company)),
         ]),
     ];
+    groups.removeWhere((g) => g.$2.isEmpty);
     // These make something new, so they carry a plus; the others open a list to choose from.
     final creating = {l.actInvoice, l.actEstimate, l.actReceipt, l.actExpense, l.actBill, l.addCustomer, l.salesAddSupplier, l.addProduct, l.startPayroll, l.addEmployee, l.actVisa, l.uploadDocument, l.provAdd};
     showApSheet<void>(

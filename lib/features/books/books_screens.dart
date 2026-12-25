@@ -17,6 +17,7 @@ import '../../design/tokens.dart';
 import '../../design/widgets.dart';
 import '../../l10n/l10n.dart';
 import '../company/companies.dart';
+import '../company/firm_access.dart';
 import '../shell/nav.dart';
 import '../shell/section_add.dart' show PlaceGrid;
 import '../workspace/parts.dart';
@@ -55,26 +56,19 @@ class BooksPage extends StatelessWidget {
 }
 
 /// The rest of the books, one tap further in.
-void _more(BuildContext context) {
+List<String> _morePlaces(FirmAccess? firm) => [
+  for (final path in const ['/books/bank', '/books/vat', '/books/payments-received', '/books/payments-made', '/books/credit-notes', '/books/vendor-credits', '/books/journals', '/books/profit-loss', '/books/reports', '/books/ledger', '/books/chart'])
+    if (pathOpen(firm, path)) path,
+];
+
+void _more(BuildContext context, List<String> places) {
   final l = context.l10n;
   showApSheet<void>(
     context,
     title: l.booksMore,
     compact: true,
     builder: (sheet) => CardList([
-      for (final path in [
-        '/books/bank',
-        '/books/vat',
-        '/books/payments-received',
-        '/books/payments-made',
-        '/books/credit-notes',
-        '/books/vendor-credits',
-        '/books/journals',
-        '/books/profit-loss',
-        '/books/reports',
-        '/books/ledger',
-        '/books/chart',
-      ])
+      for (final path in places)
         ApRow(
           title: pageAt(path).label(l),
           icon: pageAt(path).icon,
@@ -210,12 +204,15 @@ class _RecentInvoices extends ConsumerWidget {
 }
 
 /// Cash, what is owed both ways, and this year's profit.
-class BooksOverviewScreen extends StatelessWidget {
+class BooksOverviewScreen extends ConsumerWidget {
   const BooksOverviewScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
+    final firm = firmOf(ref);
+    final totals = seesTotals(firm);
+    final more = _morePlaces(firm);
     return BooksPage(
       title: l.navBooks,
       path: (id) => '/books/$id',
@@ -226,7 +223,10 @@ class BooksOverviewScreen extends StatelessWidget {
         final profit = data['profit'] as Map?;
         final phone = ScreenSize.of(context) == ScreenSize.phone;
         return [
-          if (phone)
+          // Totals worked out from part of the books would be wrong, so they are not shown at all.
+          if (!totals)
+            const SizedBox.shrink()
+          else if (phone)
             _Figures(companyId, cash: cash, receivable: (data['receivable'] as Map?)?['total'] ?? 0, payable: (data['payable'] as Map?)?['total'] ?? 0, profit: profit?['net'])
           else
             TotalsCard([
@@ -235,17 +235,17 @@ class BooksOverviewScreen extends StatelessWidget {
               (l.youOwe, (data['payable'] as Map?)?['total'] ?? 0),
               if (profit != null) (l.profitThisYear, profit['net']),
             ]),
-          if (!phone) _OverviewExtras(companyId),
+          if (!phone && totals) _OverviewExtras(companyId),
           if (phone) ...[
             const SizedBox(height: AP.s2),
-            PlaceGrid([for (final p in navAreas.firstWhere((a) => a.path == '/books').pages) if (p.path != '/books/profit-loss') (p.icon, p.label(l), p.path)]),
+            PlaceGrid([for (final p in navAreas.firstWhere((a) => a.path == '/books').pages) if (p.path != '/books/profit-loss' && pathOpen(firm, p.path)) (p.icon, p.label(l), p.path)]),
             const SizedBox(height: AP.s2),
-            OutlineCard(child: ApRow(title: l.booksMore, onTap: () => _more(context))),
-            _RecentInvoices(companyId),
+            if (more.isNotEmpty) OutlineCard(child: ApRow(title: l.booksMore, onTap: () => _more(context, more))),
+            if (pathOpen(firm, '/books/invoices')) _RecentInvoices(companyId),
             // Room for the + over the end of the page.
             const SizedBox(height: 56),
           ],
-          if (ScreenSize.of(context) == ScreenSize.tablet)
+          if (ScreenSize.of(context) == ScreenSize.tablet || (!totals && !phone))
             const AreaMenu('/books'),
         ];
       },

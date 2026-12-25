@@ -10,6 +10,7 @@ import '../../design/search_list.dart';
 import '../../design/tokens.dart';
 import '../../design/widgets.dart';
 import '../../l10n/l10n.dart';
+import '../company/firm_access.dart';
 import '../company/companies.dart';
 import '../workspace/parts.dart';
 import '../workspace/workspace.dart';
@@ -347,7 +348,7 @@ class VendorCreditsScreen extends ConsumerWidget {
         return [
           Text(l.salesSupplierCreditIntro, style: TextStyle(color: AP.t2, fontSize: 13.5, height: 1.45)),
           const SizedBox(height: AP.s3),
-          if (data['canPost'] == true) ...[
+          if (data['canPost'] == true && firmOf(ref)?.books == null) ...[
             ApButton(
               l.salesNewSupplierCredit,
               icon: TI.plus,

@@ -13,6 +13,7 @@ import '../../design/search_list.dart';
 import '../../design/tokens.dart';
 import '../../design/widgets.dart';
 import '../../l10n/l10n.dart';
+import '../company/firm_access.dart';
 import '../company/companies.dart';
 import '../vi/vi_chat.dart' show newViId;
 import '../workspace/parts.dart';
@@ -56,7 +57,7 @@ class ReceiptsScreen extends ConsumerWidget {
             maxWidth: 1000,
             onRefresh: refresh,
             children: [
-              if (data['canPost'] == true) ...[
+              if (data['canPost'] == true && canMake(company.firm, 'receipts')) ...[
                 ApButton(l.rcptNew, icon: TI.plus, onPressed: () => context.go('/books/receipts/new')),
                 const SizedBox(height: AP.s4),
               ],

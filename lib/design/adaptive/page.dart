@@ -5,6 +5,7 @@ import '../tokens.dart';
 import 'package:go_router/go_router.dart';
 import '../../features/company/company_widgets.dart' show pickCompany;
 import '../../features/company/companies.dart';
+import '../../features/company/firm_access.dart';
 import '../../features/shell/nav.dart';
 import '../icons.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -13,7 +14,7 @@ import 'breakpoints.dart';
 /// One screen. Phone: dark app bar over the light sheet. Tablet and desktop:
 /// the shell has the dark header, so only a large heading sits on the sheet.
 /// [child] fills the rest and does its own scrolling (see [ApScroll]).
-class ApPage extends StatelessWidget {
+class ApPage extends ConsumerWidget {
   const ApPage({super.key, required this.title, required this.child, this.actions = const [], this.showSearch = true});
   final String title;
   final Widget child;
@@ -28,12 +29,12 @@ class ApPage extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     if (ScreenSize.of(context) == ScreenSize.phone) {
       // This page's own address, not the app's current one: a page kept underneath (opened before
       // the one on top) would otherwise highlight the tab of the page above it.
       final location = _ownLocation(context);
-      final tabs = subTabsFor(location);
+      final tabs = subTabsFor(location, firmOf(ref));
       return Scaffold(
         backgroundColor: Colors.transparent,
         body: SafeArea(

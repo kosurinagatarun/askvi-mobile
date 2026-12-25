@@ -7600,4 +7600,20 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get invTitleNoTrn =>
       'A tax invoice needs your TRN, and your company has none saved. Add it on your company page at askvi.ae, or choose Invoice. You can still save it as it is.';
+
+  @override
+  String firmClosedTitle(String firm) {
+    return '$firm looks after this for you';
+  }
+
+  @override
+  String firmClosedBody(String company) {
+    return 'This part is not open for $company. Contact your firm if you need it.';
+  }
+
+  @override
+  String get firmContact => 'Contact your firm';
+
+  @override
+  String get firmRequest => 'Send a request';
 }

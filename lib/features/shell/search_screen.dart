@@ -8,6 +8,7 @@ import '../../design/tokens.dart';
 import '../../design/widgets.dart';
 import '../../l10n/l10n.dart';
 import '../company/companies.dart';
+import '../company/firm_access.dart';
 import '../vi/vi_screen.dart';
 import '../workspace/parts.dart';
 import 'nav.dart';
@@ -40,6 +41,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
   Widget build(BuildContext context) {
     final l = context.l10n;
     final refer = offersReferrals(ref);
+    final firm = firmOf(ref);
     final typed = _words.text.trim();
     final needle = typed.toLowerCase();
     bool matches(String name) => name.toLowerCase().contains(needle);
@@ -48,9 +50,9 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
         : [for (final c in ref.watch(companiesProvider).value ?? const <Company>[]) if (matches(c.name)) c];
     final pages = [
       for (final area in navAreas) ...[
-        if (area.path != '/home' && matches(area.label(l))) (area.path, area.label(l), area.icon),
+        if (area.path != '/home' && pathOpen(firm, area.path) && matches(area.label(l))) (area.path, area.label(l), area.icon),
         for (final page in area.pages)
-          if (page.path != '/home/search' && (refer || page.path != '/more/refer') && matches(page.label(l))) (page.path, page.label(l), page.icon),
+          if (page.path != '/home/search' && pathOpen(firm, page.path) && (refer || page.path != '/more/refer') && matches(page.label(l))) (page.path, page.label(l), page.icon),
       ],
     ];
     return ApPage(

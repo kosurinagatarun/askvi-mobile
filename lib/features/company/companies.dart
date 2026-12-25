@@ -1,19 +1,24 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/api_client.dart';
 import '../../core/env.dart';
+import 'firm_access.dart' show FirmAccess;
 
 class Company {
-  const Company({required this.id, required this.name, this.jurisdiction, this.licenceExpiry});
+  const Company({required this.id, required this.name, this.jurisdiction, this.licenceExpiry, this.firm});
   final String id;
   final String name;
   final String? jurisdiction;
   final DateTime? licenceExpiry;
+
+  /// What the firm that looks after it leaves open; null when there is no firm.
+  final FirmAccess? firm;
 
   factory Company.fromJson(Map<String, dynamic> j) => Company(
     id: j['id'] as String,
     name: j['name'] as String,
     jurisdiction: j['jurisdiction'] as String?,
     licenceExpiry: DateTime.tryParse(j['licenceExpiry'] as String? ?? ''),
+    firm: FirmAccess.read(j['firm']),
   );
 
   /// Whole days from [today] to the licence expiry; negative once expired.

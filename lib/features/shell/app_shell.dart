@@ -12,7 +12,9 @@ import '../../design/tokens.dart';
 import '../../design/widgets.dart';
 import '../../l10n/l10n.dart';
 import '../auth/auth_repository.dart';
+import '../company/companies.dart';
 import '../company/company_widgets.dart';
+import '../company/firm_access.dart';
 import 'nav.dart';
 import 'section_add.dart';
 import '../legal/legal_watcher.dart';
@@ -21,16 +23,16 @@ import '../../design/icons.dart';
 
 /// Phone: a floating menu of three tabs. Tablet and desktop: a dark
 /// header over a light sheet, with a slim menu (tablet) or a full one (desktop).
-class AppShell extends StatefulWidget {
+class AppShell extends ConsumerStatefulWidget {
   const AppShell({super.key, required this.shell, required this.location});
   final StatefulNavigationShell shell;
   final String location;
 
   @override
-  State<AppShell> createState() => _AppShellState();
+  ConsumerState<AppShell> createState() => _AppShellState();
 }
 
-class _AppShellState extends State<AppShell> {
+class _AppShellState extends ConsumerState<AppShell> {
   StatefulNavigationShell get shell => widget.shell;
   String get location => widget.location;
 
@@ -41,6 +43,24 @@ class _AppShellState extends State<AppShell> {
   void initState() {
     super.initState();
     _remember();
+    _life = AppLifecycleListener(onResume: _refreshCompanies);
+  }
+
+  late final AppLifecycleListener _life;
+  DateTime _asked = DateTime.now();
+
+  /// Back in the app after a while: ask again what is open, so a change by the firm shows without signing in again.
+  /// Never while a form is open.
+  void _refreshCompanies() {
+    if (isFullForm(location) || DateTime.now().difference(_asked) < const Duration(minutes: 2)) return;
+    _asked = DateTime.now();
+    ref.invalidate(companiesProvider);
+  }
+
+  @override
+  void dispose() {
+    _life.dispose();
+    super.dispose();
   }
 
   void _remember() {
@@ -94,7 +114,7 @@ class _AppShellState extends State<AppShell> {
               final toRight = rtl ? v < 0 : v > 0; // finger moved towards the right edge
               final router = GoRouter.of(context);
               // Pages that sit in a row of tabs (Books, Payroll, Company): swipe moves along the row.
-              final tabs = subTabsFor(location);
+              final tabs = subTabsFor(location, firmOf(ref));
               final at = tabs?.indexWhere((t) => t.path == location) ?? -1;
               if (tabs != null && at >= 0) {
                 final to = toRight ? at - 1 : at + 1;
@@ -196,17 +216,17 @@ class _TabBar extends StatelessWidget {
   }
 }
 
-class _Tab extends StatelessWidget {
+class _Tab extends ConsumerWidget {
   const _Tab({required this.tab, required this.selected, required this.onTap, this.small = false});
   final AppTab tab;
   final bool selected;
   final bool small;
   final VoidCallback onTap;
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final label = tab.label(context.l10n);
     final color = selected ? Colors.white : const Color(0xFFB4C2E4);
-    void hold() => tab.path == '/vi' ? _quickActions(context) : _holdMenu(context, tab);
+    void hold() => tab.path == '/vi' ? _quickActions(context, ref.read(currentCompanyProvider)?.firm) : _holdMenu(context, tab, ref.read(currentCompanyProvider)?.firm);
     return Semantics(
       button: true,
       selected: selected,
@@ -311,7 +331,7 @@ class _Shortcut {
 }
 
 /// Holding the Ask Vi tab: the four things people do most, one tap away.
-void _quickActions(BuildContext context) {
+void _quickActions(BuildContext context, FirmAccess? firm) {
   HapticFeedback.mediumImpact();
   final l = context.l10n;
   final items = [
@@ -320,18 +340,19 @@ void _quickActions(BuildContext context) {
     _Shortcut(l.addExpense, TI.expenses, '/books/expenses/new'),
     _Shortcut(l.uploadDocument, TI.documents, '/company/documents'),
   ];
-  _shortcutSheet(context, items);
+  _shortcutSheet(context, [for (final i in items) if (pathOpen(firm, i.path)) i]);
 }
 
 /// Holding a tab shows the places inside it.
-void _holdMenu(BuildContext context, AppTab tab) {
+void _holdMenu(BuildContext context, AppTab tab, FirmAccess? firm) {
   final l = context.l10n;
   final list = tab.path == '/home'
-      ? navAreas.first.pages
+      ? [...navAreas.first.pages]
       : [
           for (final p in ['/books', '/books/payroll', '/company/compliance', '/company/documents', '/more/settings'])
             if (navAreas.where((a) => a.path == p).firstOrNull case final area?) NavPage(p, area.label, area.icon) else pageAt(p),
         ];
+  list.removeWhere((p) => !pathOpen(firm, p.path));
   if (list.isEmpty) return;
   HapticFeedback.mediumImpact();
   _shortcutSheet(context, [for (final p in list) _Shortcut(p.label(l), p.icon, p.path)]);
@@ -384,12 +405,12 @@ void _shortcutSheet(BuildContext context, List<_Shortcut> items) {
   );
 }
 
-class _Rail extends StatelessWidget {
+class _Rail extends ConsumerWidget {
   const _Rail({required this.current, required this.onTap});
   final int current;
   final ValueChanged<int> onTap;
   @override
-  Widget build(BuildContext context) => Material(
+  Widget build(BuildContext context, WidgetRef ref) => Material(
     color: AP.glass,
     child: SafeArea(
       top: false,
@@ -403,7 +424,7 @@ class _Rail extends StatelessWidget {
           padding: const EdgeInsets.symmetric(vertical: AP.s3),
           child: Column(
             children: [
-              for (var i = 0; i < appTabs.length; i++) _RailItem(tab: appTabs[i], selected: current == i, onTap: () => onTap(i)),
+              for (var i = 0; i < appTabs.length; i++) if (pathOpen(firmOf(ref), appTabs[i].path)) _RailItem(tab: appTabs[i], selected: current == i, onTap: () => onTap(i)),
             ],
           ),
         ),
@@ -532,7 +553,7 @@ class _Panel extends ConsumerWidget {
                 child: ListView(
                   padding: EdgeInsets.zero,
                   children: [
-                    if (area.pages.isNotEmpty) ...[item(area.path, l.navOverview, TI.overview), for (final p in area.pages) if (p.path != '/more/refer' || offersReferrals(ref)) item(p.path, p.label(l), p.icon)],
+                    if (area.pages.isNotEmpty) ...[item(area.path, l.navOverview, TI.overview), for (final p in area.pages) if (pathOpen(firmOf(ref), p.path) && (p.path != '/more/refer' || offersReferrals(ref))) item(p.path, p.label(l), p.icon)],
                   ],
                 ),
               ),
@@ -548,13 +569,13 @@ class _Panel extends ConsumerWidget {
 }
 
 /// The dark header of tablet and desktop.
-class _TopBar extends StatelessWidget {
+class _TopBar extends ConsumerWidget {
   const _TopBar({required this.current, required this.onTap, required this.areas});
   final int current;
   final ValueChanged<int> onTap;
   final bool areas;
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
     Widget round(String tip, IconData icon, VoidCallback onPressed) => IconButton(
       tooltip: tip,
@@ -585,7 +606,7 @@ class _TopBar extends StatelessWidget {
                         const SizedBox(width: AP.s3),
                         if (areas)
                           for (var i = 0; i < appTabs.length; i++)
-                            if (appTabs[i].path != '/vi')
+                            if (appTabs[i].path != '/vi' && pathOpen(firmOf(ref), appTabs[i].path))
                               TextButton(
                                 onPressed: () => onTap(i),
                                 style: TextButton.styleFrom(

@@ -7536,4 +7536,20 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get invTitleNoTrn =>
       'تحتاج الفاتورة الضريبية إلى رقم التسجيل الضريبي، ولا يوجد رقم محفوظ لشركتك. أضفه في صفحة شركتك على askvi.ae، أو اختر «فاتورة». ويمكنك حفظها كما هي.';
+
+  @override
+  String firmClosedTitle(String firm) {
+    return '$firm تتولى هذا نيابة عنك';
+  }
+
+  @override
+  String firmClosedBody(String company) {
+    return 'هذا القسم غير متاح لشركة $company. تواصل مع مكتبك إذا احتجت إليه.';
+  }
+
+  @override
+  String get firmContact => 'تواصل مع مكتبك';
+
+  @override
+  String get firmRequest => 'إرسال طلب';
 }

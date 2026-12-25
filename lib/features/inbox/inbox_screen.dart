@@ -8,6 +8,7 @@ import '../../design/icons.dart';
 import '../../design/tokens.dart';
 import '../../design/widgets.dart';
 import '../../l10n/l10n.dart';
+import '../company/firm_access.dart';
 import '../vi/vi_screen.dart' show viAskProvider;
 import '../workspace/parts.dart';
 import '../workspace/workspace.dart';
@@ -304,7 +305,7 @@ class _Item extends ConsumerWidget {
           ref.read(viAskProvider.notifier).ask('Draft a short, polite reply to ${item['from'] ?? 'this sender'} about "${item['subject'] ?? ''}". What they wrote: ${item['summary'] ?? ''}');
           context.go('/vi');
         }),
-      'add_bill' => (l.inboxAddBill, () => context.go('/books/bills/new')),
+      'add_bill' when canMake(firmOf(ref), 'bills') => (l.inboxAddBill, () => context.go('/books/bills/new')),
       'add_deadline' => (l.inboxAddDeadline, () => context.go('/company/compliance')),
       _ => (null, null),
     };

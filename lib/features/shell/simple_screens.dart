@@ -3,6 +3,7 @@ import '../company/companies.dart';
 import '../workspace/workspace.dart';
 import 'package:flutter/material.dart';
 import '../books/forms.dart' show confirmFirst;
+import '../company/firm_access.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../design/tokens.dart';
@@ -52,7 +53,7 @@ class MoreScreen extends ConsumerWidget {
         if (phone) ...[
           const _Me(),
           const SizedBox(height: AP.s3),
-          _MenuCard([
+          _MenuCard([for (final row in [
             (TI.books, l.navBooks, l.menuBooksSub, '/books'),
             (TI.payroll, l.navPayroll, l.menuPayrollSub, '/books/payroll'),
             (TI.compliance, l.navCompliance, l.menuComplianceSub, '/company/compliance'),
@@ -60,7 +61,7 @@ class MoreScreen extends ConsumerWidget {
             (TI.documents, l.navDocuments, l.menuDocumentsSub, '/company/documents'),
             (TI.settings, l.menuCompany, l.menuCompanySub, '/more/company-settings'),
             (TI.help, l.menuHelp, l.menuHelpSub, '/more/help-support'),
-          ]),
+          ]) if (pathOpen(firmOf(ref), row.$4)) row]),
           if (offersReferrals(ref)) ...[
             const SizedBox(height: AP.s3),
             _MenuCard([(TI.gift, l.navRefer, l.moreRefer, '/more/refer')]),
@@ -175,6 +176,7 @@ class CompanySettingsScreen extends ConsumerWidget {
               ('/books/payroll/settings', null),
               ('/more/api-keys', null),
             ])
+              if (pathOpen(firmOf(ref), path))
               path == '/books/payroll/settings' ? (TI.payroll, l.payrollSettings, sub, path) : (pageAt(path).icon, pageAt(path).label(l), sub, path),
           ]),
           // Their own licence, visa and tax companies are kept on the website; this opens it signed in.

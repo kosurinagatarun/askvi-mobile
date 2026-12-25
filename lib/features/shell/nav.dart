@@ -5,6 +5,7 @@ import '../../design/tokens.dart';
 import '../../design/widgets.dart';
 import '../../l10n/l10n.dart';
 import '../../design/icons.dart';
+import '../company/firm_access.dart';
 import '../workspace/workspace.dart';
 
 typedef Label = String Function(AppLocalizations);
@@ -180,9 +181,12 @@ final _payrollTabs = <SubTab>[
 ];
 
 /// The chip row of a page that is one of a group (company, books, payroll), or null.
-List<SubTab>? subTabsFor(String location) {
+/// What the company's firm closed is left out.
+List<SubTab>? subTabsFor(String location, [FirmAccess? firm]) {
   for (final group in [_companyTabs, _booksTabs, _payrollTabs]) {
-    if (group.any((s) => s.path == location)) return group;
+    if (!group.any((s) => s.path == location)) continue;
+    final open = [for (final s in group) if (pathOpen(firm, s.path)) s];
+    return open.length < 2 ? null : open;
   }
   return null;
 }
@@ -200,7 +204,8 @@ class AreaMenu extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final refer = areaPath != '/more' || offersReferrals(ref);
-    final pages = [for (final p in navAreas.firstWhere((a) => a.path == areaPath).pages) if (refer || p.path != '/more/refer') p];
+    final firm = firmOf(ref);
+    final pages = [for (final p in navAreas.firstWhere((a) => a.path == areaPath).pages) if ((refer || p.path != '/more/refer') && pathOpen(firm, p.path)) p];
     return Padding(
       padding: const EdgeInsets.only(top: AP.s4),
       child: ApCard(

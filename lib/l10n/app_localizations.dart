@@ -13554,6 +13554,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A tax invoice needs your TRN, and your company has none saved. Add it on your company page at askvi.ae, or choose Invoice. You can still save it as it is.'**
   String get invTitleNoTrn;
+
+  /// No description provided for @firmClosedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{firm} looks after this for you'**
+  String firmClosedTitle(String firm);
+
+  /// No description provided for @firmClosedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This part is not open for {company}. Contact your firm if you need it.'**
+  String firmClosedBody(String company);
+
+  /// No description provided for @firmContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact your firm'**
+  String get firmContact;
+
+  /// No description provided for @firmRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a request'**
+  String get firmRequest;
 }
 
 class _AppLocalizationsDelegate

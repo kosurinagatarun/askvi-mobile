@@ -14,6 +14,7 @@ import '../books/money.dart';
 import '../books/payroll_screens.dart' show monthText;
 import '../company/companies.dart';
 import '../company/company_widgets.dart';
+import '../company/firm_access.dart';
 import '../workspace/labels.dart';
 import '../workspace/parts.dart';
 import '../workspace/workspace.dart';
@@ -76,7 +77,7 @@ class _Todo {
 List<_Todo> _todos(BuildContext context, WidgetRef ref, Json? home) {
   final l = context.l10n;
   final company = ref.watch(currentCompanyProvider);
-  final payroll = company == null ? null : ref.watch(remoteProvider('/payroll/${company.id}')).value;
+  final payroll = company == null || !pathOpen(company.firm, '/books/payroll') ? null : ref.watch(remoteProvider('/payroll/${company.id}')).value;
   return [
     for (final r in rowsOf(payroll?['runs']).where((r) => r['status'] == 'calculated').take(1))
       _Todo(ViAgent.raya, l.payrollToApprove(monthText(context, r['period'])), l.payrollReady(r['employees'] as int? ?? 0), '/books/payroll/runs/${r['id']}'),
@@ -250,12 +251,13 @@ class _TodoRow extends StatelessWidget {
   }
 }
 
-/// The four daily jobs.
-class _Quick extends StatelessWidget {
+/// The four daily jobs. A job the company's firm does makes room for another place.
+class _Quick extends ConsumerWidget {
   const _Quick();
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
+    final firm = firmOf(ref);
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: AP.s4),
       child: Row(
@@ -266,7 +268,10 @@ class _Quick extends StatelessWidget {
             (l.quickExpense, TI.expenses, '/books/expenses/new'),
             (l.quickScan, TI.camera, '/books/expenses/new?scan=1'),
             (l.navDocuments, TI.documents, '/company/documents'),
-          ].indexed) ...[
+            (l.navCompliance, TI.compliance, '/company/compliance'),
+            (l.navRequests, TI.requests, '/company/requests'),
+            (l.navPeople, TI.people, '/company/people'),
+          ].where((q) => pathOpen(firm, q.$3)).take(4).indexed) ...[
             if (i > 0) const SizedBox(width: 10),
             Expanded(
               child: Semantics(
@@ -386,7 +391,7 @@ class _Money extends ConsumerWidget {
     final l = context.l10n;
     final company = ref.watch(currentCompanyProvider);
     final data = ref.watch(remoteProvider(homePath(ref))).value;
-    if (company == null || data == null) return const SizedBox.shrink();
+    if (company == null || data == null || !seesTotals(company.firm)) return const SizedBox.shrink();
     final figures = data['money'] is Map ? data['money'] as Json : null;
     Widget figure(Object? fils) => Text(fils is num ? money(fils) : '–', textDirection: TextDirection.ltr);
     return Column(

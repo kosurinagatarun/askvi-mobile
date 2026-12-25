@@ -38,6 +38,7 @@ import '../features/referrals/referrals.dart';
 import '../features/company/add_company_screen.dart';
 import '../features/company/company_screen.dart';
 import '../features/company/edit_company_screen.dart';
+import '../features/company/firm_access.dart';
 import '../features/inbox/inbox_screen.dart';
 import '../features/home/home_screen.dart';
 import '../features/settings/settings_screen.dart';
@@ -113,6 +114,9 @@ Widget _page(NavPage page) => switch (page.path) {
   _ => ComingSoon(page.label),
 };
 
+/// Screens of a part the company's firm keeps say so instead of opening, whatever led there.
+Widget _gate(GoRouterState state, Widget screen) => FirmGate(state.matchedLocation, screen);
+
 final routerProvider = Provider<GoRouter>((ref) {
   final repo = ref.watch(authRepositoryProvider);
   final changes = _Stream(repo.changes);
@@ -149,50 +153,50 @@ final routerProvider = Provider<GoRouter>((ref) {
               routes: [
                 GoRoute(
                   path: area.path,
-                  builder: (_, _) => _areaRoot(area),
+                  builder: (_, state) => _gate(state, _areaRoot(area)),
                   routes: [
                     for (final page in routedPages(area))
                       GoRoute(
                         path: page.path.substring(area.path.length + 1),
-                        builder: (_, _) => _page(page),
+                        builder: (_, state) => _gate(state, _page(page)),
                         routes: [
                           if (page.path == '/company/requests')
                             GoRoute(path: ':id', builder: (_, state) => RequestScreen(state.pathParameters['id']!)),
                           if (page.path == '/books/invoices') ...[
-                            GoRoute(path: 'new', builder: (_, _) => const NewInvoiceScreen()),
+                            GoRoute(path: 'new', builder: (_, state) => _gate(state, const NewInvoiceScreen())),
                             GoRoute(
                               path: ':id',
-                              builder: (_, state) => InvoiceScreen(state.pathParameters['id']!),
-                              routes: [GoRoute(path: 'edit', builder: (_, state) => NewInvoiceScreen(editId: state.pathParameters['id']))],
+                              builder: (_, state) => _gate(state, InvoiceScreen(state.pathParameters['id']!)),
+                              routes: [GoRoute(path: 'edit', builder: (_, state) => _gate(state, NewInvoiceScreen(editId: state.pathParameters['id'])))],
                             ),
                           ],
                           if (page.path == '/books/bills') ...[
-                            GoRoute(path: 'new', builder: (_, _) => const NewSpendScreen('bill')),
-                            GoRoute(path: ':id', builder: (_, state) => NewSpendScreen('bill', editId: state.pathParameters['id'])),
+                            GoRoute(path: 'new', builder: (_, state) => _gate(state, const NewSpendScreen('bill'))),
+                            GoRoute(path: ':id', builder: (_, state) => _gate(state, NewSpendScreen('bill', editId: state.pathParameters['id']))),
                           ],
                           if (page.path == '/books/expenses') ...[
-                            GoRoute(path: 'new', builder: (_, state) => NewSpendScreen('expense', scan: state.uri.queryParameters['scan'] == '1')),
-                            GoRoute(path: ':id', builder: (_, state) => NewSpendScreen('expense', editId: state.pathParameters['id'])),
+                            GoRoute(path: 'new', builder: (_, state) => _gate(state, NewSpendScreen('expense', scan: state.uri.queryParameters['scan'] == '1'))),
+                            GoRoute(path: ':id', builder: (_, state) => _gate(state, NewSpendScreen('expense', editId: state.pathParameters['id']))),
                           ],
                           if (page.path == '/books/payroll') ...[
                             GoRoute(
                               path: 'employees',
-                              builder: (_, _) => const EmployeesScreen(),
+                              builder: (_, state) => _gate(state, const EmployeesScreen()),
                               routes: [
-                                GoRoute(path: 'new', builder: (_, _) => const EmployeeFormScreen()),
-                                GoRoute(path: ':id', builder: (_, state) => EmployeeFormScreen(id: state.pathParameters['id']!)),
+                                GoRoute(path: 'new', builder: (_, state) => _gate(state, const EmployeeFormScreen())),
+                                GoRoute(path: ':id', builder: (_, state) => _gate(state, EmployeeFormScreen(id: state.pathParameters['id']!))),
                               ],
                             ),
-                            GoRoute(path: 'settings', builder: (_, _) => const PayrollSettingsScreen()),
-                            GoRoute(path: 'reports', builder: (_, _) => const PayrollReportsScreen()),
-                            GoRoute(path: 'payslips', builder: (_, _) => const RunsIndexScreen(payments: false)),
-                            GoRoute(path: 'payments', builder: (_, _) => const RunsIndexScreen(payments: true)),
+                            GoRoute(path: 'settings', builder: (_, state) => _gate(state, const PayrollSettingsScreen())),
+                            GoRoute(path: 'reports', builder: (_, state) => _gate(state, const PayrollReportsScreen())),
+                            GoRoute(path: 'payslips', builder: (_, state) => _gate(state, const RunsIndexScreen(payments: false))),
+                            GoRoute(path: 'payments', builder: (_, state) => _gate(state, const RunsIndexScreen(payments: true))),
                             GoRoute(
                               path: 'runs/:id',
-                              builder: (_, state) => RunScreen(state.pathParameters['id']!),
+                              builder: (_, state) => _gate(state, RunScreen(state.pathParameters['id']!)),
                               routes: [
-                                GoRoute(path: 'payments', builder: (_, state) => PaymentsScreen(state.pathParameters['id']!)),
-                                GoRoute(path: 'payslips', builder: (_, state) => PayslipsScreen(state.pathParameters['id']!)),
+                                GoRoute(path: 'payments', builder: (_, state) => _gate(state, PaymentsScreen(state.pathParameters['id']!))),
+                                GoRoute(path: 'payslips', builder: (_, state) => _gate(state, PayslipsScreen(state.pathParameters['id']!))),
                               ],
                             ),
                           ],
@@ -203,17 +207,17 @@ final routerProvider = Provider<GoRouter>((ref) {
                           if (page.path == '/more/help')
                             GoRoute(path: ':id', builder: (_, state) => HelpArticleScreen(state.pathParameters['id']!)),
                           if (page.path == '/books/receipts') ...[
-                            GoRoute(path: 'new', builder: (_, _) => const NewReceiptScreen()),
-                            GoRoute(path: ':id', builder: (_, state) => ReceiptScreen(state.pathParameters['id']!)),
+                            GoRoute(path: 'new', builder: (_, state) => _gate(state, const NewReceiptScreen())),
+                            GoRoute(path: ':id', builder: (_, state) => _gate(state, ReceiptScreen(state.pathParameters['id']!))),
                           ],
                           if (page.path == '/books/bank')
                             GoRoute(
                               path: ':code',
-                              builder: (_, state) => StatementScreen(state.pathParameters['code']!),
-                              routes: [GoRoute(path: 'reconcile', builder: (_, state) => ReconcileScreen(state.pathParameters['code']!))],
+                              builder: (_, state) => _gate(state, StatementScreen(state.pathParameters['code']!)),
+                              routes: [GoRoute(path: 'reconcile', builder: (_, state) => _gate(state, ReconcileScreen(state.pathParameters['code']!)))],
                             ),
                           if (page.path == '/books/reports')
-                            GoRoute(path: ':kind', builder: (_, state) => ReportDetailScreen(state.pathParameters['kind']!)),
+                            GoRoute(path: ':kind', builder: (_, state) => _gate(state, ReportDetailScreen(state.pathParameters['kind']!))),
                         ],
                       ),
                     if (area.path == '/company') GoRoute(path: 'add', builder: (_, _) => const AddCompanyScreen()),

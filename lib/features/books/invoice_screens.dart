@@ -12,6 +12,7 @@ import '../../design/search_list.dart';
 import '../../design/tokens.dart';
 import '../../design/widgets.dart';
 import '../../l10n/l10n.dart';
+import '../company/firm_access.dart';
 import '../company/companies.dart';
 import '../vi/vi_chat.dart' show newViId;
 import '../../core/api_client.dart';
@@ -84,7 +85,7 @@ class InvoicesScreen extends ConsumerWidget {
                   ],
                 )),
               ),
-              if (data['canDraft'] == true)
+              if (data['canDraft'] == true && canMake(company.firm, 'invoices'))
                 Padding(
                   // Above the phone's floating menu, never behind it.
                   padding: EdgeInsets.fromLTRB(16, 8, 16, 8 + MediaQuery.paddingOf(context).bottom),
@@ -207,7 +208,7 @@ class _InvoiceScreenState extends ConsumerState<InvoiceScreen> {
             if (i['status'] != 'saved') ...[
               const SizedBox(height: AP.s2),
               // An invoice in another currency is paid in that currency, at the rate on the payment date.
-              if (i['canPost'] == true && (i['currency'] == null || i['settlement'] is Map) && (i['remaining'] as num? ?? 0) > 0) ...[
+              if (canMake(company.firm, 'payments') && i['canPost'] == true && (i['currency'] == null || i['settlement'] is Map) && (i['remaining'] as num? ?? 0) > 0) ...[
                 ApButton(
                   l.recordPayment,
                   icon: TI.bank,
@@ -233,7 +234,7 @@ class _InvoiceScreenState extends ConsumerState<InvoiceScreen> {
                       onPressed: () => showEmailSheet(context, companyId: company.id, documentId: widget.id, to: i['email'] as String?, number: i['number'] as String?, company: company.name),
                     ),
                   ),
-                  if (i['canPost'] == true && (i['currency'] == null || i['foreign'] is Map) && i['discounted'] != true && (i['remaining'] as num? ?? 0) > 0) ...[
+                  if (company.firm?.books == null && i['canPost'] == true && (i['currency'] == null || i['foreign'] is Map) && i['discounted'] != true && (i['remaining'] as num? ?? 0) > 0) ...[
                     const SizedBox(width: AP.s2),
                     Expanded(
                       child: ApButton(
@@ -247,20 +248,20 @@ class _InvoiceScreenState extends ConsumerState<InvoiceScreen> {
                 ],
               ),
             ],
-            if (i['status'] == 'saved' && i['editable'] == true) ...[
+            if (canMake(company.firm, 'invoices') && i['status'] == 'saved' && i['editable'] == true) ...[
               const SizedBox(height: AP.s4),
               ApButton(l.editInvoice, icon: TI.pencil, kind: BtnKind.secondary, onPressed: () => context.go('/books/invoices/${widget.id}/edit')),
             ] else if (i['status'] == 'saved' && i['editable'] == false) ...[
               const SizedBox(height: AP.s4),
               Text(i['canDraft'] == false ? l.salesCannotEdit : l.salesNoLinesToEdit, style: TextStyle(color: AP.t2, fontSize: 13)),
             ],
-            if (i['status'] == 'saved' && i['canPost'] == true) ...[
+            if (canMake(company.firm, 'invoices') && i['status'] == 'saved' && i['canPost'] == true) ...[
               const SizedBox(height: AP.s4),
               ApButton(l.issueInvoice, icon: TI.check, loading: _busy, onPressed: () => _issue(company.id)),
               const SizedBox(height: AP.s2),
               Text(l.savedNotIssued, style: TextStyle(color: AP.t2, fontSize: 13)),
             ],
-            if (i['status'] == 'saved' && i['canDraft'] != false) ...[
+            if (canMake(company.firm, 'invoices') && i['status'] == 'saved' && i['canDraft'] != false) ...[
               const SizedBox(height: AP.s3),
               ApButton(l.deleteDraft, icon: TI.trash, kind: BtnKind.danger, loading: _busy, onPressed: () => _deleteDraft(company.id)),
             ],
